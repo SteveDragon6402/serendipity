@@ -1,0 +1,222 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { VIBE_DIMENSIONS } from "@/lib/taxonomy/vibes";
+import type { TreeBook } from "./types";
+import { buyLinks } from "@/lib/books/buy";
+import { springSoft, tweenSoft } from "./motion";
+
+type Props = {
+  bookId: string;
+  fallback?: TreeBook;
+  reason?: string;
+  onBack: () => void;
+};
+
+type Deep = {
+  book: TreeBook & {
+    vibes: Record<string, number>;
+    traits: string[];
+    receptionSummary?: string | null;
+  };
+  buy: { bookshop: string; publisher: string | null };
+};
+
+export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
+  const [data, setData] = useState<Deep | null>(null);
+  const reduced = !!useReducedMotion();
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/books/${bookId}`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error("load failed");
+        return r.json();
+      })
+      .then((json) => {
+        if (cancelled) return;
+        const b = json.book || json;
+        setData({
+          book: {
+            id: b.id,
+            title: b.title,
+            author: b.author,
+            genre: b.genre,
+            subgenre: b.subgenre,
+            coverUrl: b.coverUrl,
+            publisherName: b.publisherName,
+            publisherUrl: b.publisherUrl,
+            description: b.description,
+            isbn13: b.isbn13,
+            traits: b.traits || [],
+            vibes: b.vibes || {},
+            receptionSummary: b.receptionSummary,
+            themeKey: b.themeKey,
+            indie: b.indie,
+          },
+          buy:
+            b.buy ||
+            buyLinks({
+              title: b.title,
+              author: b.author,
+              isbn13: b.isbn13,
+              publisherUrl: b.publisherUrl,
+            }),
+        });
+      })
+      .catch(() => {
+        if (!cancelled && fallback) {
+          setData({
+            book: {
+              ...fallback,
+              vibes: fallback.vibes || {},
+              traits: fallback.traits || [],
+            },
+            buy: buyLinks(fallback),
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [bookId, fallback]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onBack();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onBack]);
+
+  const book = data?.book;
+  const links = data?.buy;
+
+  return (
+    <div className="fs-root" role="dialog" aria-modal="true">
+      <header className="fs-top">
+        <button type="button" className="fs-back" onClick={onBack}>
+          ← Back to tree
+        </button>
+      </header>
+      {!book && <p className="muted loading-line">Opening…</p>}
+      {book && (
+        <div className="fs-grid">
+          <motion.div
+            className="fs-cover"
+            layoutId={reduced ? undefined : `book-cover-${bookId}`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={book.coverUrl || "/cover-fallback.svg"}
+              alt=""
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = "/cover-fallback.svg";
+              }}
+            />
+          </motion.div>
+          <motion.div
+            className="fs-main"
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...tweenSoft, delay: reduced ? 0 : 0.08 }}
+          >
+            <p className="eyebrow">
+              {book.genre} / {book.subgenre}
+              {book.indie ? " · indie" : " · input catalogue"}
+            </p>
+            <h1>{book.title}</h1>
+            <p className="deep__author">{book.author}</p>
+            {book.publisherName && (
+              <p className="muted">
+                {book.publisherUrl ? (
+                  <a href={book.publisherUrl} target="_blank" rel="noreferrer">
+                    {book.publisherName}
+                  </a>
+                ) : (
+                  book.publisherName
+                )}
+              </p>
+            )}
+            {book.description && <p className="deep__desc">{book.description}</p>}
+            {reason && (
+              <p className="float-why">
+                <span className="eyebrow">Why on this branch</span>
+                {reason}
+              </p>
+            )}
+
+            <section className="fs-vibes">
+              <h2>Vibe profile</h2>
+              <ul className="vibe-bars">
+                {VIBE_DIMENSIONS.map((d, i) => {
+                  const v = Math.round(book.vibes?.[d.id] ?? 50);
+                  return (
+                    <motion.li
+                      key={d.id}
+                      initial={reduced ? false : { opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        ...tweenSoft,
+                        delay: reduced ? 0 : 0.12 + i * 0.03,
+                      }}
+                    >
+                      <div className="vibe-bars__labels">
+                        <span>{d.left}</span>
+                        <span>{d.right}</span>
+                      </div>
+                      <div className="vibe-bars__track">
+                        <motion.div
+                          className="vibe-bars__thumb"
+                          initial={reduced ? false : { left: "50%" }}
+                          animate={{ left: `${v}%` }}
+                          transition={springSoft}
+                        />
+                      </div>
+                      <span className="vibe-bars__val">{v}</span>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </section>
+
+            {book.traits && book.traits.length > 0 && (
+              <section>
+                <h2>Traits</h2>
+                <ul className="vibe-row vibe-row--quiet">
+                  {book.traits.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {links && (
+              <div className="buy-row">
+                <a
+                  className="buy-btn"
+                  href={links.bookshop}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Buy on Bookshop.org UK
+                </a>
+                {links.publisher && (
+                  <a
+                    className="buy-btn buy-btn--ghost"
+                    href={links.publisher}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Publisher page
+                  </a>
+                )}
+              </div>
+            )}
+          </motion.div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -28,11 +29,24 @@ export function useTheme() {
   return ctx;
 }
 
+function applyThemeTokens(theme: ThemeId) {
+  const def = THEMES[theme];
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.dataset.display = def.displayFont;
+  root.dataset.bodyfont = def.bodyFont;
+  for (const [k, v] of Object.entries(def.vars)) {
+    root.style.setProperty(k, v);
+  }
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>("celestial");
+  const [prevTheme, setPrevTheme] = useState<ThemeId | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
+  const timers = useRef<number[]>([]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,29 +57,42 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const def = THEMES[theme];
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    root.dataset.display = def.displayFont;
-    root.dataset.bodyfont = def.bodyFont;
-    for (const [k, v] of Object.entries(def.vars)) {
-      root.style.setProperty(k, v);
-    }
+    applyThemeTokens(theme);
   }, [theme]);
+
+  useEffect(() => {
+    return () => {
+      for (const t of timers.current) window.clearTimeout(t);
+    };
+  }, []);
 
   const setTheme = useCallback(
     (id: ThemeId) => {
       if (id === theme) return;
-      setTransitioning(true);
+      for (const t of timers.current) window.clearTimeout(t);
+      timers.current = [];
+
       if (reducedMotion) {
+        setPrevTheme(null);
         setThemeState(id);
         setTransitioning(false);
         return;
       }
-      window.setTimeout(() => {
-        setThemeState(id);
-        window.setTimeout(() => setTransitioning(false), 280);
-      }, 180);
+
+      setPrevTheme(theme);
+      setTransitioning(true);
+      // Hold outgoing canvas while tokens + incoming canvas fade in
+      timers.current.push(
+        window.setTimeout(() => {
+          setThemeState(id);
+        }, 180)
+      );
+      timers.current.push(
+        window.setTimeout(() => {
+          setTransitioning(false);
+          setPrevTheme(null);
+        }, 720)
+      );
     },
     [theme, reducedMotion]
   );
@@ -83,7 +110,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         className={`theme-shell ${transitioning ? "theme-shell--fade" : ""}`}
         data-theme={theme}
       >
-        <ThemeCanvas theme={theme} reducedMotion={reducedMotion} />
+        {prevTheme && (
+          <div className="theme-canvas-layer theme-canvas-layer--out" aria-hidden>
+            <ThemeCanvas theme={prevTheme} reducedMotion={reducedMotion} />
+          </div>
+        )}
+        <div
+          className={`theme-canvas-layer theme-canvas-layer--in${
+            transitioning ? " theme-canvas-layer--entering" : ""
+          }`}
+          aria-hidden
+        >
+          <ThemeCanvas theme={theme} reducedMotion={reducedMotion} />
+        </div>
         <div className="theme-veil" aria-hidden />
         {children}
       </div>

@@ -1,0 +1,423 @@
+/**
+ * Pull publisher catalogues (re-runnable) + score with rubric.
+ * Sources: Fitzcarraldo digital catalogue PDF text, Shopify products.json,
+ * sitemaps / public HTML listings where robots allow. Enrich via Open Library.
+ */
+import fs from "fs";
+import path from "path";
+import { getSqlite, closeDb } from "../src/lib/db/client";
+import { upsertScoredBook } from "../src/lib/books/persist";
+import { scoreWithRubric } from "../src/lib/scoring/rubric";
+import { searchOpenLibrary } from "../src/lib/books/external";
+
+const UA = "SerendipityLocal/2.0 (catalogue ingest; local-only research)";
+const OUT = path.join(process.cwd(), "data/catalogues");
+
+function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function fetchText(url: string): Promise<string> {
+  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  if (!res.ok) throw new Error(`${url} -> ${res.status}`);
+  return res.text();
+}
+
+async function fetchJson<T>(url: string): Promise<T> {
+  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  if (!res.ok) throw new Error(`${url} -> ${res.status}`);
+  return res.json() as Promise<T>;
+}
+
+type RawBook = {
+  title: string;
+  author: string;
+  isbn13?: string;
+  year?: number;
+  publisherId: string;
+  publisherName: string;
+  publisherUrl?: string;
+  description?: string;
+  coverUrl?: string;
+  sourceUrl?: string;
+};
+
+function parseFitzcarraldoPdfText(text: string, publisherId: string): RawBook[] {
+  const rows: RawBook[] = [];
+  const seen = new Set<string>();
+  // Author, Title, year, £price, ISBN — skip limited editions / duplicates by ISBN
+  const re =
+    /^(.+?), (.+?), (20\d{2}), £[\d.]+, (978\d{10,13})\s*$/gm;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    let author = m[1].replace(/\s+tr\.\s+.+$/i, "").trim();
+    // "tr. X" forms: "Olga Tokarczuk, tr. Jennifer Croft, Flights"
+    const trSplit = m[1].match(/^(.+?), tr\.\s+(.+)$/i);
+    if (trSplit) author = trSplit[1].trim();
+    const title = m[2].replace(/\s*\(.*?edition.*?\)\s*/gi, "").trim();
+    const year = Number(m[3]);
+    const isbn13 = m[4];
+    if (/limited edition|first decade|trilogy box/i.test(m[0])) continue;
+    if (seen.has(isbn13) || seen.has(title.toLowerCase())) continue;
+    seen.add(isbn13);
+    seen.add(title.toLowerCase());
+    rows.push({
+      title,
+      author,
+      isbn13,
+      year,
+      publisherId,
+      publisherName: "Fitzcarraldo Editions",
+      publisherUrl: `https://fitzcarraldoeditions.com/`,
+      sourceUrl: "fitzcarraldo-catalogue-pdf",
+    });
+  }
+  return rows;
+}
+
+async function fetchShopifyAll(base: string): Promise<
+  Array<{
+    title: string;
+    body_html?: string;
+    vendor?: string;
+    variants?: Array<{ barcode?: string; sku?: string }>;
+    images?: Array<{ src?: string }>;
+    handle?: string;
+  }>
+> {
+  const all = [];
+  for (let page = 1; page <= 20; page++) {
+    const url = `${base.replace(/\/$/, "")}/products.json?limit=250&page=${page}`;
+    const data = await fetchJson<{ products: typeof all }>(url);
+    if (!data.products?.length) break;
+    all.push(...data.products);
+    await sleep(400);
+  }
+  return all;
+}
+
+function shopifyToBooks(
+  products: Awaited<ReturnType<typeof fetchShopifyAll>>,
+  publisherId: string,
+  publisherName: string,
+  site: string
+): RawBook[] {
+  const out: RawBook[] = [];
+  for (const p of products) {
+    const title = (p.title || "").replace(/\s+/g, " ").trim();
+    if (!title || /subscription|gift card|tote|bundle/i.test(title)) continue;
+    const barcode = p.variants?.map((v) => v.barcode).find((b) => b && /^978\d+/.test(b));
+    const desc = (p.body_html || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 800);
+    // Author often in title "Title - Author" or vendor
+    let author = p.vendor || publisherName;
+    const by = title.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+    let cleanTitle = title;
+    if (by && by[2].length < 60) {
+      cleanTitle = by[1].trim();
+      author = by[2].trim();
+    }
+    out.push({
+      title: cleanTitle,
+      author,
+      isbn13: barcode,
+      description: desc,
+      coverUrl: p.images?.[0]?.src,
+      publisherId,
+      publisherName,
+      publisherUrl: p.handle ? `${site.replace(/\/$/, "")}/products/${p.handle}` : site,
+      sourceUrl: site,
+    });
+  }
+  return out;
+}
+
+async function fetchSitemapBooks(
+  sitemapUrl: string,
+  publisherId: string,
+  publisherName: string,
+  filterPath: RegExp
+): Promise<RawBook[]> {
+  const xml = await fetchText(sitemapUrl);
+  const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  const bookUrls = locs.filter((u) => filterPath.test(u));
+  const out: RawBook[] = [];
+  for (const url of bookUrls.slice(0, 400)) {
+    try {
+      const html = await fetchText(url);
+      const title =
+        html.match(/<meta property="og:title" content="([^"]+)"/i)?.[1] ||
+        html.match(/<title>([^<]+)<\/title>/i)?.[1] ||
+        url;
+      const desc =
+        html.match(/<meta property="og:description" content="([^"]*)"/i)?.[1] ||
+        "";
+      const cover = html.match(/<meta property="og:image" content="([^"]+)"/i)?.[1];
+      const isbn = html.match(/978\d{10,13}/)?.[0];
+      let clean = title.replace(/\s*[|–-]\s*.*$/, "").trim();
+      // strip site name
+      clean = clean.replace(/\s*[|].*$/, "").trim();
+      out.push({
+        title: clean,
+        author: publisherName,
+        isbn13: isbn,
+        description: desc.slice(0, 800),
+        coverUrl: cover,
+        publisherId,
+        publisherName,
+        publisherUrl: url,
+        sourceUrl: url,
+      });
+    } catch {
+      /* skip */
+    }
+    await sleep(350);
+  }
+  return out;
+}
+
+async function enrichOl(book: RawBook): Promise<RawBook> {
+  if (book.description && book.coverUrl && book.isbn13) return book;
+  try {
+    const hits = await searchOpenLibrary(
+      book.isbn13 ? `isbn:${book.isbn13}` : `${book.title} ${book.author}`,
+      3
+    );
+    const hit = hits[0];
+    if (!hit) return book;
+    return {
+      ...book,
+      author:
+        book.author && book.author !== book.publisherName
+          ? book.author
+          : hit.author || book.author,
+      isbn13: book.isbn13 || hit.isbn13,
+      coverUrl: book.coverUrl || hit.coverUrl,
+      description: book.description || hit.description,
+      year: book.year || hit.year || undefined,
+    };
+  } catch {
+    return book;
+  }
+}
+
+async function main() {
+  fs.mkdirSync(OUT, { recursive: true });
+  // migrate first
+  await import("./migrate");
+
+  const pubs = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "data/seed/publishers_v2.json"), "utf8")
+  ) as Array<{
+    id: string;
+    name: string;
+    slug: string;
+    country: string;
+    city?: string;
+    website?: string;
+    blurb?: string;
+  }>;
+
+  const sqlite = getSqlite();
+  const insertPub = sqlite.prepare(`
+    INSERT INTO publishers (id,name,slug,country,city,website,blurb,indie)
+    VALUES (@id,@name,@slug,@country,@city,@website,@blurb,1)
+    ON CONFLICT(id) DO UPDATE SET name=excluded.name, website=excluded.website, blurb=excluded.blurb
+  `);
+  for (const p of pubs) {
+    insertPub.run({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      country: p.country,
+      city: p.city || null,
+      website: p.website || null,
+      blurb: p.blurb || null,
+    });
+  }
+
+  const all: RawBook[] = [];
+  const report: Record<string, number> = {};
+
+  // 1) Fitzcarraldo from cached PDF text if present, else sitemap
+  const pdfTextPath =
+    "/home/ubuntu/.cursor/projects/agent/agent-tools/a20cce2b-3271-463f-a1bc-e0e5600c50cb.txt";
+  if (fs.existsSync(pdfTextPath)) {
+    const fitz = parseFitzcarraldoPdfText(fs.readFileSync(pdfTextPath, "utf8"), "fitzcarraldo");
+    all.push(...fitz);
+    report.fitzcarraldo = fitz.length;
+    console.log(`Fitzcarraldo PDF parse: ${fitz.length}`);
+  }
+
+  try {
+    const sm = await fetchSitemapBooks(
+      "https://fitzcarraldoeditions.com/book-sitemap.xml",
+      "fitzcarraldo",
+      "Fitzcarraldo Editions",
+      /\/books\//
+    );
+    // merge by title
+    const have = new Set(all.filter((b) => b.publisherId === "fitzcarraldo").map((b) => b.title.toLowerCase()));
+    let added = 0;
+    for (const b of sm) {
+      if (!have.has(b.title.toLowerCase())) {
+        all.push(b);
+        have.add(b.title.toLowerCase());
+        added++;
+      }
+    }
+    report.fitzcarraldo = (report.fitzcarraldo || 0) + added;
+    console.log(`Fitzcarraldo sitemap added: ${added}`);
+  } catch (e) {
+    console.warn("Fitzcarraldo sitemap failed", e);
+  }
+
+  // 2) Shopify catalogues
+  const shopify: Array<[string, string, string]> = [
+    ["charco", "Charco Press", "https://charcopress.com"],
+    ["salt", "Salt Publishing", "https://www.saltpublishing.com"],
+    ["dead-ink", "Dead Ink Books", "https://deadinkbooks.com"],
+  ];
+  for (const [id, name, site] of shopify) {
+    try {
+      const products = await fetchShopifyAll(site);
+      const books = shopifyToBooks(products, id, name, site);
+      all.push(...books);
+      report[id] = books.length;
+      console.log(`${name} shopify: ${books.length}`);
+    } catch (e) {
+      console.warn(`${name} shopify failed`, e);
+      report[id] = 0;
+    }
+  }
+
+  // 3) Sitemap-based for WordPress presses
+  const sitemaps: Array<[string, string, string, RegExp]> = [
+    [
+      "peirene",
+      "Peirene Press",
+      "https://www.peirenepress.com/product-sitemap.xml",
+      /\/book\//,
+    ],
+    [
+      "prototype",
+      "Prototype Publishing",
+      "https://prototypepublishing.co.uk/product-sitemap.xml",
+      /\/product\//,
+    ],
+    [
+      "daunt",
+      "Daunt Books Publishing",
+      "https://dauntbookspublishing.co.uk/wp-sitemap-posts-product-1.xml",
+      /\/book|\/product|\/books\//,
+    ],
+  ];
+  for (const [id, name, sm, re] of sitemaps) {
+    try {
+      const books = await fetchSitemapBooks(sm, id, name, re);
+      all.push(...books);
+      report[id] = books.length;
+      console.log(`${name} sitemap: ${books.length}`);
+    } catch (e) {
+      console.warn(`${name} sitemap failed`, e);
+      report[id] = report[id] || 0;
+    }
+  }
+
+  // 4) Seed fallback titles from previous indie JSON for presses that failed scrape
+  const seedPath = path.join(process.cwd(), "data/seed/indie_books.json");
+  if (fs.existsSync(seedPath)) {
+    const seed = JSON.parse(fs.readFileSync(seedPath, "utf8")) as Array<{
+      title: string;
+      author: string;
+      isbn13?: string;
+      year?: number;
+      publisherId?: string;
+      publisherUrl?: string;
+      description?: string;
+    }>;
+    const pubNames = Object.fromEntries(pubs.map((p) => [p.id, p.name]));
+    for (const s of seed) {
+      if (!s.publisherId) continue;
+      all.push({
+        title: s.title,
+        author: s.author,
+        isbn13: s.isbn13,
+        year: s.year,
+        description: s.description,
+        publisherId: s.publisherId,
+        publisherName: pubNames[s.publisherId] || s.publisherId,
+        publisherUrl: s.publisherUrl,
+      });
+      report[s.publisherId] = (report[s.publisherId] || 0) + 1;
+    }
+  }
+
+  // Deduplicate
+  const dedup: RawBook[] = [];
+  const seen = new Set<string>();
+  for (const b of all) {
+    const key = (b.isbn13 || `${b.title}::${b.author}`).toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    dedup.push(b);
+  }
+  console.log(`Raw unique indie candidates: ${dedup.length}`);
+
+  // Score + insert (optionally light OL enrich for missing covers — capped)
+  let i = 0;
+  for (const raw of dedup) {
+    i++;
+    let book = raw;
+    if (i <= 250 && (!book.coverUrl || !book.isbn13)) {
+      book = await enrichOl(book);
+      await sleep(200);
+    }
+    const scored = scoreWithRubric({
+      title: book.title,
+      author: book.author,
+      description: book.description,
+      publisherName: book.publisherName,
+    });
+    upsertScoredBook({
+      title: book.title,
+      author: book.author,
+      isbn13: book.isbn13,
+      description: book.description,
+      year: book.year,
+      coverUrl:
+        book.coverUrl ||
+        (book.isbn13
+          ? `https://covers.openlibrary.org/b/isbn/${book.isbn13}-L.jpg`
+          : null),
+      publisherId: book.publisherId,
+      publisherName: book.publisherName,
+      publisherUrl: book.publisherUrl,
+      indie: true,
+      source: "indie-catalogue",
+      genre: scored.genre,
+      subgenre: scored.subgenre,
+      traits: scored.traits,
+      vibes: scored.vibes,
+      themeKey: scored.themeKey,
+      scoringMethod: "rubric",
+      fullyScored: true,
+    });
+    if (i % 50 === 0) console.log(`scored indie ${i}/${dedup.length}`);
+  }
+
+  fs.writeFileSync(
+    path.join(OUT, "indie_report.json"),
+    JSON.stringify({ perPublisher: report, totalUnique: dedup.length }, null, 2)
+  );
+  console.log("Indie ingest done", report);
+  closeDb();
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

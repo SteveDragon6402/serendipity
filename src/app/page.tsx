@@ -1,5 +1,5 @@
-import { SerendipityApp } from "@/components/SerendipityApp";
+import { TreeApp } from "@/components/tree/TreeApp";
 
 export default function HomePage() {
-  return <SerendipityApp />;
+  return <TreeApp />;
 }

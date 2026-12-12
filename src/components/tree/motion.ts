@@ -1,0 +1,64 @@
+/** Shared motion tokens — high-end editorial: considered, not bouncy. */
+
+export const easeEditorial = [0.22, 1, 0.36, 1] as const;
+export const easeOutExpo = [0.16, 1, 0.3, 1] as const;
+
+/** Soft settle for books landing into place — critically damped feel */
+export const springSettle = {
+  type: "spring" as const,
+  stiffness: 210,
+  damping: 30,
+  mass: 1.05,
+};
+
+/** Slightly snappier for small UI (plus, buttons) */
+export const springSoft = {
+  type: "spring" as const,
+  stiffness: 320,
+  damping: 34,
+  mass: 0.85,
+};
+
+/** Float card open / collapse */
+export const springFloat = {
+  type: "spring" as const,
+  stiffness: 260,
+  damping: 32,
+  mass: 0.95,
+};
+
+/** Fullscreen expand from float — slower, weightier */
+export const springExpand = {
+  type: "spring" as const,
+  stiffness: 180,
+  damping: 28,
+  mass: 1.1,
+};
+
+export const tweenSoft = {
+  duration: 0.55,
+  ease: easeEditorial,
+};
+
+export const tweenTheme = {
+  duration: 0.7,
+  ease: easeEditorial,
+};
+
+export const tweenFade = {
+  duration: 0.32,
+  ease: easeEditorial,
+};
+
+/** Branch line draw-in */
+export const tweenBranch = {
+  duration: 0.78,
+  ease: easeOutExpo,
+};
+
+/** Stagger delay by A/B/C radial rank (centre first) */
+export function branchDelay(radialRank: 0 | 1 | 2 | undefined): number {
+  if (radialRank === 1) return 0.07;
+  if (radialRank === 2) return 0.14;
+  return 0;
+}

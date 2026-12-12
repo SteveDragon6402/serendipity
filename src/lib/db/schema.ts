@@ -20,8 +20,13 @@ export const books = sqliteTable(
     isbn13: text("isbn13"),
     isbn10: text("isbn10"),
     description: text("description"),
-    genres: text("genres").notNull().default("[]"), // JSON string[]
-    themes: text("themes").notNull().default("[]"), // JSON string[]
+    // v2 taxonomy
+    genre: text("genre").notNull().default("literary-fiction"),
+    subgenre: text("subgenre").notNull().default("domestic"),
+    traits: text("traits").notNull().default("[]"), // JSON string[]
+    // legacy JSON fields kept for migration compatibility
+    genres: text("genres").notNull().default("[]"),
+    themes: text("themes").notNull().default("[]"),
     coverUrl: text("cover_url"),
     publisherId: text("publisher_id").references(() => publishers.id),
     publisherName: text("publisher_name"),
@@ -32,10 +37,12 @@ export const books = sqliteTable(
     year: integer("year"),
     language: text("language").default("en"),
     indie: integer("indie", { mode: "boolean" }).notNull().default(false),
+    /** indie | mainstream | llm-lookup | heuristic-lookup | seed */
     source: text("source").notNull().default("seed"),
     receptionSummary: text("reception_summary"),
-    themeKey: text("theme_key"), // preferred site theme
-    embedding: text("embedding"), // JSON number[] vibe+genre embedding
+    themeKey: text("theme_key"),
+    scoringMethod: text("scoring_method").default("rubric"), // rubric | llm | hybrid
+    fullyScored: integer("fully_scored", { mode: "boolean" }).notNull().default(false),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .$defaultFn(() => new Date()),
@@ -47,70 +54,27 @@ export const books = sqliteTable(
     titleIdx: index("books_title_idx").on(t.title),
     indieIdx: index("books_indie_idx").on(t.indie),
     isbnIdx: index("books_isbn_idx").on(t.isbn13),
+    genreIdx: index("books_genre_idx").on(t.genre),
   })
 );
 
-export const vibeScores = sqliteTable(
-  "vibe_scores",
-  {
-    bookId: text("book_id")
-      .primaryKey()
-      .references(() => books.id),
-    melancholy: real("melancholy").notNull().default(0),
-    wry: real("wry").notNull().default(0),
-    lyrical: real("lyrical").notNull().default(0),
-    propulsive: real("propulsive").notNull().default(0),
-    strange: real("strange").notNull().default(0),
-    cosy: real("cosy").notNull().default(0),
-    political: real("political").notNull().default(0),
-    intimate: real("intimate").notNull().default(0),
-    austere: real("austere").notNull().default(0),
-    lush: real("lush").notNull().default(0),
-    eerie: real("eerie").notNull().default(0),
-    playful: real("playful").notNull().default(0),
-    meditative: real("meditative").notNull().default(0),
-    visceral: real("visceral").notNull().default(0),
-  }
-);
-
-export const vibeEdges = sqliteTable(
-  "vibe_edges",
-  {
-    id: text("id").primaryKey(),
-    fromBookId: text("from_book_id")
-      .notNull()
-      .references(() => books.id),
-    toBookId: text("to_book_id")
-      .notNull()
-      .references(() => books.id),
-    weight: real("weight").notNull(),
-    sharedVibes: text("shared_vibes").notNull().default("[]"),
-  },
-  (t) => ({
-    fromIdx: index("vibe_edges_from_idx").on(t.fromBookId),
-    toIdx: index("vibe_edges_to_idx").on(t.toBookId),
-  })
-);
+/** 10 bipolar vibe dimensions, each 0–100 */
+export const vibeScores = sqliteTable("vibe_scores", {
+  bookId: text("book_id")
+    .primaryKey()
+    .references(() => books.id),
+  warm_cold: real("warm_cold").notNull().default(50),
+  light_dark: real("light_dark").notNull().default(50),
+  calm_charged: real("calm_charged").notNull().default(50),
+  languid_propulsive: real("languid_propulsive").notNull().default(50),
+  plain_ornate: real("plain_ornate").notNull().default(50),
+  lucid_strange: real("lucid_strange").notNull().default(50),
+  intimate_distant: real("intimate_distant").notNull().default(50),
+  earnest_ironic: real("earnest_ironic").notNull().default(50),
+  airy_dense: real("airy_dense").notNull().default(50),
+  tender_severe: real("tender_severe").notNull().default(50),
+});
 
 export type Book = typeof books.$inferSelect;
 export type Publisher = typeof publishers.$inferSelect;
-export type VibeScore = typeof vibeScores.$inferSelect;
-
-export const VIBE_KEYS = [
-  "melancholy",
-  "wry",
-  "lyrical",
-  "propulsive",
-  "strange",
-  "cosy",
-  "political",
-  "intimate",
-  "austere",
-  "lush",
-  "eerie",
-  "playful",
-  "meditative",
-  "visceral",
-] as const;
-
-export type VibeKey = (typeof VIBE_KEYS)[number];
+export type VibeScoreRow = typeof vibeScores.$inferSelect;

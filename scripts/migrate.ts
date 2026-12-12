@@ -1,7 +1,14 @@
 import { getSqlite, closeDb, getDbPath } from "../src/lib/db/client";
 
 const ddl = `
-CREATE TABLE IF NOT EXISTS publishers (
+PRAGMA foreign_keys = OFF;
+DROP TABLE IF EXISTS vibe_edges;
+DROP TABLE IF EXISTS vibe_scores;
+DROP TABLE IF EXISTS books;
+DROP TABLE IF EXISTS publishers;
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE publishers (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
@@ -12,13 +19,16 @@ CREATE TABLE IF NOT EXISTS publishers (
   indie INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE IF NOT EXISTS books (
+CREATE TABLE books (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   author TEXT NOT NULL,
   isbn13 TEXT,
   isbn10 TEXT,
   description TEXT,
+  genre TEXT NOT NULL DEFAULT 'literary-fiction',
+  subgenre TEXT NOT NULL DEFAULT 'domestic',
+  traits TEXT NOT NULL DEFAULT '[]',
   genres TEXT NOT NULL DEFAULT '[]',
   themes TEXT NOT NULL DEFAULT '[]',
   cover_url TEXT,
@@ -34,49 +44,37 @@ CREATE TABLE IF NOT EXISTS books (
   source TEXT NOT NULL DEFAULT 'seed',
   reception_summary TEXT,
   theme_key TEXT,
-  embedding TEXT,
+  scoring_method TEXT DEFAULT 'rubric',
+  fully_scored INTEGER NOT NULL DEFAULT 0,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS books_title_idx ON books(title);
-CREATE INDEX IF NOT EXISTS books_indie_idx ON books(indie);
-CREATE INDEX IF NOT EXISTS books_isbn_idx ON books(isbn13);
+CREATE INDEX books_title_idx ON books(title);
+CREATE INDEX books_indie_idx ON books(indie);
+CREATE INDEX books_isbn_idx ON books(isbn13);
+CREATE INDEX books_genre_idx ON books(genre);
+CREATE INDEX books_author_idx ON books(author);
 
-CREATE TABLE IF NOT EXISTS vibe_scores (
+CREATE TABLE vibe_scores (
   book_id TEXT PRIMARY KEY REFERENCES books(id),
-  melancholy REAL NOT NULL DEFAULT 0,
-  wry REAL NOT NULL DEFAULT 0,
-  lyrical REAL NOT NULL DEFAULT 0,
-  propulsive REAL NOT NULL DEFAULT 0,
-  strange REAL NOT NULL DEFAULT 0,
-  cosy REAL NOT NULL DEFAULT 0,
-  political REAL NOT NULL DEFAULT 0,
-  intimate REAL NOT NULL DEFAULT 0,
-  austere REAL NOT NULL DEFAULT 0,
-  lush REAL NOT NULL DEFAULT 0,
-  eerie REAL NOT NULL DEFAULT 0,
-  playful REAL NOT NULL DEFAULT 0,
-  meditative REAL NOT NULL DEFAULT 0,
-  visceral REAL NOT NULL DEFAULT 0
+  warm_cold REAL NOT NULL DEFAULT 50,
+  light_dark REAL NOT NULL DEFAULT 50,
+  calm_charged REAL NOT NULL DEFAULT 50,
+  languid_propulsive REAL NOT NULL DEFAULT 50,
+  plain_ornate REAL NOT NULL DEFAULT 50,
+  lucid_strange REAL NOT NULL DEFAULT 50,
+  intimate_distant REAL NOT NULL DEFAULT 50,
+  earnest_ironic REAL NOT NULL DEFAULT 50,
+  airy_dense REAL NOT NULL DEFAULT 50,
+  tender_severe REAL NOT NULL DEFAULT 50
 );
-
-CREATE TABLE IF NOT EXISTS vibe_edges (
-  id TEXT PRIMARY KEY,
-  from_book_id TEXT NOT NULL REFERENCES books(id),
-  to_book_id TEXT NOT NULL REFERENCES books(id),
-  weight REAL NOT NULL,
-  shared_vibes TEXT NOT NULL DEFAULT '[]'
-);
-
-CREATE INDEX IF NOT EXISTS vibe_edges_from_idx ON vibe_edges(from_book_id);
-CREATE INDEX IF NOT EXISTS vibe_edges_to_idx ON vibe_edges(to_book_id);
 `;
 
 function main() {
   const sqlite = getSqlite();
   sqlite.exec(ddl);
-  console.log(`Migrated database at ${getDbPath()}`);
+  console.log(`Migrated v2 schema at ${getDbPath()}`);
   closeDb();
 }
 

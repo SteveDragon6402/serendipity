@@ -98,7 +98,7 @@ export function ThemeCanvas({ theme, reducedMotion }: Props) {
     <canvas
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+      className="theme-canvas"
     />
   );
 }
@@ -488,4 +488,18 @@ const painters: Record<ThemeId, (ctx: CanvasRenderingContext2D, f: Frame) => voi
       ctx.fill();
     }
   },
+  "midnight-jazz"(ctx, f) { painters["tokyo-neon"](ctx, f); },
+  "coral-reef"(ctx, f) { painters.ocean(ctx, f); },
+  wheatfield(ctx, f) { painters["desert-dusk"](ctx, f); },
+  mercury(ctx, f) { painters.brutalist(ctx, f); },
+  "ember-ash"(ctx, f) { painters.volcanic(ctx, f); },
+  "lilac-storm"(ctx, f) { painters.aurora(ctx, f); },
+  machinery(ctx, f) { painters.brutalist(ctx, f); },
+  "paper-lantern"(ctx, f) { painters["candlelit-library"](ctx, f); },
+  "glacier-split"(ctx, f) { painters["arctic-ice"](ctx, f); },
+  "moss-stone"(ctx, f) { painters.forest(ctx, f); },
+  "cinema-red"(ctx, f) { painters.volcanic(ctx, f); },
+  "saffron-dust"(ctx, f) { painters["desert-dusk"](ctx, f); },
+  "deep-well"(ctx, f) { painters.ocean(ctx, f); },
+
 };

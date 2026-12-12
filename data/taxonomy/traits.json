@@ -1,0 +1,1309 @@
+{
+  "count": 256,
+  "byCategory": {
+    "form": [
+      "novel",
+      "novella",
+      "short-story-collection",
+      "linked-stories",
+      "flash-fiction",
+      "poem-collection",
+      "long-poem",
+      "essay-collection",
+      "book-length-essay",
+      "memoir",
+      "hybrid-form",
+      "anthology",
+      "diary-form",
+      "epistolary",
+      "verse-novel",
+      "graphic-adjacent",
+      "performance-text",
+      "fragments"
+    ],
+    "structure": [
+      "linear-plot",
+      "nonlinear",
+      "fragmented",
+      "polyphonic",
+      "braided-narratives",
+      "frame-narrative",
+      "circular-structure",
+      "list-catalogue",
+      "single-sitting",
+      "epic-scope",
+      "minimal-plot",
+      "quest-structure",
+      "investigation-structure",
+      "diary-entries",
+      "collage",
+      "dual-timeline",
+      "nested-stories",
+      "open-ending",
+      "closed-ending"
+    ],
+    "pov": [
+      "first-person",
+      "second-person",
+      "close-third",
+      "omniscient",
+      "rotating-pov",
+      "collective-we",
+      "unreliable-narrator",
+      "child-narrator",
+      "elderly-narrator",
+      "animal-adjacent-pov",
+      "archival-voice"
+    ],
+    "length": [
+      "very-short",
+      "short",
+      "medium",
+      "long",
+      "very-long"
+    ],
+    "setting-place": [
+      "urban",
+      "suburban",
+      "rural",
+      "coastal",
+      "island",
+      "desert",
+      "forest",
+      "mountain",
+      "arctic",
+      "tropical",
+      "small-town",
+      "megacity",
+      "borderland",
+      "campus",
+      "prison",
+      "hospital",
+      "domestic-interior",
+      "workplace",
+      "road-journey",
+      "sea-voyage",
+      "underground",
+      "ruins",
+      "utopia-space",
+      "dystopia-space",
+      "harbour",
+      "railway",
+      "market",
+      "temple",
+      "mosque",
+      "church",
+      "library",
+      "museum",
+      "factory",
+      "farm",
+      "mine",
+      "palace",
+      "embassy",
+      "refugee-camp",
+      "hotel",
+      "cafe",
+      "nightclub",
+      "school",
+      "university"
+    ],
+    "setting-geo": [
+      "uk-ireland",
+      "western-europe",
+      "eastern-europe",
+      "scandinavia",
+      "mediterranean",
+      "north-america",
+      "latin-america",
+      "caribbean",
+      "middle-east",
+      "north-africa",
+      "sub-saharan-africa",
+      "south-asia",
+      "east-asia",
+      "southeast-asia",
+      "oceania",
+      "transnational",
+      "unspecified-elsewhere"
+    ],
+    "era": [
+      "ancient-mythic",
+      "early-modern",
+      "nineteenth-century",
+      "early-twentieth",
+      "mid-twentieth",
+      "late-twentieth",
+      "contemporary",
+      "near-future",
+      "far-future",
+      "timeless-allegory",
+      "multi-period"
+    ],
+    "themes": [
+      "love-romance",
+      "family",
+      "friendship",
+      "grief",
+      "memory",
+      "identity",
+      "gender",
+      "sexuality",
+      "queerness",
+      "race",
+      "class",
+      "labour",
+      "migration",
+      "exile",
+      "colonialism",
+      "war",
+      "violence",
+      "illness",
+      "body",
+      "religion",
+      "faith-doubt",
+      "art-making",
+      "language",
+      "translation",
+      "ecology",
+      "climate",
+      "animals",
+      "technology",
+      "surveillance",
+      "politics",
+      "revolution",
+      "justice",
+      "friendship-betrayal",
+      "motherhood",
+      "fatherhood",
+      "childhood",
+      "aging",
+      "death",
+      "hauntings",
+      "city-life",
+      "rural-life",
+      "food",
+      "music",
+      "sports",
+      "education",
+      "money",
+      "ambition",
+      "loneliness",
+      "community",
+      "friendship-found-family",
+      "silence",
+      "looking-seeing",
+      "archives",
+      "history-from-below",
+      "solidarity",
+      "bureaucracy",
+      "fame",
+      "fandom",
+      "addiction",
+      "desire",
+      "jealousy",
+      "inheritance",
+      "land",
+      "housing",
+      "water",
+      "weather",
+      "night",
+      "dreams",
+      "ritual",
+      "folklore",
+      "science",
+      "medicine",
+      "law",
+      "media",
+      "internet",
+      "ai-adjacent",
+      "publishing-world",
+      "travel",
+      "homecoming",
+      "statelessness",
+      "friendship-rivalry",
+      "mentorship",
+      "disability",
+      "neurodiversity",
+      "queer-kinship",
+      "trans-experience",
+      "indigeneity",
+      "refuge",
+      "borders",
+      "police",
+      "prison-industrial",
+      "feminism",
+      "masculinity",
+      "girlhood",
+      "boyhood",
+      "marriage",
+      "divorce",
+      "infidelity",
+      "pregnancy",
+      "abortion",
+      "care-work",
+      "friendship-platonic",
+      "solitude"
+    ],
+    "tone-adjacent-traits": [
+      "comic",
+      "tragic",
+      "satirical",
+      "elegiac",
+      "didactic",
+      "documentary",
+      "fabulist",
+      "realist",
+      "naturalist",
+      "expressionist",
+      "minimalist",
+      "maximalist"
+    ],
+    "cast": [
+      "solo-protagonist",
+      "couple-focus",
+      "ensemble",
+      "intergenerational",
+      "found-family",
+      "antagonist-driven",
+      "chorus-of-voices"
+    ],
+    "reader-experience": [
+      "rereadable",
+      "challenging",
+      "accessible",
+      "slow-burn",
+      "twist-driven",
+      "atmosphere-first",
+      "idea-driven",
+      "character-driven",
+      "plot-driven",
+      "language-forward"
+    ]
+  },
+  "traits": [
+    {
+      "id": "novel",
+      "category": "form"
+    },
+    {
+      "id": "novella",
+      "category": "form"
+    },
+    {
+      "id": "short-story-collection",
+      "category": "form"
+    },
+    {
+      "id": "linked-stories",
+      "category": "form"
+    },
+    {
+      "id": "flash-fiction",
+      "category": "form"
+    },
+    {
+      "id": "poem-collection",
+      "category": "form"
+    },
+    {
+      "id": "long-poem",
+      "category": "form"
+    },
+    {
+      "id": "essay-collection",
+      "category": "form"
+    },
+    {
+      "id": "book-length-essay",
+      "category": "form"
+    },
+    {
+      "id": "memoir",
+      "category": "form"
+    },
+    {
+      "id": "hybrid-form",
+      "category": "form"
+    },
+    {
+      "id": "anthology",
+      "category": "form"
+    },
+    {
+      "id": "diary-form",
+      "category": "form"
+    },
+    {
+      "id": "epistolary",
+      "category": "form"
+    },
+    {
+      "id": "verse-novel",
+      "category": "form"
+    },
+    {
+      "id": "graphic-adjacent",
+      "category": "form"
+    },
+    {
+      "id": "performance-text",
+      "category": "form"
+    },
+    {
+      "id": "fragments",
+      "category": "form"
+    },
+    {
+      "id": "linear-plot",
+      "category": "structure"
+    },
+    {
+      "id": "nonlinear",
+      "category": "structure"
+    },
+    {
+      "id": "fragmented",
+      "category": "structure"
+    },
+    {
+      "id": "polyphonic",
+      "category": "structure"
+    },
+    {
+      "id": "braided-narratives",
+      "category": "structure"
+    },
+    {
+      "id": "frame-narrative",
+      "category": "structure"
+    },
+    {
+      "id": "circular-structure",
+      "category": "structure"
+    },
+    {
+      "id": "list-catalogue",
+      "category": "structure"
+    },
+    {
+      "id": "single-sitting",
+      "category": "structure"
+    },
+    {
+      "id": "epic-scope",
+      "category": "structure"
+    },
+    {
+      "id": "minimal-plot",
+      "category": "structure"
+    },
+    {
+      "id": "quest-structure",
+      "category": "structure"
+    },
+    {
+      "id": "investigation-structure",
+      "category": "structure"
+    },
+    {
+      "id": "diary-entries",
+      "category": "structure"
+    },
+    {
+      "id": "collage",
+      "category": "structure"
+    },
+    {
+      "id": "dual-timeline",
+      "category": "structure"
+    },
+    {
+      "id": "nested-stories",
+      "category": "structure"
+    },
+    {
+      "id": "open-ending",
+      "category": "structure"
+    },
+    {
+      "id": "closed-ending",
+      "category": "structure"
+    },
+    {
+      "id": "first-person",
+      "category": "pov"
+    },
+    {
+      "id": "second-person",
+      "category": "pov"
+    },
+    {
+      "id": "close-third",
+      "category": "pov"
+    },
+    {
+      "id": "omniscient",
+      "category": "pov"
+    },
+    {
+      "id": "rotating-pov",
+      "category": "pov"
+    },
+    {
+      "id": "collective-we",
+      "category": "pov"
+    },
+    {
+      "id": "unreliable-narrator",
+      "category": "pov"
+    },
+    {
+      "id": "child-narrator",
+      "category": "pov"
+    },
+    {
+      "id": "elderly-narrator",
+      "category": "pov"
+    },
+    {
+      "id": "animal-adjacent-pov",
+      "category": "pov"
+    },
+    {
+      "id": "archival-voice",
+      "category": "pov"
+    },
+    {
+      "id": "very-short",
+      "category": "length"
+    },
+    {
+      "id": "short",
+      "category": "length"
+    },
+    {
+      "id": "medium",
+      "category": "length"
+    },
+    {
+      "id": "long",
+      "category": "length"
+    },
+    {
+      "id": "very-long",
+      "category": "length"
+    },
+    {
+      "id": "urban",
+      "category": "setting-place"
+    },
+    {
+      "id": "suburban",
+      "category": "setting-place"
+    },
+    {
+      "id": "rural",
+      "category": "setting-place"
+    },
+    {
+      "id": "coastal",
+      "category": "setting-place"
+    },
+    {
+      "id": "island",
+      "category": "setting-place"
+    },
+    {
+      "id": "desert",
+      "category": "setting-place"
+    },
+    {
+      "id": "forest",
+      "category": "setting-place"
+    },
+    {
+      "id": "mountain",
+      "category": "setting-place"
+    },
+    {
+      "id": "arctic",
+      "category": "setting-place"
+    },
+    {
+      "id": "tropical",
+      "category": "setting-place"
+    },
+    {
+      "id": "small-town",
+      "category": "setting-place"
+    },
+    {
+      "id": "megacity",
+      "category": "setting-place"
+    },
+    {
+      "id": "borderland",
+      "category": "setting-place"
+    },
+    {
+      "id": "campus",
+      "category": "setting-place"
+    },
+    {
+      "id": "prison",
+      "category": "setting-place"
+    },
+    {
+      "id": "hospital",
+      "category": "setting-place"
+    },
+    {
+      "id": "domestic-interior",
+      "category": "setting-place"
+    },
+    {
+      "id": "workplace",
+      "category": "setting-place"
+    },
+    {
+      "id": "road-journey",
+      "category": "setting-place"
+    },
+    {
+      "id": "sea-voyage",
+      "category": "setting-place"
+    },
+    {
+      "id": "underground",
+      "category": "setting-place"
+    },
+    {
+      "id": "ruins",
+      "category": "setting-place"
+    },
+    {
+      "id": "utopia-space",
+      "category": "setting-place"
+    },
+    {
+      "id": "dystopia-space",
+      "category": "setting-place"
+    },
+    {
+      "id": "uk-ireland",
+      "category": "setting-geo"
+    },
+    {
+      "id": "western-europe",
+      "category": "setting-geo"
+    },
+    {
+      "id": "eastern-europe",
+      "category": "setting-geo"
+    },
+    {
+      "id": "scandinavia",
+      "category": "setting-geo"
+    },
+    {
+      "id": "mediterranean",
+      "category": "setting-geo"
+    },
+    {
+      "id": "north-america",
+      "category": "setting-geo"
+    },
+    {
+      "id": "latin-america",
+      "category": "setting-geo"
+    },
+    {
+      "id": "caribbean",
+      "category": "setting-geo"
+    },
+    {
+      "id": "middle-east",
+      "category": "setting-geo"
+    },
+    {
+      "id": "north-africa",
+      "category": "setting-geo"
+    },
+    {
+      "id": "sub-saharan-africa",
+      "category": "setting-geo"
+    },
+    {
+      "id": "south-asia",
+      "category": "setting-geo"
+    },
+    {
+      "id": "east-asia",
+      "category": "setting-geo"
+    },
+    {
+      "id": "southeast-asia",
+      "category": "setting-geo"
+    },
+    {
+      "id": "oceania",
+      "category": "setting-geo"
+    },
+    {
+      "id": "transnational",
+      "category": "setting-geo"
+    },
+    {
+      "id": "unspecified-elsewhere",
+      "category": "setting-geo"
+    },
+    {
+      "id": "ancient-mythic",
+      "category": "era"
+    },
+    {
+      "id": "early-modern",
+      "category": "era"
+    },
+    {
+      "id": "nineteenth-century",
+      "category": "era"
+    },
+    {
+      "id": "early-twentieth",
+      "category": "era"
+    },
+    {
+      "id": "mid-twentieth",
+      "category": "era"
+    },
+    {
+      "id": "late-twentieth",
+      "category": "era"
+    },
+    {
+      "id": "contemporary",
+      "category": "era"
+    },
+    {
+      "id": "near-future",
+      "category": "era"
+    },
+    {
+      "id": "far-future",
+      "category": "era"
+    },
+    {
+      "id": "timeless-allegory",
+      "category": "era"
+    },
+    {
+      "id": "multi-period",
+      "category": "era"
+    },
+    {
+      "id": "love-romance",
+      "category": "themes"
+    },
+    {
+      "id": "family",
+      "category": "themes"
+    },
+    {
+      "id": "friendship",
+      "category": "themes"
+    },
+    {
+      "id": "grief",
+      "category": "themes"
+    },
+    {
+      "id": "memory",
+      "category": "themes"
+    },
+    {
+      "id": "identity",
+      "category": "themes"
+    },
+    {
+      "id": "gender",
+      "category": "themes"
+    },
+    {
+      "id": "sexuality",
+      "category": "themes"
+    },
+    {
+      "id": "queerness",
+      "category": "themes"
+    },
+    {
+      "id": "race",
+      "category": "themes"
+    },
+    {
+      "id": "class",
+      "category": "themes"
+    },
+    {
+      "id": "labour",
+      "category": "themes"
+    },
+    {
+      "id": "migration",
+      "category": "themes"
+    },
+    {
+      "id": "exile",
+      "category": "themes"
+    },
+    {
+      "id": "colonialism",
+      "category": "themes"
+    },
+    {
+      "id": "war",
+      "category": "themes"
+    },
+    {
+      "id": "violence",
+      "category": "themes"
+    },
+    {
+      "id": "illness",
+      "category": "themes"
+    },
+    {
+      "id": "body",
+      "category": "themes"
+    },
+    {
+      "id": "religion",
+      "category": "themes"
+    },
+    {
+      "id": "faith-doubt",
+      "category": "themes"
+    },
+    {
+      "id": "art-making",
+      "category": "themes"
+    },
+    {
+      "id": "language",
+      "category": "themes"
+    },
+    {
+      "id": "translation",
+      "category": "themes"
+    },
+    {
+      "id": "ecology",
+      "category": "themes"
+    },
+    {
+      "id": "climate",
+      "category": "themes"
+    },
+    {
+      "id": "animals",
+      "category": "themes"
+    },
+    {
+      "id": "technology",
+      "category": "themes"
+    },
+    {
+      "id": "surveillance",
+      "category": "themes"
+    },
+    {
+      "id": "politics",
+      "category": "themes"
+    },
+    {
+      "id": "revolution",
+      "category": "themes"
+    },
+    {
+      "id": "justice",
+      "category": "themes"
+    },
+    {
+      "id": "friendship-betrayal",
+      "category": "themes"
+    },
+    {
+      "id": "motherhood",
+      "category": "themes"
+    },
+    {
+      "id": "fatherhood",
+      "category": "themes"
+    },
+    {
+      "id": "childhood",
+      "category": "themes"
+    },
+    {
+      "id": "aging",
+      "category": "themes"
+    },
+    {
+      "id": "death",
+      "category": "themes"
+    },
+    {
+      "id": "hauntings",
+      "category": "themes"
+    },
+    {
+      "id": "city-life",
+      "category": "themes"
+    },
+    {
+      "id": "rural-life",
+      "category": "themes"
+    },
+    {
+      "id": "food",
+      "category": "themes"
+    },
+    {
+      "id": "music",
+      "category": "themes"
+    },
+    {
+      "id": "sports",
+      "category": "themes"
+    },
+    {
+      "id": "education",
+      "category": "themes"
+    },
+    {
+      "id": "money",
+      "category": "themes"
+    },
+    {
+      "id": "ambition",
+      "category": "themes"
+    },
+    {
+      "id": "loneliness",
+      "category": "themes"
+    },
+    {
+      "id": "community",
+      "category": "themes"
+    },
+    {
+      "id": "friendship-found-family",
+      "category": "themes"
+    },
+    {
+      "id": "silence",
+      "category": "themes"
+    },
+    {
+      "id": "looking-seeing",
+      "category": "themes"
+    },
+    {
+      "id": "archives",
+      "category": "themes"
+    },
+    {
+      "id": "history-from-below",
+      "category": "themes"
+    },
+    {
+      "id": "comic",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "tragic",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "satirical",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "elegiac",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "didactic",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "documentary",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "fabulist",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "realist",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "naturalist",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "expressionist",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "minimalist",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "maximalist",
+      "category": "tone-adjacent-traits"
+    },
+    {
+      "id": "solo-protagonist",
+      "category": "cast"
+    },
+    {
+      "id": "couple-focus",
+      "category": "cast"
+    },
+    {
+      "id": "ensemble",
+      "category": "cast"
+    },
+    {
+      "id": "intergenerational",
+      "category": "cast"
+    },
+    {
+      "id": "found-family",
+      "category": "cast"
+    },
+    {
+      "id": "antagonist-driven",
+      "category": "cast"
+    },
+    {
+      "id": "chorus-of-voices",
+      "category": "cast"
+    },
+    {
+      "id": "rereadable",
+      "category": "reader-experience"
+    },
+    {
+      "id": "challenging",
+      "category": "reader-experience"
+    },
+    {
+      "id": "accessible",
+      "category": "reader-experience"
+    },
+    {
+      "id": "slow-burn",
+      "category": "reader-experience"
+    },
+    {
+      "id": "twist-driven",
+      "category": "reader-experience"
+    },
+    {
+      "id": "atmosphere-first",
+      "category": "reader-experience"
+    },
+    {
+      "id": "idea-driven",
+      "category": "reader-experience"
+    },
+    {
+      "id": "character-driven",
+      "category": "reader-experience"
+    },
+    {
+      "id": "plot-driven",
+      "category": "reader-experience"
+    },
+    {
+      "id": "language-forward",
+      "category": "reader-experience"
+    },
+    {
+      "id": "solidarity",
+      "category": "themes"
+    },
+    {
+      "id": "bureaucracy",
+      "category": "themes"
+    },
+    {
+      "id": "fame",
+      "category": "themes"
+    },
+    {
+      "id": "fandom",
+      "category": "themes"
+    },
+    {
+      "id": "addiction",
+      "category": "themes"
+    },
+    {
+      "id": "desire",
+      "category": "themes"
+    },
+    {
+      "id": "jealousy",
+      "category": "themes"
+    },
+    {
+      "id": "inheritance",
+      "category": "themes"
+    },
+    {
+      "id": "land",
+      "category": "themes"
+    },
+    {
+      "id": "housing",
+      "category": "themes"
+    },
+    {
+      "id": "water",
+      "category": "themes"
+    },
+    {
+      "id": "weather",
+      "category": "themes"
+    },
+    {
+      "id": "night",
+      "category": "themes"
+    },
+    {
+      "id": "dreams",
+      "category": "themes"
+    },
+    {
+      "id": "ritual",
+      "category": "themes"
+    },
+    {
+      "id": "folklore",
+      "category": "themes"
+    },
+    {
+      "id": "science",
+      "category": "themes"
+    },
+    {
+      "id": "medicine",
+      "category": "themes"
+    },
+    {
+      "id": "law",
+      "category": "themes"
+    },
+    {
+      "id": "media",
+      "category": "themes"
+    },
+    {
+      "id": "internet",
+      "category": "themes"
+    },
+    {
+      "id": "ai-adjacent",
+      "category": "themes"
+    },
+    {
+      "id": "publishing-world",
+      "category": "themes"
+    },
+    {
+      "id": "travel",
+      "category": "themes"
+    },
+    {
+      "id": "homecoming",
+      "category": "themes"
+    },
+    {
+      "id": "statelessness",
+      "category": "themes"
+    },
+    {
+      "id": "friendship-rivalry",
+      "category": "themes"
+    },
+    {
+      "id": "mentorship",
+      "category": "themes"
+    },
+    {
+      "id": "disability",
+      "category": "themes"
+    },
+    {
+      "id": "neurodiversity",
+      "category": "themes"
+    },
+    {
+      "id": "queer-kinship",
+      "category": "themes"
+    },
+    {
+      "id": "trans-experience",
+      "category": "themes"
+    },
+    {
+      "id": "indigeneity",
+      "category": "themes"
+    },
+    {
+      "id": "refuge",
+      "category": "themes"
+    },
+    {
+      "id": "borders",
+      "category": "themes"
+    },
+    {
+      "id": "police",
+      "category": "themes"
+    },
+    {
+      "id": "prison-industrial",
+      "category": "themes"
+    },
+    {
+      "id": "feminism",
+      "category": "themes"
+    },
+    {
+      "id": "masculinity",
+      "category": "themes"
+    },
+    {
+      "id": "girlhood",
+      "category": "themes"
+    },
+    {
+      "id": "boyhood",
+      "category": "themes"
+    },
+    {
+      "id": "marriage",
+      "category": "themes"
+    },
+    {
+      "id": "divorce",
+      "category": "themes"
+    },
+    {
+      "id": "infidelity",
+      "category": "themes"
+    },
+    {
+      "id": "pregnancy",
+      "category": "themes"
+    },
+    {
+      "id": "abortion",
+      "category": "themes"
+    },
+    {
+      "id": "care-work",
+      "category": "themes"
+    },
+    {
+      "id": "friendship-platonic",
+      "category": "themes"
+    },
+    {
+      "id": "solitude",
+      "category": "themes"
+    },
+    {
+      "id": "harbour",
+      "category": "setting-place"
+    },
+    {
+      "id": "railway",
+      "category": "setting-place"
+    },
+    {
+      "id": "market",
+      "category": "setting-place"
+    },
+    {
+      "id": "temple",
+      "category": "setting-place"
+    },
+    {
+      "id": "mosque",
+      "category": "setting-place"
+    },
+    {
+      "id": "church",
+      "category": "setting-place"
+    },
+    {
+      "id": "library",
+      "category": "setting-place"
+    },
+    {
+      "id": "museum",
+      "category": "setting-place"
+    },
+    {
+      "id": "factory",
+      "category": "setting-place"
+    },
+    {
+      "id": "farm",
+      "category": "setting-place"
+    },
+    {
+      "id": "mine",
+      "category": "setting-place"
+    },
+    {
+      "id": "palace",
+      "category": "setting-place"
+    },
+    {
+      "id": "embassy",
+      "category": "setting-place"
+    },
+    {
+      "id": "refugee-camp",
+      "category": "setting-place"
+    },
+    {
+      "id": "hotel",
+      "category": "setting-place"
+    },
+    {
+      "id": "cafe",
+      "category": "setting-place"
+    },
+    {
+      "id": "nightclub",
+      "category": "setting-place"
+    },
+    {
+      "id": "school",
+      "category": "setting-place"
+    },
+    {
+      "id": "university",
+      "category": "setting-place"
+    }
+  ]
+}
