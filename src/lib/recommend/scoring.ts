@@ -41,6 +41,6 @@ export function topVibes(): string[] {
 export function explainMatch(): string {
   return "";
 }
-export function themeFromVibes(): string {
+export function themeFromVibes(_vibes?: unknown): string {
   return "celestial";
 }

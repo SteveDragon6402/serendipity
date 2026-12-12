@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { findByTitleAuthor, expandTreeNode, loadScoredBook } from "@/lib/books/tree";
 import { lookupExternalBook } from "@/lib/books/external";
-import { enrichBookWithLlm, enrichBookHeuristic } from "@/lib/llm";
+import { enrichBookWithLlm } from "@/lib/llm";
 import { upsertScoredBook } from "@/lib/books/persist";
 import { scoreWithRubric } from "@/lib/scoring/rubric";
 import { VIBE_IDS, clampVibe, emptyVibeVector } from "@/lib/taxonomy/vibes";

@@ -1,14 +1,8 @@
 import { getSqlite, closeDb, getDbPath } from "../src/lib/db/client";
 
+/** Additive schema migrate — never drops existing catalogue data. */
 const ddl = `
-PRAGMA foreign_keys = OFF;
-DROP TABLE IF EXISTS vibe_edges;
-DROP TABLE IF EXISTS vibe_scores;
-DROP TABLE IF EXISTS books;
-DROP TABLE IF EXISTS publishers;
-PRAGMA foreign_keys = ON;
-
-CREATE TABLE publishers (
+CREATE TABLE IF NOT EXISTS publishers (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
@@ -19,7 +13,7 @@ CREATE TABLE publishers (
   indie INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE books (
+CREATE TABLE IF NOT EXISTS books (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   author TEXT NOT NULL,
@@ -50,13 +44,13 @@ CREATE TABLE books (
   updated_at INTEGER NOT NULL
 );
 
-CREATE INDEX books_title_idx ON books(title);
-CREATE INDEX books_indie_idx ON books(indie);
-CREATE INDEX books_isbn_idx ON books(isbn13);
-CREATE INDEX books_genre_idx ON books(genre);
-CREATE INDEX books_author_idx ON books(author);
+CREATE INDEX IF NOT EXISTS books_title_idx ON books(title);
+CREATE INDEX IF NOT EXISTS books_indie_idx ON books(indie);
+CREATE INDEX IF NOT EXISTS books_isbn_idx ON books(isbn13);
+CREATE INDEX IF NOT EXISTS books_genre_idx ON books(genre);
+CREATE INDEX IF NOT EXISTS books_author_idx ON books(author);
 
-CREATE TABLE vibe_scores (
+CREATE TABLE IF NOT EXISTS vibe_scores (
   book_id TEXT PRIMARY KEY REFERENCES books(id),
   warm_cold REAL NOT NULL DEFAULT 50,
   light_dark REAL NOT NULL DEFAULT 50,
@@ -71,11 +65,21 @@ CREATE TABLE vibe_scores (
 );
 `;
 
-function main() {
+export function migrate() {
   const sqlite = getSqlite();
   sqlite.exec(ddl);
   console.log(`Migrated v2 schema at ${getDbPath()}`);
+}
+
+function main() {
+  migrate();
   closeDb();
 }
 
-main();
+const isDirect =
+  typeof process !== "undefined" &&
+  process.argv[1] &&
+  /migrate\.(ts|js|mjs|cjs)$/.test(process.argv[1]);
+if (isDirect) {
+  main();
+}

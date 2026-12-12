@@ -17,14 +17,20 @@ function sleep(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-async function fetchText(url: string): Promise<string> {
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
+async function fetchText(url: string, timeoutMs = 20000): Promise<string> {
+  const res = await fetch(url, {
+    headers: { "User-Agent": UA },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
   if (!res.ok) throw new Error(`${url} -> ${res.status}`);
   return res.text();
 }
 
-async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
+async function fetchJson<T>(url: string, timeoutMs = 25000): Promise<T> {
+  const res = await fetch(url, {
+    headers: { "User-Agent": UA },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
   if (!res.ok) throw new Error(`${url} -> ${res.status}`);
   return res.json() as Promise<T>;
 }
@@ -206,8 +212,9 @@ async function enrichOl(book: RawBook): Promise<RawBook> {
 
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
-  // migrate first
-  await import("./migrate");
+  // Additive migrate only — never wipe catalogue data
+  const { migrate } = await import("./migrate");
+  migrate();
 
   const pubs = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), "data/seed/publishers_v2.json"), "utf8")

@@ -1,7 +1,12 @@
 import { createAnthropicProvider } from "./anthropic";
 import { createOllamaProvider } from "./ollama";
-import { BookEnrichmentSchema, type BookEnrichment, type LlmProvider } from "./types";
-import { VIBE_KEYS } from "@/lib/db/schema";
+import {
+  BookEnrichmentSchema,
+  type BookEnrichment,
+  type LlmProvider,
+} from "./types";
+import { VIBE_IDS, emptyVibeVector } from "@/lib/taxonomy/vibes";
+import { scoreWithRubric } from "@/lib/scoring/rubric";
 
 export type { BookEnrichment, LlmProvider } from "./types";
 
@@ -16,7 +21,8 @@ function extractJson(text: string): unknown {
   const raw = fenced ? fenced[1] : text;
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
-  if (start === -1 || end === -1) throw new Error("No JSON object in LLM response");
+  if (start === -1 || end === -1)
+    throw new Error("No JSON object in LLM response");
   return JSON.parse(raw.slice(start, end + 1));
 }
 
@@ -30,10 +36,10 @@ Return ONLY valid JSON matching this shape:
   "themes": string[],
   "year": number|null,
   "receptionSummary": string (1-2 sentences summarising public reception without quoting reviews),
-  "vibes": { ${VIBE_KEYS.map((k) => `"${k}": 0..1`).join(", ")} },
+  "vibes": { ${VIBE_IDS.map((k) => `"${k}": 0..100`).join(", ")} },
   "themeKey": one of celestial|ocean|forest|desert-dusk|rain-glass|tokyo-neon|ink-paper|botanical|aurora|candlelit-library|brutalist|fog-moor|volcanic|arctic-ice|orchard-dusk
 }
-Score vibes honestly from the book's mood. Prefer literary precision over hype.`;
+Each vibe is bipolar 0–100 (50 = balanced). Prefer literary precision over hype.`;
 
 export async function enrichBookWithLlm(input: {
   title: string;
@@ -63,9 +69,14 @@ Respond with JSON only.`;
   );
 
   const parsed = BookEnrichmentSchema.parse(extractJson(text));
-  // Ensure all vibe keys exist
-  const vibes = { ...Object.fromEntries(VIBE_KEYS.map((k) => [k, 0])), ...parsed.vibes };
-  return { ...parsed, vibes: vibes as BookEnrichment["vibes"] };
+  const vibes = emptyVibeVector(50);
+  for (const id of VIBE_IDS) {
+    const v = parsed.vibes?.[id];
+    if (typeof v === "number" && Number.isFinite(v)) {
+      vibes[id] = Math.max(0, Math.min(100, v));
+    }
+  }
+  return { ...parsed, vibes };
 }
 
 /** Heuristic enrichment when LLM is unavailable — keeps the app usable. */
@@ -76,56 +87,21 @@ export function enrichBookHeuristic(input: {
   genres?: string[];
   year?: number | null;
 }): BookEnrichment {
-  const text = `${input.title} ${input.author || ""} ${input.description || ""} ${(input.genres || []).join(" ")}`.toLowerCase();
-  const score = (...words: string[]) =>
-    Math.min(1, words.reduce((acc, w) => acc + (text.includes(w) ? 0.35 : 0), 0.08));
-
-  const vibes = {
-    melancholy: score("grief", "loss", "lonely", "melancholy", "sad", "elegy"),
-    wry: score("comic", "satire", "wry", "ironic", "humour", "humor"),
-    lyrical: score("lyrical", "poetic", "prose", "beautiful", "luminous"),
-    propulsive: score("thriller", "crime", "chase", "mystery", "page"),
-    strange: score("strange", "weird", "surreal", "uncanny", "experimental"),
-    cosy: score("cosy", "cozy", "village", "gentle", "comfort"),
-    political: score("political", "revolution", "war", "colonial", "class"),
-    intimate: score("intimate", "family", "love", "marriage", "friendship"),
-    austere: score("austere", "spare", "minimal", "precise", "cold"),
-    lush: score("lush", "sensuous", "rich", "baroque", "ornate"),
-    eerie: score("eerie", "ghost", "haunt", "horror", "gothic"),
-    playful: score("playful", "fun", "whimsical", "comic", "romp"),
-    meditative: score("meditative", "quiet", "contemplative", "essay", "slow"),
-    visceral: score("visceral", "body", "blood", "raw", "violent"),
-  };
-
-  let themeKey = "celestial";
-  const max = Object.entries(vibes).sort((a, b) => b[1] - a[1])[0]?.[0];
-  const map: Record<string, string> = {
-    melancholy: "rain-glass",
-    wry: "tokyo-neon",
-    lyrical: "aurora",
-    propulsive: "volcanic",
-    strange: "fog-moor",
-    cosy: "candlelit-library",
-    political: "brutalist",
-    intimate: "orchard-dusk",
-    austere: "ink-paper",
-    lush: "botanical",
-    eerie: "fog-moor",
-    playful: "tokyo-neon",
-    meditative: "ocean",
-    visceral: "desert-dusk",
-  };
-  if (max && map[max]) themeKey = map[max];
-
+  const rubric = scoreWithRubric({
+    title: input.title,
+    author: input.author,
+    description: input.description,
+    subjects: input.genres,
+  });
   return {
     title: input.title,
     author: input.author || "Unknown",
     description: input.description || "",
-    genres: input.genres || [],
+    genres: input.genres || [rubric.genre, rubric.subgenre],
     themes: [],
     year: input.year ?? null,
     receptionSummary: "",
-    vibes,
-    themeKey,
+    vibes: rubric.vibes,
+    themeKey: rubric.themeKey,
   };
 }

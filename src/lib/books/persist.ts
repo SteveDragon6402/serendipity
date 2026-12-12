@@ -2,8 +2,14 @@ import { eq } from "drizzle-orm";
 import { createHash } from "crypto";
 import { getDb } from "@/lib/db/client";
 import { books, vibeScores, type Book } from "@/lib/db/schema";
-import { VIBE_IDS, type VibeVector } from "@/lib/taxonomy/vibes";
+import {
+  VIBE_IDS,
+  clampVibe,
+  emptyVibeVector,
+  type VibeVector,
+} from "@/lib/taxonomy/vibes";
 import type { GenreId } from "@/lib/taxonomy/genres";
+import { scoreWithRubric } from "@/lib/scoring/rubric";
 
 export function bookIdFrom(title: string, author: string, isbn?: string | null): string {
   if (isbn) return `isbn-${isbn}`;
@@ -120,4 +126,69 @@ export function upsertScoredBook(input: {
   const saved = db.select().from(books).where(eq(books.id, id)).get();
   if (!saved) throw new Error("persist failed");
   return saved;
+}
+
+/** Legacy v1 entry-point used by lookup.ts — maps enrichment into v2 scoring. */
+export function persistEnrichment(
+  enrichment: {
+    title: string;
+    author: string;
+    description?: string;
+    genres?: string[];
+    year?: number | null;
+    receptionSummary?: string;
+    vibes?: Record<string, number>;
+    themeKey?: string;
+  },
+  meta: {
+    isbn13?: string | null;
+    isbn10?: string | null;
+    coverUrl?: string | null;
+    openLibraryId?: string | null;
+    googleBooksId?: string | null;
+    publisherName?: string | null;
+    indie?: boolean;
+    source?: string;
+  } = {}
+): Book {
+  const rubric = scoreWithRubric({
+    title: enrichment.title,
+    author: enrichment.author,
+    description: enrichment.description,
+    subjects: enrichment.genres,
+  });
+  const vibes = emptyVibeVector(50);
+  for (const id of VIBE_IDS) {
+    const raw = enrichment.vibes?.[id];
+    vibes[id] =
+      typeof raw === "number"
+        ? clampVibe(raw > 1 ? raw : raw * 100)
+        : rubric.vibes[id];
+  }
+  return upsertScoredBook({
+    title: enrichment.title,
+    author: enrichment.author,
+    description: enrichment.description,
+    year: enrichment.year,
+    isbn13: meta.isbn13,
+    isbn10: meta.isbn10,
+    coverUrl: meta.coverUrl,
+    openLibraryId: meta.openLibraryId,
+    googleBooksId: meta.googleBooksId,
+    publisherName: meta.publisherName,
+    indie: !!meta.indie,
+    source: meta.source || "llm-lookup",
+    genre: rubric.genre,
+    subgenre: rubric.subgenre,
+    traits: rubric.traits,
+    vibes,
+    themeKey: enrichment.themeKey || rubric.themeKey,
+    scoringMethod: "hybrid",
+    fullyScored: true,
+    receptionSummary: enrichment.receptionSummary,
+  });
+}
+
+export function rebuildVibeGraph(): void {
+  // no-op in v2 — recommendations are computed on the fly
 }

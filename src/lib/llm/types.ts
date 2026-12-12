@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { VIBE_KEYS } from "@/lib/db/schema";
+import { VIBE_IDS } from "@/lib/taxonomy/vibes";
+
+const vibeShape = Object.fromEntries(
+  VIBE_IDS.map((k) => [k, z.number().min(0).max(100)])
+) as Record<(typeof VIBE_IDS)[number], z.ZodNumber>;
 
 export const BookEnrichmentSchema = z.object({
   title: z.string(),
@@ -13,11 +17,7 @@ export const BookEnrichmentSchema = z.object({
     .describe("1-2 sentence summary of public reception; no verbatim quotes")
     .optional()
     .default(""),
-  vibes: z.object(
-    Object.fromEntries(
-      VIBE_KEYS.map((k) => [k, z.number().min(0).max(1)])
-    ) as Record<(typeof VIBE_KEYS)[number], z.ZodNumber>
-  ),
+  vibes: z.object(vibeShape).partial().default({}),
   themeKey: z
     .string()
     .describe(
@@ -34,5 +34,8 @@ export interface LlmMessage {
 
 export interface LlmProvider {
   name: string;
-  complete(messages: LlmMessage[], options?: { temperature?: number }): Promise<string>;
+  complete(
+    messages: LlmMessage[],
+    options?: { temperature?: number }
+  ): Promise<string>;
 }
