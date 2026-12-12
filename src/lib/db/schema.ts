@@ -37,6 +37,8 @@ export const books = sqliteTable(
     year: integer("year"),
     language: text("language").default("en"),
     indie: integer("indie", { mode: "boolean" }).notNull().default(false),
+    /** Translation status — NOT a genre. literary-fiction + translated=true is valid. */
+    translated: integer("translated", { mode: "boolean" }).notNull().default(false),
     /** indie | mainstream | llm-lookup | heuristic-lookup | seed */
     source: text("source").notNull().default("seed"),
     receptionSummary: text("reception_summary"),

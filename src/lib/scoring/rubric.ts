@@ -29,6 +29,8 @@ export interface RubricInput {
 export interface RubricResult {
   genre: GenreId;
   subgenre: string;
+  /** Translation flag — never use genre translated-fiction. */
+  translated: boolean;
   vibes: VibeVector;
   traits: string[];
   themeKey: string;
@@ -147,24 +149,6 @@ export function scoreWithRubric(input: RubricInput): RubricResult {
   } else if (has(t, "novella")) {
     genre = "novella";
     subgenre = "european-novella";
-  } else if (
-    has(t, "translat", "translated") ||
-    has(t, "charco", "tilted axis", "fitzcarraldo") ||
-    subjects.some((s) => s.includes("translation"))
-  ) {
-    genre = "translated-fiction";
-    if (has(t, "japan", "china", "korea", "east asia")) subgenre = "east-asian";
-    else if (has(t, "latin", "argentina", "mexico", "brazil", "chile"))
-      subgenre = "latin-american";
-    else if (has(t, "scandinav", "norwegian", "swedish", "danish"))
-      subgenre = "scandinavian";
-    else if (has(t, "poland", "hungary", "czech", "ukraine", "russia"))
-      subgenre = "eastern-european";
-    else if (has(t, "arab", "palestine", "egypt", "iran", "lebanon"))
-      subgenre = "middle-eastern-north-african";
-    else if (has(t, "india", "pakistan", "bangladesh", "sri lanka"))
-      subgenre = "south-asian";
-    else subgenre = "european-contemporary";
   } else if (has(t, "experiment", "hybrid", "fragment")) {
     genre = "hybrid";
     subgenre = "fragment-collage";
@@ -297,9 +281,14 @@ export function scoreWithRubric(input: RubricInput): RubricResult {
     ? `Insufficient descriptive text (${chars} chars). Vibes left neutral; genre from title/meta only.`
     : `Keyword evidence from ${chars} chars of description/subjects; ${vibeHits}/10 vibe dims moved.`;
 
+  const translated =
+    has(t, "translat", "translated") ||
+    subjects.some((s) => s.toLowerCase().includes("translation"));
+
   return {
     genre,
     subgenre,
+    translated,
     vibes,
     traits: traitList,
     themeKey,

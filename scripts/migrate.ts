@@ -81,8 +81,31 @@ export function migrate() {
   if (!names.has("score_evidence")) {
     sqlite.exec(`ALTER TABLE books ADD COLUMN score_evidence TEXT`);
   }
+  if (!names.has("translated")) {
+    sqlite.exec(
+      `ALTER TABLE books ADD COLUMN translated INTEGER NOT NULL DEFAULT 0`
+    );
+  }
+  // Migrate legacy genre translated-fiction → literary-fiction + translated=1
+  sqlite.exec(`
+    UPDATE books
+    SET translated = 1,
+        genre = 'literary-fiction',
+        subgenre = CASE
+          WHEN subgenre IN (
+            'european-contemporary','latin-american','east-asian','south-asian',
+            'middle-eastern-north-african','african','scandinavian','eastern-european',
+            'classic-in-new-translation','multilingual-hybrid'
+          ) THEN subgenre
+          ELSE 'european-contemporary'
+        END
+    WHERE genre = 'translated-fiction'
+  `);
   sqlite.exec(
     `CREATE INDEX IF NOT EXISTS books_fully_scored_idx ON books(fully_scored)`
+  );
+  sqlite.exec(
+    `CREATE INDEX IF NOT EXISTS books_translated_idx ON books(translated)`
   );
   console.log(`Migrated v2 schema at ${getDbPath()}`);
 }

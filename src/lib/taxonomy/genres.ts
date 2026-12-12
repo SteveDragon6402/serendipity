@@ -1,6 +1,9 @@
 /**
  * Serendipity genre → sub-genre taxonomy.
  * Every book is assigned exactly one genre and one sub-genre from this tree.
+ *
+ * TRANSLATED is NOT a genre. Use the boolean `translated` flag on the book
+ * (and/or trait "translated") so literary-fiction vs translated-fiction never compete.
  */
 export const GENRE_TAXONOMY = {
   "literary-fiction": {
@@ -16,11 +19,7 @@ export const GENRE_TAXONOMY = {
       "family-saga",
       "campus",
       "war-aftermath",
-    ],
-  },
-  "translated-fiction": {
-    label: "Translated fiction",
-    subgenres: [
+      // region flavors formerly under translated-fiction (use with translated=true)
       "european-contemporary",
       "latin-american",
       "east-asian",
@@ -142,6 +141,9 @@ export const GENRE_TAXONOMY = {
 export type GenreId = keyof typeof GENRE_TAXONOMY;
 export type SubgenreId = string;
 
+/** Legacy genre id kept only for migration of old rows. */
+export const LEGACY_TRANSLATED_GENRE = "translated-fiction";
+
 export function isGenreId(value: string): value is GenreId {
   return value in GENRE_TAXONOMY;
 }
@@ -149,6 +151,29 @@ export function isGenreId(value: string): value is GenreId {
 export function isValidGenrePair(genre: string, subgenre: string): boolean {
   if (!isGenreId(genre)) return false;
   return (GENRE_TAXONOMY[genre].subgenres as readonly string[]).includes(subgenre);
+}
+
+/** Map legacy translated-fiction (+ optional subgenre) onto current taxonomy. */
+export function migrateLegacyGenre(
+  genre: string,
+  subgenre: string
+): { genre: GenreId; subgenre: string; translated: boolean } {
+  if (genre === LEGACY_TRANSLATED_GENRE) {
+    const lit = GENRE_TAXONOMY["literary-fiction"].subgenres as readonly string[];
+    const sub = lit.includes(subgenre) ? subgenre : "european-contemporary";
+    return { genre: "literary-fiction", subgenre: sub, translated: true };
+  }
+  if (!isGenreId(genre)) {
+    return { genre: "literary-fiction", subgenre: "domestic", translated: false };
+  }
+  if (!isValidGenrePair(genre, subgenre)) {
+    return {
+      genre,
+      subgenre: GENRE_TAXONOMY[genre].subgenres[0],
+      translated: false,
+    };
+  }
+  return { genre, subgenre, translated: false };
 }
 
 export const ALL_GENRE_IDS = Object.keys(GENRE_TAXONOMY) as GenreId[];

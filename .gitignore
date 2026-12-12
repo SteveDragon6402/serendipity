@@ -60,3 +60,9 @@ next-env.d.ts
 data/catalogues/score-llm-progress.json
 # Shard worker logs only — JSONL outputs are committed by scorer agents for merge
 data/scores/logs/
+# Large per-shard input packs (regenerate via prepare-agent-shards.ts)
+data/scores/agent/input-shard-*.json
+# Ollama shard outputs kept only as secondary comparison
+data/scores/shard-*.jsonl
+data/scores/calib-shard-*.jsonl
+

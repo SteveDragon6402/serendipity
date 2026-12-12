@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-12T21:56:30.389Z",
+  "skippedAlreadyAgentOrPilot": 100,
+  "pendingUniverse": 6790,
+  "perShard": [
+    {
+      "shard": 0,
+      "main": 266,
+      "anchors": 16
+    },
+    {
+      "shard": 1,
+      "main": 424,
+      "anchors": 16
+    },
+    {
+      "shard": 2,
+      "main": 282,
+      "anchors": 16
+    },
+    {
+      "shard": 3,
+      "main": 378,
+      "anchors": 16
+    },
+    {
+      "shard": 4,
+      "main": 273,
+      "anchors": 16
+    },
+    {
+      "shard": 5,
+      "main": 396,
+      "anchors": 16
+    },
+    {
+      "shard": 6,
+      "main": 287,
+      "anchors": 16
+    },
+    {
+      "shard": 7,
+      "main": 428,
+      "anchors": 16
+    },
+    {
+      "shard": 8,
+      "main": 297,
+      "anchors": 16
+    },
+    {
+      "shard": 9,
+      "main": 411,
+      "anchors": 16
+    },
+    {
+      "shard": 10,
+      "main": 255,
+      "anchors": 16
+    },
+    {
+      "shard": 11,
+      "main": 393,
+      "anchors": 16
+    },
+    {
+      "shard": 12,
+      "main": 253,
+      "anchors": 16
+    },
+    {
+      "shard": 13,
+      "main": 425,
+      "anchors": 16
+    },
+    {
+      "shard": 14,
+      "main": 255,
+      "anchors": 16
+    },
+    {
+      "shard": 15,
+      "main": 406,
+      "anchors": 16
+    },
+    {
+      "shard": 16,
+      "main": 232,
+      "anchors": 16
+    },
+    {
+      "shard": 17,
+      "main": 368,
+      "anchors": 16
+    },
+    {
+      "shard": 18,
+      "main": 267,
+      "anchors": 16
+    },
+    {
+      "shard": 19,
+      "main": 394,
+      "anchors": 16
+    }
+  ],
+  "totalMainQueued": 6690
+}

@@ -34,12 +34,12 @@ async function main() {
     INSERT OR REPLACE INTO books (
       id,title,author,isbn13,isbn10,description,genre,subgenre,traits,genres,themes,
       cover_url,publisher_id,publisher_name,publisher_url,open_library_id,google_books_id,
-      wikidata_id,year,language,indie,source,reception_summary,theme_key,scoring_method,
+      wikidata_id,year,language,indie,translated,source,reception_summary,theme_key,scoring_method,
       fully_scored,score_confidence,score_evidence,created_at,updated_at
     ) VALUES (
       @id,@title,@author,@isbn13,@isbn10,@description,@genre,@subgenre,@traits,@genres,@themes,
       @cover_url,@publisher_id,@publisher_name,@publisher_url,@open_library_id,@google_books_id,
-      @wikidata_id,@year,@language,@indie,@source,@reception_summary,@theme_key,@scoring_method,
+      @wikidata_id,@year,@language,@indie,@translated,@source,@reception_summary,@theme_key,@scoring_method,
       @fully_scored,@score_confidence,@score_evidence,@created_at,@updated_at
     )
   `);
@@ -95,6 +95,7 @@ async function main() {
           year: row.year ?? null,
           language: row.language ?? "en",
           indie: row.indie ?? 0,
+          translated: row.translated ?? 0,
           source: row.source ?? "snapshot",
           reception_summary: row.reception_summary ?? null,
           theme_key: row.theme_key ?? null,

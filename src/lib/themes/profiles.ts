@@ -55,7 +55,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "ocean",
     label: "Ocean",
     atmosphere: "Tidal, aqueous, coastal cool",
-    genres: ["literary-fiction", "translated-fiction", "novella"],
+    genres: ["literary-fiction", "novella"],
     vibes: v({
       warm_cold: 58,
       light_dark: 48,
@@ -91,7 +91,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "desert-dusk",
     label: "Desert Dusk",
     atmosphere: "Heat haze, arid severity, amber light",
-    genres: ["literary-fiction", "translated-fiction", "crime"],
+    genres: ["literary-fiction", "crime"],
     vibes: v({
       warm_cold: 72,
       light_dark: 62,
@@ -127,7 +127,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "tokyo-neon",
     label: "Tokyo Neon",
     atmosphere: "Urban charge, night colour, propulsive streets",
-    genres: ["speculative", "crime", "translated-fiction"],
+    genres: ["speculative", "crime", "literary-fiction"],
     vibes: v({
       warm_cold: 55,
       light_dark: 65,
@@ -163,7 +163,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "botanical",
     label: "Botanical",
     atmosphere: "Lush growth, sensory green, floral density",
-    genres: ["literary-fiction", "poetry", "translated-fiction"],
+    genres: ["literary-fiction", "poetry"],
     vibes: v({
       warm_cold: 35,
       light_dark: 40,
@@ -271,7 +271,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "arctic-ice",
     label: "Arctic Ice",
     atmosphere: "Glacial clarity, pale light, cold reserve",
-    genres: ["translated-fiction", "novella", "literary-fiction"],
+    genres: ["literary-fiction", "novella"],
     vibes: v({
       warm_cold: 85,
       light_dark: 45,
@@ -325,7 +325,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "coral-reef",
     label: "Coral Reef",
     atmosphere: "Saturated underwater colour, strange life",
-    genres: ["speculative", "translated-fiction", "poetry"],
+    genres: ["speculative", "literary-fiction", "poetry"],
     vibes: v({
       warm_cold: 45,
       light_dark: 48,
@@ -433,7 +433,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "paper-lantern",
     label: "Paper Lantern",
     atmosphere: "Soft East-Asian glow, quiet festival light",
-    genres: ["translated-fiction", "novella", "poetry"],
+    genres: ["literary-fiction", "novella", "poetry"],
     vibes: v({
       warm_cold: 35,
       light_dark: 42,
@@ -451,7 +451,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "glacier-split",
     label: "Glacier Split",
     atmosphere: "Fractured ice, pale rupture, cold beauty",
-    genres: ["translated-fiction", "literary-fiction", "essay"],
+    genres: ["literary-fiction", "essay"],
     vibes: v({
       warm_cold: 80,
       light_dark: 50,
@@ -505,7 +505,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "saffron-dust",
     label: "Saffron Dust",
     atmosphere: "Spice-light air, warm particulate glow",
-    genres: ["translated-fiction", "literary-fiction", "memoir"],
+    genres: ["literary-fiction", "memoir"],
     vibes: v({
       warm_cold: 32,
       light_dark: 45,

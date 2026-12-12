@@ -9,6 +9,7 @@ import {
   type GenreId,
   isValidGenrePair,
   isGenreId,
+  migrateLegacyGenre,
 } from "@/lib/taxonomy/genres";
 import { TRAITS } from "@/lib/taxonomy/traits";
 import {
@@ -29,18 +30,21 @@ import {
 const ScoreSchema = z.object({
   genre: z.string(),
   subgenre: z.string(),
+  translated: z.boolean().optional().default(false),
   vibes: z.record(z.string(), z.number()),
   traits: z.array(z.string()).default([]),
   evidence: z.string().optional(),
+  confidence: z.number().optional(),
 });
 
 export type LlmScoreResult = {
   genre: GenreId;
   subgenre: string;
+  translated: boolean;
   vibes: VibeVector;
   traits: string[];
   themeKey: string;
-  scoringMethod: "llm" | "rubric-thin" | "rubric-text";
+  scoringMethod: "llm" | "rubric-thin" | "rubric-text" | "agent-model";
   fullyScored: boolean;
   confidence: number;
   evidence: string;
@@ -69,12 +73,19 @@ Examples of correct direction:
 - languid_propulsive: slow atmospheric → LOW; thriller pace → HIGH.
 Never invert the poles. Prefer decisive scores; avoid clustering everything near 50.
 
+TRANSLATED RULE: "translated" is a BOOLEAN FLAG, never a genre. Do NOT use genre "translated-fiction".
+Pick the true form genre (often literary-fiction / novella / short-fiction / poetry) and set "translated": true when the work is a translation into English (or clearly presented as such). Region may be a subgenre under literary-fiction.
+
+LOW CONFIDENCE: if the blurb is missing, under ~80 chars, or is boilerplate/magazine junk unrelated to the book, set confidence ≤ 0.35 and say so in evidence.
+
 Return ONLY valid JSON:
 {
   "genre": one of ${Object.keys(GENRE_TAXONOMY).join("|")},
   "subgenre": string matching that genre's taxonomy,
+  "translated": boolean,
   "vibes": { ${VIBE_IDS.map((k) => `"${k}": 0..100`).join(", ")} },
   "traits": string[] from the controlled vocabulary (8–20 items),
+  "confidence": 0..1,
   "evidence": one sentence naming which phrases drove the scores
 }
 ${VIBE_RUBRIC}
@@ -137,18 +148,24 @@ Push vibes off the midpoint when the text supports it. JSON only.`;
       }
     }
 
-    let genre: GenreId = isGenreId(parsed.genre)
-      ? parsed.genre
-      : "literary-fiction";
-    let subgenre = parsed.subgenre;
+    const migrated = migrateLegacyGenre(
+      parsed.genre || "literary-fiction",
+      parsed.subgenre || "domestic"
+    );
+    let genre = migrated.genre;
+    let subgenre = migrated.subgenre;
     if (!isValidGenrePair(genre, subgenre)) {
       subgenre = GENRE_TAXONOMY[genre].subgenres[0];
     }
+    const translated = !!(parsed.translated || migrated.translated);
 
     const traits = parsed.traits
       .map(String)
       .filter((t) => TRAITS.includes(t))
       .slice(0, 24);
+    if (translated && !traits.includes("translated")) {
+      traits.unshift("translated");
+    }
 
     if (traits.length < 4) {
       const fallback = scoreWithRubric(input);
@@ -158,17 +175,20 @@ Push vibes off the midpoint when the text supports it. JSON only.`;
       }
     }
 
-    const confidence =
-      textChars >= GOOD_TEXT_CHARS
-        ? 0.85
-        : 0.55 +
-          ((textChars - MIN_TEXT_CHARS) /
-            (GOOD_TEXT_CHARS - MIN_TEXT_CHARS)) *
-            0.25;
+    let confidence =
+      typeof parsed.confidence === "number"
+        ? Math.max(0, Math.min(1, parsed.confidence))
+        : textChars >= GOOD_TEXT_CHARS
+          ? 0.85
+          : 0.55 +
+            ((textChars - MIN_TEXT_CHARS) /
+              (GOOD_TEXT_CHARS - MIN_TEXT_CHARS)) *
+              0.25;
 
     return {
       genre,
       subgenre,
+      translated,
       vibes,
       traits,
       themeKey: themeForBook(vibes, genre),
@@ -184,6 +204,7 @@ Push vibes off the midpoint when the text supports it. JSON only.`;
     const fallback = scoreWithRubric(input);
     return {
       ...fallback,
+      translated: false,
       scoringMethod: "rubric-text",
       evidence: `LLM failed (${err instanceof Error ? err.message : "error"}); keyword rubric used. (${textChars} chars)`,
     };

@@ -18,6 +18,7 @@ export const TRAIT_CATEGORIES = {
     "verse-novel",
     "performance-text",
     "fragments",
+    "translated",
   ],
   structure: [
     "linear-plot",

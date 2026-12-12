@@ -39,6 +39,7 @@ export function upsertScoredBook(input: {
   googleBooksId?: string | null;
   year?: number | null;
   indie?: boolean;
+  translated?: boolean;
   source?: string;
   receptionSummary?: string | null;
   themeKey?: string | null;
@@ -59,10 +60,13 @@ export function upsertScoredBook(input: {
     isbn13: input.isbn13 || null,
     isbn10: input.isbn10 || null,
     description: input.description || null,
-    genre: input.genre,
+    genre: input.genre === "translated-fiction" ? "literary-fiction" : input.genre,
     subgenre: input.subgenre,
     traits: JSON.stringify(input.traits || []),
-    genres: JSON.stringify([input.genre, input.subgenre]),
+    genres: JSON.stringify([
+      input.genre === "translated-fiction" ? "literary-fiction" : input.genre,
+      input.subgenre,
+    ]),
     themes: JSON.stringify([]),
     coverUrl: input.coverUrl || null,
     publisherId: input.publisherId || null,
@@ -74,6 +78,11 @@ export function upsertScoredBook(input: {
     year: input.year ?? null,
     language: "en",
     indie: !!input.indie,
+    translated:
+      typeof input.translated === "boolean"
+        ? input.translated
+        : input.genre === "translated-fiction" ||
+          (input.traits || []).includes("translated"),
     source: input.source || "seed",
     receptionSummary: input.receptionSummary || null,
     themeKey: input.themeKey || null,
@@ -106,6 +115,7 @@ export function upsertScoredBook(input: {
         googleBooksId: row.googleBooksId,
         year: row.year,
         indie: row.indie,
+        translated: row.translated,
         source: row.source,
         receptionSummary: row.receptionSummary,
         themeKey: row.themeKey,
