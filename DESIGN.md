@@ -115,10 +115,14 @@ Exact hex + rationale live in **§10 Theme specs**.
 
 Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 
-- Landing: vertically centred; generous void above/below type bar.
-- Tree level gap: 248px world; sibling gap ≥ cover width + 16px (138 mobile / 168 desktop).
-- Float: max 640px; footer (buy + open) outside scroll.
-- Fullscreen: ~980px measure; cover column + reading column.
+**Default geometry (Optical Well Cascade — `10-layout-direction-chosen.md`):**
+- Landing: vertically centred with slight upward optical bias; generous void above/below type bar.
+- Tree: root in upper optical third; children fan **down only**; `levelGap` 248; sibling base 168 / 152 / 138; clear-floor ≥ cover width + 16px; rank-2 stretch 1.28; depth spread factor prefer 0.08 (fall back 0.05 if collisions).
+- Camera: `focusRoot` on plant/first triad; no hard auto-reframe on every deep expand; Esc/back restores prior camera; 375 zoom fits triad (~0.55–0.78).
+- Float: max 640px; cover | type; footer (buy + open) outside scroll.
+- Fullscreen: ~980px; cover column + reading column → stack ≤700.
+
+**Theme accent (gated):** Golden-Angle Constellation Fan may apply on `celestial` / `aurora` / `lilac-storm` / `mercury` only after 375 clear-floor proof — never as the product default.
 
 ---
 

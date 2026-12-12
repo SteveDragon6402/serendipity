@@ -25,7 +25,7 @@
 | 2026-12-12 | **MULTI-DESIGN themes** | Earlier “one coherent product” CD brief | Superseded: judge each theme alone; usability-only cross-theme lock | ADOPTED |
 | 2026-12-12 | Atmosphere = canvas painters, no clip-art | Prior v2 had orbit ellipses / shelf motifs | ThemeCanvas rebuilt; orbital ellipses banned in celestial | ADOPTED — pending gallery critique |
 | 2026-12-12 | Type: default pairing + optional per-theme optical overrides | Pending typography specialist | Allow theme-level display/UI shifts if licensed & legible | OPEN — brief in `11-typography.md` (Newsreader + Instrument Sans) |
-| 2026-12-12 | UI chrome may restyle per theme | Competing UI A/B | Default language + theme tokens for controls; no one chrome for all | OPEN — awaiting UI pick |
+| 2026-12-12 | UI chrome may restyle per theme | Competing UI A/B | Default language + theme tokens for controls; no one chrome for all | ADOPTED via `07` |
 | 2026-12-12 | No theme-name UI; no ORIGIN/BRANCH | Aryan trash critique | Removed from TreeApp / BookDeepView | ADOPTED |
 | 2026-12-12 | Covers as tactile objects + typographic plates | Wireframe brown rectangles | BookCover component | ADOPTED — fallbacks still flagged as weak |
 | 2026-12-12 | Atelier route `/atelier` for theme QA only | “No new features” | Allowed as design tool, not linked from product | ADOPTED |
@@ -34,7 +34,7 @@
 | 2026-12-12 | Celestial “orbits” language banned in copy + painters | Residual arc + definitions/profiles copy | Kill stroke; rewrite mood lines to nebula/starfield only | FIXED |
 | 2026-12-12 | Type: Newsreader + Instrument Sans | Specialist Optical Codex | Adopted; specimens at `/atelier/type` | ADOPTED |
 | 2026-12-12 | UI hybrid QUIET RULE + PRESS SLAB | A vs B | See `07-ui-direction-chosen.md` | ADOPTED |
-| 2026-12-12 | Layout Well + constellation accent | A vs B | See `10-layout-direction-chosen.md` | ADOPTED |
+| 2026-12-12 | Layout: Optical Well Cascade + constellation accent | A vs B (Golden-Angle Fan) | Mechanics = A; chance/sky themes may use B offsets via flag — `10` | ADOPTED |
 | 2026-12-12 | Icons = typographic marks | Icon specialist | No library | ADOPTED |
 
 ---
@@ -54,6 +54,11 @@
 | F09 | HIGH | Celestial painter residual circular stroke (orbit ghost) | Motion | Remove arc; re-shot gallery | FIXED |
 | F10 | MED | Pushkin Press inspo capture failed (Cloudflare interstitial) | Research | Re-harvest Pushkin identity later | OPEN |
 | F11 | MED | Shared `baseWash` + softOrb overuse flattens multi-design promise | Motion | Diversified colliding pairs; more themes still share wash | PARTIAL |
+| F12 | MED | QUIET RULE brief (`05`) under-specified vs PRESS SLAB (`06`) | UI | Equalize control-state token table before build | OPEN |
+| F13 | MED | PRESS SLAB mocks invent commerce IA + skeuomorphic book | UI | Do not ship mock copy / fake 3D books / buy matrix | OPEN |
+| F14 | MED | Constellation layout accent needs A-grade acceptance checklist | Layout | Spec + stills before coding theme flag | OPEN |
+| F15 | MED | Depth spread `k=0.08` unproven at depth-3 cousins | Layout | QA or revert to 0.05 | OPEN |
+| F16 | MED | Golden-angle φ-fan mobile re-compose unproven at 375 | Layout | Still + overlap QA before theme accent ON | OPEN |
 
 ---
 
@@ -99,10 +104,10 @@
 | `02-graphic-type-covers.md` | WRITTEN (CD) |
 | `03-motion-atmospheres.md` | WRITTEN (CD) |
 | `04-ux-interaction.md` | WRITTEN (CD) |
-| `05` / `06` → `07` | WAITING |
-| `08` / `09` → `10` | WAITING |
-| `11` typography | WAITING |
-| `12` icons | WAITING |
+| `05` / `06` → `07` | **CHOSEN** — hybrid |
+| `08` / `09` → `10` | **CHOSEN** — Well lock + φ-fan accent |
+| `11` typography | **ADOPTED** — Newsreader + Instrument Sans |
+| `12` icons | **ADOPTED** — typographic / no library |
 | `99` verdict | NOT APPROVED (interim) |
 
 ---
