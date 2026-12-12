@@ -238,7 +238,7 @@ Theme-specific *accent* display (e.g. Instrument Serif on `orchard-dusk`) is a P
 ### Code touchpoints (checklist)
 
 1. `src/app/layout.tsx` — ✅ `Newsreader` + `Instrument_Sans`; variables `--font-newsreader` / `--font-instrument-sans`.
-2. `src/app/globals.css` — ✅ `:root` fallbacks; **still add** `font-optical-sizing: auto` on display/body rules if missing.
+2. `src/app/globals.css` — ✅ `:root` fallbacks; ✅ `font-optical-sizing: auto` on `body`.
 3. `src/components/themes/ThemeProvider.tsx` — ✅ remaps `--font-display` / `--font-body` / `--font-ui` per theme role tokens.
 4. `DESIGN.md` §4 — ✅ chosen pairing table.
 5. Cover fallback plates (`BookCover.tsx`) — inherit `--font-display` / `--font-ui` (no hard-coded family names).
