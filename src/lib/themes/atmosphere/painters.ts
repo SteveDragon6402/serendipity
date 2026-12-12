@@ -109,21 +109,28 @@ const forest: Painter = (m) => {
 };
 
 const desertDusk: Painter = (m) => {
+  // Low sun + dune silhouettes (no floating spice dust — saffron owns that)
   baseWash(m);
   const { ctx, w, h, t, accent, glow } = m;
-  softOrb(m, w * 0.55, h * 0.3, w * 0.5, glow, 0.28);
-  for (let i = 0; i < 5; i++) {
-    const x = w * (0.15 + i * 0.18);
-    softOrb(m, x, h * 0.92, h * 0.55, accent, 0.07);
-  }
-  ctx.globalAlpha = 0.04;
-  ctx.strokeStyle = accent;
-  for (let i = 0; i < 8; i++) {
-    const y = h * 0.55 + i * 10 + Math.sin(t * 0.8 + i) * 3;
+  softOrb(m, w * 0.62, h * 0.22, w * 0.38, glow, 0.36);
+  ctx.fillStyle = accent;
+  for (let i = 0; i < 4; i++) {
+    const yBase = h * (0.62 + i * 0.08);
+    ctx.globalAlpha = 0.05 + i * 0.015;
     ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y + Math.sin(t * 0.5 + i) * 4);
-    ctx.stroke();
+    ctx.moveTo(0, h);
+    for (let x = 0; x <= w; x += 12) {
+      const n = fbm(x * 0.006 + i, t * 0.02, 2);
+      ctx.lineTo(
+        x,
+        yBase +
+          Math.sin(x * 0.008 + i * 1.4) * (18 + i * 6) +
+          n * 12
+      );
+    }
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fill();
   }
   ctx.globalAlpha = 1;
 };
@@ -651,18 +658,20 @@ const cinemaRed: Painter = (m) => {
 };
 
 const saffronDust: Painter = (m) => {
+  // Suspended spice cloud — dense warm motes in mid-air (not dune silhouettes)
   baseWash(m);
   const { ctx, w, h, t, accent, glow, pointer } = m;
-  const c = mixPointer(w * 0.45, h * 0.35, pointer, 0.1);
-  softOrb(m, c.x, c.y, w * 0.4, glow, 0.3);
-  for (let i = 0; i < 80; i++) {
-    const x =
-      ((hash2(i, 50) + Math.sin(t * 0.05 + i) * 0.02 + 1) % 1) * w;
-    const y =
-      ((hash2(i, 51) + t * 0.01 * (0.2 + hash2(i, 52)) + 1) % 1) * h;
+  const c = mixPointer(w * 0.48, h * 0.42, pointer, 0.12);
+  softOrb(m, c.x, c.y, w * 0.32, glow, 0.26);
+  softOrb(m, c.x - w * 0.18, c.y + h * 0.1, w * 0.2, accent, 0.12);
+  for (let i = 0; i < 110; i++) {
+    const swirl = t * 0.08 + hash2(i, 54) * Math.PI * 2;
+    const rad = 0.05 + hash2(i, 50) * 0.35;
+    const x = c.x + Math.cos(swirl + t * 0.2) * rad * w + Math.sin(t * 0.15 + i) * 8;
+    const y = c.y + Math.sin(swirl * 0.9) * rad * h * 0.7 + (hash2(i, 51) - 0.5) * 40;
     ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.04 + hash2(i, 53) * 0.06;
-    ctx.fillRect(x, y, 1.1, 1.1);
+    ctx.globalAlpha = 0.05 + hash2(i, 53) * 0.09;
+    ctx.fillRect(x, y, 1.2 + hash2(i, 52), 1.2);
   }
   ctx.globalAlpha = 1;
 };
