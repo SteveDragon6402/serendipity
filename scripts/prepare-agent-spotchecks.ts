@@ -71,9 +71,9 @@ async function main() {
   }
 
   const total = all.length;
-  // Floor at 12/checker so each shard gets multiple independent looks even after blurb bias.
+  // Need ≥1 sample per non-home shard (19) so agreement stats cover all 20 shards.
   const perChecker = Math.max(
-    12,
+    19,
     Math.round((total * SPOT_CHECK_FRACTION) / SPOT_CHECK_AGENTS)
   );
 
@@ -148,16 +148,15 @@ async function main() {
     }
     const rnd = mulberry32(2000 + c);
     const picks: Enriched[] = [];
+    // Rotate start shard per checker so high shard ids are not starved.
     const shards = [...byShard.keys()].sort((a, b) => a - b);
-    let i = 0;
-    while (picks.length < perChecker && shards.length) {
-      const sh = shards[i % shards.length];
+    if (!shards.length) continue;
+    const start = c % shards.length;
+    const order = [...shards.slice(start), ...shards.slice(0, start)];
+    // Pass 1: one sample from every eligible shard
+    for (const sh of order) {
       const bucket = byShard.get(sh) || [];
-      if (!bucket.length) {
-        shards.splice(i % shards.length, 1);
-        continue;
-      }
-      // Weight toward higher original confidence within the bucket
+      if (!bucket.length) continue;
       bucket.sort(
         (a, b) => (b.original.confidence || 0) - (a.original.confidence || 0)
       );
@@ -165,7 +164,21 @@ async function main() {
       const idx = Math.floor(rnd() * top);
       const [row] = bucket.splice(idx, 1);
       picks.push(row);
+    }
+    // Pass 2: fill to perChecker round-robin
+    let i = 0;
+    while (picks.length < perChecker && order.some((sh) => (byShard.get(sh) || []).length)) {
+      const sh = order[i % order.length];
+      const bucket = byShard.get(sh) || [];
       i++;
+      if (!bucket.length) continue;
+      bucket.sort(
+        (a, b) => (b.original.confidence || 0) - (a.original.confidence || 0)
+      );
+      const top = Math.max(1, Math.ceil(bucket.length * 0.4));
+      const idx = Math.floor(rnd() * top);
+      const [row] = bucket.splice(idx, 1);
+      picks.push(row);
     }
 
     const enriched = picks;
