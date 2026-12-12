@@ -1,0 +1,2918 @@
+[
+  {
+    "id": "fitz-flights",
+    "title": "Flights",
+    "author": "Olga Tokarczuk",
+    "isbn13": "9781910695821",
+    "year": 2017,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/flights",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "travel",
+      "bodies",
+      "mobility"
+    ],
+    "description": "A constellation of travel pieces about movement, anatomy, and never quite arriving.",
+    "receptionSummary": "Booker International winner; praised for mosaic form.",
+    "themeKey": "aurora",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.2,
+      "lyrical": 0.85,
+      "propulsive": 0.2,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.35,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.15,
+      "playful": 0.4,
+      "meditative": 0.8,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "fitz-plow",
+    "title": "Drive Your Plow Over the Bones of the Dead",
+    "author": "Olga Tokarczuk",
+    "isbn13": "9781913097189",
+    "year": 2018,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/drive-your-plow-over-the-bones-of-the-dead",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "mystery"
+    ],
+    "themes": [
+      "ecology",
+      "justice",
+      "animals"
+    ],
+    "description": "An ageing woman in a Polish village investigates hunters' deaths guided by astrology and Blake.",
+    "receptionSummary": "International favourite; eco-noir with moral bite.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.7,
+      "lyrical": 0.55,
+      "propulsive": 0.55,
+      "strange": 0.5,
+      "cosy": 0.1,
+      "political": 0.65,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.55,
+      "playful": 0.45,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "fitz-pond",
+    "title": "Pond",
+    "author": "Claire-Louise Bennett",
+    "isbn13": "9781910695098",
+    "year": 2015,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/pond",
+    "genres": [
+      "literary fiction",
+      "short stories"
+    ],
+    "themes": [
+      "solitude",
+      "domestic",
+      "consciousness"
+    ],
+    "description": "Elliptical monologues from a woman living alone on a coastal edge.",
+    "receptionSummary": "Cult classic of interior voice.",
+    "themeKey": "ocean",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.65,
+      "lyrical": 0.7,
+      "propulsive": 0.2,
+      "strange": 0.55,
+      "cosy": 0.35,
+      "political": 0.2,
+      "intimate": 0.75,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.55,
+      "meditative": 0.7,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "fitz-second",
+    "title": "The Second Body",
+    "author": "Daisy Hildyard",
+    "isbn13": "9781910695470",
+    "year": 2017,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/the-second-body",
+    "genres": [
+      "essay"
+    ],
+    "themes": [
+      "ecology",
+      "bodies",
+      "climate"
+    ],
+    "description": "A spare essay on how human bodies extend into animals and a warming planet.",
+    "receptionSummary": "Admired ecological essay in Fitzcarraldo's list.",
+    "themeKey": "arctic-ice",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.55,
+      "intimate": 0.3,
+      "austere": 0.75,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.85,
+      "visceral": 0.35
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "fitz-minor",
+    "title": "Minor Detail",
+    "author": "Adania Shibli",
+    "isbn13": "9781913097172",
+    "year": 2020,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/minor-detail",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "palestine",
+      "violence",
+      "memory"
+    ],
+    "description": "A wartime atrocity and a later investigation held in terrifying quiet.",
+    "receptionSummary": "Major international acclaim for formal control.",
+    "themeKey": "desert-dusk",
+    "vibes": {
+      "melancholy": 0.7,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.45,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.9,
+      "intimate": 0.3,
+      "austere": 0.85,
+      "lush": 0.2,
+      "eerie": 0.55,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.65
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "fitz-years",
+    "title": "The Years",
+    "author": "Annie Ernaux",
+    "isbn13": "9781910695784",
+    "year": 2018,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/the-years",
+    "genres": [
+      "memoir",
+      "essay",
+      "translation"
+    ],
+    "themes": [
+      "time",
+      "france",
+      "class"
+    ],
+    "description": "Collective autobiography of postwar France through photos, slogans, and a life.",
+    "receptionSummary": "Often cited as Ernaux's masterpiece.",
+    "themeKey": "ink-paper",
+    "vibes": {
+      "melancholy": 0.5,
+      "wry": 0.2,
+      "lyrical": 0.6,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.7,
+      "intimate": 0.7,
+      "austere": 0.7,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.75,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "fitz-perfection",
+    "title": "Perfection",
+    "author": "Vincenzo Latronico",
+    "isbn13": "9781804271049",
+    "year": 2025,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/perfection",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "berlin",
+      "aesthetics",
+      "digital life"
+    ],
+    "description": "A stylish Berlin couple chase an online-perfect life until the image cracks.",
+    "receptionSummary": "International Booker longlisted satire of aesthetic capitalism.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.35,
+      "wry": 0.7,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.55,
+      "intimate": 0.55,
+      "austere": 0.6,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "fitz-possession",
+    "title": "The Possession",
+    "author": "Annie Ernaux",
+    "isbn13": "9781804270554",
+    "year": 2023,
+    "publisherId": "fitzcarraldo",
+    "publisherUrl": "https://fitzcarraldoeditions.com/books/the-possession",
+    "genres": [
+      "memoir",
+      "translation"
+    ],
+    "themes": [
+      "jealousy",
+      "desire"
+    ],
+    "description": "A short clinical account of jealous obsession after a love affair ends.",
+    "receptionSummary": "Praised for unsparing brevity.",
+    "themeKey": "ink-paper",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.4,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.9,
+      "austere": 0.85,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.5
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "aos-csw",
+    "title": "Convenience Store Woman",
+    "author": "Sayaka Murata",
+    "isbn13": "9780802128256",
+    "year": 2018,
+    "publisherId": "and-other-stories",
+    "publisherUrl": "https://www.andotherstories.org/convenience-store-woman/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "work",
+      "normality",
+      "japan"
+    ],
+    "description": "Keiko finds convenience-store rules clearer than society's \u2014 until others try to fix her.",
+    "receptionSummary": "Global hit; deadpan labour satire.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.85,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.7,
+      "cosy": 0.3,
+      "political": 0.45,
+      "intimate": 0.4,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.55,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "aos-boulder",
+    "title": "Boulder",
+    "author": "Eva Baltasar",
+    "isbn13": "9781913505387",
+    "year": 2022,
+    "publisherId": "and-other-stories",
+    "publisherUrl": "https://www.andotherstories.org/books/boulder/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "lgbtq"
+    ],
+    "themes": [
+      "desire",
+      "motherhood",
+      "sea"
+    ],
+    "description": "A cook on a merchant ship enters a charged relationship that collides with motherhood.",
+    "receptionSummary": "International Booker shortlisted; elemental prose.",
+    "themeKey": "ocean",
+    "vibes": {
+      "melancholy": 0.4,
+      "wry": 0.2,
+      "lyrical": 0.8,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.85,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "aos-heart",
+    "title": "Heart Lamp",
+    "author": "Banu Mushtaq",
+    "isbn13": "9781916751026",
+    "year": 2025,
+    "publisherId": "and-other-stories",
+    "publisherUrl": "https://www.andotherstories.org/books/heart-lamp/",
+    "genres": [
+      "short stories",
+      "translation"
+    ],
+    "themes": [
+      "women",
+      "karnataka",
+      "faith"
+    ],
+    "description": "Stories of Muslim women in Karnataka navigating family, faith, and injustice.",
+    "receptionSummary": "International Booker shortlisted.",
+    "themeKey": "orchard-dusk",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.55,
+      "lyrical": 0.5,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.65,
+      "intimate": 0.75,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "aos-disappearance",
+    "title": "The Book of Disappearance",
+    "author": "Ibtisam Azem",
+    "isbn13": "9781911284239",
+    "year": 2024,
+    "publisherId": "and-other-stories",
+    "publisherUrl": "https://www.andotherstories.org/books/the-book-of-disappearance/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "palestine",
+      "absence",
+      "city"
+    ],
+    "description": "All Palestinians vanish from Israel one morning \u2014 a speculative map of memory and privilege.",
+    "receptionSummary": "Strong attention for bold political premise.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.65,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.2,
+      "strange": 0.7,
+      "cosy": 0.1,
+      "political": 0.9,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.7,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "aos-love",
+    "title": "Your Love Is Not Good",
+    "author": "Johanna Hedva",
+    "isbn13": "9781913505769",
+    "year": 2023,
+    "publisherId": "and-other-stories",
+    "publisherUrl": "https://www.andotherstories.org/books/your-love-is-not-good/",
+    "genres": [
+      "literary fiction",
+      "lgbtq"
+    ],
+    "themes": [
+      "art",
+      "desire",
+      "identity"
+    ],
+    "description": "A queer artist navigates ambition and messy desire in the art world.",
+    "receptionSummary": "Praised as boundary-pushing queer fiction.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.55,
+      "propulsive": 0.5,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.6,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "aos-feeble",
+    "title": "Feebleminded",
+    "author": "Ariana Harwicz",
+    "isbn13": "9781911508427",
+    "year": 2019,
+    "publisherId": "and-other-stories",
+    "publisherUrl": "https://www.andotherstories.org/books/feebleminded/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "motherhood",
+      "desire",
+      "rural"
+    ],
+    "description": "Mother and adult daughter locked in feverish rural co-dependence.",
+    "receptionSummary": "Cult Harwicz trilogy; ferocious style.",
+    "themeKey": "volcanic",
+    "vibes": {
+      "melancholy": 0.5,
+      "wry": 0.2,
+      "lyrical": 0.7,
+      "propulsive": 0.55,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.85,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.9
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "aos-die",
+    "title": "Die, My Love",
+    "author": "Ariana Harwicz",
+    "isbn13": "9781911284260",
+    "year": 2017,
+    "publisherId": "and-other-stories",
+    "publisherUrl": "https://www.andotherstories.org/books/die-my-love/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "motherhood",
+      "madness",
+      "rural"
+    ],
+    "description": "A new mother in the countryside tips toward violent unravelling.",
+    "receptionSummary": "Breakout Harwicz title in English.",
+    "themeKey": "volcanic",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.2,
+      "lyrical": 0.65,
+      "propulsive": 0.2,
+      "strange": 0.7,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.75,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.55,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.9
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "gb-liar",
+    "title": "The Liar's Dictionary",
+    "author": "Eley Williams",
+    "isbn13": "9781910292990",
+    "year": 2020,
+    "publisherId": "galley-beggar",
+    "publisherUrl": "https://www.galleybeggar.co.uk/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "language",
+      "dictionaries",
+      "queerness"
+    ],
+    "description": "Two timelines in a dictionary office \u2014 invented words and secret love.",
+    "receptionSummary": "Breakout delight of linguistic play.",
+    "themeKey": "ink-paper",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.8,
+      "lyrical": 0.7,
+      "propulsive": 0.2,
+      "strange": 0.45,
+      "cosy": 0.45,
+      "political": 0.2,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.9,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "gb-ducks",
+    "title": "Ducks, Newburyport",
+    "author": "Lucy Ellmann",
+    "isbn13": "9781913112134",
+    "year": 2019,
+    "publisherId": "galley-beggar",
+    "publisherUrl": "https://www.galleybeggar.co.uk/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "america",
+      "anxiety",
+      "motherhood"
+    ],
+    "description": "A rushing Ohio monologue of baking, dread, and the fraying world.",
+    "receptionSummary": "Booker shortlisted monumental interior novel.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.6,
+      "lyrical": 0.2,
+      "propulsive": 0.7,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.75,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "gb-waterblack",
+    "title": "Waterblack",
+    "author": "Alex Pheby",
+    "isbn13": "9781913112219",
+    "year": 2024,
+    "publisherId": "galley-beggar",
+    "publisherUrl": "https://www.galleybeggar.co.uk/",
+    "genres": [
+      "literary fiction",
+      "fantasy"
+    ],
+    "themes": [
+      "cities",
+      "myth",
+      "power"
+    ],
+    "description": "Dark inventive city-cycle fantasy of politics and myth.",
+    "receptionSummary": "Praised for experimental fantasy ambition.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.6,
+      "propulsive": 0.55,
+      "strange": 0.9,
+      "cosy": 0.1,
+      "political": 0.55,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.75,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "gb-madness",
+    "title": "All My Precious Madness",
+    "author": "Mark Bowles",
+    "isbn13": "9781913112301",
+    "year": 2024,
+    "publisherId": "galley-beggar",
+    "publisherUrl": "https://www.galleybeggar.co.uk/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "academia",
+      "class",
+      "anger"
+    ],
+    "description": "Intellectual rage and class friction with satirical bite.",
+    "receptionSummary": "Strong UK reviews for voice.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.75,
+      "lyrical": 0.2,
+      "propulsive": 0.55,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.65,
+      "intimate": 0.45,
+      "austere": 0.45,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "gb-forbidden",
+    "title": "Forbidden Line",
+    "author": "Paul Stanbridge",
+    "isbn13": "9781910292693",
+    "year": 2016,
+    "publisherId": "galley-beggar",
+    "publisherUrl": "https://www.galleybeggar.co.uk/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "walking",
+      "england",
+      "absurd"
+    ],
+    "description": "Two friends walk an invented English pilgrimage in comic metaphysics.",
+    "receptionSummary": "Cult Galley Beggar favourite.",
+    "themeKey": "forest",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.7,
+      "lyrical": 0.55,
+      "propulsive": 0.5,
+      "strange": 0.65,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.75,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "gb-we",
+    "title": "We Are the End",
+    "author": "Gonzalo C. Garcia",
+    "isbn13": "9781910292778",
+    "year": 2017,
+    "publisherId": "galley-beggar",
+    "publisherUrl": "https://www.galleybeggar.co.uk/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "gaming",
+      "santiago",
+      "youth"
+    ],
+    "description": "A gamer drifts through Santiago nights of friendship and soft apocalypse.",
+    "receptionSummary": "Noted for millennial drift and warmth.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.55,
+      "lyrical": 0.2,
+      "propulsive": 0.35,
+      "strange": 0.2,
+      "cosy": 0.3,
+      "political": 0.2,
+      "intimate": 0.65,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.45,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "pei-soviet",
+    "title": "Soviet Milk",
+    "author": "Nora Ikstena",
+    "isbn13": "9781908670427",
+    "year": 2018,
+    "publisherId": "peirene",
+    "publisherUrl": "https://www.peirenepress.com/book/soviet-milk/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "novella"
+    ],
+    "themes": [
+      "latvia",
+      "motherhood",
+      "soviet"
+    ],
+    "description": "A daughter recounts life with a brilliant depressed doctor-mother under late Soviet rule.",
+    "receptionSummary": "English PEN supported Baltic classic in miniature.",
+    "themeKey": "arctic-ice",
+    "vibes": {
+      "melancholy": 0.8,
+      "wry": 0.2,
+      "lyrical": 0.65,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.7,
+      "intimate": 0.85,
+      "austere": 0.6,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.55,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "pei-twin",
+    "title": "The Twin",
+    "author": "Gerbrand Bakker",
+    "isbn13": "9781908670007",
+    "year": 2008,
+    "publisherId": "peirene",
+    "publisherUrl": "https://www.peirenepress.com/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "novella"
+    ],
+    "themes": [
+      "farm",
+      "grief",
+      "queerness"
+    ],
+    "description": "A farmer lives with his father after his twin's death \u2014 silence and late opening.",
+    "receptionSummary": "IMPAC Dublin winner; quiet European classic.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.75,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.35,
+      "political": 0.2,
+      "intimate": 0.7,
+      "austere": 0.7,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.8,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "pei-portrait",
+    "title": "Portrait of an Unknown Lady",
+    "author": "Maria Gainza",
+    "isbn13": "9781908670694",
+    "year": 2022,
+    "publisherId": "peirene",
+    "publisherUrl": "https://www.peirenepress.com/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "novella"
+    ],
+    "themes": [
+      "art",
+      "forgery",
+      "buenos aires"
+    ],
+    "description": "An art critic entangled with a legendary forger \u2014 authenticity as game.",
+    "receptionSummary": "Stylish art-world intrigue in compact form.",
+    "themeKey": "candlelit-library",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.65,
+      "propulsive": 0.45,
+      "strange": 0.35,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.6,
+      "eerie": 0.15,
+      "playful": 0.5,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "pei-dance",
+    "title": "Dance by the Canal",
+    "author": "Kerstin Hensel",
+    "isbn13": "9781908670274",
+    "year": 2017,
+    "publisherId": "peirene",
+    "publisherUrl": "https://www.peirenepress.com/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "novella"
+    ],
+    "themes": [
+      "east germany",
+      "class",
+      "breakdown"
+    ],
+    "description": "A woman slips from respectable East German life to the canal margins.",
+    "receptionSummary": "Compressed social critique with dark humour.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.5,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.65,
+      "intimate": 0.5,
+      "austere": 0.55,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "pei-sea",
+    "title": "Rombo",
+    "author": "Esther Kinsky",
+    "isbn13": "9781804270011",
+    "year": 2022,
+    "publisherId": "peirene",
+    "publisherUrl": "https://www.peirenepress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "earthquake",
+      "landscape",
+      "memory",
+      "italy"
+    ],
+    "description": "Voices from a Friulian landscape after earthquakes \u2014 geology as memory.",
+    "receptionSummary": "Admired landscape modernism.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.6,
+      "wry": 0.2,
+      "lyrical": 0.85,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.55,
+      "lush": 0.2,
+      "eerie": 0.4,
+      "playful": 0.15,
+      "meditative": 0.85,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "pei-shadow",
+    "title": "The Looking-Glass Sister",
+    "author": "Cang Xue",
+    "isbn13": "9781908670519",
+    "year": 2018,
+    "publisherId": "peirene",
+    "publisherUrl": "https://www.peirenepress.com/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "novella"
+    ],
+    "themes": [
+      "dream",
+      "family",
+      "china",
+      "surreal"
+    ],
+    "description": "Dream-logic domestic surrealism from a major Chinese experimental writer.",
+    "receptionSummary": "Showcases Peirene's taste for European and beyond novellas.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.2,
+      "lyrical": 0.6,
+      "propulsive": 0.2,
+      "strange": 0.9,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.5,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.7,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "ta-ueno",
+    "title": "Tokyo Ueno Station",
+    "author": "Yu Miri",
+    "isbn13": "9781911284161",
+    "year": 2019,
+    "publisherId": "tilted-axis",
+    "publisherUrl": "https://www.tiltedaxispress.com/tokyo-ueno-station",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "homelessness",
+      "tokyo",
+      "ghosts"
+    ],
+    "description": "A ghost in Ueno Park recounts labour and exclusion as Tokyo prepares for spectacle.",
+    "receptionSummary": "National Book Award winner (US); major success.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.85,
+      "wry": 0.2,
+      "lyrical": 0.7,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.8,
+      "intimate": 0.3,
+      "austere": 0.6,
+      "lush": 0.2,
+      "eerie": 0.7,
+      "playful": 0.15,
+      "meditative": 0.65,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "ta-beasts",
+    "title": "Strange Beasts of China",
+    "author": "Yan Ge",
+    "isbn13": "9781911284598",
+    "year": 2021,
+    "publisherId": "tilted-axis",
+    "publisherUrl": "https://www.tiltedaxispress.com/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "speculative"
+    ],
+    "themes": [
+      "creatures",
+      "otherness",
+      "city"
+    ],
+    "description": "A cryptozoologist catalogues city beasts that become allegories of belonging.",
+    "receptionSummary": "Beloved inventive bestiary.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.6,
+      "propulsive": 0.2,
+      "strange": 0.9,
+      "cosy": 0.1,
+      "political": 0.55,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.65,
+      "playful": 0.55,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "ta-breasts",
+    "title": "Breasts and Eggs",
+    "author": "Mieko Kawakami",
+    "isbn13": "9781911284390",
+    "year": 2020,
+    "publisherId": "tilted-axis",
+    "publisherUrl": "https://www.tiltedaxispress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "women",
+      "bodies",
+      "class",
+      "tokyo"
+    ],
+    "description": "Three women in Tokyo confront money, motherhood, and the politics of bodies.",
+    "receptionSummary": "International feminist breakthrough.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.7,
+      "lyrical": 0.2,
+      "propulsive": 0.45,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.65,
+      "intimate": 0.75,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "ta-pyre",
+    "title": "Pyre",
+    "author": "Perumal Murugan",
+    "isbn13": "9781911284635",
+    "year": 2022,
+    "publisherId": "tilted-axis",
+    "publisherUrl": "https://www.tiltedaxispress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "caste",
+      "marriage",
+      "village"
+    ],
+    "description": "A newly married couple faces caste violence in a Tamil village.",
+    "receptionSummary": "Acclaimed for moral force and tension.",
+    "themeKey": "desert-dusk",
+    "vibes": {
+      "melancholy": 0.6,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.7,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.85,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.45,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.7
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "ta-every",
+    "title": "Every Fire You Tend",
+    "author": "Sema Kaygusuz",
+    "isbn13": "9781911284413",
+    "year": 2019,
+    "publisherId": "tilted-axis",
+    "publisherUrl": "https://www.tiltedaxispress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "turkey",
+      "memory",
+      "violence",
+      "myth"
+    ],
+    "description": "A lyrical reckoning with massacre, inheritance, and tending difficult fires.",
+    "receptionSummary": "Praised for poetic political memory.",
+    "themeKey": "volcanic",
+    "vibes": {
+      "melancholy": 0.7,
+      "wry": 0.2,
+      "lyrical": 0.85,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.75,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.6,
+      "visceral": 0.5
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "ta-vampire",
+    "title": "Vampire in Love",
+    "author": "Jaehyuk Kwon",
+    "isbn13": "9781911284512",
+    "year": 2022,
+    "publisherId": "tilted-axis",
+    "publisherUrl": "https://www.tiltedaxispress.com/",
+    "genres": [
+      "short stories",
+      "translation",
+      "speculative"
+    ],
+    "themes": [
+      "korea",
+      "weird",
+      "desire"
+    ],
+    "description": "Strange Korean stories of appetite, transformation, and dark humour.",
+    "receptionSummary": "Highlights Tilted Axis speculative range.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.8,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.45,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.65,
+      "playful": 0.55,
+      "meditative": 0.2,
+      "visceral": 0.5
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "inf-witnesses",
+    "title": "The Witnesses Are Gone",
+    "author": "Joel Lane",
+    "isbn13": "9781910312780",
+    "year": 2024,
+    "publisherId": "influx",
+    "publisherUrl": "https://www.influxpress.com/",
+    "genres": [
+      "horror",
+      "literary fiction"
+    ],
+    "themes": [
+      "video",
+      "obsession",
+      "midlands"
+    ],
+    "description": "A man haunted by a disturbing videotape and the search for its maker.",
+    "receptionSummary": "Key title in the Joel Lane revival.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.55,
+      "strange": 0.85,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.95,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "inf-country",
+    "title": "The Country Will Bring Us No Peace",
+    "author": "Matthieu Simard",
+    "isbn13": "9781910312599",
+    "year": 2021,
+    "publisherId": "influx",
+    "publisherUrl": "https://www.influxpress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "grief",
+      "rural",
+      "uncanny"
+    ],
+    "description": "A grieving couple flee to the countryside and find no comfort.",
+    "receptionSummary": "Austere dread and emotional precision.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.85,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.75,
+      "austere": 0.65,
+      "lush": 0.2,
+      "eerie": 0.7,
+      "playful": 0.15,
+      "meditative": 0.55,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "inf-supplication",
+    "title": "Supplication",
+    "author": "Nour Abi-Nakhoul",
+    "isbn13": "9781910312995",
+    "year": 2024,
+    "publisherId": "influx",
+    "publisherUrl": "https://www.influxpress.com/",
+    "genres": [
+      "literary fiction",
+      "horror"
+    ],
+    "themes": [
+      "body",
+      "city",
+      "surreal"
+    ],
+    "description": "Urban bodily surrealism of dread and spiritual hunger.",
+    "receptionSummary": "Praised for contemporary weird intensity.",
+    "themeKey": "volcanic",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.5,
+      "strange": 0.85,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.85,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.85
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "inf-local",
+    "title": "Local Haunts",
+    "author": "Adam Scovell",
+    "isbn13": "9781910313015",
+    "year": 2025,
+    "publisherId": "influx",
+    "publisherUrl": "https://www.influxpress.com/",
+    "genres": [
+      "essay",
+      "psychogeography"
+    ],
+    "themes": [
+      "landscape",
+      "hauntology",
+      "film"
+    ],
+    "description": "Essays on haunted British places and the films that remember them.",
+    "receptionSummary": "For folk-horror and psychogeography readers.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.2,
+      "strange": 0.6,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.8,
+      "playful": 0.15,
+      "meditative": 0.7,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "inf-delivery",
+    "title": "Delivery Woman",
+    "author": "Eva Wyles",
+    "isbn13": "9781910313022",
+    "year": 2025,
+    "publisherId": "influx",
+    "publisherUrl": "https://www.influxpress.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "labour",
+      "city",
+      "night"
+    ],
+    "description": "Night routes and precarious work in a London novel of motion.",
+    "receptionSummary": "Urban immediacy on Influx's renewed list.",
+    "themeKey": "rain-glass",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.45,
+      "lyrical": 0.2,
+      "propulsive": 0.65,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.7,
+      "intimate": 0.55,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.45
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "inf-anomic",
+    "title": "Edges & Localities",
+    "author": "Influx Press (anthology)",
+    "year": 2018,
+    "publisherId": "influx",
+    "publisherUrl": "https://www.influxpress.com/",
+    "genres": [
+      "essay"
+    ],
+    "themes": [
+      "place",
+      "britain",
+      "edges"
+    ],
+    "description": "Place-based essays from Britain's edges \u2014 class, locality, quiet radicalism.",
+    "receptionSummary": "Representative of Influx's editorial identity.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.8,
+      "intimate": 0.3,
+      "austere": 0.5,
+      "lush": 0.2,
+      "eerie": 0.35,
+      "playful": 0.15,
+      "meditative": 0.45,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "salt-catchers",
+    "title": "The Catchers",
+    "author": "Xan Brooks",
+    "isbn13": "9781784633042",
+    "year": 2024,
+    "publisherId": "salt",
+    "publisherUrl": "https://www.saltpublishing.com/",
+    "genres": [
+      "literary fiction",
+      "historical"
+    ],
+    "themes": [
+      "america",
+      "music",
+      "race"
+    ],
+    "description": "Music collectors and racialised America in the early recording age.",
+    "receptionSummary": "Ondaatje Prize shortlisted.",
+    "themeKey": "desert-dusk",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.4,
+      "lyrical": 0.65,
+      "propulsive": 0.6,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.7,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "salt-all",
+    "title": "All the Good Things",
+    "author": "Clare Fisher",
+    "isbn13": "9781784630959",
+    "year": 2017,
+    "publisherId": "salt",
+    "publisherUrl": "https://www.saltpublishing.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "prison",
+      "youth",
+      "hope"
+    ],
+    "description": "A young woman in custody makes a list of good things \u2014 bright voice, grey systems.",
+    "receptionSummary": "Betty Trask recognition.",
+    "themeKey": "orchard-dusk",
+    "vibes": {
+      "melancholy": 0.5,
+      "wry": 0.45,
+      "lyrical": 0.2,
+      "propulsive": 0.45,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.55,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.45,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "salt-cat",
+    "title": "The Cat Bride",
+    "author": "Charlotte Tierney",
+    "isbn13": "9781784633202",
+    "year": 2025,
+    "publisherId": "salt",
+    "publisherUrl": "https://www.saltpublishing.com/",
+    "genres": [
+      "literary fiction",
+      "horror"
+    ],
+    "themes": [
+      "folklore",
+      "marriage",
+      "uncanny"
+    ],
+    "description": "Folkloric contemporary tale where marriage meets something feline and wrong.",
+    "receptionSummary": "Salt's stylish horror-inflected fiction.",
+    "themeKey": "candlelit-library",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.5,
+      "strange": 0.75,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.6,
+      "austere": 0.2,
+      "lush": 0.5,
+      "eerie": 0.8,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "salt-hear",
+    "title": "I Hear You",
+    "author": "Paul McVeigh",
+    "isbn13": "9781784633189",
+    "year": 2025,
+    "publisherId": "salt",
+    "publisherUrl": "https://www.saltpublishing.com/",
+    "genres": [
+      "short stories"
+    ],
+    "themes": [
+      "ireland",
+      "queerness",
+      "humour"
+    ],
+    "description": "Stories tuned to Belfast voices \u2014 comic, tender, socially alert.",
+    "receptionSummary": "Sharp Northern Irish short fiction.",
+    "themeKey": "rain-glass",
+    "vibes": {
+      "melancholy": 0.4,
+      "wry": 0.7,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.45,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.6,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "salt-light",
+    "title": "The Light Within Us",
+    "author": "Nuzhat Bukhari",
+    "isbn13": "9781784633127",
+    "year": 2023,
+    "publisherId": "salt",
+    "publisherUrl": "https://www.saltpublishing.com/",
+    "genres": [
+      "poetry"
+    ],
+    "themes": [
+      "faith",
+      "body",
+      "migration"
+    ],
+    "description": "Poems of devotion, doubt, and everyday sacred attention.",
+    "receptionSummary": "Well regarded for clarity and grace.",
+    "themeKey": "aurora",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.95,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.35,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.85,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "salt-fire",
+    "title": "Fire",
+    "author": "Elizabeth Cook",
+    "isbn13": "9781784632328",
+    "year": 2021,
+    "publisherId": "salt",
+    "publisherUrl": "https://www.saltpublishing.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "myth",
+      "desire"
+    ],
+    "description": "Mythic heat and human wanting in compressed luminous prose.",
+    "receptionSummary": "Admired literary myth retelling.",
+    "themeKey": "volcanic",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.8,
+      "propulsive": 0.2,
+      "strange": 0.45,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.7,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "daunt-headshot",
+    "title": "Headshot",
+    "author": "Rita Bullwinkel",
+    "isbn13": "9781911547808",
+    "year": 2024,
+    "publisherId": "daunt",
+    "publisherUrl": "https://dauntbookspublishing.co.uk/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "boxing",
+      "girls",
+      "bodies"
+    ],
+    "description": "Teenage girls in a boxing tournament \u2014 attention, violence, becoming.",
+    "receptionSummary": "Celebrated for formal originality.",
+    "themeKey": "volcanic",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.75,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.55,
+      "austere": 0.45,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.8
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "daunt-bear",
+    "title": "Bear",
+    "author": "Marian Engel",
+    "isbn13": "9781911547440",
+    "year": 2021,
+    "publisherId": "daunt",
+    "publisherUrl": "https://dauntbookspublishing.co.uk/",
+    "genres": [
+      "literary fiction",
+      "reissue"
+    ],
+    "themes": [
+      "desire",
+      "wilderness",
+      "loneliness"
+    ],
+    "description": "An archivist summers on a remote island with a tame bear \u2014 erotic and strange.",
+    "receptionSummary": "Cult classic reissued to new acclaim.",
+    "themeKey": "forest",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.7,
+      "propulsive": 0.2,
+      "strange": 0.85,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.8,
+      "austere": 0.2,
+      "lush": 0.65,
+      "eerie": 0.55,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.75
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "daunt-lord",
+    "title": "Lord Jim at Home",
+    "author": "Dinah Brooke",
+    "isbn13": "9781911547402",
+    "year": 2023,
+    "publisherId": "daunt",
+    "publisherUrl": "https://dauntbookspublishing.co.uk/",
+    "genres": [
+      "literary fiction",
+      "reissue"
+    ],
+    "themes": [
+      "class",
+      "england",
+      "cruelty"
+    ],
+    "description": "Savage mid-century portrait of English privilege and damage.",
+    "receptionSummary": "Rediscovery darling; shockingly modern.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.2,
+      "propulsive": 0.5,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.6,
+      "intimate": 0.55,
+      "austere": 0.55,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.65
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "daunt-winter",
+    "title": "Winter in Sokcho",
+    "author": "Elisa Shua Dusapin",
+    "isbn13": "9781911547549",
+    "year": 2020,
+    "publisherId": "daunt",
+    "publisherUrl": "https://dauntbookspublishing.co.uk/",
+    "genres": [
+      "literary fiction",
+      "translation",
+      "novella"
+    ],
+    "themes": [
+      "korea",
+      "identity",
+      "coast"
+    ],
+    "description": "Off-season guesthouse encounter \u2014 sparse, cold, magnetic.",
+    "receptionSummary": "International favourite of quiet tension.",
+    "themeKey": "arctic-ice",
+    "vibes": {
+      "melancholy": 0.6,
+      "wry": 0.2,
+      "lyrical": 0.7,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.7,
+      "austere": 0.75,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.75,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "daunt-assembly",
+    "title": "Assembly",
+    "author": "Natasha Brown",
+    "isbn13": "9781911547723",
+    "year": 2021,
+    "publisherId": "daunt",
+    "publisherUrl": "https://dauntbookspublishing.co.uk/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "race",
+      "finance",
+      "britain"
+    ],
+    "description": "A Black British woman prepares for a garden party while dismantling containing narratives.",
+    "receptionSummary": "Prize-winning razor novella.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.2,
+      "propulsive": 0.5,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.9,
+      "intimate": 0.55,
+      "austere": 0.8,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "daunt-opposite",
+    "title": "The Opposite of a Person",
+    "author": "Lieke Marsman",
+    "isbn13": "9781911547624",
+    "year": 2022,
+    "publisherId": "daunt",
+    "publisherUrl": "https://dauntbookspublishing.co.uk/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "climate",
+      "identity",
+      "poetry"
+    ],
+    "description": "Climate research and queer becoming braided with ice and language.",
+    "receptionSummary": "Praised hybrid ecological intimacy.",
+    "themeKey": "arctic-ice",
+    "vibes": {
+      "melancholy": 0.5,
+      "wry": 0.2,
+      "lyrical": 0.75,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.65,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.7,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "charco-river",
+    "title": "Not a River",
+    "author": "Selva Almada",
+    "isbn13": "9781913867805",
+    "year": 2024,
+    "publisherId": "charco",
+    "publisherUrl": "https://charcopress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "argentina",
+      "masculinity",
+      "river"
+    ],
+    "description": "Men and a boy on a fishing trip along a river charged with old violence.",
+    "receptionSummary": "International Booker shortlisted.",
+    "themeKey": "ocean",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.2,
+      "lyrical": 0.7,
+      "propulsive": 0.55,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.55,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.7
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "charco-brick",
+    "title": "Brickmakers",
+    "author": "Selva Almada",
+    "isbn13": "9781916277878",
+    "year": 2021,
+    "publisherId": "charco",
+    "publisherUrl": "https://charcopress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "rivalry",
+      "poverty",
+      "heat"
+    ],
+    "description": "Feuding brickmaker families in provincial Argentina \u2014 heat and doomed pride.",
+    "receptionSummary": "Breakout Almada in English.",
+    "themeKey": "desert-dusk",
+    "vibes": {
+      "melancholy": 0.5,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.65,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.55,
+      "intimate": 0.3,
+      "austere": 0.55,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.85
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "charco-rooftop",
+    "title": "The Rooftop",
+    "author": "Fernanda Trias",
+    "isbn13": "9781916277892",
+    "year": 2021,
+    "publisherId": "charco",
+    "publisherUrl": "https://charcopress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "claustrophobia",
+      "care",
+      "city"
+    ],
+    "description": "A woman cares for father and child in a sealed apartment world.",
+    "receptionSummary": "Claustrophobic psychological intensity.",
+    "themeKey": "rain-glass",
+    "vibes": {
+      "melancholy": 0.7,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.5,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.75,
+      "austere": 0.6,
+      "lush": 0.2,
+      "eerie": 0.65,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "charco-holiday",
+    "title": "Holiday Heart",
+    "author": "Margarita Garcia Robayo",
+    "isbn13": "9781916465640",
+    "year": 2020,
+    "publisherId": "charco",
+    "publisherUrl": "https://charcopress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "marriage",
+      "migration",
+      "race"
+    ],
+    "description": "A marriage unravels across languages and continents with acerbic clarity.",
+    "receptionSummary": "Wit and emotional ruthlessness.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.5,
+      "wry": 0.75,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.55,
+      "intimate": 0.75,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.4,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "charco-trout",
+    "title": "Older Brother",
+    "author": "Daniel Mella",
+    "isbn13": "9781999859343",
+    "year": 2018,
+    "publisherId": "charco",
+    "publisherUrl": "https://charcopress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "grief",
+      "uruguay",
+      "family"
+    ],
+    "description": "After a brother's death, grief arrives as heat and refusal of tidy mourning.",
+    "receptionSummary": "Early Charco standout.",
+    "themeKey": "ocean",
+    "vibes": {
+      "melancholy": 0.85,
+      "wry": 0.2,
+      "lyrical": 0.6,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.85,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.55,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "charco-slum",
+    "title": "Slum Virgin",
+    "author": "Gabriela Cabezon Camara",
+    "isbn13": "9781999722708",
+    "year": 2017,
+    "publisherId": "charco",
+    "publisherUrl": "https://charcopress.com/",
+    "genres": [
+      "literary fiction",
+      "translation"
+    ],
+    "themes": [
+      "buenos aires",
+      "queerness",
+      "media"
+    ],
+    "description": "Journalist and shantytown visionary ignite a queer political carnival.",
+    "receptionSummary": "Beloved for exuberance and radical joy.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.65,
+      "lyrical": 0.2,
+      "propulsive": 0.6,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.8,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.7,
+      "eerie": 0.15,
+      "playful": 0.75,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "proto-loin",
+    "title": "Lointh House",
+    "author": "Christina Riley",
+    "isbn13": "9781913513122",
+    "year": 2021,
+    "publisherId": "prototype",
+    "publisherUrl": "https://prototypepublishing.co.uk/",
+    "genres": [
+      "hybrid",
+      "poetry"
+    ],
+    "themes": [
+      "landscape",
+      "body",
+      "scotland"
+    ],
+    "description": "Hybrid lyric work of body and shoreline \u2014 Prototype's formal restlessness.",
+    "receptionSummary": "Represents Prototype experimental poetry-fiction borderland.",
+    "themeKey": "ocean",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.2,
+      "lyrical": 0.85,
+      "propulsive": 0.2,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.55,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.7,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "proto-amble",
+    "title": "Amble",
+    "author": "Khairani Barokka",
+    "isbn13": "9781913513221",
+    "year": 2022,
+    "publisherId": "prototype",
+    "publisherUrl": "https://prototypepublishing.co.uk/",
+    "genres": [
+      "poetry"
+    ],
+    "themes": [
+      "disability",
+      "climate",
+      "justice"
+    ],
+    "description": "Poems of access, climate, and insistent embodiment.",
+    "receptionSummary": "Politically sharp lyric experimentalism.",
+    "themeKey": "botanical",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.8,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.8,
+      "intimate": 0.5,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.55,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "proto-hand",
+    "title": "The Unreliable Nature Writer",
+    "author": "Claire Carroll",
+    "isbn13": "9781913513320",
+    "year": 2023,
+    "publisherId": "prototype",
+    "publisherUrl": "https://prototypepublishing.co.uk/",
+    "genres": [
+      "short stories"
+    ],
+    "themes": [
+      "ecology",
+      "uncanny",
+      "britain"
+    ],
+    "description": "Stories where nature writing turns unreliable and strange.",
+    "receptionSummary": "Fits Prototype's uncanny contemporary list.",
+    "themeKey": "forest",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.5,
+      "lyrical": 0.6,
+      "propulsive": 0.2,
+      "strange": 0.75,
+      "cosy": 0.1,
+      "political": 0.45,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.6,
+      "playful": 0.4,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "proto-night",
+    "title": "Night Take",
+    "author": "Jessica Traynor",
+    "isbn13": "9781913513429",
+    "year": 2024,
+    "publisherId": "prototype",
+    "publisherUrl": "https://prototypepublishing.co.uk/",
+    "genres": [
+      "poetry"
+    ],
+    "themes": [
+      "night",
+      "ireland",
+      "myth"
+    ],
+    "description": "Nocturnal poems of myth bleed and modern unease.",
+    "receptionSummary": "Luminous dark lyric.",
+    "themeKey": "candlelit-library",
+    "vibes": {
+      "melancholy": 0.5,
+      "wry": 0.2,
+      "lyrical": 0.85,
+      "propulsive": 0.2,
+      "strange": 0.45,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.55,
+      "playful": 0.15,
+      "meditative": 0.65,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "proto-shore",
+    "title": "Shore Scripts",
+    "author": "Helen Tookey",
+    "isbn13": "9781913513528",
+    "year": 2022,
+    "publisherId": "prototype",
+    "publisherUrl": "https://prototypepublishing.co.uk/",
+    "genres": [
+      "poetry",
+      "hybrid"
+    ],
+    "themes": [
+      "coast",
+      "memory",
+      "form"
+    ],
+    "description": "Coastal fragments and scores against weather and time.",
+    "receptionSummary": "Experimental coastal writing.",
+    "themeKey": "ocean",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.2,
+      "lyrical": 0.85,
+      "propulsive": 0.2,
+      "strange": 0.45,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.4,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.8,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "proto-garden",
+    "title": "A Parallel Belonging",
+    "author": "Prototype anthology",
+    "isbn13": "9781913513627",
+    "year": 2023,
+    "publisherId": "prototype",
+    "publisherUrl": "https://prototypepublishing.co.uk/",
+    "genres": [
+      "anthology",
+      "hybrid"
+    ],
+    "themes": [
+      "belonging",
+      "form",
+      "experiment"
+    ],
+    "description": "A gathering of hybrid pieces on belonging and form.",
+    "receptionSummary": "Showcase of Prototype's community of experiment.",
+    "themeKey": "ink-paper",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.7,
+      "propulsive": 0.2,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.4,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.4,
+      "meditative": 0.55,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "di-brutal",
+    "title": "This Brutal House",
+    "author": "Niven Govinden",
+    "isbn13": "9781911585053",
+    "year": 2019,
+    "publisherId": "dead-ink",
+    "publisherUrl": "https://deadinkbooks.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "queerness",
+      "protest",
+      "london"
+    ],
+    "description": "Ageing queer protesters on the edges of a changing London.",
+    "receptionSummary": "Respected for tenderness and politics.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.65,
+      "wry": 0.2,
+      "lyrical": 0.6,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.8,
+      "intimate": 0.7,
+      "austere": 0.5,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "di-ghoster",
+    "title": "Ghoster",
+    "author": "Jason Arnopp",
+    "isbn13": "9781911585121",
+    "year": 2019,
+    "publisherId": "dead-ink",
+    "publisherUrl": "https://deadinkbooks.com/",
+    "genres": [
+      "horror",
+      "thriller"
+    ],
+    "themes": [
+      "social media",
+      "obsession",
+      "tech"
+    ],
+    "description": "A woman infiltrates the digital life of a vanished stranger.",
+    "receptionSummary": "Popular indie tech-horror crossover.",
+    "themeKey": "tokyo-neon",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.5,
+      "lyrical": 0.2,
+      "propulsive": 0.8,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.75,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "di-our",
+    "title": "Our Fatal Magic",
+    "author": "Amanda Michalopoulou",
+    "isbn13": "9781911585701",
+    "year": 2022,
+    "publisherId": "dead-ink",
+    "publisherUrl": "https://deadinkbooks.com/",
+    "genres": [
+      "short stories",
+      "speculative"
+    ],
+    "themes": [
+      "feminism",
+      "myth",
+      "weird"
+    ],
+    "description": "Fabulist stories remixing myth and feminist unease.",
+    "receptionSummary": "Inventive short-form speculative grit.",
+    "themeKey": "botanical",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.6,
+      "propulsive": 0.2,
+      "strange": 0.75,
+      "cosy": 0.1,
+      "political": 0.6,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.6,
+      "eerie": 0.55,
+      "playful": 0.5,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "di-breaky",
+    "title": "The Unauthorised Biography of Ezra Maas",
+    "author": "Daniel James",
+    "isbn13": "9781911585367",
+    "year": 2018,
+    "publisherId": "dead-ink",
+    "publisherUrl": "https://deadinkbooks.com/",
+    "genres": [
+      "literary fiction",
+      "experimental"
+    ],
+    "themes": [
+      "art",
+      "mystery",
+      "identity"
+    ],
+    "description": "A labyrinthine art-world mystery about an elusive artist.",
+    "receptionSummary": "Ambitious experimental Dead Ink novel.",
+    "themeKey": "ink-paper",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.45,
+      "lyrical": 0.2,
+      "propulsive": 0.55,
+      "strange": 0.8,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.4,
+      "lush": 0.2,
+      "eerie": 0.55,
+      "playful": 0.15,
+      "meditative": 0.35,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "di-hungry",
+    "title": "The Sound of My Voice",
+    "author": "Ron Butlin",
+    "isbn13": "9781911585480",
+    "year": 2018,
+    "publisherId": "dead-ink",
+    "publisherUrl": "https://deadinkbooks.com/",
+    "genres": [
+      "literary fiction",
+      "reissue"
+    ],
+    "themes": [
+      "addiction",
+      "scotland",
+      "work"
+    ],
+    "description": "A Glasgow executive's alcoholism told in relentless second person.",
+    "receptionSummary": "Cult Scottish novel kept in print by indie attention.",
+    "themeKey": "rain-glass",
+    "vibes": {
+      "melancholy": 0.75,
+      "wry": 0.35,
+      "lyrical": 0.2,
+      "propulsive": 0.55,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.65,
+      "austere": 0.5,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.7
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "di-northern",
+    "title": "The Book of Birmingham",
+    "author": "Various",
+    "isbn13": "9781911585602",
+    "year": 2020,
+    "publisherId": "dead-ink",
+    "publisherUrl": "https://deadinkbooks.com/",
+    "genres": [
+      "short stories",
+      "anthology"
+    ],
+    "themes": [
+      "birmingham",
+      "place",
+      "class"
+    ],
+    "description": "City anthology energy \u2014 northern and Midlands voices in close-up.",
+    "receptionSummary": "Place-based indie anthology tradition.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.4,
+      "wry": 0.5,
+      "lyrical": 0.2,
+      "propulsive": 0.4,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.65,
+      "intimate": 0.55,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "tdr-binary",
+    "title": "Binary Star",
+    "author": "Sarah Gerard",
+    "isbn13": "9781937512255",
+    "year": 2015,
+    "publisherId": "two-dollar-radio",
+    "publisherUrl": "https://twodollarradio.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "addiction",
+      "bodies",
+      "astronomy"
+    ],
+    "description": "A couple spirals through addiction with astronomy as metaphor.",
+    "receptionSummary": "Signature Two Dollar Radio novel.",
+    "themeKey": "celestial",
+    "vibes": {
+      "melancholy": 0.7,
+      "wry": 0.2,
+      "lyrical": 0.65,
+      "propulsive": 0.5,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.8,
+      "austere": 0.55,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.75
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "tdr-found",
+    "title": "Found Audio",
+    "author": "N.J. Campbell",
+    "isbn13": "9781937512576",
+    "year": 2017,
+    "publisherId": "two-dollar-radio",
+    "publisherUrl": "https://twodollarradio.com/",
+    "genres": [
+      "literary fiction",
+      "weird"
+    ],
+    "themes": [
+      "archive",
+      "desert",
+      "obsession"
+    ],
+    "description": "A mysterious audio archive leads into desert metaphysics.",
+    "receptionSummary": "Cult TDR nested weirdness.",
+    "themeKey": "desert-dusk",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.55,
+      "strange": 0.9,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.45,
+      "lush": 0.2,
+      "eerie": 0.85,
+      "playful": 0.15,
+      "meditative": 0.45,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "tdr-tempest",
+    "title": "The Extinction of Menai",
+    "author": "Chuma Nwokolo",
+    "isbn13": "9781937513610",
+    "year": 2018,
+    "publisherId": "two-dollar-radio",
+    "publisherUrl": "https://twodollarradio.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "nigeria",
+      "language",
+      "power"
+    ],
+    "description": "Language, lineage, and power in a sweeping Nigerian novel.",
+    "receptionSummary": "Ambitious international TDR title.",
+    "themeKey": "desert-dusk",
+    "vibes": {
+      "melancholy": 0.45,
+      "wry": 0.2,
+      "lyrical": 0.7,
+      "propulsive": 0.55,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.75,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "tdr-miracles",
+    "title": "The Book of Unconformities",
+    "author": "Hugh Raffles",
+    "isbn13": "9781937512996",
+    "year": 2020,
+    "publisherId": "two-dollar-radio",
+    "publisherUrl": "https://twodollarradio.com/",
+    "genres": [
+      "essay",
+      "geology"
+    ],
+    "themes": [
+      "stone",
+      "grief",
+      "arctic"
+    ],
+    "description": "Essays on stone, loss, and deep time from New York to the Arctic.",
+    "receptionSummary": "Admired cross-genre nonfiction.",
+    "themeKey": "arctic-ice",
+    "vibes": {
+      "melancholy": 0.65,
+      "wry": 0.2,
+      "lyrical": 0.8,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.55,
+      "austere": 0.55,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.9,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "tdr-pride",
+    "title": "Pride of Eden",
+    "author": "Taylor Brown",
+    "isbn13": "9781937512927",
+    "year": 2020,
+    "publisherId": "two-dollar-radio",
+    "publisherUrl": "https://twodollarradio.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "animals",
+      "south",
+      "sanctuary"
+    ],
+    "description": "An exotic animal sanctuary becomes a stage for loyalty and American myth.",
+    "receptionSummary": "Propulsive storytelling with animal presence.",
+    "themeKey": "forest",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.7,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.45,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.7
+    },
+    "indie": true,
+    "source": "seed-indie"
+  },
+  {
+    "id": "tdr-radio",
+    "title": "Radio Iris",
+    "author": "Anne-Marie Kinney",
+    "isbn13": "9780983247159",
+    "year": 2012,
+    "publisherId": "two-dollar-radio",
+    "publisherUrl": "https://twodollarradio.com/",
+    "genres": [
+      "literary fiction"
+    ],
+    "themes": [
+      "work",
+      "loneliness",
+      "surreal",
+      "office"
+    ],
+    "description": "A receptionist in a nearly empty office building slips into quiet surrealism.",
+    "receptionSummary": "Early TDR cult favourite of office eerie.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.6,
+      "wry": 0.4,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.75,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.55,
+      "lush": 0.2,
+      "eerie": 0.65,
+      "playful": 0.15,
+      "meditative": 0.5,
+      "visceral": 0.2
+    },
+    "indie": true,
+    "source": "seed-indie"
+  }
+]

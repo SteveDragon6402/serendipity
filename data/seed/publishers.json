@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fitzcarraldo",
+    "name": "Fitzcarraldo Editions",
+    "slug": "fitzcarraldo",
+    "country": "UK",
+    "city": "London",
+    "website": "https://fitzcarraldoeditions.com",
+    "blurb": "London press known for International Booker-winning literary fiction and essays in distinctive Yves Klein-blue (and white) covers. Tasteful, austere, fiercely contemporary.",
+    "indie": true
+  },
+  {
+    "id": "and-other-stories",
+    "name": "And Other Stories",
+    "slug": "and-other-stories",
+    "country": "UK",
+    "city": "Sheffield",
+    "website": "https://www.andotherstories.org",
+    "blurb": "Not-for-profit Sheffield cooperative publishing adventurous fiction and translation — socially conscious, international, and cultishly loved.",
+    "indie": true
+  },
+  {
+    "id": "galley-beggar",
+    "name": "Galley Beggar Press",
+    "slug": "galley-beggar",
+    "country": "UK",
+    "city": "Norwich",
+    "website": "https://www.galleybeggar.co.uk",
+    "blurb": "Norwich’s small-but-mighty house for daring literary fiction that pushes form and language — Booker-shortlisted guts from East Anglia.",
+    "indie": true
+  },
+  {
+    "id": "peirene",
+    "name": "Peirene Press",
+    "slug": "peirene",
+    "country": "UK",
+    "city": "London",
+    "website": "https://www.peirenepress.com",
+    "blurb": "Boutique London press for contemporary European novellas you can read in the time it takes to watch a film — elegant, concise, collectible.",
+    "indie": true
+  },
+  {
+    "id": "tilted-axis",
+    "name": "Tilted Axis Press",
+    "slug": "tilted-axis",
+    "country": "UK",
+    "city": "London",
+    "website": "https://www.tiltedaxispress.com",
+    "blurb": "Translates radical, playful, and political writing from Asia and beyond — shifting the centre of literary gravity.",
+    "indie": true
+  },
+  {
+    "id": "influx",
+    "name": "Influx Press",
+    "slug": "influx",
+    "country": "UK",
+    "city": "London",
+    "website": "https://www.influxpress.com",
+    "blurb": "North London press for place-based, weird, and politically charged writing — hauntings of landscape and city.",
+    "indie": true
+  },
+  {
+    "id": "salt",
+    "name": "Salt Publishing",
+    "slug": "salt",
+    "country": "UK",
+    "city": "Cromer",
+    "website": "https://www.saltpublishing.com",
+    "blurb": "North Norfolk indie discovering bold voices in fiction, poetry and short stories since 1999 — ‘all human life needs Salt’.",
+    "indie": true
+  },
+  {
+    "id": "daunt",
+    "name": "Daunt Books Publishing",
+    "slug": "daunt",
+    "country": "UK",
+    "city": "London",
+    "website": "https://dauntbookspublishing.co.uk",
+    "blurb": "From the beloved travel bookshops: elegant reissues of lost classics alongside sharp contemporary originals.",
+    "indie": true
+  },
+  {
+    "id": "charco",
+    "name": "Charco Press",
+    "slug": "charco",
+    "country": "UK",
+    "city": "Edinburgh",
+    "website": "https://charcopress.com",
+    "blurb": "Edinburgh press bringing outstanding contemporary Latin American literature into English with care and ambition.",
+    "indie": true
+  },
+  {
+    "id": "prototype",
+    "name": "Prototype Publishing",
+    "slug": "prototype",
+    "country": "UK",
+    "city": "London",
+    "website": "https://prototypepublishing.co.uk",
+    "blurb": "London experimental press for hybrid forms, poetry and fiction that refuses the usual categories.",
+    "indie": true
+  },
+  {
+    "id": "dead-ink",
+    "name": "Dead Ink Books",
+    "slug": "dead-ink",
+    "country": "UK",
+    "city": "Liverpool",
+    "website": "https://deadinkbooks.com",
+    "blurb": "Liverpool indie with northern grit and literary nerve — contemporary fiction with a pulse.",
+    "indie": true
+  },
+  {
+    "id": "two-dollar-radio",
+    "name": "Two Dollar Radio",
+    "slug": "two-dollar-radio",
+    "country": "US",
+    "city": "Columbus",
+    "website": "https://twodollarradio.com",
+    "blurb": "Columbus, Ohio cult indie known for strange, stylish, boundary-pushing American fiction — exceptional non-UK pick.",
+    "indie": true
+  }
+]

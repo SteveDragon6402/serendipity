@@ -1,0 +1,456 @@
+[
+  {
+    "id": "ms-hobbit",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "isbn13": "9780547928227",
+    "year": 1937,
+    "publisherName": "HarperCollins",
+    "genres": [
+      "fantasy",
+      "adventure"
+    ],
+    "themes": [
+      "journey",
+      "friendship",
+      "home"
+    ],
+    "description": "Bilbo Baggins is swept from his quiet hobbit-hole into a quest for dragon-gold.",
+    "receptionSummary": "Foundational children's fantasy classic.",
+    "themeKey": "forest",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.55,
+      "propulsive": 0.7,
+      "strange": 0.45,
+      "cosy": 0.65,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.2,
+      "lush": 0.6,
+      "eerie": 0.15,
+      "playful": 0.7,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-1984",
+    "title": "Nineteen Eighty-Four",
+    "author": "George Orwell",
+    "isbn13": "9780451524935",
+    "year": 1949,
+    "publisherName": "Penguin",
+    "genres": [
+      "dystopian",
+      "literary fiction"
+    ],
+    "themes": [
+      "surveillance",
+      "language",
+      "totalitarianism"
+    ],
+    "description": "Winston Smith rebels inside a state that rewrites truth.",
+    "receptionSummary": "Perennial political classic.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.7,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.6,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.95,
+      "intimate": 0.3,
+      "austere": 0.75,
+      "lush": 0.2,
+      "eerie": 0.55,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.55
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-gatsby",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "isbn13": "9780743273565",
+    "year": 1925,
+    "publisherName": "Scribner",
+    "genres": [
+      "literary fiction",
+      "classic"
+    ],
+    "themes": [
+      "wealth",
+      "desire",
+      "america"
+    ],
+    "description": "Nick watches Gatsby's glittering pursuit of Daisy across Long Island parties.",
+    "receptionSummary": "American classic of glamorous tragedy.",
+    "themeKey": "orchard-dusk",
+    "vibes": {
+      "melancholy": 0.65,
+      "wry": 0.2,
+      "lyrical": 0.8,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.45,
+      "intimate": 0.6,
+      "austere": 0.2,
+      "lush": 0.75,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-pride",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "isbn13": "9780141439518",
+    "year": 1813,
+    "publisherName": "Penguin",
+    "genres": [
+      "classic",
+      "romance"
+    ],
+    "themes": [
+      "marriage",
+      "class",
+      "wit"
+    ],
+    "description": "Elizabeth Bennet and Darcy misread each other through wit and social machinery.",
+    "receptionSummary": "Beloved comedy of manners.",
+    "themeKey": "orchard-dusk",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.85,
+      "lyrical": 0.55,
+      "propulsive": 0.2,
+      "strange": 0.2,
+      "cosy": 0.55,
+      "political": 0.45,
+      "intimate": 0.75,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.7,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-beloved",
+    "title": "Beloved",
+    "author": "Toni Morrison",
+    "isbn13": "9781400033416",
+    "year": 1987,
+    "publisherName": "Vintage",
+    "genres": [
+      "literary fiction",
+      "historical"
+    ],
+    "themes": [
+      "slavery",
+      "memory",
+      "motherhood"
+    ],
+    "description": "Sethe's home is haunted by the daughter she killed to spare from slavery.",
+    "receptionSummary": "Pulitzer winner; central American novel.",
+    "themeKey": "fog-moor",
+    "vibes": {
+      "melancholy": 0.85,
+      "wry": 0.2,
+      "lyrical": 0.9,
+      "propulsive": 0.2,
+      "strange": 0.65,
+      "cosy": 0.1,
+      "political": 0.9,
+      "intimate": 0.85,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.85,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.8
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-kafka",
+    "title": "The Metamorphosis",
+    "author": "Franz Kafka",
+    "isbn13": "9780553213690",
+    "year": 1915,
+    "publisherName": "Bantam",
+    "genres": [
+      "literary fiction",
+      "classic"
+    ],
+    "themes": [
+      "alienation",
+      "family",
+      "body"
+    ],
+    "description": "Gregor Samsa wakes as a monstrous insect and watches love recalculate.",
+    "receptionSummary": "Defining modernist parable.",
+    "themeKey": "ink-paper",
+    "vibes": {
+      "melancholy": 0.7,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.2,
+      "strange": 0.9,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.6,
+      "austere": 0.7,
+      "lush": 0.2,
+      "eerie": 0.65,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.7
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-normal",
+    "title": "Normal People",
+    "author": "Sally Rooney",
+    "isbn13": "9780571334650",
+    "year": 2018,
+    "publisherName": "Faber",
+    "genres": [
+      "literary fiction",
+      "romance"
+    ],
+    "themes": [
+      "class",
+      "intimacy",
+      "ireland"
+    ],
+    "description": "Connell and Marianne circle each other from Sligo to Trinity.",
+    "receptionSummary": "Global bestseller of millennial intimacy.",
+    "themeKey": "rain-glass",
+    "vibes": {
+      "melancholy": 0.55,
+      "wry": 0.4,
+      "lyrical": 0.2,
+      "propulsive": 0.45,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.45,
+      "intimate": 0.9,
+      "austere": 0.45,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-circe",
+    "title": "Circe",
+    "author": "Madeline Miller",
+    "isbn13": "9781408890042",
+    "year": 2018,
+    "publisherName": "Bloomsbury",
+    "genres": [
+      "literary fiction",
+      "myth"
+    ],
+    "themes": [
+      "witchcraft",
+      "exile",
+      "power"
+    ],
+    "description": "Circe tells her story of gods, monsters, and hard-won selfhood.",
+    "receptionSummary": "Bestselling feminist myth retelling.",
+    "themeKey": "ocean",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.85,
+      "propulsive": 0.55,
+      "strange": 0.55,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.7,
+      "austere": 0.2,
+      "lush": 0.8,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.55,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-atomic",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "isbn13": "9780735211292",
+    "year": 2018,
+    "publisherName": "Avery",
+    "genres": [
+      "self-help",
+      "nonfiction"
+    ],
+    "themes": [
+      "habits",
+      "productivity"
+    ],
+    "description": "Tiny behavioural changes that compound into results.",
+    "receptionSummary": "Massive global nonfiction bestseller.",
+    "themeKey": "brutalist",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.55,
+      "strange": 0.2,
+      "cosy": 0.35,
+      "political": 0.2,
+      "intimate": 0.3,
+      "austere": 0.4,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.25,
+      "meditative": 0.35,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-midnight",
+    "title": "The Midnight Library",
+    "author": "Matt Haig",
+    "isbn13": "9780525559474",
+    "year": 2020,
+    "publisherName": "Canongate",
+    "genres": [
+      "literary fiction",
+      "speculative"
+    ],
+    "themes": [
+      "regret",
+      "possibility",
+      "choice"
+    ],
+    "description": "Between life and death, Nora Seed browses lives she could have lived.",
+    "receptionSummary": "Huge commercial comfort-speculative hit.",
+    "themeKey": "celestial",
+    "vibes": {
+      "melancholy": 0.65,
+      "wry": 0.2,
+      "lyrical": 0.2,
+      "propulsive": 0.5,
+      "strange": 0.45,
+      "cosy": 0.55,
+      "political": 0.2,
+      "intimate": 0.65,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.55,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-hail",
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "isbn13": "9780593135204",
+    "year": 2021,
+    "publisherName": "Ballantine",
+    "genres": [
+      "science fiction"
+    ],
+    "themes": [
+      "space",
+      "science",
+      "friendship"
+    ],
+    "description": "A lone astronaut with memory loss must save Earth with science and an ally.",
+    "receptionSummary": "Bestselling hard-SF crowd-pleaser.",
+    "themeKey": "celestial",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.2,
+      "propulsive": 0.85,
+      "strange": 0.35,
+      "cosy": 0.1,
+      "political": 0.2,
+      "intimate": 0.5,
+      "austere": 0.2,
+      "lush": 0.2,
+      "eerie": 0.15,
+      "playful": 0.55,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  },
+  {
+    "id": "ms-wolf",
+    "title": "Wolf Hall",
+    "author": "Hilary Mantel",
+    "isbn13": "9780007230204",
+    "year": 2009,
+    "publisherName": "Fourth Estate",
+    "genres": [
+      "historical fiction",
+      "literary fiction"
+    ],
+    "themes": [
+      "tudors",
+      "power",
+      "cromwell"
+    ],
+    "description": "Thomas Cromwell rises through Henry VIII's dangerous court.",
+    "receptionSummary": "Booker winner; redefined historical fiction.",
+    "themeKey": "candlelit-library",
+    "vibes": {
+      "melancholy": 0.2,
+      "wry": 0.55,
+      "lyrical": 0.75,
+      "propulsive": 0.6,
+      "strange": 0.2,
+      "cosy": 0.1,
+      "political": 0.85,
+      "intimate": 0.55,
+      "austere": 0.2,
+      "lush": 0.55,
+      "eerie": 0.15,
+      "playful": 0.15,
+      "meditative": 0.2,
+      "visceral": 0.2
+    },
+    "indie": false,
+    "source": "seed-mainstream"
+  }
+]
