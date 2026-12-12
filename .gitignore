@@ -55,3 +55,6 @@ next-env.d.ts
 !/data/seed/**
 !/data/taxonomy/
 !/data/taxonomy/**
+
+# Live LLM scoring checkpoint (local only)
+data/catalogues/score-llm-progress.json
