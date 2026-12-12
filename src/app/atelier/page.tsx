@@ -12,6 +12,7 @@ import { BookCover } from "@/components/book/BookCover";
 export default function AtelierPage() {
   const { setTheme, theme } = useTheme();
   const [idx, setIdx] = useState(0);
+  const [platesOnly, setPlatesOnly] = useState(false);
 
   const id = THEME_IDS[idx] as ThemeId;
   const def = THEMES[id];
@@ -19,6 +20,11 @@ export default function AtelierPage() {
   useEffect(() => {
     setTheme(id);
   }, [id, setTheme]);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    setPlatesOnly(q.get("plates") === "1");
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -39,9 +45,11 @@ export default function AtelierPage() {
     () => ({
       title: "Normal People",
       author: "Sally Rooney",
-      coverUrl: "https://covers.openlibrary.org/b/isbn/9780571334650-L.jpg",
+      coverUrl: platesOnly
+        ? null
+        : "https://covers.openlibrary.org/b/isbn/9780571334650-L.jpg",
     }),
-    []
+    [platesOnly]
   );
 
   return (
@@ -51,7 +59,9 @@ export default function AtelierPage() {
           {idx + 1}/{THEME_IDS.length} · <strong>{def.label}</strong>
         </p>
         <p className="atelier__desc">{def.description}</p>
-        <p className="atelier__hint">← → to cycle · /atelier</p>
+        <p className="atelier__hint">
+          ← → to cycle · /atelier{platesOnly ? " · plates" : ""}
+        </p>
       </header>
       <div className="atelier__stage">
         <div className="atelier__wordmark">Serendipity</div>
@@ -66,7 +76,9 @@ export default function AtelierPage() {
           <BookCover
             title="The Road"
             author="Cormac McCarthy"
-            coverUrl="https://covers.openlibrary.org/b/id/198120-L.jpg"
+            coverUrl={
+              platesOnly ? null : "https://covers.openlibrary.org/b/id/198120-L.jpg"
+            }
             size="tree"
           />
         </div>
