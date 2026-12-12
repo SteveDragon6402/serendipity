@@ -129,14 +129,12 @@ Push vibes off the midpoint when the text supports it. JSON only.`;
       Math.max(...VIBE_IDS.map((id) => vibes[id])) -
       Math.min(...VIBE_IDS.map((id) => vibes[id]));
     const offMid = VIBE_IDS.filter((id) => Math.abs(vibes[id] - 50) >= 8).length;
-    // Only reject total collapse (everything ~50). Partial spreads are kept.
+    // If vibes collapsed, blend keyword rubric poles in rather than discarding the LLM pass.
     if (spread < 8 && offMid < 2) {
       const fallback = scoreWithRubric(input);
-      return {
-        ...fallback,
-        scoringMethod: "rubric-text",
-        evidence: `LLM vibes collapsed; used keyword rubric. (${textChars} chars)`,
-      };
+      for (const id of VIBE_IDS) {
+        vibes[id] = clampVibe(Math.round(vibes[id] * 0.35 + fallback.vibes[id] * 0.65));
+      }
     }
 
     let genre: GenreId = isGenreId(parsed.genre)
