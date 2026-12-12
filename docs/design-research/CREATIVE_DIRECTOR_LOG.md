@@ -54,6 +54,9 @@
 | F09 | HIGH | Celestial painter residual circular stroke (orbit ghost) | Motion | Remove arc; re-shot gallery | FIXED |
 | F10 | MED | Pushkin Press inspo capture failed (Cloudflare interstitial) | Research | Re-harvest Pushkin identity later | OPEN |
 | F11 | MED | Shared `baseWash` + softOrb overuse flattens multi-design promise | Motion | Diversified colliding pairs; more themes still share wash | PARTIAL |
+| F14 | MED | Constellation (B) accent needs 375 proof before theme flag ON | Layout | Gated in `10` | OPEN |
+| F15 | MED | Well depth spread k=0.08 needs depth-3 cousin QA | Layout | Prefer 0.08; fall back 0.05 | OPEN |
+| F16 | MED | φ-fan mobile re-compose must keep three covers unclipped | Layout | Gate in `10` | OPEN |
 
 ---
 
@@ -134,5 +137,9 @@
 | [UI Direction B](bc-2d64d9fe-104b-5079-be53-94501b9e37cf) | PRESS SLAB | Already hybrid-adopted (`07`) |
 | [Icon specialist](bc-fc8166be-c1f4-5c43-b903-e116ce4479b8) | Typographic marks | Already adopted (`12`) |
 | [Layout Direction B](bc-e3d73ca4-3fdf-572b-abfc-f784c600e6dd) | Golden-Angle Constellation Fan | Full brief in `09`; accent only in `10` |
+| [Typography specialist](bc-a9daaca4-ae0d-54f2-85f1-9a2c0a0b74c9) | Newsreader + Instrument Sans Optical Codex | Already adopted (`11`); specimen `/atelier/type` |
+| [Creative Director synthesis](bc-58288146-6577-5c97-b322-0bbf727ae467) | Hardened `10` + DESIGN Well geometry (on studio branch) | Merged layout pick + DESIGN §6 onto task branch; kept post-gallery `99` |
+| [Art direction research](bc-36ae956e-174d-5a47-a3ec-e7f68c21db4b) | Full brief + inspo captures | Replaced thin `01` with full brief; notes in `01-art-inspiration-notes.md` |
+| [Screenshot all 28 themes](bc-17d369d9-e60d-5bb3-87ba-a08c0fe1d5d4) | Honest recolour clusters + cycle video | Folded into `13`; jazz clip-art motif removed |
 
 **Post-gallery:** colliding pairs diversified; coral no longer uses ocean waves; botanical pollen boosted; F01 plate recipe mid-fix. See `13` / `14`. Verdict remains NOT APPROVED.

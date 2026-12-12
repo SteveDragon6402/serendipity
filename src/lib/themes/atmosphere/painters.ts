@@ -359,24 +359,27 @@ const orchardDusk: Painter = (m) => {
 };
 
 const midnightJazz: Painter = (m) => {
+  // Smoke-club haze + sparse stage lights — no thick “soundwave” squiggles (clip-art tell)
   baseWash(m);
-  const { ctx, w, h, t, accent, glow } = m;
-  softOrb(m, w * 0.35, h * 0.55, 180, glow, 0.2);
-  softOrb(m, w * 0.7, h * 0.4, 120, accent, 0.08);
-  for (let i = 0; i < 5; i++) {
-    const x = w * (0.2 + i * 0.15);
-    ctx.beginPath();
-    for (let y = h * 0.2; y < h; y += 8) {
-      const n = fbm(i + t * 0.05, y * 0.01 + t * 0.08, 3);
-      const px = x + (n - 0.5) * 60;
-      if (y === h * 0.2) ctx.moveTo(px, y);
-      else ctx.lineTo(px, y);
-    }
-    ctx.strokeStyle = accent;
-    ctx.globalAlpha = 0.05;
-    ctx.lineWidth = 14;
-    ctx.stroke();
+  const { ctx, w, h, t, accent, glow, pointer } = m;
+  softOrb(m, w * 0.32, h * 0.62, 200, glow, 0.22);
+  softOrb(m, w * 0.72, h * 0.38, 140, accent, 0.1);
+  softOrb(m, w * 0.55, h * 0.78, 160, glow, 0.08);
+  // Thin horizontal brush-smoke bands
+  for (let i = 0; i < 6; i++) {
+    const y = h * (0.28 + i * 0.1) + Math.sin(t * 0.15 + i) * 6;
+    const g = ctx.createLinearGradient(0, y, w, y + 8);
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(0.35, accent);
+    g.addColorStop(0.65, glow);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.045;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y, w, 10);
   }
+  // Pin lights (pointer-aware)
+  const lx = pointer.active ? pointer.x : w * 0.48;
+  softOrb(m, lx, h * 0.3, 70, glow, 0.14);
   ctx.globalAlpha = 1;
 };
 
