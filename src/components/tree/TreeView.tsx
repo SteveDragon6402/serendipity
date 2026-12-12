@@ -144,10 +144,13 @@ export function TreeView({
         <svg className="tree-edges" aria-hidden>
           <g transform="translate(4000, 4000)">
             {edges.map(({ from, to }) => {
+              // Attach under parent cover footprint and above child cover —
+              // never through the face of either card.
+              const coverH = 168;
               const x1 = from.x;
-              const y1 = from.y + 92;
+              const y1 = from.y - NODE_H / 2 + coverH + 4;
               const x2 = to.x;
-              const y2 = to.y - 96;
+              const y2 = to.y - NODE_H / 2 - 2;
               // Slight S-curve — constellation / root, not hard elbows
               const pull = Math.min(90, Math.abs(x2 - x1) * 0.22 + 36);
               const d = `M ${x1} ${y1} C ${x1} ${y1 + pull}, ${x2} ${y2 - pull}, ${x2} ${y2}`;

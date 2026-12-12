@@ -63,6 +63,12 @@ export function TreeApp() {
 
   const applyTheme = useCallback(
     (key?: string | null) => {
+      // ?theme= wins for design gallery captures of the real tree.
+      const forced = new URLSearchParams(window.location.search).get("theme");
+      if (forced && isThemeId(forced)) {
+        setTheme(forced);
+        return;
+      }
       if (isThemeId(key)) setTheme(key);
     },
     [setTheme]

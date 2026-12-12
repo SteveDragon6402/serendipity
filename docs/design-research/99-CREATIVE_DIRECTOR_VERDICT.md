@@ -1,40 +1,31 @@
 # Creative Director — Verdict
 
-**Status: APPROVED**  
-**Date:** 2026-12-12  
-**Mandate:** Multi-design. Per-theme craft bar; usability-only cross-theme lock.
+**Status: NOT APPROVED — BAR RAISED**  
+**Date:** 2026-12-12 (revoked prior lenient APPROVED)  
+**Mandate:** Multi-design. Each theme judged alone at SOTD bar; usability-only cross-theme lock.
 
 ---
 
 ## Verdict statement
 
-**APPROVED** for product craft on this branch. Atmospheres clear the neighbour test; chrome/type signed in `15`; typographic press plates reach press-object bar on the atelier still (`cover-fallback-plates-v3.png`); catalogue discovery now rests on **agent self-scoring** with calib + spot PASS.
+**NOT APPROVED.** Prior APPROVED is revoked. Contact-sheet review shows most atmospheres as near-identical dark gradient washes (recolours), not designs. Tokyo Neon does not read as neon; Celestial / Ocean / Forest / Arctic are hard to tell apart at thumbnail size. Dev chrome (Next.js `N`) overlapped `active:` in atelier shots. Gallery used static atelier with three mainstream books instead of the real tree (mainstream centre → three indie branches).
 
-Constellation φ-fan accent remains **deferred** (F14–F16) — not part of this approval.
-
----
-
-## What cleared
-
-| Item | Status |
-|---|---|
-| Multi-design mandate | ADOPTED |
-| Type: Newsreader + Instrument Sans | ADOPTED |
-| UI: QUIET RULE + PRESS SLAB hybrid | ADOPTED |
-| Layout: Optical Well + gated constellation | ADOPTED (accent off) |
-| Icons: typographic marks | ADOPTED |
-| Celestial orbit ban (F08/F09) | FIXED |
-| 28 distinct painters / recolour clusters | CLEARED (`13`) |
-| UX mechanics + 375 float (F04) | PASS |
-| F07 per-theme chrome/type | CLEARED (`15`; celestial CONDITIONAL quiet pole) |
-| F01 press plates | CLEARED (deckle/grain/colophon/folio; untruncated press lockup) |
-| F02 catalogue scoring | CLEARED (20× agent-model; calib+spot PASS) |
+Scoring is frozen and out of scope. This pass is **design only**.
 
 ---
 
-## Explicit non-approvals / deferrals
+## Raised bar (non-negotiable)
 
-- Constellation φ-fan accent **not** approved to ship (gates F14–F16).
-- Mainstream fully-scored share stays thin until blurbs are enriched (expected from empty OL descriptions — not a craft veto).
+1. Each theme must have a **clear visual idea** (texture + light + motion + composition + palette, plus typographic treatment where it serves) that captures its **name** and the vibe of books that land on it — recognisable in a contact sheet.
+2. Multi-design: themes need **not** cohere with each other; each must be excellent alone.
+3. Usability stays locked and readable on every theme (type bar, `+`, tree, cards, float/fullscreen, Back/Esc).
+4. No unintentional details: no Next.js badge in shots, no overlaps, branch lines meet cards cleanly (behind / at edges — never through covers), no stray labels/debug/clip-art/default icons.
+5. Judge & screenshot in the **real tree flow**.
 
-**Current verdict: APPROVED.**
+---
+
+## Process
+
+Per theme: spec in `DESIGN.md` → build → critique → CD pass/fail. Weak ones return until distinct. Multi-role reviewers. Keep **20–30** themes (fewer great > many weak; never under 20).
+
+**Current verdict: NOT APPROVED.**

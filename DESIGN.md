@@ -303,17 +303,11 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Technique:** Slow metallic sweep gradient + specular blob following weak cursor.
 - **Why:** Cool modernism; lucid-severe.
 
-### 10.20 `ember-ash`
-- **Mood:** Fire after; ash drift.
-- **Palette:** `#161210` / `#261c18` / `#f0e4dc` / `#a89088` / `#ff8a5c`.
-- **Technique:** Upward ash particles (heavier than celestial stars) + cooling bottom glow.
-- **Why:** Aftermath, grief, heat residual.
+### ~~10.20 `ember-ash`~~ — CUT (2026-12-12)
+Wash cousin of `volcanic`. Alias → `volcanic`.
 
-### 10.21 `lilac-storm`
-- **Mood:** Purple weather front — pressure, not “AI purple UI”.
-- **Palette:** `#14101c` / `#221830` / `#ece4f8` / `#9a90b0` / `#b49cff`.
-- **Technique:** Slanted storm sheets + occasional lightning-thin flash line (rare, low alpha).
-- **Why:** Charged emotional weather.
+### ~~10.21 `lilac-storm`~~ — CUT (2026-12-12)
+Purple-front wash cousin of `aurora` / celestial. Alias → `aurora`.
 
 ### 10.22 `machinery`
 - **Mood:** Industrial pulse; measured.
@@ -327,17 +321,11 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Technique:** Soft multilobed warm glows (2–3 lanterns) with paper grain; no drawn lantern shapes.
 - **Why:** Tender communal warmth.
 
-### 10.24 `glacier-split`
-- **Mood:** Blue fracture; deep cold crack.
-- **Palette:** `#0c1820` / `#142830` / `#e0f0f8` / `#7aa0b0` / `#7ad4ff`.
-- **Technique:** Angular fracture polylines revealing brighter ice beneath + slow pulse.
-- **Why:** Structural, severe, cold beauty.
+### ~~10.24 `glacier-split`~~ — CUT (2026-12-12)
+Fracture cousin of `arctic-ice` / `deep-well`. Alias → `arctic-ice`.
 
-### 10.25 `moss-stone`
-- **Mood:** Damp stone; quiet green.
-- **Palette:** `#121612` / `#1c241c` / `#e4ece0` / `#90a088` / `#8cba6c`.
-- **Technique:** Low fog sheets + moss speck clusters (pointillist, not leaves).
-- **Why:** Earthbound, calm, essayistic.
+### ~~10.25 `moss-stone`~~ — CUT (2026-12-12)
+Green wash cousin of `forest` / `botanical`. Alias → `forest`.
 
 ### 10.26 `cinema-red`
 - **Mood:** Velvet darkroom; projector bleed.
@@ -376,9 +364,23 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 
 ---
 
-## 12. Extras proposed (not building now)
+## 12. Theme count & aliases (2026-12-12 redesign)
+
+**Kept: 24.** Cut 4 wash cousins that failed the contact-sheet test: `ember-ash`, `lilac-storm`, `glacier-split`, `moss-stone`.
+
+| Cut | Alias target |
+|---|---|
+| ember-ash | volcanic |
+| lilac-storm | aurora |
+| glacier-split | arctic-ice |
+| moss-stone | forest |
+
+Raised bar: each kept theme must be recognisable at thumbnail size with its own technique (not a recolour). Judge in the **real tree** (mainstream centre → 3 indie branches), not static atelier.
+
+## 13. Extras proposed (not building now)
 
 - Optional subtle cover tilt on pointer
 - Saved “trail” of previous themes as a private history (no UI chrome)
 - Prefetch next-branch covers
 - Printable constellation export
+- Constellation φ-fan accent (still gated F14–F16)

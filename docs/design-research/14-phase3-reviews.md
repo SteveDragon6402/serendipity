@@ -36,4 +36,4 @@
 
 ## Verdict for CD
 
-Phase 3 + scoring freeze clear the path. See `99-CREATIVE_DIRECTOR_VERDICT.md` — **APPROVED** (constellation accent still deferred).
+**REVOKED.** Scoring freeze stands; craft does not. Contact-sheet failure on theme distinctness. See `99` — **NOT APPROVED**; design-only rebuild (painters + real-tree gallery + badge/edge fixes).

@@ -125,7 +125,7 @@
 - [x] Default type + icon systems licensed; specimens approved
 - [x] No rubber-stamp: known issues listed honestly
 
-**Current verdict: APPROVED** (2026-12-12). F01/F02/F07 cleared; constellation accent deferred. Full freeze in `docs/V2_REPORT.md`.
+**Current verdict: NOT APPROVED** (2026-12-12 evening). Prior APPROVED revoked as too lenient. Themes fail contact-sheet distinctness; Next.js `N` overlapped atelier `active:`; gallery was static atelier not real tree. Design-only rebuild in progress — scoring frozen.
 
 ## Intake — completed specialist agents (2026-12-12 late)
 

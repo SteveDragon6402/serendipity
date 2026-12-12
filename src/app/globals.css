@@ -619,6 +619,7 @@ a {
   height: 8000px;
   overflow: visible;
   pointer-events: none;
+  z-index: 0;
 }
 
 .tree-edge {
@@ -637,6 +638,7 @@ a {
   align-items: center;
   gap: 0.65rem;
   will-change: transform;
+  z-index: 1;
 }
 
 .tree-node__hit {

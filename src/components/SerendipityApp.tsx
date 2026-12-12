@@ -35,7 +35,7 @@ type RecResponse = {
 };
 
 export function SerendipityApp() {
-  const { setTheme, theme } = useTheme();
+  const { setTheme } = useTheme();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<RecResponse | null>(null);
@@ -92,9 +92,6 @@ export function SerendipityApp() {
         </button>
         <div className="topbar__right">
           <SoundToggle />
-          <span className="theme-pill" title="Active atmosphere">
-            {theme.replace(/-/g, " ")}
-          </span>
         </div>
       </header>
 

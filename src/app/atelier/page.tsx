@@ -88,7 +88,10 @@ export default function AtelierPage() {
           <path d="M 200 40 C 200 90, 320 90, 320 140" />
         </svg>
       </div>
-      <p className="atelier__token">active: {theme}</p>
+      {/* Token kept clear of bottom-left where Next.js used to badge */}
+      <p className="atelier__token" style={{ right: "1.25rem", left: "auto" }}>
+        {def.label}
+      </p>
     </div>
   );
 }
