@@ -1,0 +1,172 @@
+{
+  "tolerance": 15,
+  "totalChecked": 380,
+  "meanDelta": 4.890526315789473,
+  "genreMismatch": 12,
+  "overToleranceCount": 0,
+  "overTolerance": [],
+  "perShard": [
+    {
+      "shard": 0,
+      "n": 19,
+      "meanDelta": 4.4263157894736835,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 1,
+      "n": 19,
+      "meanDelta": 4.310526315789474,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 2,
+      "n": 19,
+      "meanDelta": 4.089473684210526,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 3,
+      "n": 19,
+      "meanDelta": 3.842105263157894,
+      "overTolerance": 0,
+      "genreMismatch": 1,
+      "needsRescore": false
+    },
+    {
+      "shard": 4,
+      "n": 19,
+      "meanDelta": 3.573684210526315,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 5,
+      "n": 19,
+      "meanDelta": 8.510526315789473,
+      "overTolerance": 0,
+      "genreMismatch": 2,
+      "needsRescore": false
+    },
+    {
+      "shard": 6,
+      "n": 19,
+      "meanDelta": 4.8,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 7,
+      "n": 19,
+      "meanDelta": 10.026315789473685,
+      "overTolerance": 0,
+      "genreMismatch": 3,
+      "needsRescore": false
+    },
+    {
+      "shard": 8,
+      "n": 19,
+      "meanDelta": 3.8157894736842106,
+      "overTolerance": 0,
+      "genreMismatch": 3,
+      "needsRescore": false
+    },
+    {
+      "shard": 9,
+      "n": 19,
+      "meanDelta": 5.294736842105262,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 10,
+      "n": 19,
+      "meanDelta": 4.41578947368421,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 11,
+      "n": 19,
+      "meanDelta": 4.242105263157894,
+      "overTolerance": 0,
+      "genreMismatch": 2,
+      "needsRescore": false
+    },
+    {
+      "shard": 12,
+      "n": 19,
+      "meanDelta": 4.342105263157895,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 13,
+      "n": 19,
+      "meanDelta": 7.031578947368421,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 14,
+      "n": 19,
+      "meanDelta": 4.8842105263157904,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 15,
+      "n": 19,
+      "meanDelta": 4.252631578947368,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 16,
+      "n": 19,
+      "meanDelta": 3.1894736842105273,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 17,
+      "n": 19,
+      "meanDelta": 5.215789473684209,
+      "overTolerance": 0,
+      "genreMismatch": 1,
+      "needsRescore": false
+    },
+    {
+      "shard": 18,
+      "n": 19,
+      "meanDelta": 3.752631578947369,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    },
+    {
+      "shard": 19,
+      "n": 19,
+      "meanDelta": 3.7947368421052627,
+      "overTolerance": 0,
+      "genreMismatch": 0,
+      "needsRescore": false
+    }
+  ],
+  "shardsNeedingRescore": [],
+  "pass": true
+}

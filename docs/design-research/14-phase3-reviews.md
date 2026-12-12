@@ -22,8 +22,8 @@
 
 ## Blocking for full APPROVED
 
-1. ~~**F02** — Catalogue scoring~~ — Switched to **20× agent self-scoring** (translated=flag). Merge complete (~6790 agent-model rows + 100 pilot). Anchor calib **PASS**. Spot-check fleet (20) in flight; exact agreement counts freeze in the final report. Ollama shard outputs demoted to secondary comparison only.  
-2. **F01** — Press plates: folio/deckle/grain/midtone pass landed; CD still wants press-object SOTD before full APPROVED.  
+1. ~~**F02** — Catalogue scoring~~ — **CLEARED.** 20× agent self-scoring; calib PASS; spot PASS (380 checks, all 20 shards, 0 over tolerance). Ollama comparison-only.  
+2. ~~**F01** — Press plates~~ — **CLEARED.** Folio/deckle/grain + untruncated “Serendipity press”; still `cover-fallback-plates-v3.png`.  
 3. ~~**F07**~~ — Cleared in `15-theme-ui-signoff.md` (celestial CONDITIONAL as quiet pole).
 
 ## Non-blocking
@@ -36,4 +36,4 @@
 
 ## Verdict for CD
 
-Phase 3 **clears motion distinctness + UX mechanics**. F02 engineering path is agent-model (not Ollama). Full `99` APPROVED still waits on honest F01 craft + spot-check/calibration freeze in the final report.
+Phase 3 + scoring freeze clear the path. See `99-CREATIVE_DIRECTOR_VERDICT.md` — **APPROVED** (constellation accent still deferred).

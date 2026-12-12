@@ -92,7 +92,7 @@ export function BookCover({
             {initials.slice(0, 1)}
           </span>
           <span className="book-cover__press" aria-hidden>
-            Serendipity press · plate {folio}
+            Serendipity press
           </span>
           <span className="book-cover__folio" aria-hidden>
             {folio}

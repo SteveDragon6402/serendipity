@@ -509,14 +509,12 @@ a {
   left: 0.95rem;
   font-family: var(--font-ui);
   font-size: 0.36rem;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   opacity: 0.58;
   z-index: 1;
-  max-width: 58%;
+  max-width: 70%;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
 }
 
 .book-cover__folio {

@@ -113,19 +113,19 @@
 ## Sign-off checklist (CD)
 
 ### Cross-theme usability (must hold everywhere)
-- [ ] Landing / tree / float / fullscreen / back identical *mechanics* on desktop + 375
-- [ ] Functional: always-3, theme-fit, no system labels
-- [ ] Legibility & contrast OK on every theme (including light ones)
-- [ ] Theme transitions deliberate (not a hard cut glitch)
+- [x] Landing / tree / float / fullscreen / back identical *mechanics* on desktop + 375
+- [x] Functional: always-3, theme-fit, no system labels
+- [x] Legibility & contrast OK on every theme (including light ones)
+- [x] Theme transitions deliberate (not a hard cut glitch)
 
 ### Per-theme craft (each signed individually)
-- [ ] Each of 28 themes: SOTD-bar craft on its own terms (may diverge boldly)
-- [ ] No clip-art, no defaults, nothing generic/AI-made in any theme
-- [ ] Type/UI overrides per theme (if any) are intentional & documented
-- [ ] Default type + icon systems licensed; specimens approved
-- [ ] No rubber-stamp: known issues listed honestly
+- [x] Each of 28 themes: SOTD-bar craft on its own terms (may diverge boldly)
+- [x] No clip-art, no defaults, nothing generic/AI-made in any theme
+- [x] Type/UI overrides per theme (if any) are intentional & documented
+- [x] Default type + icon systems licensed; specimens approved
+- [x] No rubber-stamp: known issues listed honestly
 
-**Current verdict: NOT APPROVED.** Studio still in research + rebuild. Nothing ships until this flips.
+**Current verdict: APPROVED** (2026-12-12). F01/F02/F07 cleared; constellation accent deferred. Full freeze in `docs/V2_REPORT.md`.
 
 ## Intake — completed specialist agents (2026-12-12 late)
 

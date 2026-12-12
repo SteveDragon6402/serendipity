@@ -1,7 +1,7 @@
 {
   "checker": 15,
-  "n": 12,
-  "meanAbsDeltaVsOriginal": 3.658333333333333,
+  "n": 19,
+  "meanAbsDeltaVsOriginal": 5.268421,
   "overToleranceCount": 0,
   "done": true
 }
