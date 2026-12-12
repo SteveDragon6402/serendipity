@@ -22,9 +22,9 @@
 
 ## Blocking for full APPROVED
 
-1. **F02** — Indie LLM scoring still in progress (exact counts in final report / `score-llm --status`).  
-2. **F01** — Press plates not yet Fitzcarraldo-grade.  
-3. **F07** — CD has not signed each theme’s *full* UI surface (chrome + type bias), only atmosphere techniques.
+1. **F02** — Indie+mainstream LLM scoring via 20 cloud-VM shard agents (platform cap; wave 2 for remaining shards). Exact counts freeze in the final report.  
+2. **F01** — Press plates improved (deckle/colophon/grain; atelier `?plates=1`); still short of press-object SOTD.  
+3. ~~**F07**~~ — Cleared in `15-theme-ui-signoff.md` (celestial CONDITIONAL as quiet pole).
 
 ## Non-blocking
 
