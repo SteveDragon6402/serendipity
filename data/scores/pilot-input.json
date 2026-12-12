@@ -1,0 +1,2519 @@
+{
+  "vibeIds": [
+    "warm_cold",
+    "light_dark",
+    "calm_charged",
+    "languid_propulsive",
+    "plain_ornate",
+    "lucid_strange",
+    "intimate_distant",
+    "earnest_ironic",
+    "airy_dense",
+    "tender_severe"
+  ],
+  "traits": [
+    "novel",
+    "novella",
+    "short-story-collection",
+    "linked-stories",
+    "flash-fiction",
+    "poem-collection",
+    "long-poem",
+    "essay-collection",
+    "book-length-essay",
+    "memoir",
+    "hybrid-form",
+    "anthology",
+    "diary-form",
+    "epistolary",
+    "verse-novel",
+    "performance-text",
+    "fragments",
+    "linear-plot",
+    "nonlinear",
+    "fragmented",
+    "polyphonic",
+    "braided-narratives",
+    "frame-narrative",
+    "circular-structure",
+    "list-catalogue",
+    "single-sitting",
+    "epic-scope",
+    "minimal-plot",
+    "quest-structure",
+    "investigation-structure",
+    "diary-entries",
+    "collage",
+    "dual-timeline",
+    "nested-stories",
+    "open-ending",
+    "closed-ending",
+    "first-person",
+    "second-person",
+    "close-third",
+    "omniscient",
+    "rotating-pov",
+    "collective-we",
+    "unreliable-narrator",
+    "child-narrator",
+    "elderly-narrator",
+    "archival-voice",
+    "very-short",
+    "short",
+    "medium",
+    "long",
+    "very-long",
+    "urban",
+    "suburban",
+    "rural",
+    "coastal",
+    "island",
+    "desert",
+    "forest",
+    "mountain",
+    "arctic",
+    "tropical",
+    "small-town",
+    "megacity",
+    "borderland",
+    "campus",
+    "prison",
+    "hospital",
+    "domestic-interior",
+    "workplace",
+    "road-journey",
+    "sea-voyage",
+    "ruins",
+    "harbour",
+    "railway",
+    "library",
+    "museum",
+    "factory",
+    "farm",
+    "hotel",
+    "cafe",
+    "school",
+    "university",
+    "uk-ireland",
+    "western-europe",
+    "eastern-europe",
+    "scandinavia",
+    "mediterranean",
+    "north-america",
+    "latin-america",
+    "caribbean",
+    "middle-east",
+    "north-africa",
+    "sub-saharan-africa",
+    "south-asia",
+    "east-asia",
+    "southeast-asia",
+    "oceania",
+    "transnational",
+    "unspecified-elsewhere",
+    "ancient-mythic",
+    "early-modern",
+    "nineteenth-century",
+    "early-twentieth",
+    "mid-twentieth",
+    "late-twentieth",
+    "contemporary",
+    "near-future",
+    "far-future",
+    "timeless-allegory",
+    "multi-period",
+    "love-romance",
+    "family",
+    "friendship",
+    "grief",
+    "memory",
+    "identity",
+    "gender",
+    "sexuality",
+    "queerness",
+    "race",
+    "class",
+    "labour",
+    "migration",
+    "exile",
+    "colonialism",
+    "war",
+    "violence",
+    "illness",
+    "body",
+    "religion",
+    "faith-doubt",
+    "art-making",
+    "language",
+    "translation",
+    "ecology",
+    "climate",
+    "animals",
+    "technology",
+    "surveillance",
+    "politics",
+    "revolution",
+    "justice",
+    "motherhood",
+    "fatherhood",
+    "childhood",
+    "aging",
+    "death",
+    "hauntings",
+    "city-life",
+    "rural-life",
+    "food",
+    "music",
+    "education",
+    "money",
+    "ambition",
+    "loneliness",
+    "community",
+    "silence",
+    "archives",
+    "history-from-below",
+    "solidarity",
+    "bureaucracy",
+    "addiction",
+    "desire",
+    "jealousy",
+    "inheritance",
+    "land",
+    "housing",
+    "water",
+    "weather",
+    "night",
+    "dreams",
+    "ritual",
+    "folklore",
+    "science",
+    "medicine",
+    "law",
+    "media",
+    "internet",
+    "travel",
+    "homecoming",
+    "statelessness",
+    "disability",
+    "feminism",
+    "masculinity",
+    "girlhood",
+    "boyhood",
+    "marriage",
+    "divorce",
+    "infidelity",
+    "pregnancy",
+    "care-work",
+    "solitude",
+    "borders",
+    "refuge",
+    "comic",
+    "tragic",
+    "satirical",
+    "elegiac",
+    "documentary",
+    "fabulist",
+    "realist",
+    "naturalist",
+    "minimalist",
+    "maximalist",
+    "solo-protagonist",
+    "couple-focus",
+    "ensemble",
+    "intergenerational",
+    "found-family",
+    "chorus-of-voices",
+    "rereadable",
+    "challenging",
+    "accessible",
+    "slow-burn",
+    "twist-driven",
+    "atmosphere-first",
+    "idea-driven",
+    "character-driven",
+    "plot-driven",
+    "language-forward"
+  ],
+  "genres": {
+    "literary-fiction": {
+      "label": "Literary fiction",
+      "subgenres": [
+        "autofiction",
+        "domestic",
+        "historical-literary",
+        "lyrical-modernist",
+        "political-literary",
+        "queer-literary",
+        "coming-of-age",
+        "family-saga",
+        "campus",
+        "war-aftermath"
+      ]
+    },
+    "translated-fiction": {
+      "label": "Translated fiction",
+      "subgenres": [
+        "european-contemporary",
+        "latin-american",
+        "east-asian",
+        "south-asian",
+        "middle-eastern-north-african",
+        "african",
+        "scandinavian",
+        "eastern-european",
+        "classic-in-new-translation",
+        "multilingual-hybrid"
+      ]
+    },
+    "short-fiction": {
+      "label": "Short fiction",
+      "subgenres": [
+        "linked-stories",
+        "flash-micro",
+        "classic-story-collection",
+        "fabulist-stories",
+        "realist-stories",
+        "translated-stories"
+      ]
+    },
+    "novella": {
+      "label": "Novella",
+      "subgenres": [
+        "european-novella",
+        "psychological-novella",
+        "political-novella",
+        "lyric-novella",
+        "uncanny-novella"
+      ]
+    },
+    "speculative": {
+      "label": "Speculative",
+      "subgenres": [
+        "literary-fantasy",
+        "near-future",
+        "dystopian",
+        "alternate-history",
+        "slipstream",
+        "climate-fiction",
+        "mythic-retelling"
+      ]
+    },
+    "horror-weird": {
+      "label": "Horror & weird",
+      "subgenres": [
+        "folk-horror",
+        "body-horror",
+        "gothic",
+        "cosmic-weird",
+        "psychological-horror",
+        "hauntology"
+      ]
+    },
+    "crime": {
+      "label": "Crime & mystery",
+      "subgenres": [
+        "literary-crime",
+        "noir",
+        "procedural",
+        "eco-noir",
+        "political-thriller"
+      ]
+    },
+    "poetry": {
+      "label": "Poetry",
+      "subgenres": [
+        "lyric",
+        "narrative-poetry",
+        "experimental-poetry",
+        "translated-poetry",
+        "prose-poetry",
+        "political-poetry"
+      ]
+    },
+    "essay": {
+      "label": "Essay & nonfiction",
+      "subgenres": [
+        "personal-essay",
+        "critical-essay",
+        "nature-writing",
+        "political-essay",
+        "art-criticism",
+        "reportage",
+        "hybrid-essay",
+        "philosophy-essay"
+      ]
+    },
+    "memoir": {
+      "label": "Memoir & life writing",
+      "subgenres": [
+        "coming-of-age-memoir",
+        "grief-memoir",
+        "illness-memoir",
+        "political-memoir",
+        "artist-memoir",
+        "collective-memoir"
+      ]
+    },
+    "hybrid": {
+      "label": "Hybrid & experimental",
+      "subgenres": [
+        "genre-blend",
+        "fragment-collage",
+        "documentary-fiction",
+        "erasure-constraint",
+        "performance-text",
+        "anthology-hybrid"
+      ]
+    },
+    "drama": {
+      "label": "Drama & performance",
+      "subgenres": [
+        "playscript",
+        "radio-theatre",
+        "performance-score"
+      ]
+    }
+  },
+  "rubric": "Score EACH dimension 0–100. 0 = fully LEFT pole, 100 = fully RIGHT pole, 50 = evenly mixed or undecidable.\nUse the book's dominant reading experience, not a single scene.\n\nAnchors (examples):\n- warm_cold: Convenience Store Woman ~35 (deadpan but humanly warm system-love); Minor Detail ~82 (austere cold); Bear ~28 (sensuous heat).\n- light_dark: The Liar's Dictionary ~30 (playful light); Beloved ~88 (historical dark); Pond ~48 (bittersweet mid).\n- calm_charged: The Twin ~22 (rural stillness); Feebleminded ~90 (fever charge); Flights ~55.\n- languid_propulsive: River/Kinsky ~20 (languid looking); Headshot ~85 (bout-to-bout drive); Normal People ~60.\n- plain_ornate: Assembly ~18 (razor plain); Circe ~75 (mythic lush); The Years ~40.\n- lucid_strange: Pride and Prejudice ~12 (lucid social world); Strange Beasts of China ~86; Drive Your Plow ~58.\n- intimate_distant: The Possession/Ernaux ~15 (extreme intimacy); Perfection ~70 (cool couple-distance); 1984 ~65.\n- earnest_ironic: Soviet Milk ~25 (earnest ache); Holiday Heart ~78 (acerbic irony); Ducks, Newburyport ~55.\n- airy_dense: Winter in Sokcho ~30 (airy sparse); Ducks, Newburyport ~92 (maximal density); Essayism ~70.\n- tender_severe: Boulder ~35 (elemental tenderness); Brickmakers ~80 (severe heat/violence); The Years ~55.\n\nNever leave a dimension blank. Prefer decisive scores over clustering everything at 50.",
+  "books": [
+    {
+      "pilotIndex": 0,
+      "id": "isbn-9781910695760",
+      "title": "A Terrible Country",
+      "author": "Keith Gessen",
+      "indie": true,
+      "description": "\"A literary triumph about Russia, family, love, and loyalty--the first novel in ten years from a founding editor of n+1 and author of All the Sad Young Literary Men. When Andrei Kaplan's older brother Dima insists that Andrei return to Moscow to care for their ailing grandmother, Andrei must take stock of his life in New York. His girlfriend has stopped returning his text messages. His dissertation adviser is dubious about his job prospects. It's the summer of 2008, and his bank account is running dangerously low. Perhaps a few months in Moscow are just what he needs. So Andrei sublets his room in Brooklyn, packs up his hockey stuff, and moves into the apartment that Stalin himself had given his grandmother, a woman who has outlived her husband and most of her friends. She survived the dark days of communism and witnessed Russia's violent capitalist transformation, during which she lost her beloved dacha. She welcomes Andrei into her home, even if she can't always remember who he is. Andrei learns to navigate Putin's Moscow, still the city of his birth, but with more expensive coffee. He looks after his elderly--but surprisingly sharp!--grandmother, finds a place to play hockey, a cafe to send emails, and eventually some friends, including a beautiful young activist named Yulia. Over the course of the year, his grandmother's health declines and his feelings of dislocation from both Russia and America deepen. Andrei knows he must reckon with his future and make choices that will determine his life and fate. When he becomes entangled with a group of leftists, Andrei's politics and his allegiances are tested, and he is forced to come to terms with the Russian society he was born into and the American one he has enjoyed since he was a kid. A wise, sensitive novel about Russia, exile, family, love, history and fate, A Terrible County asks what you owe the place you were born, and what it owes you. Writing with grace and humor, Keith Gessen gives us a brilliant and mature novel that is sure to mark him as one of the most talented novelists of his generation\"--",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "epic-scope",
+          "multi-period",
+          "identity",
+          "family",
+          "long",
+          "urban",
+          "rural",
+          "eastern-europe",
+          "contemporary",
+          "first-person",
+          "omniscient",
+          "collective-we",
+          "linear-plot",
+          "closed-ending"
+        ],
+        "vibes": {
+          "warm_cold": 55,
+          "light_dark": 65,
+          "calm_charged": 45,
+          "languid_propulsive": 50,
+          "plain_ornate": 40,
+          "lucid_strange": 35,
+          "intimate_distant": 60,
+          "earnest_ironic": 55,
+          "airy_dense": 45,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The novel covers Andrei's experiences in both Moscow and New York, blending personal and political themes, and explores his identity and family relationships."
+      }
+    },
+    {
+      "pilotIndex": 1,
+      "id": "isbn-9781804272473",
+      "title": "Ambivalence",
+      "author": "Brian Dillon",
+      "indie": true,
+      "description": "\"American Film\" is a magazine published by The American Film Institute from 1975-1992. 10 issues were published yearly, with 166 issues in total. Originally subtitled \"The Journal of the Film and Television Arts\" the highbrow magazine initially focused on film classics but the focus soon shifted to contemporary movies.  Countless people associated with the film industry contributed articles and columns, including Francois Truffaut, Ernest Lehman, Leonard Maltin, Roger Ebert, Roger Greenspun, Larry McMurty, and others.\r\n\r\nIn addition to the information about movies and television, the journal offers an insightful view on the home video industry, chronicling the introductions of VHS, Beta, Videodisc and laserdisc and continuing through the VHS boom in the early '90s when the magazine folded. In October 1979, they introduced \"The Video Scene,\" a multi-column section centered on home video, punctuated with ads and printed on a different paper stock. Ads for videotapes began to surface quickly during the run of the magazine and then exploded, with the first major ad being for The Video Club of America's release of \"The Sound of Music\" in the May 1979 issue. \r\n\r\nAFI struggled in the publishing market so the magazine went through a vast array of changes over the years. Early issues were black-and-white, ad-free, with a 16-page card-stock centerfold for their \"Dialogue on Film\" column, which featured transcripts of Q&A discussions with film legends. Beginning with the April 1978 issue, the publishers switched to a cheaper paper stock. By 1978, they began to become overrun with advertisements and in December, they added color spreads, predominantly for noteworthy new films - though by the early 1980s they were publishing full-color issues.  In 1988, the magazine was sold to  BPI Communications, and the following year the entire format was changed to glossy, oversized issues.  In 1992, the magazine abruptly ceased publication.\r\n\r\nIn April 2012, the magazine was revived as a monthly digital e-zine, which ran until October 2014, with a total of 31 issues.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "essay-collection",
+          "nonlinear",
+          "urban",
+          "contemporary",
+          "epistolary"
+        ],
+        "vibes": {
+          "warm_cold": 50,
+          "light_dark": 50,
+          "calm_charged": 50,
+          "languid_propulsive": 50,
+          "plain_ornate": 50,
+          "lucid_strange": 50,
+          "intimate_distant": 50,
+          "earnest_ironic": 50,
+          "airy_dense": 50,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The text describes a magazine with a focus on film and television, home video industry, and changes in format and content over time, suggesting an essay-like collection with a mix of historical and contemporary elements."
+      }
+    },
+    {
+      "pilotIndex": 2,
+      "id": "isbn-9781910695937",
+      "title": "Old Food",
+      "author": "Ed Atkins",
+      "indie": true,
+      "description": "\"American Film\" is a magazine published by The American Film Institute from 1975-1992. 10 issues were published yearly, with 166 issues in total. Originally subtitled \"The Journal of the Film and Television Arts\" the highbrow magazine initially focused on film classics but the focus soon shifted to contemporary movies.  Countless people associated with the film industry contributed articles and columns, including Francois Truffaut, Ernest Lehman, Leonard Maltin, Roger Ebert, Roger Greenspun, Larry McMurty, and others.\r\n\r\nIn addition to the information about movies and television, the journal offers an insightful view on the home video industry, chronicling the introductions of VHS, Beta, Videodisc and laserdisc and continuing through the VHS boom in the early '90s when the magazine folded. In October 1979, they introduced \"The Video Scene,\" a multi-column section centered on home video, punctuated with ads and printed on a different paper stock. Ads for videotapes began to surface quickly during the run of the magazine and then exploded, with the first major ad being for The Video Club of America's release of \"The Sound of Music\" in the May 1979 issue. \r\n\r\nAFI struggled in the publishing market so the magazine went through a vast array of changes over the years. Early issues were black-and-white, ad-free, with a 16-page card-stock centerfold for their \"Dialogue on Film\" column, which featured transcripts of Q&A discussions with film legends. Beginning with the April 1978 issue, the publishers switched to a cheaper paper stock. By 1978, they began to become overrun with advertisements and in December, they added color spreads, predominantly for noteworthy new films - though by the early 1980s they were publishing full-color issues.  In 1988, the magazine was sold to  BPI Communications, and the following year the entire format was changed to glossy, oversized issues.  In 1992, the magazine abruptly ceased publication.\r\n\r\nIn April 2012, the magazine was revived as a monthly digital e-zine, which ran until October 2014, with a total of 31 issues.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "essay",
+        "subgenre": "personal-essay",
+        "traits": [
+          "essay-collection",
+          "nonlinear",
+          "contemporary",
+          "documentary"
+        ],
+        "vibes": {
+          "warm_cold": 50,
+          "light_dark": 30,
+          "calm_charged": 45,
+          "languid_propulsive": 60,
+          "plain_ornate": 35,
+          "lucid_strange": 40,
+          "intimate_distant": 50,
+          "earnest_ironic": 50,
+          "airy_dense": 40,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The descriptive text focuses on the historical and informational content of the magazine, with a mix of articles, columns, and advertisements, making it more on the informational and historical side."
+      }
+    },
+    {
+      "pilotIndex": 3,
+      "id": "isbn-9781913097035",
+      "title": "Insurrecto",
+      "author": "Gina Apostol",
+      "indie": true,
+      "description": "\"Histories and personalities collide in this literary tour-de-force about the Philippines' present and America's past by the PEN Open Book Award-winning author of Gun Dealer's Daughter. Two women, a Filipino translator and an American filmmaker, go on a road trip in Duterte's Philippines, collaborating and clashing in the writing of a film script about a massacre during the Philippine-American War. Chiara is working on a film about an incident in Balangiga, Samar, in 1901, when Filipino revolutionaries attacked an American garrison, and in retaliation American soldiers created \"a howling wilderness\" of the surrounding countryside. Magsalin reads Chiara's film script and writes her own version. Insurrecto contains within its dramatic action two rival scripts from the filmmaker and the translator--one about a white photographer, the other about a Filipino schoolteacher. Within the spiraling voices and narrative layers of Insurrecto are stories of women--artists, lovers, revolutionaries, daughters--finding their way to their own truths and histories. Using interlocking voices and a kaleidoscopic structure, the novel is startlingly innovative, meditative, and playful. Insurrecto masterfully questions and twists narrative in the manner of Italo Calvino's If on a Winter's Night a Traveler, Julio Cortazar's Hopscotch, and Nabokov's Pale Fire. Apostol pushes up against the limits of fiction in order to recover the atrocity in Balangiga, and in so doing, she shows us the dark heart of an untold and forgotten war that would shape the next century of Philippine and American history\"--",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "epistolary",
+          "nonlinear",
+          "fragments",
+          "polyphonic",
+          "braided-narratives",
+          "war",
+          "contemporary"
+        ],
+        "vibes": {
+          "warm_cold": 55,
+          "light_dark": 65,
+          "calm_charged": 45,
+          "languid_propulsive": 60,
+          "plain_ornate": 50,
+          "lucid_strange": 60,
+          "intimate_distant": 40,
+          "earnest_ironic": 55,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The novel's structure with interlocking voices, the blending of two rival scripts, and the historical and contemporary themes drive the scores."
+      }
+    },
+    {
+      "pilotIndex": 4,
+      "id": "isbn-9781913097264",
+      "title": "Index Cards",
+      "author": "Moyra Davey",
+      "indie": true,
+      "description": "Moyra Davey’s practice encompasses photography, film, and video, as well as reading and writing. She conceives of the latter two activities as inseparable and equally significant techniques of working: her alert, incisive readings of philosophy and literature prompt new writing, which in turn reflects back on already existing texts, building, as it does, on fragments, memories and quotations. By suggesting an affinity, or even a reciprocal mode of influence, between the acts of reading and writing, Davey locates the point at which the desire for non-differentiated production-consumption makes the two usually opposed sides of the process of communication meet and cross; that is to say, in Davey’s work, writing is reading.\n\nThe monograph Speaker Receiver brings the diverse aspects of Davey’s work together. It features “Index Cards”, a new piece of writing by Davey, in which she reflects on subjects such as a recent illness, her personal mapping of Paris and her habit of reading newspapers. Rather than formulating a systematic argument, the essay unfolds in a series of short “takes” or fragments.\n\nPhotographs distributed in order of their appearance within the texts interrupt the various writers’ contributions. Furthermore, for Davey’s own essay, and for the interview, the artist chose to reproduce her photographic “Mailers”, a unique series and format of work that Davey likes to refer to simply as “mail art”. -- Publisher Description.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "essay",
+        "subgenre": "personal-essay",
+        "traits": [
+          "essay-collection",
+          "book-length-essay",
+          "contemporary",
+          "nonlinear",
+          "fragmented",
+          "first-person",
+          "multi-period"
+        ],
+        "vibes": {
+          "warm_cold": 60,
+          "light_dark": 45,
+          "calm_charged": 55,
+          "languid_propulsive": 50,
+          "plain_ornate": 40,
+          "lucid_strange": 55,
+          "intimate_distant": 50,
+          "earnest_ironic": 50,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The essay unfolds in a series of short ‘takes’ or fragments, and reflects on subjects such as a recent illness, her personal mapping of Paris and her habit of reading newspapers."
+      }
+    },
+    {
+      "pilotIndex": 5,
+      "id": "isbn-9781804271186",
+      "title": "The Edge of the Alphabet",
+      "author": "Janet Frame",
+      "indie": true,
+      "description": "In Faces In The Water, Janet Frame responded to her doctor's suggestion that 'as I was obviously suffering from the effects of my long stay in hospital in New Zealand, I should write my story of that time to give me a clearer view of my future'. The 'documentary' evolved into an intensely imagined fictionalised account in which Istina Mavet moves in and out of mental hospitals, facing the terrors of electric-shock treatment and the threat of a leucotomy. This riveting novel became an international classic translated into nine languages and has also been used as a medical school text. Doris Lessing was moved to write, 'what an extraordinary woman she is, overcoming such obstacles, and making fresh and good use of them in her work'.\n\nThe Edge Of The Alphabet is a sequel to Owls Do Cry. Within it, Thora Pattern creates her own fiction about epileptic Toby Withers as he leaves behind the judgements of home. On board a liner for London, he encounters Zoe Bryce and Irishman Pat Keenan. Both Thora (the writer) and Zoe (the lone traveller) echo aspects of Frame herself, though because of a misconstrued identification of the Toby character as her real-life brother, she refused to allow any further reprints. As a result of this is the first reissue of that novel since first publication in 1962, when Patrick White was 'knocked sideways' by it and said that Frame 'strikes me as really doing something that nobody else has done'.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "epistolary",
+          "nonlinear",
+          "fragmented",
+          "unreliable-narrator",
+          "first-person",
+          "novel",
+          "contemporary",
+          "travel",
+          "friendship",
+          "identity"
+        ],
+        "vibes": {
+          "warm_cold": 45,
+          "light_dark": 60,
+          "calm_charged": 55,
+          "languid_propulsive": 50,
+          "plain_ornate": 40,
+          "lucid_strange": 55,
+          "intimate_distant": 65,
+          "earnest_ironic": 45,
+          "airy_dense": 50,
+          "tender_severe": 55
+        },
+        "confidence": 0.85,
+        "evidence": "The narrative's focus on mental health, the unreliable narrator, and the fragmented structure drive the vibes."
+      }
+    },
+    {
+      "pilotIndex": 6,
+      "id": "isbn-9781804271711",
+      "title": "Women in Dark Times",
+      "author": "Jacqueline Rose",
+      "indie": true,
+      "description": "Jacqueline Rose's new book begins with three remarkable women: revolutionary socialist Rosa Luxemburg; German-Jewish painter Charlotte Salomon, persecuted by family tragedy and Nazism; film icon and consummate performer Marilyn Monroe. Together these women have a shared story to tell, as they blaze a trail across some of the most dramatic events of the last century - revolution, totalitarianism, the American dream. Enraged by injustice, they are each in touch with what is most painful about being human, bound together by their willingness to bring the unspeakable to light. Taking the argument into the present are today's women, courageous individuals involved in some of the cruellest realities of our times. Grappling with the reality of honour killing - notably through the stories of Shafilea Ahmed, Fadime Sahindal and Heshu Yones - Rose argues that the work of feminism is far from done. In the final three chapters, she celebrates the work of three brilliant contemporary artists - Esther Shalev-Gerz, Yael Bartana and Th r se Oulton - whose work grows out of an unflinching engagement with all that is darkest in the modern world. Women in Dark Times shows us how these visionary women offer a new template for feminism. Taking their stand against the iniquities of our times, they tread a path between public and private pain, confronting us with what we need most urgently, but also often, cannot bear to see.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "essay",
+        "subgenre": "personal-essay",
+        "traits": [
+          "essay-collection",
+          "nonlinear",
+          "fragmented",
+          "epistolary",
+          "unreliable-narrator",
+          "contemporary",
+          "multi-period",
+          "feminism"
+        ],
+        "vibes": {
+          "warm_cold": 45,
+          "light_dark": 70,
+          "calm_charged": 60,
+          "languid_propulsive": 55,
+          "plain_ornate": 50,
+          "lucid_strange": 55,
+          "intimate_distant": 45,
+          "earnest_ironic": 60,
+          "airy_dense": 55,
+          "tender_severe": 55
+        },
+        "confidence": 0.85,
+        "evidence": "The book's focus on historical and contemporary women's struggles, combined with its analytical and philosophical tone, drives the scores."
+      }
+    },
+    {
+      "pilotIndex": 7,
+      "id": "isbn-9781910695494",
+      "title": "Moving Kings",
+      "author": "Joshua Cohen",
+      "indie": true,
+      "description": "\"A propulsive, incendiary novel about faith, race, class, and what it means to have a home, from Joshua Cohen, \"a major American writer\" (The New York Times)\"--\n\n\"This is a novel about two young Israeli soldiers who travel to New York after fighting in the Gaza War and find work as eviction movers. It's an incendiary story of the eviction crisis in poor African-American neighborhoods in America that also shines new light on the world's oldest conflict in the Middle East. 21-year-olds Yoav Tsarkhan and Uri Halifi have just completed their compulsory stint in the Israeli army, fighting in the 2014 Gaza War. In keeping with national tradition, they're entitled to a year of R & R: a gap-year spent abroad. They come to America and begin working for Yoav's distant cousin, David King--a proud American, Republican, Jew, and owner and operator of Moving King Inc., a heavyweight in the Tri-State area's moving and storage industry. Yoav and Uri now must struggle to become reacquainted with civilian life, but it's not easy to move past their militarized selves when their days are spent kicking down doors: Yoav and Uri work as eviction-movers in Brooklyn and Queens, dispossessing delinquent tenants and homeowners who've defaulted on their mortgages. And what starts off as a profitable if eerily familiar job quickly turns violent when they encounter one homeowner who refuses to leave\"--",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "epic-scope",
+          "novel",
+          "urban",
+          "contemporary",
+          "race",
+          "politics",
+          "violence",
+          "violence"
+        ],
+        "vibes": {
+          "warm_cold": 40,
+          "light_dark": 60,
+          "calm_charged": 30,
+          "languid_propulsive": 80,
+          "plain_ornate": 50,
+          "lucid_strange": 50,
+          "intimate_distant": 50,
+          "earnest_ironic": 50,
+          "airy_dense": 60,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The propulsive narrative, the incendiary story of eviction and violence, and the exploration of race, politics, and religion."
+      }
+    },
+    {
+      "pilotIndex": 8,
+      "id": "isbn-9781804272244",
+      "title": "Representations of the Intellectual",
+      "author": "Edward W. Said",
+      "indie": true,
+      "description": "Celebrated humanist, teacher, and scholar, Edward W. Said here examines the ever-changing role of the intellectual today. In these six stunning essays - delivered on the BBC as the prestigious Reith Lectures - Said addresses the ways in which the intellectual can best serve society in the light of a heavily compromised media and of special interest groups who are protected at the cost of larger community concerns.\n\nSaid suggests a recasting of the intellectual's vision to resist the lures of power, money, and specialization. in these powerful pieces, Said eloquently illustrates his arguments by drawing on such writers as Antonio Gramsci, Jean-Paul Sartre, Regis Debray, Julien Benda, and Adorno, and by discussing current events and celebrated figures in the world of science and politics: Robert Oppenheimer, Henry Kissinger, Dan Quayle, Vietnam, and the Gulf War.\n\nSaid sees the modern intellectual as an editor, journalist, academic, or political adviser - in other words, a highly specialized professional - who has moved from a position of independence to an alliance with powerful institutional organizations. He concludes that it is the exile-immigrant, the expatriate, and the amateur who must uphold the traditional role of the intellectual as the voice of integrity and courage, able to speak out against those in power.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "essay",
+        "subgenre": "personal-essay",
+        "traits": [
+          "essay-collection",
+          "nonlinear",
+          "fragments",
+          "linear-plot",
+          "contemporary",
+          "western-europe",
+          "unspecified-elsewhere"
+        ],
+        "vibes": {
+          "warm_cold": 60,
+          "light_dark": 45,
+          "calm_charged": 55,
+          "languid_propulsive": 50,
+          "plain_ornate": 40,
+          "lucid_strange": 30,
+          "intimate_distant": 50,
+          "earnest_ironic": 70,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The text emphasizes the role of the intellectual in society and draws on various historical and contemporary figures, suggesting a serious and analytical tone."
+      }
+    },
+    {
+      "pilotIndex": 9,
+      "id": "isbn-9781910695159",
+      "title": "The Hatred of Poetry",
+      "author": "Ben Lerner",
+      "indie": true,
+      "description": "\"No art has been denounced as often as poetry. It's even bemoaned by poets: \"I, too, dislike it,\" wrote Marianne Moore. \"Many more people agree they hate poetry,\" Ben Lerner writes, \"than can agree what poetry is. I, too, dislike it and have largely organized my life around it and do not experience that as a contradiction because poetry and the hatred of poetry are inextricable in ways it is my purpose to explore.\"In this inventive and lucid essay, Lerner takes the hatred of poetry as the starting point of his defense of the art. He examines poetry's greatest haters (beginning with Plato's famous claim that an ideal city had no place for poets, who would only corrupt and mislead the young) and both its greatest and worst practitioners, providing inspired close readings of Keats, Dickinson, McGonagall, Whitman, and others. Throughout, he attempts to explain the noble failure at the heart of every truly great and truly horrible poem: the impulse to launch the experience of an individual into a timeless communal existence. In The Hatred of Poetry, Lerner has crafted an entertaining, personal, and entirely original examination of a vocation no less essential for being impossible\"--\r\n\r\n\"The novelist and poet Ben Lerner argues that our hatred of poetry is ultimately a sign of its nagging relevance\"--",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "essay",
+        "subgenre": "personal-essay",
+        "traits": [
+          "book-length-essay",
+          "contemporary",
+          "poem-collection",
+          "language-forward",
+          "urban",
+          "city-life"
+        ],
+        "vibes": {
+          "warm_cold": 60,
+          "light_dark": 40,
+          "calm_charged": 55,
+          "languid_propulsive": 50,
+          "plain_ornate": 45,
+          "lucid_strange": 55,
+          "intimate_distant": 50,
+          "earnest_ironic": 50,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The text describes an essay that is personal, inventive, and explores the hatred of poetry, making it neither fully warm nor cold, but more on the side of lucid and earnest."
+      }
+    },
+    {
+      "pilotIndex": 10,
+      "id": "isbn-9781804272657",
+      "title": "Two Women",
+      "author": "Jacqueline Rose",
+      "indie": true,
+      "description": "In 1946, when Picasso received the offer to use one of the great rooms in the castle at Antibes as a studio, he exclaimed enthusiastically: “I'm not only going to paint, I'll decorate the museum too.” The result was a series of paintings and drawings that reflected the jubilant spirit, the joie de vivre, of a country that was free once more. Picasso later added sculptures, graphic works, and ceramics to this collection, forming the basis for what would be France's first museum dedicated to him, inaugurated in 1966 as Musée Picasso, Antibes.This catalog, published in conjunction with the exhibition of Palazzo Grassi, comprises a great selection of the most outstanding works from the Musée Picasso of Antibes, a large number of which have never been shown beyond the museum's walls. These include the murals La Joie de Vivre, 1946, The Sea Urchin Eater, 1946, and the impressive sculpture Head of Woman with Chignon, 1932. Featuring paintings, drawings, sculptures, and ceramics, the works illustrate a splendid period in Picasso's artistic career. The volume also includes a selection of photographs of Picasso by Polish artist Michel Sima, which portray the context in which Picasso created the works.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "epistolary",
+          "nonlinear",
+          "fragments",
+          "urban",
+          "contemporary",
+          "collage",
+          "open-ending",
+          "first-person",
+          "omniscient",
+          "unreliable-narrator",
+          "memory",
+          "gender",
+          "identity"
+        ],
+        "vibes": {
+          "warm_cold": 45,
+          "light_dark": 35,
+          "calm_charged": 55,
+          "languid_propulsive": 50,
+          "plain_ornate": 50,
+          "lucid_strange": 40,
+          "intimate_distant": 50,
+          "earnest_ironic": 55,
+          "airy_dense": 50,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The text focuses on Picasso's artistic career and the context in which he created his works, with a mix of biographical and artistic elements."
+      }
+    },
+    {
+      "pilotIndex": 11,
+      "id": "isbn-9781910695371",
+      "title": "The Doll’s Alphabet",
+      "author": "Camilla Grudova",
+      "indie": true,
+      "description": "\"\"This doll's eye view is a total delight and surveys a world awash with shadowy wit and exquisite collisions of beauty and the grotesque.\" -Helen Oyeyemi, author of Boy, Snow, Bird \"Down to its most particular details, The Doll's Alphabet creates an individual world-a landscape I have never encountered before, which now feels like it was been waiting to be captured, and waiting to captivate, all along.\" -Sheila Heti, author of How Should a Person Be \"Marvellous. Grudova understands that the best writing has to pull off the hardest aesthetic trick-it has to be both memorable and fleeting.\" -Deborah Levy, author of Hot Milk Dolls, sewing machines, tinned foods, mirrors, malfunctioning bodies-by constantly reinventing ways to engage with her obsessions and motifs, Camilla Grudova has built a universe that's highly imaginative, incredibly original, and absolutely discomfiting. The stories in The Doll's Alphabet are by turns child-like and naive, grotesque and very dark: the marriage of Margaret Atwood and Angela Carter. Camilla Grudova lives in Toronto. She holds a degree in Art History and German from McGill University, Montreal. Her fiction has appeared in The White Review and Granta\"--",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "short-story-collection",
+          "unreliable-narrator",
+          "first-person",
+          "nonlinear",
+          "fragmented",
+          "multi-period",
+          "epistolary",
+          "transnational",
+          "unspecified-elsewhere",
+          "contemporary",
+          "love-romance",
+          "gender",
+          "queerness",
+          "race"
+        ],
+        "vibes": {
+          "warm_cold": 35,
+          "light_dark": 85,
+          "calm_charged": 25,
+          "languid_propulsive": 40,
+          "plain_ornate": 60,
+          "lucid_strange": 80,
+          "intimate_distant": 45,
+          "earnest_ironic": 55,
+          "airy_dense": 50,
+          "tender_severe": 55
+        },
+        "confidence": 0.85,
+        "evidence": "The descriptions of grotesque and dark stories, the comparison to Margaret Atwood and Angela Carter, and the focus on discomfiting and imaginative motifs."
+      }
+    },
+    {
+      "pilotIndex": 12,
+      "id": "isbn-9781804272176",
+      "title": "What Am I, A Deer?",
+      "author": "Polly Barton",
+      "indie": true,
+      "description": "What does it mean to lose yourself – and is that something you should be aiming for? A young woman with little interest in games takes up a job in Frankfurt at a famous gaming company, naively set on reinvention. On her morning commute, in the familiar clutches of tedium and self-loathing, she encounters a nice-eyed stranger who returns her forgotten umbrella and finds herself catapulted into a dizzying, year-long whirlwind of obsession – not just with this endlessly attractive spectre, but also with the feverish karaoke trips from which she draws the ultimate solace. With astonishing existential acuity, Polly Barton’s formidable debut novel renders the paradoxes of modern life in all its complexity, in deliriously self-conscious prose that is at once propulsive, titillating and bitingly funny. Echoing with the sounds of Whitney Houston and The Cure, reaching for the sublime in dark, sweaty boxes, *What Am I, A Deer?* is an exhilarating exploration of authenticity, fantasy, romance and intoxication.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "novel",
+          "epistolary",
+          "urban",
+          "contemporary",
+          "identity",
+          "gender"
+        ],
+        "vibes": {
+          "warm_cold": 55,
+          "light_dark": 45,
+          "calm_charged": 60,
+          "languid_propulsive": 70,
+          "plain_ornate": 35,
+          "lucid_strange": 65,
+          "intimate_distant": 50,
+          "earnest_ironic": 60,
+          "airy_dense": 80,
+          "tender_severe": 55
+        },
+        "confidence": 0.85,
+        "evidence": "The text describes a propulsive, self-conscious, and bitingly funny exploration of modern life, authenticity, and romance."
+      }
+    },
+    {
+      "pilotIndex": 13,
+      "id": "isbn-9781910695418",
+      "title": "Essayism",
+      "author": "Brian Dillon",
+      "indie": true,
+      "description": "\"Essayism is a book about essays and essayists, a study of melancholy and depression, a love letter to belle-lettrists, and an account of the indispensable lifelines of reading and writing. Brian Dillon's style incorporates diverse features of the essay. By turns agglomerative, associative, digressive, curious, passionate, and dispassionate, his is a branching book of possibilities, seeking consolation and direction from Michel de Montaigne, Virginia Woolf, Roland Barthes, Theodor Adorno, Walter Benjamin, Georges Perec, Elizabeth Hardwick, and Susan Sontag, to name just a few of his influences. Whether he is writing on origins, aphorisms, coherence, vulnerability, anxiety, or a number of other subjects, his command of language, his erudition, and his own personal history serve not so much to illuminate or magnify the subject as to discover it anew through a kaleidoscopic alignment of attention, thought, and feeling, a dazzling and momentary suspension of disparate elements, again and again\"--",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "essay",
+        "subgenre": "personal-essay",
+        "traits": [
+          "poem-collection",
+          "language-forward",
+          "love-romance",
+          "desire"
+        ],
+        "vibes": {
+          "warm_cold": 65,
+          "light_dark": 55,
+          "calm_charged": 50,
+          "languid_propulsive": 55,
+          "plain_ornate": 40,
+          "lucid_strange": 30,
+          "intimate_distant": 60,
+          "earnest_ironic": 50,
+          "airy_dense": 70,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "By turns agglomerative, associative, digressive, curious, passionate, and dispassionate, his is a branching book of possibilities, seeking consolation and direction from Michel de Montaigne, Virginia Woolf, Roland Barthes, Theodor Adorno, Walter Benjamin, Georges Perec, Elizabeth Hardwick, and Susan Sontag."
+      }
+    },
+    {
+      "pilotIndex": 14,
+      "id": "isbn-9781804271766",
+      "title": "One Boat",
+      "author": "Jonathan Buckley",
+      "indie": true,
+      "description": "On losing her father, Teresa returns to a small town on the Greek coast – the same place she visited when grieving her mother nine years ago. She immerses herself again in the life of the town, observing the inhabitants going about their business, a quiet backdrop for her reckoning with herself. An episode from her first visit resurfaces vividly – her encounter with John, a man struggling to come to terms with the violent death of his nephew. Soon Teresa encounters some of the people she met last time Petros, an eccentric mechanic, whose life story may or may not be part of John's; the beautiful Niko, a diving instructor; and Xanthe, a waitress in one of the cafés on the leafy town square. They talk about their longings, regrets, the passing of time, their sense of who they are. Artfully constructed, absorbing and insightful, One Boat is a brilliant novel grappling with questions of identity, free will, guilt and responsibility.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "autofiction"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "literary-fiction",
+        "subgenre": "autofiction",
+        "traits": [
+          "epistolary",
+          "contemporary",
+          "identity",
+          "grief",
+          "memory",
+          "small-town",
+          "rural",
+          "coastal",
+          "omniscient"
+        ],
+        "vibes": {
+          "warm_cold": 60,
+          "light_dark": 45,
+          "calm_charged": 55,
+          "languid_propulsive": 50,
+          "plain_ornate": 55,
+          "lucid_strange": 40,
+          "intimate_distant": 65,
+          "earnest_ironic": 50,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The book's focus on personal reflection, the recurring themes of grief and memory, and the intimate interactions between characters drive the scores."
+      }
+    },
+    {
+      "pilotIndex": 15,
+      "id": "isbn-9781913097110",
+      "title": "Axiomatic",
+      "author": "Maria Tumarkin",
+      "indie": true,
+      "description": "\"How to speak of the searing, unpindownable power that the past-ours, our family's, our culture's-wields in the present? Drawing on nine years of research, Axiomatic explores the ways we understand the traumas we inherit and the systems that sustain them. In five sections-each one built on an axiom about how the past affects the present-Tumarkin weaves together true and intimate stories of a community dealing with the extended aftermath of a suicide, a grandmother's quest to kidnap her grandson to keep him safe, one community lawyer's struggle inside and against the criminal justice system, a larger-than-life Holocaust survivor, and the history of the author's longest friendship. With verve, wit, and critical dexterity, Tumarkin asks questions about loss, grief, and how our particular histories inform the people we become in the world. Axiomatic introduces an unforgettable voice.\"--transitbooks.org",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "essay",
+        "subgenre": "personal-essay",
+        "traits": [
+          "essay-collection",
+          "idea-driven",
+          "coastal",
+          "family",
+          "grief"
+        ],
+        "vibes": {
+          "warm_cold": 45,
+          "light_dark": 65,
+          "calm_charged": 35,
+          "languid_propulsive": 60,
+          "plain_ornate": 40,
+          "lucid_strange": 55,
+          "intimate_distant": 50,
+          "earnest_ironic": 65,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The text emphasizes the critical dexterity and investigative nature of the work, as well as the exploration of intimate and philosophical themes."
+      }
+    },
+    {
+      "pilotIndex": 16,
+      "id": "isbn-9781804270745",
+      "title": "It Lasts Forever and Then It’s Over",
+      "author": "Anne de Marcken",
+      "indie": true,
+      "description": "The heroine of the spare and haunting *It Lasts Forever and Then It’s Over* is voraciously alive in the afterlife. Adrift yet keenly aware, she notes every bizarre detail of her new reality. And even if she has forgotten her name and much of what connects her to her humanity, she remembers with an implacable and nearly unbearable longing the place where she knew herself and was known—where she loved and was loved. Traveling across the landscapes of time and of space, heading always west, and carrying a dead but laconically opinionated crow in her chest, our undead narrator encounters and loses parts of her body and her self in one terrifying, hilarious, and heartbreaking situation after another. A tale for our dispossessed times, and one of the sharpest and funniest novels of recent years, *It Lasts Forever and Then It’s Over* plumbs mortality and how it changes everything, except possibly love.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "epistolary",
+          "nonlinear",
+          "fragmented",
+          "unreliable-narrator",
+          "first-person",
+          "contemporary",
+          "urban"
+        ],
+        "vibes": {
+          "warm_cold": 45,
+          "light_dark": 55,
+          "calm_charged": 65,
+          "languid_propulsive": 35,
+          "plain_ornate": 50,
+          "lucid_strange": 70,
+          "intimate_distant": 50,
+          "earnest_ironic": 60,
+          "airy_dense": 55,
+          "tender_severe": 55
+        },
+        "confidence": 0.85,
+        "evidence": "The spare and haunting narrative, the implacable longing, and the sharp humor support the balanced but complex emotional and intellectual experience."
+      }
+    },
+    {
+      "pilotIndex": 17,
+      "id": "isbn-9781804271353",
+      "title": "The Question of Palestine",
+      "author": "Edward W. Said",
+      "indie": true,
+      "description": "This original and deeply provocative book was the first to make Palestine the subject of a serious debate—one that remains as critical as ever. With the rigorous scholarship he brought to his influential Orientalism and an exile's passion (he is Palestinian by birth and has been a member of the Palestine National Council), Edward W. Said traces the fatal collision between two peoples in the Middle East and its repercussions in the lives of both the occupier and the occupied—as well as in the conscience of the West. He has now updated this landmark work to portray the changed status of Palestine and its people in light of such developments as the Israeli invasion of Lebanon, the intifada, the Gulf War, and the ongoing Middle East peace initiative.\r\n\r\nFor anyone interested in this region and its future, The Question of Palestine remains the most useful and authoritative account available.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "middle-eastern-north-african"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "middle-eastern-north-african",
+        "traits": [
+          "nonlinear",
+          "epistolary",
+          "fragments",
+          "unreliable-narrator",
+          "collective-we",
+          "middle-east",
+          "contemporary",
+          "identity",
+          "gender",
+          "race"
+        ],
+        "vibes": {
+          "warm_cold": 40,
+          "light_dark": 60,
+          "calm_charged": 30,
+          "languid_propulsive": 50,
+          "plain_ornate": 55,
+          "lucid_strange": 45,
+          "intimate_distant": 50,
+          "earnest_ironic": 60,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The text emphasizes the ongoing and critical nature of the Palestinian issue, its historical context, and the complex relations between different groups."
+      }
+    },
+    {
+      "pilotIndex": 18,
+      "id": "isbn-9781804272206",
+      "title": "Helen of Nowhere",
+      "author": "Makenna Goodman",
+      "indie": true,
+      "description": "In the middle of the countryside, a realtor is showing a disgraced professor around an idyllic house. She speaks not only about the home's many wonderful qualities but about its previous owner, the mystifying Helen, whose presence still seems to suffuse every fixture. Through hearing stories of Helen's chosen way of living, the man begins to see that his own story is not actually over—rather, he is being offered a chance to buy his way into the simple life, close to the land, that's always been out of reach to him. But as evening fades into black, he will learn that the asking price may be much higher, and stranger, than anticipated.\r\n\r\nPhilosophically and formally adventurous, at once intimate and cosmic in scope, *Helen of Nowhere* asks: What must we give up in exchange for true happiness?",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "translated-fiction",
+        "subgenre": "european-contemporary",
+        "traits": [
+          "epistolary",
+          "nonlinear",
+          "fragments",
+          "rural",
+          "quest-structure",
+          "first-person",
+          "unreliable-narrator",
+          "epic-scope"
+        ],
+        "vibes": {
+          "warm_cold": 45,
+          "light_dark": 65,
+          "calm_charged": 55,
+          "languid_propulsive": 40,
+          "plain_ornate": 50,
+          "lucid_strange": 60,
+          "intimate_distant": 50,
+          "earnest_ironic": 50,
+          "airy_dense": 55,
+          "tender_severe": 50
+        },
+        "confidence": 0.85,
+        "evidence": "The book's exploration of philosophical themes, fragmented narrative, and the mysterious Helen contribute to its balanced but charged and lucid nature."
+      }
+    },
+    {
+      "pilotIndex": 19,
+      "id": "b-1dfc8b95939e6330",
+      "title": "Monstrilio",
+      "author": "Gerardo Sámano Córdova",
+      "indie": true,
+      "description": "“ A Promethean fable about reconstruction, reinvention, and the occasional human-sized snack.” – Kirkus Reviews Grieving mother Magos cuts out a piece of her deceased eleven-year-old son Santiago’s lung. Acting on fierce maternal instinct and the dubious logic of an old folktale, she nurtures the lung until it gains sentience, growing into the carnivorous little Monstrilio she keeps hidden within the walls of her family’s decaying Mexico City estate. Eventually, Monstrilio begins to resemble the Santiago he once was, but his innate impulses—though curbed by his biological and chosen family’s communal care—threaten to destroy this fragile second chance at life. A thought-provoking meditation on grief, acceptance, and the monstrous sides of love and loyalty, Gerardo Sámano Córdova blends bol",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "speculative",
+        "literary-fantasy"
+      ],
+      "ollamaOverlap": true,
+      "ollama": {
+        "genre": "speculative",
+        "subgenre": "literary-fantasy",
+        "traits": [
+          "epic-scope",
+          "grief",
+          "family",
+          "quest-structure",
+          "contemporary",
+          "latin-america",
+          "grief"
+        ],
+        "vibes": {
+          "warm_cold": 45,
+          "light_dark": 65,
+          "calm_charged": 35,
+          "languid_propulsive": 55,
+          "plain_ornate": 40,
+          "lucid_strange": 70,
+          "intimate_distant": 50,
+          "earnest_ironic": 35,
+          "airy_dense": 60,
+          "tender_severe": 55
+        },
+        "confidence": 0.85,
+        "evidence": "The fable-like narrative, the blending of myth and contemporary themes, and the focus on grief and family dynamics drive the scores."
+      }
+    },
+    {
+      "pilotIndex": 20,
+      "id": "isbn-9781804270486",
+      "title": "The Plague",
+      "author": "Jacqueline Rose",
+      "indie": true,
+      "description": "\"American Film\" is a magazine published by The American Film Institute from 1975-1992. 10 issues were published yearly, with 166 issues in total. Originally subtitled \"The Journal of the Film and Television Arts\" the highbrow magazine initially focused on film classics but the focus soon shifted to contemporary movies.  Countless people associated with the film industry contributed articles and columns, including Francois Truffaut, Ernest Lehman, Leonard Maltin, Roger Ebert, Roger Greenspun, Larry McMurty, and others.\r\n\r\nIn addition to the information about movies and television, the journal offers an insightful view on the home video industry, chronicling the introductions of VHS, Beta, Videodisc and laserdisc and continuing through the VHS boom in the early '90s when the magazine folded. In October 1979, they introduced \"The Video Scene,\" a multi-column section centered on home video, punctuated with ads and printed on a different paper stock. Ads for videotapes began to surface quickly during the run of the magazine and then exploded, with the first major ad being for The Video Club of America's release of \"The Sound of Music\" in the May 1979 issue. \r\n\r\nAFI struggled in the publishing market so the magazine went through a vast array of changes over the years. Early issues were black-and-white, ad-free, with a 16-page card-stock centerfold for their \"Dialogue on Film\" column, which featured transcripts of Q&A discussions with film legends. Beginning with the April 1978 issue, the publishers switched to a cheaper paper stock. By 1978, they began to become overrun with advertisements and in December, they added color spreads, predominantly for noteworthy new films - though by the early 1980s they were publishing full-color issues.  In 1988, the magazine was sold to  BPI Communications, and the following year the entire format was changed to glossy, oversized issues.  In 1992, the magazine abruptly ceased publication.\r\n\r\nIn April 2012, the magazine was revived as a monthly digital e-zine, which ran until October 2014, with a total of 31 issues.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 21,
+      "id": "isbn-9781910695357",
+      "title": "This Young Monster",
+      "author": "Charlie Fox",
+      "indie": true,
+      "description": "\"American Film\" is a magazine published by The American Film Institute from 1975-1992. 10 issues were published yearly, with 166 issues in total. Originally subtitled \"The Journal of the Film and Television Arts\" the highbrow magazine initially focused on film classics but the focus soon shifted to contemporary movies.  Countless people associated with the film industry contributed articles and columns, including Francois Truffaut, Ernest Lehman, Leonard Maltin, Roger Ebert, Roger Greenspun, Larry McMurty, and others.\r\n\r\nIn addition to the information about movies and television, the journal offers an insightful view on the home video industry, chronicling the introductions of VHS, Beta, Videodisc and laserdisc and continuing through the VHS boom in the early '90s when the magazine folded. In October 1979, they introduced \"The Video Scene,\" a multi-column section centered on home video, punctuated with ads and printed on a different paper stock. Ads for videotapes began to surface quickly during the run of the magazine and then exploded, with the first major ad being for The Video Club of America's release of \"The Sound of Music\" in the May 1979 issue. \r\n\r\nAFI struggled in the publishing market so the magazine went through a vast array of changes over the years. Early issues were black-and-white, ad-free, with a 16-page card-stock centerfold for their \"Dialogue on Film\" column, which featured transcripts of Q&A discussions with film legends. Beginning with the April 1978 issue, the publishers switched to a cheaper paper stock. By 1978, they began to become overrun with advertisements and in December, they added color spreads, predominantly for noteworthy new films - though by the early 1980s they were publishing full-color issues.  In 1988, the magazine was sold to  BPI Communications, and the following year the entire format was changed to glossy, oversized issues.  In 1992, the magazine abruptly ceased publication.\r\n\r\nIn April 2012, the magazine was revived as a monthly digital e-zine, which ran until October 2014, with a total of 31 issues.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 22,
+      "id": "isbn-9781913097233",
+      "title": "Box Hill",
+      "author": "Adam Mars-Jones",
+      "indie": true,
+      "description": "\"American Film\" is a magazine published by The American Film Institute from 1975-1992. 10 issues were published yearly, with 166 issues in total. Originally subtitled \"The Journal of the Film and Television Arts\" the highbrow magazine initially focused on film classics but the focus soon shifted to contemporary movies.  Countless people associated with the film industry contributed articles and columns, including Francois Truffaut, Ernest Lehman, Leonard Maltin, Roger Ebert, Roger Greenspun, Larry McMurty, and others.\r\n\r\nIn addition to the information about movies and television, the journal offers an insightful view on the home video industry, chronicling the introductions of VHS, Beta, Videodisc and laserdisc and continuing through the VHS boom in the early '90s when the magazine folded. In October 1979, they introduced \"The Video Scene,\" a multi-column section centered on home video, punctuated with ads and printed on a different paper stock. Ads for videotapes began to surface quickly during the run of the magazine and then exploded, with the first major ad being for The Video Club of America's release of \"The Sound of Music\" in the May 1979 issue. \r\n\r\nAFI struggled in the publishing market so the magazine went through a vast array of changes over the years. Early issues were black-and-white, ad-free, with a 16-page card-stock centerfold for their \"Dialogue on Film\" column, which featured transcripts of Q&A discussions with film legends. Beginning with the April 1978 issue, the publishers switched to a cheaper paper stock. By 1978, they began to become overrun with advertisements and in December, they added color spreads, predominantly for noteworthy new films - though by the early 1980s they were publishing full-color issues.  In 1988, the magazine was sold to  BPI Communications, and the following year the entire format was changed to glossy, oversized issues.  In 1992, the magazine abruptly ceased publication.\r\n\r\nIn April 2012, the magazine was revived as a monthly digital e-zine, which ran until October 2014, with a total of 31 issues.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 23,
+      "id": "isbn-9781910695807",
+      "title": "Limbo",
+      "author": "Dan Fox",
+      "indie": true,
+      "description": "This is a video game review guide with a total of 908 entries and ratings, however some of them tell the reader to (see full review) under another name. The reviews consist of the games title, the year it was releases, the system or platform the game was released on. The company that made it, and a description of the game, and some times its history within the field and sequel it might have had. Each entry is rated with his five star rating system, if a game receives a full five star rating, it can be seen in a full color screenshot, in a 32 page insert at the center of the book. The reviewed games range from arcade, to home consoles, and even computer games, from the beginning of video games up until the books publication in the year 2006.\r\n\r\nA \"Second Edition\", subtitled \"1,000+ Arcade, Console and Computer Games, 1962–2012\" was released in 2013, and featured about a hundred more games added to the original reviews. However 2 games were removed for this 2nd edition, \"Darwin\" and, \"Polaroid Pete\". The {See ___} alternate tilte segments no longer carried the overall score of 1-5 stars, as in the original, the text was shrank, and the large 1/2 blank spaces of the earlier version were removed. While nearly all the original content of the first book is present, other then the two already mentioned reviews, because of the smaller text, and slightly bigger pages this 2nd version has fewer pages then the previous version, despite reviwing more games. It also features a 32 page insert with color screenshots, many of which were the same as the previous book.",
+      "publisherName": "Fitzcarraldo Editions",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "european-contemporary"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 24,
+      "id": "b-da15f365587a8a4f",
+      "title": "microaggressions",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "microaggressions is the new poetry collection from American writer and commercial creative Erik Stinson, and is his first book to be published in the UK.  The collection is divided into six titled sections, composed of series of short, ‘micro’ poems that offer observations on subjects ranging from politics to shopping, fashion to ancient history, computer games and celebrity culture to more personal experiences of work and play, love and desire.  Stinson’s work as a commercial creative is evident in the poem’s frequent references to consumer culture and the psychology of a capitalist economy. He condenses our collective, globalized urban experience into a series of precise, vividly imagined moments, snapshots appropriate to the onslaught of the information age. They are poems that are both",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "lyric"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 25,
+      "id": "b-c97bd7f30cc21f8e",
+      "title": "To End It All by Paul Buck",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "To End It All is a new, experimental prose work by writer, poet and artist Paul Buck. The text is composed of the final sentences of a varied selection of books by authors whose names begin with the same letter of the alphabet.  It began as an investigation into the endings of books, and the openings these endings offered for new beginnings. As a growing collection of final sentences were typed and tabulated, patterns and revelations emerged. Individual sentences took on their own meanings as they were re-contextualised and opened to new interpretation. Compiled, and then alphabetised, the catalogue became a work in its own right, a series of juxtaposed yet interconnected sentences, isolated but continuous, endings and beginnings.  The reader of To End It All is a detective, working to ide",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "literary-crime"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 26,
+      "id": "b-8552f4c24c4a9d45",
+      "title": "Proletarian Post",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "Proletarian Post-Modernism is a 12&quot; LP by Stewart Home composed of an idiosyncratic live performance from 2012 and a studio reading of &#039;Cunt Lickers Anonymous&#039;. Side A&#039;s live recording features readings from a broad selection of Home&#039;s repertoire of novels, with extracts from Down &amp; Out in Shoreditch and Hoxton, Memphis Underground, 69 Things to Do with a Dead Princess and Blood Rites of the Bourgeoisie. The last of these was recited by Home while standing on his head and is therefore the sound of upside down! The performance also includes a reading of 6 poems which use found texts, and culminates with Home shredding one of his books. The side provides a full view of Home&#039;s lively and unique shows.  As Stewart writes in the record&#039;s sleeve notes: &#03",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "lyric"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 27,
+      "id": "b-213c8b56825f36b1",
+      "title": "Nights of Poor Sleep",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "Nights of Poor Sleep is a collaborative publication from poet Rachael Allen and artist Marie Jacotey. Published to coincide with Jacotey&#039;s solo exhibition &#039;Morning Defeats&#039; at Hannah Barry Gallery, the book is an extended series of responses and engagements between the two artists&#039; work, showing a critical and creative engagement between the interconnected forms and processes of painting and writing poetry.  Treating image and text with equal weight, and illustrating how one informs and builds upon the other, Nights of Poor Sleep plays with traditional formats and contexts of reading/viewing, offering a fascinating and illuminating insight into the work of two of the most exciting young female artists.  Published in a limited edition run, and beautifully designed by Tra",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "lyric"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 28,
+      "id": "b-af5ed78140c14acd",
+      "title": "Serious Justice",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "Serious Justice is the highly anticipated debut collection from writer, translator, editor and musician Jen Calleja.  The collection captures the memories, fears and uncertainties of the millennial generation, attempting to define an unstable and disintegrating sense of belonging. The poems address issues of responsibility, injustice, sexism, revenge, misfortune, forgiveness and regret. They are the poems of an ‘unfinished adult’, nostalgic for a comparatively carefree recent past, and apprehensive at the prospect of an unknown future.  Serious Justice is populated by characters who are ‘paralysed but able to feel’, powerless and imprisoned, but acutely alert, sensitive and aware. Violence and instability sit menacingly on the edges of the poems, threatening to erupt on to the page. The in",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "translated-poetry"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 29,
+      "id": "b-513cfae6e18b3583",
+      "title": "Currently &amp; Emotion: Translations",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "Contributors: Sophie Collins (ed.), Christian Hawkey, Georg Trakl, Don Mee Choi, Caroline Bergvall, Lisa Robertson, Sawako Nakayasu, Sagawa Chika, Erín Moure, Chus Pato, Molly Weigel, Jorge Santiago Perednik, Holly Pester, Sonja Kravanja, Tomaž Šalamun, Rosmarie Waldrop, Elfriede Czurda, Chantal Wright, Yōko Tawada, Zoë Skoulding, Rachael Allen, Linh Dinh, Mien Dang, Nguyen Quoc Chanh, Sandra Doller, Eric Suchère, Khairani Barokka, Brian Henry, Catherine Petit &amp; Paul Buck, Colette Thomas, Anne Carson, Tara Bergin, Lawrence Venuti, J. V. Foix, Oli Hazzard, Vahni Capildeo, Hilary Kaplan, Angélica Freitas, Eliza Griswold, Karen Van Dyck, Uljana Wolf and Sophie Seita.  Test Centre is delighted to announce the upcoming publication of Currently &amp; Emotion: Translations, an innovative and ",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "middle-eastern-north-african"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 30,
+      "id": "b-551413c1cca410a8",
+      "title": "Austerlitz and After : Tracking Sebald by Iain Sinclair",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "An unused, adapted section from Iain&#039;s book American Smoke (2013), Austerlitz and After: Tracking Sebald recounts an East London walk in the late German author&#039;s footsteps. In the company of Sebald&#039;s friend, the poet Stephen Watts, the narrative moves from Liverpool Street through Spitalfields to the Jewish burial grounds at Brady Street and Alderney Road, considering along the way Sebald in life - his experience of London, his writing methods, and his residence in Norwich - and in death. Simultaneously it tells of Iain&#039;s history in the same terrain, whilst through its use of images (a nod to Sebald) it provides an insight into his approach to composition. His American adventure flanked by the tale of the actress Gemma McCluskie, finally discovered in the Regent&#039;s ",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "domestic"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 31,
+      "id": "b-3c3d2bad99c8a6e8",
+      "title": "The House of Memory by Chris Petit",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "Published to accompany the Museum of Loneliness&#039;s inaugural physical manifestation, at The Test Centre. As well as an inventory of output and exhibits, and the first printed edition of MoL&#039;s 60pages texts, the catalogue contains the full listing of &#039;Fragments of the Lost Library - 100 books, from £1 to £100, curated, described and offered for sale. An unparalleled and unique autobiography of the Museum and its founder, including working copies, research material and correspondence. A limited edition of 20 copies, with gold screenprinted covers, signed and numbered by Petit, with a DVD of his extremely rare film Chinese Boxes inserted, is now sold out. £10 + p&amp;p. A4. Stab stapled. 48pp. 100 copies. Partly duplicated typescript with facsimile ms addition. Risograph covers ",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "memoir",
+        "coming-of-age-memoir"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 32,
+      "id": "b-b5bc074ec304b63f",
+      "title": "I Love Roses When They&#039;re Past Their Best",
+      "author": "Prototype Publishing",
+      "indie": true,
+      "description": "Edited by Harry Burke with poems by Rachael Allen, Jayinee Basu, Gabby Bess, Crispin Best, Harry Burke, Sophie Collins, Carina Finn, Cassandra Gillig, Francesca Lisette, Luna Miguel, Marianne Morris, Sam Riviere, Bunny Rogers, Guillermo Ruiz de Loizaga, Timothy Thornton &amp; Vicki Tingle. I Love Roses When They’re Past Their Best is an experimental poetry anthology which brings together the work of 16 young poets whose work has been influenced by the digital age. The poems reflect new and innovative methods of poetic composition, with authors working in conjunction with the impersonal operations of algorithms and databases. Each of the poets whose work appears in the anthology has his or her own methods of engaging and interacting with computer or web-based technologies. This ranges from ",
+      "publisherName": "Prototype Publishing",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "experimental-poetry"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 33,
+      "id": "b-d1e22d9af345f907",
+      "title": "Decomposition Book",
+      "author": "Sara van Os",
+      "indie": true,
+      "description": "Ava thought the great tragedy of her life would be getting stuck in a dead-end office job, but reality looks even grimmer when she goes on an ill-fated hike with two of her coworkers. Meanwhile, spiralling from a disastrous falling-out with her mercurial best friend, Savannah retreats to her parents’ empty lake house in upstate New York. Her days blend together in a hazy swirl of clinically concerning overthinking and alcohol—until she chases her nightly bottle of wine with an Ambien and wakes up in the woods behind her house… next to a dead body. Unfortunately, Savannah is so down bad that this well-preserved corpse offers some compelling friend potential; after all, a dead person can’t judge you, they’re amazing listeners, and they’re not going to leave. This particular dead person also ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 34,
+      "id": "b-2adb3a93c7d13b19",
+      "title": "A Beast Slinks Towards Beijing",
+      "author": "Alice Evelyn Yang",
+      "indie": true,
+      "description": "Longlisted for the Women's Prize for Fiction Qianze has not seen her father in eleven years, since he walked out of her life the night of her fourteenth birthday and disappeared without a trace. But then she gets a call—there is a man on the porch of her childhood home, and he’s asking for her. This man isn’t the Ba Qianze remembers: he is much older, more fragile, and worst of all, haunted by a half-forgotten prophecy. While Qianze wrestles with what she owes this near-stranger, Ba begins telling stories of his past. From his bloody days as a Red Guard during the Cultural Revolution to his mother’s youth under Japanese occupation, he circles around the prophecy he came to deliver. Qianze has always longed to know more about her family history, but as Ba reveals a past far darker than she ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 35,
+      "id": "b-98f0923896af0e19",
+      "title": "Unquiet Guests",
+      "author": "Ed. Dan Coxon",
+      "indie": true,
+      "description": "In stock Posted from Liverpool Sometimes, the walls remember. Ten modern masters of the strange and unsettling reimagine the haunted house from the foundations up. A green Wibalin-backed hardback for the dark half of the year. A house is more than just a place to lay your head at night. Sometimes, the walls remember. Gathering ten modern masters of the strange and unsettling, Unquiet Guests sets fire to the blueprints and reimagines the haunted house from the foundations up. From dreamlike visions of an abandoned future mansion to a sentient building grown tired of its owners, these rooms echo with whispers of the disenfranchised and the lost. Featuring stories by Chuck Palahniuk, Grady Hendrix, Kirsty Logan, Will Maclean, Irenosen Okojie, Alison Moore, Matthew Holness, Claire Fuller, Clay",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 36,
+      "id": "b-f1c1a9f2415475e0",
+      "title": "The Definitions",
+      "author": "Matt Greene",
+      "indie": true,
+      "description": "An elegant and haunting dystopian novel about a group of individuals gathered to relearn how to navigate the world after a mysterious illness strips them of their memories. Nestled in an idyllic locale beside the sea, The Centre is a place of rehabilitation and rebuilding. Students arrive nameless, their memories and sense of identity wiped by a strange illness. Each day, they attend classes that will help them relearn the right ways to speak and live; they practice the roles they’ll assume once they’ve graduated and returned to society. In their free time, they negotiate a burgeoning social hierarchy and watch old videotapes together; stories of characters whose names they adopt: Maria, Chandler, Chino, Gunther… But as shards of memories – of pets, lovers, errands, and beloved music – beg",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 37,
+      "id": "b-fd9a900c924af541",
+      "title": "No Body, No Crime",
+      "author": "Tess Sharpe",
+      "indie": true,
+      "description": "Murder either bonds you or breaks you. Rural PI Mel Tillman knows this well. She’s seen her fair share of bloody cases and botched cover-ups. But killing with someone? That is a different kind of mess all together, and Mel’s got real experience with it. No one’s heard from Toby Dunne since Chloe Harper’s sweet sixteen party—because the birthday girl and sixteen-year-old Mel buried him so deep in the backwoods, no one’s ever finding him. Mel loses little sleep over it—Toby had been terrorising them. What she does lose sleep over is Chloe, the girl with whom she survived that horrible night in the woods. Chloe, the girl she fell in love with. Chloe, the girl who disappeared and hasn’t been seen in more than six years. Tasked with locating Chloe by her family, Mel can’t resist the call of a g",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "literary-crime"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 38,
+      "id": "b-8e8127f40bde00e6",
+      "title": "The Atlas of Hell",
+      "author": "Nathan Ballingrud",
+      "indie": true,
+      "description": "In his first collection, North American Lake Monsters, Nathan Ballingrud carved out a distinctly singular place in American fiction with his “piercing and merciless” (Toronto Globe and Mail) portrayals of the monsters that haunt our lives—both real and imagined: “What Nathan Ballingrud does in North American Lake Monsters is to reinvigorate the horror tradition” Los Angeles Review of Books. Now, in The Atlas of Hell, Ballingrud follows up with an even more confounding, strange, and utterly entrancing collection of stories, including one new novella. From the eerie dread descending upon a New Orleans dive bartender after a cell phone is left behind in a rollicking bar fight in ‘The Visible Filth’ to the search for the map of hell in ‘The Butcher’s Table’, Ballingrud’s beautifully crafted st",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 39,
+      "id": "b-0093afe0a0a8bc9e",
+      "title": "North American Lake Monsters",
+      "author": "Nathan Ballingrud",
+      "indie": true,
+      "description": "Shirley Jackson Award Winner World Fantasy, British Fantasy and Bram Stoker Award Finalist “Nathan Ballingrud is one of my favorite short fiction writers.” — Jeff VanderMeer “Nathan Ballingrud’s brilliant fiction brims with imagination, integrity (I do not use that term lightly), and an authentic world-weary dread that bores directly into your heart.” — Paul Tremblay “What Nathan Ballingrud does in North American Lake Monsters is to reinvigorate the horror tradition.” — John Langan Nathan Ballingrud’s award winning debut collection is a cornerstone of contemporary horror fiction that dismantles the boundaries around genre fiction. Shattering and luminous, North American Lake Monsters explores the darker parts of the human psyche to reveal monsters, real and imagined, external and internal",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 40,
+      "id": "b-2c2cddf5f68df10c",
+      "title": "Jawbone",
+      "author": "Monica Ojeda, trans. Sarah Booker",
+      "indie": true,
+      "description": "“Strange, twisted… Ojeda, who was named one of Granta’s best young Spanish-language novelists, writes with a polyphonic verve, agilely translated by Booker. Her language, like adolescence itself, is unruly and excessive, full of dramatic shifts and capable of both beauty and horror.” — The New York Times “Expertly digs from the darkness, true horror and terrible power of being an adolescent. I was mesmerised throughout.” — Matt Wesolowski, author of Demon “Six girls in a private Catholic high school in Ecuador turn to the occult in Mónica Ojeda’s macabre English-language debut novel, Jawbone. The girls’ ringleader, Annelise, entertains her friends with tales of a made-up deity and eggs them on with strange dares. Soon enough, she and her friend Fernanda are falling in love, raising the sta",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 41,
+      "id": "b-65d21a859fcef641",
+      "title": "The Secret Life of Insects",
+      "author": "Bernardo Esquinca (trans. James D. Jenkins)",
+      "indie": true,
+      "description": "A forensic entomologist tries to solve the inexplicable murder of his wife, who impossibly seems to have been killed in a forest at the same time she was asleep in bed with him. A husband becomes concerned by his wife’s strange behavior, which includes sleepwalking, muttering strange phrases, and a bizarre erotic fascination with octopi. A woman visits a witch doctor who promises to forge an unbreakable bond between her and the man of her dreams, but things go horribly awry after the man dies. And four high school friends reunite twenty years later at a class reunion and must face the long-buried truth of a demonic experience from their youth. The history of Mexico is drenched in blood, from the sacrifices of the ancient Aztecs to the bloodthirsty conquest of the Spanish to modern-day viol",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "eco-noir"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 42,
+      "id": "b-384e5bd687abc7e6",
+      "title": "Absorbed",
+      "author": "Kylie Whitehead",
+      "indie": true,
+      "description": "“Fresh and compelling, this claustrophobic debut will suck you in and never spit you back out.” — Eliza Clark, author of Boy Parts “An eerie take on the all-consuming nature of romantic relationships.” — Evening Standard “Kylie Whitehead has created a rich and full character who enables an exploration of identity and anxiety, femininity and queerness, selfhood and romantic relationships – all under the guise of a nightmare come true.” — The Arts Desk “Uncomfortable psychological accuracy, dark humour and out and out horror” — Jenn Ashworth, author of Ghosted “A consuming exploration of the madness of love and its distortions of the lover and the loved. A literary debut that has so much to say.” — Adam Nevill, author of Apartment 16 and The Ritual “Uncomfortable and unnerving – the best kin",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 43,
+      "id": "b-66be660082739520",
+      "title": "Baby Driver",
+      "author": "Jan Kerouac",
+      "indie": true,
+      "description": "Introduction by Amanda Fortini Was it January or February? The coconut fronds waving, shining like green hair in the sun, gave no clue. Fifteen-year-old Jan is pregnant, gamely living off rice and whatever fish her boyfriend John can catch in Yelapa, Mexico. She and John, who introduced her to Beckett, Kafka, Joyce, and Dostoevsky, are writing a novel together. Before she can leave for Guadalajara where she plans to deliver her baby, she goes into labor three months early, and the baby is stillborn. She turns sixteen and decides to head north. Jan Kerouac, the only child of Jack Kerouac and Joan Haverty Kerouac, published her autobiographical novel Baby Driver in 1981. Unacknowledged by her father, she is haunted by the absence of his love. With a graceful, sometimes disturbing detachment ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "memoir",
+        "coming-of-age-memoir"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 44,
+      "id": "b-c5110545dd644b11",
+      "title": "A Visitation of Spirits",
+      "author": "Randall Kenan",
+      "indie": true,
+      "description": "A Visitation of Spirits is the powerful story of Horace Cross, a popular and high-achieving sixteen-year-old boy, who wrestles with the guilt of discovering who he is: a young man attracted to other men and yearning to escape the narrow confines of Tims Creek. Raised on stories of prophets, revelations, and dreams, his internal struggles take shape in his mind as demons and angels battling for his soul, culminating in one night of horrible and tragic transformation. Horace seeks help from his cousin, Reverend James “Jimmy” Greene, but he finds himself ill-prepared to help the boy, plagued by demons of his own. And as Horace spirals out of control, Jimmy must ask himself what it says about him and his community that they cannot reconcile the spirits of the past with those of the future. Wea",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "short-fiction",
+        "realist-stories"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 45,
+      "id": "b-ad0f64f01e57f415",
+      "title": "The Leather Boys",
+      "author": "Gillian Freeman",
+      "indie": true,
+      "description": "Dick and Reggie are ‘leather boys’: working-class London teens with an affinity for leather jackets and motorcycles who become friends through their involvement in a gang. For Dick, the money he gets from the gang’s thefts helps to support his ailing grandmother; for Reggie, membership in the gang provides relief from an unhappy home life and a loveless marriage. When Reggie decides to leave his unfaithful wife and move in with Dick, the two soon discover their feelings for each other are much stronger than mere friendship. As they make plans for their future together, will they find the happiness they seek, or is their love doomed to end in tragedy? The first novel to offer an authentic portrayal of love between ordinary, working-class young men, Gillian Freeman’s The Leather Boys is a gr",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 46,
+      "id": "b-f1600d3bc2e9994b",
+      "title": "Stainless",
+      "author": "Todd Grimson",
+      "indie": true,
+      "description": "Justine is a vampire. Keith just lives like one. An ex-junkie and ex-rock star — he’s let go of his ambitions, his hands mangled by his dead ex’s own jealous ex. It’s true that Justine has been around for a few centuries and Keith barely three decades, but they’re good for each other. Justine is teaching Keith to take the long view; Keith is reminding her how it feels to be alive. Yet a cohort of criminals, desperate artists, dead-enders, hangers-on, and wanna-bes, undead and otherwise, threaten their curious union. Can love stay untainted in a world of monsters? First published in 1996, Todd Grimson’s Stainless is a noir fantasia, a symphony of bloody horror, and a woozy, erotic tour of night-side L.A. “If Raymond Chandler or Flannery O’Connor had written a vampire novel, it might read wi",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 47,
+      "id": "b-488117978f0363cf",
+      "title": "The Cipher",
+      "author": "Kathe Koja",
+      "indie": true,
+      "description": "Nicholas is a would-be poet and video-store clerk with a weeping hole in his hand - weeping not blood, but a plasma of tears... It began with Nakota and her crooked grin. She had to see the dark hole in the storage room down the hall. She had to make love to Nicholas beside it, and stare into its secretive, promising depths. Then Nakota began her experiments. First, she put an insect into the hole. Then a mouse. Now, from down the hall, the black hole calls out to Nicholas every day and every night. And he will go to it. Because it has already seared his flesh, infected his soul, and started him on a journey of obsession - through its soothing, blank darkness, into the blinding core of terror... Winner of the Bram Stoker Award 1992 Winner of the Locus Award 1992 Shortlisted for the Phillip",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "hybrid",
+        "fragment-collage"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 48,
+      "id": "b-42e16fa777635de0",
+      "title": "The Windhover",
+      "author": "Lorna Elcock",
+      "indie": true,
+      "description": "Perthshire. 1957. The Camerons arrive from a tenement in Glasgow to run a remote Scottish youth hostel, unaware they are setting in motion a terrible chain of events that will reverberate through the decades. Siblings Alison and Ewan delight in swapping grey city life for the mountains and lochs surrounding Rannoch. Only their elder sister Moira understands their granny’s dark looks and their mother's increasingly poor health. As the summer progresses and Mr Cameron’s incendiary secrets begin to surface, the family’s attempts to create a new life unravel – and then the adults make an unthinkable decision, one that wrenches the Camerons apart. It’s 1982. Ewan is long estranged from his family. Now a celebrated artist working in burgeoning London, he is a world away from Rannoch. So why do h",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 49,
+      "id": "b-6240fe6235e059df",
+      "title": "Writing the Magic",
+      "author": "ed. Dan Coxon & Richard V. Hirst",
+      "indie": true,
+      "description": "From Lord of the Rings to Game of Thrones , over the last hundred years few genres have captured the public imagination as powerfully as fantasy. Whether it's epic quests of dwarves and elves, wizards and paladins, or the influential childhood classics of Alan Garner and C.S. Lewis, the appetite among readers for all things magical seems insatiable. Pulling together a fellowship of some of the best writers of modern fantasy fiction, Writing the Magic invites you to step through the portal and discover what gives these tales such enduring appeal. Writers such as Jeff Noon, Hannah Kaner, RJ Barker and Jen Williams pull back the curtain on how they write fantasy, demystifying topics such as worldbuilding, sources of magic, creating authenticity, and how best to deploy your dragons. An essenti",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "speculative",
+        "slipstream"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 50,
+      "id": "b-3dcb5724a6bece35",
+      "title": "Big Time",
+      "author": "Jordan Prosser",
+      "indie": true,
+      "description": "In the not-too-distant future, Australia’s eastern states have become the world’s newest autocracy – a place where pop music is propaganda, science is the enemy and moral indecency is punished with indefinite detention. Julian Ferryman, bass player for the Acceptables, returns to Melbourne after a year overseas and reconnects with his bandmates as they prepare to record their hotly anticipated second album. On a whirlwind tour of the east coast, he gets hooked on a new designer drug, F, a powerful synthetic hallucinogen that gives users a glimpse of their own future. Rumour says, the more you take, the further you see … maybe even to the end of time. Meanwhile, the outside world is gripped by an escalating pandemic of “extreme coincidences” and temporal anomalies: identical football matche",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "lyric"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 51,
+      "id": "b-0694120e13180da4",
+      "title": "Make a Home of Me",
+      "author": "Vanessa Santos",
+      "indie": true,
+      "description": "Peer through the keyhole and you’ll see a mysterious dinner party with a sickening twist; a woman’s intense new relationship with a single father and his strangely shy daughter; the rediscovered journals of a famous artist with a singular obsession who disappeared in suspicious circumstances; a family driven to desperation by the impossible appearance of nonsensical notes; and a seemingly happily married couple driven to the edge of despair by a neighbour’s crying baby. Set in houses that should provide protection but instead turn on their inhabitants, places of safety invaded without warning, and familiar landscapes that gradually change beyond recognition, 'Make a Home of Me' is about all the ways in which our sanctuaries can turn into foreign places, casting us as strangers as we roam t",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 52,
+      "id": "b-72d9452fa27a2812",
+      "title": "Jackal",
+      "author": "Erin E. Adams",
+      "indie": true,
+      "description": "“Erin E. Adams makes me proud to be a psychological thriller writer…a beautifully written page turner that you will not be able to put down.” Gillian Flynn, author of Gone Girl \"A heady, page-turning, all-too-relevant reinvention of the return-to-home horror story--truly gut-wrenching and frightening.\" Paul Tremblay, author of A Head Full of Ghosts and The Pallbearers Club \"A thrilling blend of detective story, turn-all-the-lights-on-in-your-house-while-reading horror, and social commentary about how often women of color, especially Black women, go missing and get little attention . . . It's an impressive and thoughtful debut.\" Megan Giddings, author of The Women Could Fly “Real horror surrounds us in plain sight, nestled in the hearts of fiends who hide behind the barest of masks. Erin E.",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 53,
+      "id": "b-b223ef8072e1f4a1",
+      "title": "Motives Unknown: A Northern Crime Anthology",
+      "author": "ed. Nathan Connolly & Harriet Hirshman",
+      "indie": true,
+      "description": "Welcome to the North. Sprawling cities. Lawless rural landscapes. A long and unforgiving history. Here is where the winds blow cold and the nights are long. An actor takes his preparation a little too seriously. An elderly victim avenges a crime from decades past. Two children play a dangerous game with their classmates. A retired detective struggles with his recollections of an old case. From the Mersey to the Tyne, join us as we showcase twelve crime writers who have staked out the North of England for their criminal endeavours. From corrupt lawmen to desperate academics and police procedurals to cosy capers, this anthology shows that there is no shortage of talent and no lack of imagination in the northern wilds. Featuring Stories from: Lauren Archer, Beth Barker, Ewan A. Dougall, Stan ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "eco-noir"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 54,
+      "id": "b-22895a7261ff542a",
+      "title": "Mystery Lights",
+      "author": "Lena Valencia",
+      "indie": true,
+      "description": "“Full of menace and delight.” Kelly Link, author of Get in Trouble “Where there is glamour, there is terror in this self-assured debut collection. In 10 eerie stories, Valencia leans into the horror and grit under a shiny world.” Kirkus Reviews “With cinematic sensibilities, Valencia excels at blurring the lines between the literary and the commercial. Mystery Lights is a genre-bending debut collection by short story master Lena Valencia that follows its characters down the paths of chaotic transformations, both real and imagined.” Shelf Awareness An influencer attempts to derail a viral TV marketing campaign with her violent cult following. A marriage between two ghost hunters is threatened when one of them loses her ability to see spirits. The lives of a famous painter in the twilight of",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 55,
+      "id": "b-bb25cec5efe3255d",
+      "title": "Sinking Bell",
+      "author": "Bojan Louis",
+      "indie": true,
+      "description": "Winner of a Before Columbus Foundation American Book Award An NPR Best Book of 2022 “Louis’ writing is unfailingly gorgeous, and his characters unforgettable. This is a collection filled with compassion and a gritty, sharp-edged beauty.” — Michael Schaub, NPR.org, Best Books of 2022 “Louis’s prose carries his poetic sensibility with a decided rhythm and resonant detail, and the narrators achingly convey their outsider status. The result is immersive and powerful.” — Publishers Weekly An ex-con hired to fix up a school bus for a couple living off the grid in the desert finds himself in the middle of their tattered relationship. An electrician’s plan to take his young nephew on a hike in the mountains, as a break from the motel room where they live, goes awry thanks to an untrustworthy new c",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 56,
+      "id": "b-9ea7f5ce4529c038",
+      "title": "Edendale",
+      "author": "Jacquelyn Stolos",
+      "indie": true,
+      "description": "‘A tale of environmental horror in every sense of the phrase … Stolos’s debut announces her as a powerful ethnographer of our time.’ – Tess Gunty, author of The Rabbit Hutch ‘An exquisite and heartbreaking slow burn, Edendale is a novel that will haunt you in the best way. I loved it.’ — Isabel Kaplan, author of NSFW ‘Realistic and apocalyptic at the same time and captures the great complexity of youth. This is a first novel with a big heart by a writer to watch.’ — Rick Moody, author of The Ice Storm ‘Strange, funny, dark, violent, frightening, compelling, and mysterious … a powerful and unique story about young, alienated people trying to find their way in an inhospitable world.’ — Edan Lepucki, author of California “It feels like this book has permanently altered my brain chemistry. It ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 57,
+      "id": "b-e804871d9c60ea63",
+      "title": "Writing the Murder",
+      "author": "ed. Dan Coxon & Richard V. Hirst",
+      "indie": true,
+      "description": "There’s been a murder… From the macabre tales of Edgar Allan Poe through to the locked-room mysteries of the Golden Age, to the many faces of modern crime fiction and the explosion of true crime, writers have always explored the most taboo of human transgressions: the taking of a life. What is it about murder that has fascinated us for so long? And what is it about crimes of this nature that make for such compelling fiction? Gathering an impressive line-up of suspects, Writing the Murder asks some of the finest contemporary writers to dissect their craft and analyse the place of murder in fiction. Authors such as Charlie Higson , Louise Welsh , Jessie Greengrass and Tom Mead interrogate what it means to write about this most illicit of acts, the lasting appeal of crime fiction, and offer p",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "literary-crime"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 58,
+      "id": "b-dca87113b9252a4e",
+      "title": "A/S/L",
+      "author": "Jeanne Thornton",
+      "indie": true,
+      "description": "It is 1998; Lilith, Sash, and Abraxa are teenagers, and they are making Saga of the Sorceress , a game that will change everything, if only for the three of them. Eighteen years later, Saga of the Sorceress exists only on the scattered drives of its creators. Lilith might be the first trans woman to ever work as an Assistant Loan Underwriter at Dollarwise Investments in Brooklyn. Sash is in Brooklyn as well, working as a research assistant and part-time webcam dominatrix. Neither knows that the other is there, or that Abraxa, the third member of Invocation LLC, is just across the Hudson River, sleeping on the floor of a friend’s grandparents’ Jersey City home. They have never met in person, and have been out of touch for years, but none have forgotten the sorceress, or her quest, still far",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "queer-literary"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 59,
+      "id": "b-79fa749b226274c9",
+      "title": "A Scarab Where the Heart Should Be",
+      "author": "Marieke Bigg",
+      "indie": true,
+      "description": "From the author of Dead Ink smash hit Waiting For Ted. Maybe it was the sense that the poles of her world had lost their charge. The poles imposing order, dividing sense from nonsense, reality from unreality, love from hate, Mark from Clarissa. That they were all falsely opposed repetitions of the same delusion. That the house she lived in was just an optical illusion in the light of an undifferentiated unknown. Jacky ‘The Beetle’ McKenzie is, if you ask her, the most sensible and rational person in the world. Unfortunately, her ordinary and the rest of the world’s ordinary don’t mix. To the rest of the world, she is belligerent, weird, obsessive, angry and volatile. Always, in the background, husband Mark and girlfriend Clarissa have one eye on each other, both asking the same question – ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 60,
+      "id": "b-5bd5b2428fa6e69b",
+      "title": "Test Signal",
+      "author": "ed. Nathan Connolly",
+      "indie": true,
+      "description": "A ground-breaking anthology of the best contemporary northern writing from Dead Ink and Bloomsbury, showcasing the wealth of literary talent in the North of England. ‘ Test Signal … is testament to the fact that there is no singular prescription of what it means to be a northern writer and no such thing as a definitive northern voice; instead it celebrates a community of writers, each telling a different story in their own words ‘ JESSICA ANDREWS ‘There’s nothing too obviously Northern about these trenchant stories – in their content or form – beyond that stubborn refusal to blend in, to stay still, to be complacent’ TOM BENN With ground-breaking new authors, a thriving independent publishing scene and vibrant grass-roots networks, the North is driving a revolution in new literature. This ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "short-fiction",
+        "realist-stories"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 61,
+      "id": "b-84ca73b68ef1d076",
+      "title": "Lost in the Garden",
+      "author": "Adam S. Leslie",
+      "indie": true,
+      "description": "Winner of the Nero Prize for Fiction Lost in the Garden Adam S. Leslie Creepy, dreamlike, unsettling and unforgettable – you are about to join the privileged few who come to understand exactly why we don’t go to Almanby. Book a trip to Almanby Free UK delivery over £30. LIKE AN OLD WIVES’ TALE, LIKE A PIECE OF WISDOM PASSED DOWN THROUGH GENERATIONS WHICH NO ONE QUESTIONED OR EVEN THOUGHT ABOUT TOO HARD. LIKE FOLKLORE. IT WAS JUST SOMETHING EVERYONE KNEW, A RULE TO BE FOLLOWED. Don't go to Almanby. The book Heather, Rachel and Antonia are going to Almanby. Heather needs to find her boyfriend who, like so many, went and never came back. Rachel has a mysterious package to deliver, and her life depends on it. And Antonia — poor, lovestruck Antonia just wants the chance to spend the day with He",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "domestic"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 62,
+      "id": "b-7812b95484b34fe1",
+      "title": "The Muslim Cowboy",
+      "author": "Bruce Omar Yates",
+      "indie": true,
+      "description": "In the aftermath of the Iraq war, an odd Iraqi man entranced by Americana and old Western movies dresses in double denim and roams a lawless landscape in search of his own Western story. Amidst the disorder he meets a young girl, and together they set out across the tank strewn desert on his trusty camel to find safety. Written with a simplicity of direction that captivates like a film, The Muslim Cowboy is an extraordinary and mesmerising literary debut about the search for identity, the struggle to reconcile conflicting values, and sacrifice as that great virtue we all must embrace in order to find meaning and purpose in a world of chaos. Bruce Omar Yates was born in London to an Indian mother and an English father. He grew up in the south of France before returning to London to study Li",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 63,
+      "id": "b-3d873ff41513495b",
+      "title": "Swanna in Love",
+      "author": "Jennifer Belle",
+      "indie": true,
+      "description": "“Belle breaks hearts with the story of Swanna’s first love.” — Publishers Weekly “With Swanna in Love, Jennifer Belle has given us the other side of Nabokov’s Lolita—the misunderstood teenage temptress who desperately wants an ice cream sandwich, a comfortable bed to sleep in.” —Marcy Dermansky, author of Hurricane Girl “Swanna in Love is a coming-of-age novel unlike anything I’ve ever read—beautiful, funny, and heartbreakingly true. I loved, and believed, every word of it.” —Laura Zigman, author of Small World “Both a riotous page-turner and a thoughtful examination of girlhood, vulnerability, and sexual power” — Kirkus Reviews It’s the summer of 1982 and fourteen-year-old Swanna Swain is the only one left at camp. The place is a ghost town by the time her mother Val finally shows up six ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 64,
+      "id": "b-82b0d2bda80609e0",
+      "title": "Above Us the Sea",
+      "author": "Ania Card",
+      "indie": true,
+      "description": "‘Maybe when we looked away from it, it could only be for a fragmented moment. Maybe our gaze always returned, our eyes always finding the sea.’ It’s after a night in Cardiff’s loudest gay bar that Toni first lays eyes on Gav, a retired Welsh boxer, and his boyfriend Karol, an aspiring Polish photographer. The trio soon fall into an intimate, ambiguous love triangle. After a tragic event at a beach in Swansea, the trio are ripped apart, and Toni escapes to London, becoming caught between a convenient, loveless relationship and an illicit, lustful affair. Lost halfway between the British future she has always wanted, and the Eastern European past she has been running from, Toni can only wonder where and with whom she really belongs. Above Us the Sea is an ode to the tangled remains of lost l",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "hybrid",
+        "fragment-collage"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 65,
+      "id": "b-131b83cb4a3299a8",
+      "title": "Blood Red",
+      "author": "Gabriela Ponce",
+      "indie": true,
+      "description": "‘We felt as if we were just one body—bone, blood, flesh—that momentarily splits apart to come back together, pulled by the irremediable need for touch.’ “Dark, beautiful, and a little disturbing.” — Kirkus Reviews “This book is savage. Ponce’s prose is full of passion, that is, full of desire and pain. That’s why it feels so alive, like a bleeding heart pumping inside your head.” — Mónica Ojeda, author of Jawbone “A raw, stream-of-consciousness novel that feels like putting Viriginia Woolf and Ottessa Moshfegh in a blender. The exhilarating English-language debut from celebrated Ecuadorian author Gabriela Ponce, Blood Red centers the female body in a radical exploration of desire, choice, and consequences.” — Book Culture In a torrent of stream-of-consciousness fragments, the unnamed narra",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "hybrid",
+        "fragment-collage"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 66,
+      "id": "b-b7848afe6ff96c80",
+      "title": "Lamb",
+      "author": "Matt Hill",
+      "indie": true,
+      "description": "“A disturbing novel that’s humane and weirdly beautiful.” — Lisa Tuttle, the Guardian “Matt Hill’s Lamb finds a strange new place where deep pragmatism, lyricism and spirituality meet. It’s a wonderful novel, bursting with ideas and emotions, beautifully brought to life.” – Aliya Whiteley “Lamb is terrifically inventive, steeped in mystery and rich with vivid imagery; a disquieting and compassionate novel.” – Alison Moore “Hill leads the reader into the eerie landscape of a broken-down, worn-out England, then peels away that surface to reveal the weirder truths beneath: a world where the deep roots of folklore are entangled with the nightmares of technology, and the oldest questions — about what parents and children owe one another” – Sam Thompson “An incredibly nuanced and urgent vision o",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "literary-crime"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 67,
+      "id": "b-fcf86bdfd9f47abe",
+      "title": "Writing the Future",
+      "author": "ed. Dan Coxon & Richard V. Hirst",
+      "indie": true,
+      "description": "WINNER OF BRITISH FANTASY AWARD FOR BEST IN NON-FICTION 2024 For as long as humans have existed, they have asked: What if? Science fiction was a defining genre of the postwar era, and its current boom across books, film and TV shows no sign of slowing. Space ships, time travel, aliens and artificial intelligence continue to obsess us, and dreams of the apocalypse haunt our own post-pandemic age. But what is it that compels writers to imagine the future? Writing the Future gathers some of the best contemporary writers of science fiction, speculative fiction, dystopia and eco-fiction to explain their craft and explore the many worlds upon which our imaginations might land. Authors such as Toby Litt, Nina Allan, Adam Roberts and Una McCormack reveal how to balance scientific research with cre",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 68,
+      "id": "b-9dcff74836f353c3",
+      "title": "Evil Dead Center",
+      "author": "Carole laFavor",
+      "indie": true,
+      "description": "Renee is back at it, this time uncovering a dark web with far reaches and implications. An Ojibwa woman has been found dead on the outskirts of the Minnesota Red Earth Reservation. The coroner ruled the death a suicide, but after an ex-lover comes back into her life saying foul play was involved, Renee LaRoche wants to prove otherwise. As the events begin to unfold, Renee conducts a presumably normal welfare check on a young Ojibwa boy in foster care. After she learns the boy has suffered abuse, Renee finds herself amid an investigation into the foster care system and the deep trauma it has inflicted on the Ojibwa people. As Renee uncovers horrible truths, she must work through her own childhood issues to help shine a light on the dark web she has stumbled into. Published for the first tim",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "domestic"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 69,
+      "id": "b-a2acaec1de012618",
+      "title": "Along the Journey River",
+      "author": "Carole laFavor",
+      "indie": true,
+      "description": "Several sacred artefacts have gone missing from the Minnesota Red Earth Reservation and the suspect list is continuously growing. While it could be the racists from the bordering town, or a young man struggling with problems at home, or the county coroner and his cronies, the need for answers and apprehending the culprit is amplified when Jed Morriseau, the Tribal Chairman, is murdered. Investigating these mysterious occurrences because of tribal traditions and the honour of her family, Renee LaRoche works to track down the people responsible. But can she maintain her intense investigation as well as her new relationship with Samantha Salisbury, the visiting women’s studies professor at the white college nearby? Renee is caught between the traditions of her tribe and efforts to help her ch",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "literary-crime"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 70,
+      "id": "b-4c6f112b901e6c90",
+      "title": "Waiting for Ted",
+      "author": "Marieke Bigg",
+      "indie": true,
+      "description": "“After all these years, I was surprised to find that we were still in the process of trying to assemble two fully self-sustaining parts into one.” WAITING FOR TED charts the destruction of Rosalind and Ted’s relationship at the hands of an expensive chaise longue. Rosie comes from a wealthy, upperclass background. She dreams of being a traditional housewife to her big strong working man, cooking, tending the house and instagramming her perfect life. But she also needs to fill her house with things that she can Instagram, so when Ted bans her from spending any more of her father’s money on her ‘work’ as an interior design influencer until she’s actually earning, she begins to scheme – only to watch her schemes unravel, and the rest of her life with them. Told in a series of reflections over",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 71,
+      "id": "b-c7f490975961cc94",
+      "title": "Summer Fun",
+      "author": "Jeanne Thornton",
+      "indie": true,
+      "description": "Shortlisted for the 2022 Lammy Award for Transgender Fiction An Autostraddle Best Queer Book of the Year Winner of AudioFile Earphones Award “I anticipated the release of Summer Fun for six years, and now that I finally got to read it, its characters and story will linger with me much longer than that. I suspect it will come to be considered the Pet Sounds of trans literature: a masterpiece that feels both astonishingly new and comfortingly familiar.” —Torrey Peters, author of Detransition, Baby “In Summer Fun , Jeanne Thornton, that slow-burn superstar, has dropped a punk’s pop masterpiece—a compulsively readable novel that somehow also reinvigorates the form of the epistolary novel, dives into the deepest reflective waters of fandom, observes trans-cis relations with social-realist preci",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "queer-literary"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 72,
+      "id": "b-4f8cb8874604f2e2",
+      "title": "Exit Management",
+      "author": "Naomi Booth",
+      "indie": true,
+      "description": "The Guardian’s Best Fiction of 2020 ‘Compelling, formally innovative and beautifully conceived, this is an unusual and deeply rewarding novel that is both politically resonant and peculiarly appropriate to our current predicament.’ – Book of the Day, the Guardian ‘A bittersweet and truthful portrait of people still finding their places in the world.’ – I News ‘Strong symbols and compelling writing hold this novel firmly together, making it one to read now.’ – the Arts Desk ‘Exit Management is an essential novel for our times. It fizzes with anxiety and desperate characters; building to a chokehold of thrilling tension. A joy from the first page to the last, all told in exhilaratingly exquisite prose.’ – Lara Williams, author of Supper Club ‘Exit Management tells the story of three souls ca",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "political-literary"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 73,
+      "id": "b-11cefd67969c0043",
+      "title": "The Lost Art of Sinking",
+      "author": "Naomi Booth",
+      "indie": true,
+      "description": "Naomi Booth’s lyrical and witty novella, The Lost Art of Sinking, could be the next big thing… Beautifully written with bursts of crisp poetic monologue and deadpan humour, the novella shows unusual talent. Naomi Booth is a name to watch. – Prospect A short, absorbing read about losing yourself that packs a compelling punch. – Grazia Some call it the Fainting Game, others Indian Headrush – but it’s all the rage amongst the girls of Class 2B. “It makes you go all rushy. You feel like you’re falling into a dream.” This is the story of Esther, who lives in the Pennines with her father. Esther is obsessed with experimenting with different ways to pass out: from snorting Daz powder at school to attempted auto-asphyxiation in a serviced apartment in north London. But what happens when you take s",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "novella",
+        "european-novella"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 74,
+      "id": "b-62764da75a05cb9b",
+      "title": "Animals at Night",
+      "author": "Naomi Booth",
+      "indie": true,
+      "description": "SHORTLISTED FOR THE EDGE HILL PRIZE “The stories simmer with rebellion, rage and empathy… All of life is here in its joy and horror, both among humans and within the natural world, presented with a rare and fierce intimacy.” Prospect Magazine “Booth’s writing is brooding and brilliant. …Read Animals at Night after dark, to set yourself up for a disturbed night’s sleep. More importantly, read it to delve into a world of unsettling liminality.” Mslexia “The stories in Animals at Night are by turns dark and life-affirming, joyful and harrowing, bleak but with a humour that made me laugh out loud. Each is beautifully written with an attention to detail that makes an art of the short form fiction format.” The Mechanics Institute Review A woman feeding a baby late at night listens to the animal ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 75,
+      "id": "b-3fd38fc1abfc830a",
+      "title": "Sealed",
+      "author": "Naomi Booth",
+      "indie": true,
+      "description": "Shortlisted for The Guardian’s Not the Booker Prize 2018 Fresh Voices: 50 Writers You Should Read Now, the Guardian ‘An accomplished, slow-burning meditation on motherhood, pregnancy and love. […] A marvellous first novel.’ – the Guardian ‘Sealed is a harrowing, engaging, moving and deeply thoughtful text about motherhood, anxiety, conservation and romantic relationships: in short, it’s an absolute belter.’ – Open Pen ‘A brilliant dystopian distillation of just about all the ecological fears a young parent can suffer.’ – Books of the Year 2017, the White Review ‘Sealed is so beautifully written its brutal honesty hits that much harder. SEALED is an unflinching and unforgettable personal descent into ecological nightmare. This stunning book will leave a mark.’ — Paul Tremblay, Head Full of ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "speculative",
+        "dystopian"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 76,
+      "id": "b-1e2e4a8dcd158c38",
+      "title": "Currowan",
+      "author": "Bronwyn Adcock",
+      "indie": true,
+      "description": "An insider’s account of surviving one of Australia’s worst bushfires – and how we live with fire in a climate-changed world The Currowan fire – ignited by a lightning strike in a remote forest and growing to engulf the New South Wales South Coast – was one of the most terrifying episodes of Australia’s Black Summer. It burnt for seventy-four days, consuming nearly 5000 square kilometres of land, destroying well over 500 homes and leaving many people shattered. Bronwyn Adcock fled the inferno with her children. Her husband, fighting at the front, rang with a plea for help before his phone went dead, leaving her to fear: will he make it out alive? In Currowan, Bronwyn tells her story and those of many others – what they saw, thought and felt as they battled a blaze of never-before-seen inten",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "domestic"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 77,
+      "id": "b-33a907612b39f4ec",
+      "title": "808s And Otherworlds",
+      "author": "Sean Avery Medlin",
+      "indie": true,
+      "description": "The Queer Books to Read in 2022 – Dazed “808s &amp; Otherworlds: Memories, Remixes, &amp; Mythologies purrs with variety and energy, with riffs on Black masculinity, anime, gaming, rap, gender identity, and dislocation in Phoenix’s western suburbs. The drum machine in the title (the Roland TR-808) is a perfect tease to the rhythm of Medlin’s words rendered in prose.” —Michelle Beaver, The Los Angeles Review of Books “Don’t sleep on the unpredictable 808s &amp; Otherworlds… an elegant mash of memoir, poetry, tales of appropriation, thoughts on Black masculinity, Hulk, Kanye.” —Christopher Borrelli, Chicago Tribune “The 808, as a sound-making machine, creates what some might say is the part of the beat that you can most feel in your chest, in your limbs, the part that leaves you trembling we",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "lyric"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 78,
+      "id": "b-f944ff08b13ab623",
+      "title": "The Doloriad",
+      "author": "Missouri Williams",
+      "indie": true,
+      "description": "WINNER OF THE 2023 REPUBLIC OF CONSCIOUSNESS PRIZE “Missouri Williams is a formidably talented writer, whose dark prognostications are both thrilling and frightening to behold.” – Mary South, You Will Never Be Forgotten “The Doloriad comes in hot like a blazing comet from a distant universe: wholly unexpected, shocking, brilliant.” – Elvia Wilk, Oval “Unlike anything I’ve ever read. The Doloriad is – somehow – Old Testament origin story, Shakespearean family feud, Greek epic, philosophical parable, and absurdist sitcom, all in one. Horrible and riveting, I could not look away.” – Jac Jemc, The Grip of It and False Bingo I n the wake of a mysterious environmental cataclysm that has wiped out the rest of humankind, a family descended from incest cling to existence on the edges of a ruined ci",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "lyric"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 79,
+      "id": "b-5e8a4ebc7fa51d24",
+      "title": "Dead Relatives",
+      "author": "Lucie McKnight Hardy",
+      "indie": true,
+      "description": "Praise for Lucie McKnight Hardy: “A coming of age story where the threat of violence shimmers like a heat haze.” – Andrew Michael Hurley, The Loney “Something strong, vivid and disquieting grows tall from Folk Horror soil in this novel.” – Aliya Whiteley, The Arrival of Missives THE NEW SHORT STORY COLLECTION FROM LUCIE MCKNIGHT HARDY Iris has never left the big house in the country she shares with Mammy and the servants. When The Ladies arrive, she finds that she must appease her dead relatives. Other stories in this collection explore themes of motherhood and the fragile body, family dynamics and small town tensions, unusual traditions and metamorphosis. Dead Relatives and Other Stories is the highly anticipated, no-holds-barred short story collection from Lucie McKnight Hardy, and reade",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "folk-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 80,
+      "id": "b-eb4612ed8f466935",
+      "title": "Writing the Uncanny",
+      "author": "ed. Dan Coxon & Richard V. Hirst",
+      "indie": true,
+      "description": "WINNER OF THE BRITISH FANTASY AWARD FOR BEST NON FICTION 2022 From M.R. James to Shirley Jackson, the Uncanny has long provided fertile ground for writers – and recent years have seen a notable resurgence in both literature and film. But how does the Uncanny work? What can a writer do to ensure their fiction haunts the reader’s imagination? Writing the Uncanny sees some of the best contemporary authors explain what drew them to horror, ghost stories, folklore and beyond, and reveal how to craft unsettling fiction which resonates. Authors such as Jeremy Dyson, Alison Moore, Jenn Ashworth and Catriona Ward share their insights on psychogeography, fairy tales, cultural tradition and the supernatural, and offer practical advice on their different approaches to the genre. Writing the Uncanny is",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "folk-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 81,
+      "id": "b-334dccdb0e563b44",
+      "title": "The Hierarchies",
+      "author": "Ros Anderson",
+      "indie": true,
+      "description": "“A treat of a tale told through the compelling diary of Sylv.ie, a sex doll. By turns, fun, fascinating and dark, it plays with ideas of power, love, sex and what it means to be human. The Hierarchies is a propulsive debut subtly fizzing with the off-beat excitement of (to borrow Sylv.ie’s words) ‘a tango for titanium and bone’.” – Kiare Ladner, author of Nightshift “A quiet triumph… Anderson’s prose Sylv.ie’s voice offers a beautiful combination of naivete and wisdom, full of nonhuman puzzlements, off-kilter observations and limpid poetry.” – The Washington Post “Anderson has constructed a novel that goes beyond common conversations about what we will do, and what will happen to us, if robot women come into being… It’s a shocking and eye-opening debut, one that has me looking at my coffee",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "poetry",
+        "lyric"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 82,
+      "id": "b-1d4438cb58145eba",
+      "title": "Small Rivers",
+      "author": "Harry Gallon",
+      "indie": true,
+      "description": "‘It takes a brave writer to tackle Brexit and the exhaustion and collapse of a country – and its countryside – while injecting the resultant book with consistent flashes of beauty in the writing and, at the close, the tiniest sliver of hope. Harry Gallon shows us the landscape we inhabit – natural, social, political – and brings it to vivid, messy life.’ – Will Ashon. ‘A story of returning against a backdrop of leaving, Small Rivers deftly conveys the hostility that simmers in a broken country. Gallon’s haunting prose invokes an unwavering sense of place, and reveals the dirty reality of rural life and all its fetid truths.’ – Lucie McKnight Hardy. ‘No flimsy pastoral, Small Rivers, is vast in scope yet acutely intimate. Gallon wields the extraordinary prose with the precision of a surgeon",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 83,
+      "id": "b-628b46915a849c00",
+      "title": "Whiteout Conditions",
+      "author": "Tariq Shah",
+      "indie": true,
+      "description": "BuzzFeed ‘Most Highly Anticipated Books Of 2020’ New York Times ‘Recent Books of Interest’ “A dazzling narrative about loss, coping mechanisms, and vengeance.” – Electric Literature Ant is back in Chicago for a funeral, and he typically enjoys funerals. Since most of his family has passed away, he finds himself strangely attracted to their endearing qualities: the hyperbolic language, the stoner altar boy, seeing friends in suits for the first time. That is, until the tragic death of Ray — Ant’s childhood friend, Vince’s teenage cousin. Ray was the younger third-wheel that Ant and Vince were stuck babysitting while in high school, and his sudden death makes national news. In the depths of a brutal Midwest winter, Ant rides with Vince through the falling snow to Ray’s funeral, an event that",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 84,
+      "id": "b-8451cc6bd2ae613e",
+      "title": "Hollow Shores",
+      "author": "Gary Budden",
+      "indie": true,
+      "description": "‘Budden’s writing is sparse, terse even, but perfectly suited to the landscapes of dislocation and alienation that are his natural milieu’. – Nina Allan, The Race ‘These stories, these words, represent an honest, scalpel-sharp, and unafraid dissection of the collective British psyche, from its Scandinavian/Celtic origins and their expressions through contemporary England, Wales, the Nordic countries, and the occult waterways of a hidden London, the city’s damp arterial crannies and the subcultures that inhabit them. Here are punks, ghosts, vampire-hunters, ancient gods that hate to be neglected. Here is a country and a world teetering on the lip of apocalyptic void. And here are, too, insanities, desperate longings, great loves and rages and beauties. Completely absorbing.’ – Niall Griffit",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 85,
+      "id": "b-8e2e5175a6de8f85",
+      "title": "Gargoyles",
+      "author": "Harriet Mercer",
+      "indie": true,
+      "description": "‘Gargoyles, a blend of memoir and essay, brilliantly captures in form and craft the disembodied experience of sudden and life-threatening illness.’ – The Times Literary Supplement INCLUDED in Florence Welch’s Between Two Books Book Club: ‘Her writing is bright and hopeful, as she finds that not all gargoyles can be defeated, and there are some we have to learn to live alongside.’ ‘Gargoyles is deeply moving, providing a serious connection with readers.’ – Stylist ‘Gargoyles is a beautiful book about an awful experience; a very elegant, moving and timely study of illness and how it influences time, memory and reality.’ – Sara Baume, author of A Line Made By Walking and Handiwork ‘Experimental and daring, tender and compelling; Gargoyles is a story of illness, trauma and self-knowledge that ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "memoir",
+        "illness-memoir"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 86,
+      "id": "b-1e7a78abbf6abb32",
+      "title": "Cat Step",
+      "author": "Alison Irvine",
+      "indie": true,
+      "description": "One mistake can unravel everything… She only left her daughter in the car for a minute; just a quick minute whilst she ran into the shop. She barely thought twice about making the decision, but it soon began to consume her every thought. And not just her thoughts, but those of every neighbour, police officer and social security worker in a fifteen mile radius. But this is her child. Surely she knows best? After she’d made the move to a small town in Scotland, the rolling hills and blustery beaches seemed to be the perfect backdrop for her and her four year-old daughter, Emily, to start again. It wasn’t always easy just the two of them, but Liz was sure that she could manage this time. And now this? Sometimes, one mistake is all it takes to unravel everything. Cat Step is a lyrically sparse",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 87,
+      "id": "b-a2dca229b8049e20",
+      "title": "Glitch",
+      "author": "Lee Rourke",
+      "indie": true,
+      "description": "“An unflinching depiction of a son trying to solve the mystery of a parent’s life, as well as coming to terms with his own contradictions. It is a wise and tender novel.” – Jude Cook, the Guardian “Powerful and poignant, Glitch is further proof that Lee Rourke is one of the most important chroniclers of modern England.” — Will Wiles, Plume “There’s something sly and strange about Rourke’s writing. Tender and vicious, it lies in wait with quiet, covert violence. A heartline to a very British experimental tradition.” — Joanna Walsh, Vertigo “Glitches that pass; glitches that take hold; Lee Rourke writes with verve on how we process the seemingly random blips in our everyday lives, and movingly on the deeper emotional fissures that stay with us.” — Niven Govinden, This Brutal House “Incredibl",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "crime",
+        "literary-crime"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 88,
+      "id": "b-c591b6c9f6528477",
+      "title": "Water Shall Refuse Them",
+      "author": "Lucie McKnight Hardy",
+      "indie": true,
+      "description": "“A coming of age story where the threat of violence shimmers like a heat haze.” – Andrew Michael Hurley, The Loney “Something strong, vivid and disquieting grows tall from Folk Horror soil in this novel.” – Aliya Whiteley, The Arrival of Missives Shortlisted for the Mslexia Novel Award 2017 Longlisted for the Caledonia Novel Award 2018 The heatwave of 1976. Following the accidental drowning of her sister, sixteen-year-old Nif and her family move to a small village on the Welsh borders to escape their grief. But rural seclusion doesn’t bring any relief. As her family unravels, Nif begins to put together her own form of witchcraft – collecting talismans from the sun-starved land. That is, until she meets Mally, a teen boy who takes a keen interest in her, and has his own secret rites to divu",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "folk-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 89,
+      "id": "b-cfe1113dbaf66a99",
+      "title": "Please Read This Leaflet Carefully",
+      "author": "Karen Havelin",
+      "indie": true,
+      "description": "Shortlisted for the Guardian’s Not the Booker Prize “It dares you be nosy, to eavesdrop and listen in to a stoic young woman whom no one noticed until she began to disappear – a burning triumph.” – Paul Beatty, Man Booker Prize 2016 “Karen Havelin writes with astounding sensitivity and grace of the vulnerability of the body, that abject and essential container within which we live our entire lives. Havelin’s debut is a revelation.” – Alexandra Kleeman, You Too Can Have a Body Like Mine “Karen Havelin’s first novel is a powerful report on the body in crisis, on a life removed from comfort and community. It is beautifully done. Havelin’s writing stresses tactility and sensuality, physical touch and sensation and isolation, making illness an occasion for empathy, trust, and connection between",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "domestic"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 90,
+      "id": "b-57962c24769b79cd",
+      "title": "The Study Circle",
+      "author": "Haroun Khan",
+      "indie": true,
+      "description": "‘And there was no safe place, the baying of the outside world had collapsed the walls between public and private. Everything living outside, lived within. He was forced to live all those distant battles within his own being. A neverending punch in the gut.’ High up on the 17th floor of a South London council block, a study circle is being held. Ishaq has been attending for five years now to study the Koran – but official interest in the group has also been building. With an EDL march in just a few days’ time, Ishaq thinks they might be under surveillance. When he runs into Shams, an old friend looking for work, Ishaq offers to help him out. And that’s all it takes to begin a chain reaction that will collide with radicalisation, nationalism and MI5. Haroun Khan is a writer proud of his Sout",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "domestic"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 91,
+      "id": "b-18257f85f1abdde8",
+      "title": "Three Dreams in the Key of G",
+      "author": "Marc Nash",
+      "indie": true,
+      "description": "Shortlisted for the Guardian’s Not the Booker Prize 2018 In peace-agreement Ulster a mother rears her two daughters, as her husband is decommissioned from his violent paramilitary past. In Florida a septuagenarian runs a community refuge for women – only the authorities have surrounded it as a threat to national security. In laboratories all over the world the human genome is being dissected and decoded. In Three Dreams in the Key of G three female voices – Mother, Crone and Creatrix – unknowingly influence each other’s fates as each battles to assert themselves and discover their voices in hostile environments. Marc Nash has published five collections of flash fiction and four novels, all of which look to push narrative form and language. He also works with videographers to turn some of h",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 92,
+      "id": "b-d9b7ec5a443cc3b8",
+      "title": "Know Your Place",
+      "author": "ed. Nathan Connolly",
+      "indie": true,
+      "description": "In July 2016, a little over a month after the Brexit vote, Nikesh Shukla, the man behind The Good Immigrant, tweeted: Someone should do a Good Immigrant-style state of the nation book of essays by writers from working class backgrounds. Our immediate reply was: We would publish the crap out of that. Well, here we are – Know Your Place is that book. In the year it has taken us to collect these essays the book seems to be needed now more than ever. Know Your Place Is a collection of essays about the working class, written by the working class. We had an open call for writers to submit essays on the lived experience of being working class in the UK today. We were overwhelmed with interest from people wanting to contribute to the book and aimed to choose twenty essays for the final book. In th",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "essay",
+        "personal-essay"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 93,
+      "id": "b-ee6377b4f5057d58",
+      "title": "Every Fox is a Rabid Fox",
+      "author": "Harry Gallon",
+      "indie": true,
+      "description": "‘Guns, and violence, and dead sisters that talk, Every Fox is a Rabid Fox is a harrowing and brutal read, but I fell for its incredibly tender heart. Gallon’s writing is lucid and mordantly funny. I loved this book.’ - Claire Fuller, Author of Our Endless Numbered Days Robert didn’t mean to kill his brother. But he did insist on driving him to their uncle’s funeral. Consumed by guilt, Robert refuses to show emotion. And, when the ghost of his stillborn sister suggests his father caused their uncle’s death, Robert recalls a childhood of resentment and abuse to try and make a truth he can live with. Every Fox is a Rabid Fox reflects issues of class, mental illness and how the unhappiness, depression and toxic masculinity of older generations is passed down to their children. Harry Gallon’s w",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 94,
+      "id": "b-ceea9f9a489131b7",
+      "title": "A Healthy Appetite",
+      "author": "Katie Huttlestone",
+      "indie": true,
+      "description": "\"This book ate... literally,\" Sara van Os \"Searingly funny, deranged and dark, this novel will absolutely devour you,\" Lucy Rose \"An audacious, delectable tale of personal morality that will leave you wanting seconds.\" Amy Twigg Hannah is dying for a cure. After a decade subsumed by a cancer diagnosis, Hannah is now thirty, existing in a hinterland between life and death. Her boyfriend Scott has become more of a carer than a lover, and – with no job, no plans, and no more options – she has resigned herself to no future. But then she’s given the opportunity to join phase one of a clinical trial that might just save her. Almost immediately, she feels different; that evening, her appetite returns. And it keeps growing… Now Hannah is hungry for life. A committed vegetarian, Hannah suddenly fin",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "literary-fiction",
+        "family-saga"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 95,
+      "id": "b-6d8f7a5c53afcc5a",
+      "title": "Wrecks",
+      "author": "Matt Hill",
+      "indie": true,
+      "description": "When celebrated rally driver Teddy Moon suffers a career-ending crash in the foothills of Eryri, Wales, Lescure senior technician Jim Sorrel shoulders the blame. Cleared of criminal negligence but dismissed by his bosses, Sorrel goes to ground in London during a lethal heatwave. Here, Sorrel’s guilt is only deepened by the disappearance of his young apprentice, Marcus – and by voices from the past haunting him through his phone. Then a lifeline: Teddy emerges from his coma and asks to see Sorrel in person. Because, Sorrel learns, Teddy has been dreaming of him. And now Teddy has an opportunity to discuss. At Teddy’s behest, Sorrel takes a job couriering worldboxes – seamless, brushed-steel vessels – for well-paying, anonymous clients. It feels like another chance. A way for Sorrel to remak",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "psychological-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 96,
+      "id": "b-cc0310cbc873c5c7",
+      "title": "The Shape of Dogs' Eyes",
+      "author": "Harry Gallon",
+      "indie": true,
+      "description": "Awarded Runner Up in the Saboteur Awards 2016 for Best Novella. “Gallon’s at his best when he writes about people and places and things. The Shapes of Dogs’ Eyes succeeds when there is no pretence, just descriptions of life as lived. Gallon is a keen observer and expert chronicler of hipster East London.” – Open Pen Convinced that London’s young-professionals are being controlled by their dogs, a homeless bartender embarks on a drunken campaign to rescue his peers from domesticity. Sofa-hopping across a Hackney overrun with hungover musicians, craft brewers and their canine masters, he slips further into fantasy the more obsessed he becomes with setting everyone free. Set in a modern London as brittle and unmoored as the characters that move through it, The Shapes of Dogs’ Eyes explores th",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "speculative",
+        "slipstream"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 97,
+      "id": "b-67d9b79c7582c32c",
+      "title": "In Your Heart a Devil",
+      "author": "Vanessa Santos",
+      "indie": true,
+      "description": "‘Alchemical and utterly mesmerizing, In Your Heart a Devil is a stirring Scottish fable. Vanessa Santos writes her folktales with a rare, uncompromising beauty that ooze with gothic terror.’ — Lucy Rose, Lamb Inspired by local Scottish folklore, In Your Heart a Devil is a gothic tale of love and alienation, full of loneliness, yearning, and the unholiest of unions. For years bonfires have been lit by superstitious villagers in the town of S—, intended to ward off the spirit of the man who was once their Laird. His widow still watches from the window of the big empty house on the hill. Isabel has heard the rumours about her husband, but only she knows what went on behind closed doors. Because behind every enigmatic man there is a woman with a heart full of secrets. It was decades ago that s",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "folk-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 98,
+      "id": "b-41cfc02b5d7e33b3",
+      "title": "The Jaguar's Roar",
+      "author": "Micheliny Verunschk",
+      "indie": true,
+      "description": "Translated by Juliana Barbassa In 1817, two German scientists travelled across Brazil and into the Amazon gathering flora and fauna to study and display in Europe. Among the collection they brought back to the Bavarian court were two Indigenous children. The children’s images became widespread, but little was known about the children themselves. Despite the scientists’ detailed records about many of the plant and animal specimens, they only noted the children’s tribes: the girl was a Miranha, and the boy, a Juri. After a few months, the children died in Germany, far from anyone who knew their names. Dancing delicately between history and legend, The Jaguar’s Roar weaves together the perspectives of all those tied up in the Miranha girl’s fate, from her German captors, to the mythic jaguar ",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "translated-fiction",
+        "latin-american"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    },
+    {
+      "pilotIndex": 99,
+      "id": "b-b75053764aad7905",
+      "title": "Skin",
+      "author": "Kathe Koja",
+      "indie": true,
+      "description": "As Tess Bajac welds jagged scraps of salvage metal into brutal, beautiful forms, she dreams that her sculptures might one day move. Bibi Bloss is a dancer in search of sensation, her practice drifting from movement toward a more dangerous kind of performance – one etched directly into the body. When Tess and Bibi’s paths cross, a partnership sparks which quickly becomes defined by obsession and need. As their collaboration grows more intense, both their work and relationship are remade in a dangerous new form. As Bibi pursues perfection, others join in her acts of risk and surrender. More blood is shed with each new work, culminating in a daring final performance that demands the ultimate sacrifice. Skin is a haunting exploration of artistic devotion and desire, a descent into the brutal i",
+      "publisherName": "Dead Ink Books",
+      "receptionSummary": "",
+      "subjects": [
+        "horror-weird",
+        "body-horror"
+      ],
+      "ollamaOverlap": false,
+      "ollama": null
+    }
+  ]
+}
