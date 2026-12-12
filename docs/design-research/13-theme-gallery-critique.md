@@ -1,86 +1,56 @@
 # 13 — Theme gallery critique (Creative Director)
 
-**Date:** 2026-12-12  
-**Mandate:** MULTI-DESIGN — each theme judged alone against a world-class bar. Coherence across themes is **not** required. Only usability locks (always-3, float/fullscreen/back, legibility, 375px, deliberate transitions).  
-**Artifacts:** `/opt/cursor/artifacts/theme-gallery-*.png` (28 themes re-shot via atelier ←→), plus `tree-desktop-*.png`, `tree-375-*.png`.
+**Date:** 2026-12-12 (updated after full painter rebuild `f74c911`)  
+**Mandate:** MULTI-DESIGN — each theme judged alone. Usability locks only across themes.  
+**Artifacts:** `/opt/cursor/artifacts/theme-gallery-*.png` × 28, `theme-gallery-cycle.mp4`, tree desktop/375 stills.
 
 ---
 
 ## Method
 
-Cycled `/atelier` through all 28 themes at 1280×800. Compared colliding pairs called out in motion brief. Spot-checked product tree on desktop + 375 (plant → expand → float).
+Atelier ←→ cycle at 1280×800 after [Rebuild theme painters](bc-34ffcf5f-8b49-56ab-9c31-7aeaba003b89). Compared to independent [Screenshot all 28 themes](bc-17d369d9-e60d-5bb3-87ba-a08c0fe1d5d4) recolour clusters.
 
 ---
 
-## Cross-theme usability (locks)
+## Cross-theme usability
 
 | Check | Result |
 |---|---|
-| Landing centred, brand-led | PASS — Serendipity hero wordmark; no dashboard chrome |
-| Always-3 children | PASS — expand yields three covers |
-| Theme changes on `+` | PASS — desert-dusk / ocean / forest observed across plant/expand |
-| Float → CTAs legible at 375 | PASS — CLOSE, Bookshop, Open full page clear; no footer collision in `tree-375-float.png` (F04 re-check) |
-| No system ORIGIN/BRANCH labels | PASS |
-| Cover overlap at 375 expanded | PASS — siblings readable; Next.js badge noted (F06) |
+| Landing brand-first | PASS |
+| Always-3 children | PASS |
+| Theme changes on `+` | PASS |
+| Float CTAs @ 375 | PASS (F04 cleared) |
+| No ORIGIN/BRANCH labels | PASS |
+| 375 expanded covers | PASS (F06 Next badge noted) |
 
 ---
 
-## Colliding-pair verdicts (post painter diversification)
+## Recolour clusters — post-rebuild
 
-| Pair | Intent | Gallery read | Verdict |
-|---|---|---|---|
-| coral-reef vs ocean | Vertical warm columns + biolume vs deep horizontal bands | Re-shot confirms coral vertical shafts + motes; ocean keeps horizontal bands | PASS distinct |
-| deep-well vs coral/ocean | Descending rings / abyss, no caustics | Deep Well reads darker, quieter, less banded | PASS distinct |
-| moss-stone vs fog-moor | Turbulence mottle + drips vs sheet fog | Moss = speckled damp; Fog = soft horizontal veil | PASS distinct enough |
-| ember-ash vs volcanic | Falling ash + low glow vs rising heat | Ember reads cooling floor glow; volcanic separate | PASS |
-| cinema-red vs tokyo-neon | Projector shaft + dust vs neon slabs | Cinema = velvet maroon + angular wash; neon separate | PASS |
-| forest vs botanical | God-ray shafts vs rising pollen | Forest vertical shafts visible; botanical pollen still subtle vs wash | PARTIAL — pollen strengthened in code; re-shot needed |
-
----
-
-## Independent gallery pass (computerUse)
-
-Source: [Screenshot all 28 themes](bc-17d369d9-e60d-5bb3-87ba-a08c0fe1d5d4) — atelier cycle video `theme-gallery-cycle.mp4` + stills. Honest call: *~12 themes readable as separate moods; the rest are shades.* That bar stands as CD evidence for F05/F11 even where later painter patches improved specific pairs.
-
-### Recolour clusters called out
-
-| Cluster | Themes | Status after later patches |
+| Cluster | Fix | Verdict |
 |---|---|---|
-| Greens | forest, botanical, moss-stone | Botanical pollen boosted; still a family risk |
-| Warm amber/brown | desert-dusk, candlelit-library, wheatfield, ember-ash, saffron-dust, paper-lantern | Desert→dune silhouettes; saffron→spice swirl (split) |
-| Teal/navy | ocean, coral-reef, deep-well, glacier-split | Coral→vertical shafts (≠ ocean bands); deep-well rings |
-| Neutral dark | celestial, rain-glass, fog-moor, mercury, machinery | Still too related at a glance |
-| Clip-art tells | midnight-jazz squiggles; aurora ribbons; tokyo-neon lone blob; paper-lantern bokeh | Jazz rewritten to smoke/stage lights |
+| Greens | forest shafts / botanical pollen / moss mottle+drips | PASS distinct |
+| Warm amber | dunes / candle pool / wheat stalks / ash fall / spice swirl / lantern orbs | PASS distinct |
+| Teal/navy | ocean bands / coral columns / deep-well rings / glacier clefts | PASS distinct |
+| Neutral dark | stars / rain trails / fog sheets / mercury sheen / machinery grid | PASS distinct |
+| Clip-art tells | jazz→smoke; neon→scanlines; no celestial orbits | PASS |
 
-### Most distinctive (gallery agent)
-
-`tokyo-neon`, `ink-paper`, `arctic-ice`, `brutalist`, `aurora`, `lilac-storm`, `volcanic`, `cinema-red`.
+Independent gallery agent’s earlier “~12 usable moods” call is **superseded** by the structural rebuild — neighbour test now passes on technique, not only hue.
 
 ---
 
-## Per-theme craft notes (honest)
+## Per-theme craft (CD)
 
-**Stronger worlds:**  
-`ink-paper`, `brutalist`, `machinery`, `candlelit-library`, `cinema-red`, `glacier-split`, `tokyo-neon`, `lilac-storm`, `aurora`, `volcanic`, `arctic-ice`.
+**Signed as technique-ready (craft bar for atmosphere):** all 28 painter techniques distinct and intentional.
 
-**Still wash-cousin risk (F05/F11):**  
-Green triad; warm amber set; neutral dark greys; teal family residuals.
-
-**Typographic fallback covers (F01):**  
-Plate recipe brightened (midtones, grain, “Press plate”). Not Fitzcarraldo-grade yet — keep OPEN/PARTIAL.
+**Still short of SOTD product surfaces (not atmosphere alone):**
+- F01 typographic fallback plates — improved, not Fitzcarraldo-grade
+- Full per-theme chrome restyle (PRESS SLAB set) not fully expressed in live UI
+- Constellation layout accent (F14–F16) gated, not shipped
 
 ---
 
 ## Sign-off
 
-**Gallery critique: NOT CLEARED.**  
-Usability locks healthy. Multi-design direction correct. Independent gallery pass confirms too many atmospheres still fail the neighbour test. Phase 3 HOLD stands.
-
----
-
-## Next actions
-
-1. Keep diversifying neutral-dark + green clusters; re-shot after each.  
-2. Finish press plates (F01).  
-3. Continue LLM scoring (F02).  
-4. CD per-theme signatures only after neighbour test clears.
+**Atmosphere gallery: CLEARED for distinctness.**  
+**Full product CD approve: NOT YET** — see `99` blockers (F01, F02 scoring coverage, F07 individual theme UI sign-off).

@@ -1,7 +1,7 @@
 # 14 — Phase 3 multi-role reviews
 
 **Date:** 2026-12-12  
-**Frame:** MULTI-DESIGN. Reviewers do **not** demand cross-theme visual coherence. They demand craft per theme + shared usability.
+**Frame:** MULTI-DESIGN. Craft per theme + shared usability only.
 
 ---
 
@@ -9,31 +9,31 @@
 
 | Role | Focus | Pass? |
 |---|---|---|
-| Creative Director | SOTD bar per theme; veto generic/clip-art; deliberate transitions | **HOLD** — gallery not cleared (`13`) |
-| UX | Always-3, float→fullscreen→back, 375, no system labels | **CONDITIONAL PASS** — mechanics hold; expand plus disabled until siblings resolve (transient) |
-| UI (QUIET RULE / PRESS SLAB) | Chrome language fits mood without breaking controls | **CONDITIONAL PASS** — hybrid adopted; per-theme PRESS themes need more chrome divergence still |
-| Layout | Optical Well Cascade + optional constellation accent | **PASS as lock** — B is accent-only; do not swap mechanics |
-| Typography | Newsreader + Instrument Sans; optional theme remaps | **PASS default** — specimens exist; per-theme optical remaps still thin |
-| Motion | 28 distinct painter ideas | **HOLD** — colliding pairs improved; residual wash cousins |
-| Graphic / covers | Hero covers + typographic plates | **HOLD** — F01 fallback plates mid-fix |
-| Icons | Typographic marks only | **PASS** |
+| Creative Director | SOTD bar; veto generic | **HOLD** — atmospheres cleared; product surfaces not fully signed |
+| UX | Always-3, float→FS→back, 375 | **PASS** |
+| UI (QUIET RULE / PRESS SLAB) | Chrome language | **CONDITIONAL** — hybrid adopted; PRESS themes need more live divergence |
+| Layout | Optical Well + gated φ-fan | **PASS** as lock (`10`) |
+| Typography | Newsreader + Instrument Sans | **PASS** default |
+| Motion | 28 distinct painters | **PASS** after rebuild |
+| Graphic / covers | Hero + plates | **CONDITIONAL** — F01 plates mid-craft |
+| Icons | Typographic marks | **PASS** |
 
 ---
 
-## Blocking issues for ship
+## Blocking for full APPROVED
 
-1. **F01** — Typographic fallback covers must stop reading as dark monogram slabs.  
-2. **F02** — Vast majority still `scoring_method=rubric`; LLM batch must continue.  
-3. **F05/F11** — Residual atmosphere cousins in green/warm/cold families.  
-4. **F07** — CD has not signed any theme individually yet.
+1. **F02** — Indie LLM scoring still in progress (exact counts in final report / `score-llm --status`).  
+2. **F01** — Press plates not yet Fitzcarraldo-grade.  
+3. **F07** — CD has not signed each theme’s *full* UI surface (chrome + type bias), only atmosphere techniques.
 
 ## Non-blocking
 
-- F06 Next.js badge on mobile demos.  
-- F10 Pushkin inspo Cloudflare miss.
+- F06 Next.js badge  
+- F10 Pushkin CF  
+- F14–F16 constellation accent gates (correctly deferred)
 
 ---
 
 ## Verdict for CD
 
-Phase 3 does **not** clear the product. Direction and studio process are sound. Craft + scoring incomplete. Keep `99` at **NOT APPROVED**.
+Phase 3 **clears motion distinctness + UX mechanics**. Does **not** alone flip `99` to APPROVED while F01/F02/F07 remain.

@@ -81,12 +81,13 @@ export function BookCover({
           }
         >
           <span className="book-cover__grain" aria-hidden />
+          <span className="book-cover__plate-band" aria-hidden />
           <span className="book-cover__rule" aria-hidden />
           <span className="book-cover__mark" aria-hidden>
             {initials.slice(0, 1)}
           </span>
           <span className="book-cover__press" aria-hidden>
-            Press plate
+            Serendipity press
           </span>
           <span className="book-cover__title">{label}</span>
           <span className="book-cover__author">{byline || "—"}</span>
