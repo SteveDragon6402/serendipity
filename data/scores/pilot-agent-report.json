@@ -1,0 +1,40 @@
+{
+  "booksScored": 100,
+  "wallSeconds": 259.4,
+  "batches": 10,
+  "overlapN": 20,
+  "meanAbsVibeDeltaOverall": 11.65,
+  "meanAbsVibeDeltaPerDim": {
+    "warm_cold": 12.25,
+    "light_dark": 8.85,
+    "calm_charged": 16.05,
+    "languid_propulsive": 8.9,
+    "plain_ornate": 8.45,
+    "lucid_strange": 13.9,
+    "intimate_distant": 14.05,
+    "earnest_ironic": 14.3,
+    "airy_dense": 8.9,
+    "tender_severe": 10.9
+  },
+  "meanTraitJaccard": 0.1563,
+  "genreMatchRate": 0.45,
+  "notes": [
+    "Scored with cursor-agent only; no Ollama or external LLM API calls.",
+    "Several Fitzcarraldo pilot rows have mismatched/boilerplate descriptions (e.g. American Film magazine); those were scored from provided text+subjects with low confidence.",
+    "Genre choices follow description when subjects conflict (e.g. English-language literary novels tagged translated-fiction).",
+    "Overlap set = first 20 books with ollamaOverlap=true."
+  ],
+  "estimate": {
+    "books6500Across20AgentsMinutes": 842.93,
+    "assumptions": [
+      "Same cursor-agent model quality and decision style as this pilot.",
+      "Batching ~10 books per scoring pass as in this run.",
+      "Linear scaling of wall time with book count; no queue/coordination overhead modeled.",
+      "20 agents in parallel partition 6500 books (~325 each).",
+      "Formula used: (wallSeconds/100)*6500/20 minutes as specified.",
+      "Pilot wall clock measured from 2026-12-12T21:49:06Z to 2026-12-12T21:53:25Z."
+    ]
+  },
+  "startedAt": "2026-12-12T21:49:06Z",
+  "finishedAt": "2026-12-12T21:53:25Z"
+}
