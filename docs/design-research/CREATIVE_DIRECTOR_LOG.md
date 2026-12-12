@@ -141,5 +141,8 @@
 | [Creative Director synthesis](bc-58288146-6577-5c97-b322-0bbf727ae467) | Hardened `10` + DESIGN Well geometry (on studio branch) | Merged layout pick + DESIGN §6 onto task branch; kept post-gallery `99` |
 | [Art direction research](bc-36ae956e-174d-5a47-a3ec-e7f68c21db4b) | Full brief + inspo captures | Replaced thin `01` with full brief; notes in `01-art-inspiration-notes.md` |
 | [Screenshot all 28 themes](bc-17d369d9-e60d-5bb3-87ba-a08c0fe1d5d4) | Honest recolour clusters + cycle video | Folded into `13`; jazz clip-art motif removed |
+| [Type and graphic research](bc-af36b628-375a-5dea-8ad5-7ceb15896376) | Cover/type craft + fallback plate recipe | Folded into `02` (faces remapped to Newsreader/Instrument Sans) |
+| [UI direction A](bc-1c86f413-f257-5df2-b63c-70aee52e0075) | Ink Instrument full brief | Replaced thin `05`; hybrid still QUIET RULE + PRESS SLAB (`07`) |
+| [Rebuild theme painters](bc-34ffcf5f-8b49-56ab-9c31-7aeaba003b89) | All 28 distinct techniques | Already on branch (`f74c911`) |
 
 **Post-gallery:** colliding pairs diversified; coral no longer uses ocean waves; botanical pollen boosted; F01 plate recipe mid-fix. See `13` / `14`. Verdict remains NOT APPROVED.

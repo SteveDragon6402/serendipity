@@ -1,88 +1,109 @@
-# 02 — Graphic / Type Covers Intake
+# Serendipity — Type & Graphic Design Brief
 
-**Lane:** Graphic design — covers as objects + typographic plates  
-**Date:** 2026-12-12  
-**Sources:** DESIGN.md §8; `BookCover.tsx`; Fitzcarraldo / NYRB / Charco inspo; product tree artifacts
+**Source:** [Type and graphic research](bc-af36b628-375a-5dea-8ad5-7ceb15896376)  
+**CD override:** House pairing is **Newsreader + Instrument Sans** (`11-typography.md`), not Cormorant + Outfit. Specs below still apply for scale, cover objecthood, fallback plates, and accent budget — remapped to the adopted faces.
 
----
-
-## Thesis
-
-Covers are **physical objects in a quiet room**, not thumbnails in a list. Real publisher art wins whenever present. When missing, the fallback must feel like a **press plate** (series system), never a grey box or AI mush gradient.
+**Screenshots:** `/opt/cursor/artifacts/inspo-type-*.png`
 
 ---
 
-## What good covers look like (from inspo)
+## Positioning
 
-### Fitzcarraldo (`inspo-art-01`, type specimen)
-- Uniform courage: same format language across titles.
-- International Klein Blue as material, not decoration.
-- Type carries authority; no illustration clutter.
-- **Steal for Serendipity fallbacks:** democratic plate geometry; severe hierarchy; paper tactility; press mark as whisper.
-
-### NYRB Classics (`inspo-art-02`)
-- Full-bleed art + signature title box (series template).
-- Eclectic artworks unified by *system*, not sameness of image.
-- **Steal:** template discipline for missing-cover plates (rule + title + author + micro press), while real covers stay untouched.
-
-### Charco (`inspo-art-03`)
-- Covers as merchandise heroes; colour blocks; translation-press confidence.
-- **Steal:** let cover chroma dominate UI; never fight with accent fills.
-
-### Digital tree proof (`visual-rework-desktop-tree-3levels-final`)
-- Real Fitzcarraldo whites + Rooney sardine + Charco hands prove the product: **covers are the brand.**
-- Hairline connectors subordinate. Correct.
+Serendipity should feel like a **small literary press front room**, not a discovery app. Covers are objects. Type is the brand. Chrome disappears. The `+` is the only glyph that matters.
 
 ---
 
-## Shipped object recipe (keep / raise)
+## 1. Type pairing (as shipped)
 
-| Element | Spec | Status |
+| Role | Face | Notes |
 |---|---|---|
-| Perspective | ~2° Y on tree; flatten hover/float/hero | Keep |
-| Sheen | Soft-light overlay | Keep — tune per light themes |
-| Spine edge | Gradient edge light | Keep |
-| Real image | Prefer publisher art; fail on tiny/broken | Keep |
-| Fallback plate | Dual radial + linear from title hue; initials; thin rule; “Serendipity” press; title + author | **FAIL bar** — still reads as dark slab (F01) |
+| **Display / literary** | **Newsreader** | Adopted Optical Codex (`11`) |
+| **UI / chrome** | **Instrument Sans** | Quiet grotesk; fades beside the serif |
 
-### Current fallback critique (hard)
-`BookCover` typographic plate uses dark HSL washes (`hsl … 17% / 11% / 8%`) + large initials. At tree scale this reads as **generic dark rectangle with letters**, not a letterpress object. Would not earn indie-press respect.
+Theme `displayFont` / `bodyFont` may bias optical flavour — not swap the house pair every mood.
 
-**Raise the recipe (directive to Graphic):**
-1. Higher key or paper-ink contrast options (not always void-dark).
-2. Optical title sizing that fills the plate like a real series (not tiny text under giant initials).
-3. Grain / ink bleed / letterpress edge — material, not CSS card.
-4. Initials optional or secondary; title is the hero of the plate.
-5. Specimen sheet of 12 fallbacks at tree + float sizes before CD re-check.
+### Spec sheet (weights / sizes / tracking)
 
----
+Base = **16px**. Prefer `rem`.
 
-## Type on covers vs UI type
+| Element | Face | Weight | Size | Tracking | Notes |
+|---|---|---|---|---|---|
+| Wordmark (chrome) | Display | 500 | 1.2rem | +0.01em | Quiet masthead |
+| Wordmark (landing hero) | Display | 500 | `clamp(3.2rem, 9vw, 5.6rem)` | −0.02em | Brand-first |
+| Landing input | Display | 400 | `clamp(1.65rem, 4.5vw, 2.35rem)` | −0.015em | Underscore rule |
+| Whisper copy | UI | 400 | 0.72rem | +0.08em | Muted |
+| Tree title | Display | 500 | 0.95rem | 0 | 2-line clamp |
+| Tree author | UI | 400–500 | 0.6rem | +0.06em | Uppercase |
+| Float H2 | Display | 500 | `clamp(1.6rem, 3vw, 2.1rem)` | −0.01em | |
+| Fullscreen H1 | Display | 500 | `clamp(2.4rem, 5vw, 3.6rem)` | −0.02em | |
+| UI chrome | UI | 400–500 | 0.65–0.72rem | +0.12–0.16em | Uppercase |
+| `+` mark | UI | 400 | ~0.95rem in 1.7rem hit | 0 | Hairline circle |
 
-- **On real covers:** never redraw publisher type.
-- **On fallbacks:** use display face (default Cormorant) with press restraint; track titles carefully; avoid Outfit on the plate body.
-- **Under multi-design:** a theme *may* shift plate paper colour / ink colour to match its room (ink-paper cream plate vs celestial night plate) — document per theme if used.
-
----
-
-## Branch graphics (adjacent)
-
-- Hairline (~0.85px) accent-mixed stroke; soft glow via drop-shadow only.
-- S-curves (root/constellation), not orthogonal elbows.
-- No arrowheads, no labels, no flowing-data dashes.
+**Rule:** Display serif under ~28px → prefer UI face, or bump size/weight.
 
 ---
 
-## DON'Ts
+## 2. Spacing scale
 
-- No `#888` slabs / `/cover-fallback.svg` as visible end state.
-- No clip-art books, shelves, moons as cover substitutes.
-- No multi-layer neon glow stacks on cover chrome.
-- No cards framing covers on the tree.
-- No system stamps (ORIGIN, score ranks) on cover faces.
+Hybrid editorial 4/8: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64–80 / 96–128`.
+
+Full-bleed tree world. Float ~640px. Fullscreen 2-col editorial (cover | text).
 
 ---
 
-## Acceptance for F01 clear
+## 3. Cover treatment (physical metaphor)
 
-CD will clear fallbacks only when a blind test against Fitzcarraldo/NYRB empty-state courage does not embarrass the plate at 118×210 and at float size.
+1. Aspect ~2∶3  
+2. Hairline edge + contact shadow + ambient drop  
+3. Spine edge light (left 3–5px)  
+4. Soft-light sheen — never plastic gloss  
+5. Tree: slight `rotateY(-2deg)`; hover → 0°  
+6. Radius ~1px (paper)  
+7. Light themes: deepen shadow; dark themes: no white halos  
+
+---
+
+## 4. Typographic fallback plate
+
+When art fails → elegant plate, never grey box.
+
+1. Stable HSL from title hash; midtone washes + grain  
+2. Bottom-weighted type; generous padding  
+3. Quiet marks: single letter / initials; hairline; “Press plate” lockup  
+4. Title display; author UI uppercase muted  
+5. Always keep sheen + edge  
+6. Never placeholder icon, “No cover”, grey `#ccc`, emoji  
+
+---
+
+## 5. Colour token architecture
+
+Shared: `--bg` · `--bg-elevated` · `--fg` · `--fg-muted` · `--accent` · `--accent-soft` · `--line` · `--glow` · `--panel` · `--danger`
+
+Each theme must change **≥3 axes**: polarity, temperature, accent role, surface, type bias — not hue-only recolours.
+
+Accent budget: ≤2–3 interactive moments per viewport.
+
+---
+
+## 6. Branch lines
+
+Hairline (~0.85), organic Béziers, accent at ~40% — constellation / root calligraphy, not flowchart connectors.
+
+---
+
+## 7. Iconography
+
+Almost none. `+` is the house mark. Words for Sound / Close / Back. No Lucide garden.
+
+---
+
+## 8. References
+
+Fitzcarraldo, Faber/Albertus, New Directions, Are.na, Paris Review — captures under `/opt/cursor/artifacts/inspo-type-*.png`.
+
+---
+
+## 9. Explicit DON’Ts
+
+No Inter/Roboto as brand; no grey-box covers; no pill cards; no flowchart edges; no icon packs; no purple SaaS / cream+terracotta AI defaults; no accent flood; no hero clutter.
