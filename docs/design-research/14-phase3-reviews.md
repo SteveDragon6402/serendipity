@@ -22,8 +22,8 @@
 
 ## Blocking for full APPROVED
 
-1. **F02** — Indie+mainstream LLM scoring via 20 cloud-VM shard agents (platform cap; wave 2 for remaining shards). Exact counts freeze in the final report.  
-2. **F01** — Press plates improved (deckle/colophon/grain; atelier `?plates=1`); still short of press-object SOTD.  
+1. ~~**F02** — Catalogue scoring~~ — Switched to **20× agent self-scoring** (translated=flag). Merge complete (~6790 agent-model rows + 100 pilot). Anchor calib **PASS**. Spot-check fleet (20) in flight; exact agreement counts freeze in the final report. Ollama shard outputs demoted to secondary comparison only.  
+2. **F01** — Press plates: folio/deckle/grain/midtone pass landed; CD still wants press-object SOTD before full APPROVED.  
 3. ~~**F07**~~ — Cleared in `15-theme-ui-signoff.md` (celestial CONDITIONAL as quiet pole).
 
 ## Non-blocking
@@ -36,4 +36,4 @@
 
 ## Verdict for CD
 
-Phase 3 **clears motion distinctness + UX mechanics**. Does **not** alone flip `99` to APPROVED while F01/F02/F07 remain.
+Phase 3 **clears motion distinctness + UX mechanics**. F02 engineering path is agent-model (not Ollama). Full `99` APPROVED still waits on honest F01 craft + spot-check/calibration freeze in the final report.
