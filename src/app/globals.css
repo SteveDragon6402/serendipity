@@ -383,55 +383,87 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0.95rem 0.85rem 1.05rem;
-  color: #f4efe6;
+  padding: 1rem 0.85rem 1.1rem;
+  color: #f7f1e6;
   position: relative;
+  isolation: isolate;
+}
+
+.book-cover__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      rgba(255, 255, 255, 0.03) 1px,
+      rgba(255, 255, 255, 0.03) 2px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.04) 2px,
+      rgba(0, 0, 0, 0.04) 3px
+    );
 }
 
 .book-cover__rule {
   position: absolute;
-  top: 0.85rem;
+  top: 0.9rem;
   right: 0.85rem;
-  width: 1.1rem;
+  width: 1.35rem;
   height: 1px;
-  background: color-mix(in srgb, #f4efe6 35%, transparent);
+  background: color-mix(in srgb, #f7f1e6 55%, transparent);
 }
 
 .book-cover__mark {
   position: absolute;
-  top: 0.75rem;
-  left: 0.8rem;
+  top: 0.55rem;
+  left: 0.7rem;
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  opacity: 0.2;
-  letter-spacing: 0.06em;
+  font-size: clamp(2.4rem, 28%, 3.4rem);
+  line-height: 1;
+  opacity: 0.14;
+  letter-spacing: -0.04em;
+  font-weight: 600;
 }
 
 .book-cover__press {
   position: absolute;
-  top: 2.55rem;
+  top: 3.1rem;
   left: 0.85rem;
   font-family: var(--font-ui);
-  font-size: 0.42rem;
-  letter-spacing: 0.18em;
+  font-size: 0.4rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  opacity: 0.38;
+  opacity: 0.5;
 }
 
 .book-cover__title {
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  line-height: 1.12;
-  font-weight: 500;
+  font-size: clamp(0.92rem, 9.5%, 1.15rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  position: relative;
+  z-index: 1;
 }
 
 .book-cover__author {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
   font-family: var(--font-ui);
-  font-size: 0.56rem;
-  letter-spacing: 0.08em;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.62;
+  opacity: 0.72;
+  position: relative;
+  z-index: 1;
 }
 
 .book-cover__sheen {

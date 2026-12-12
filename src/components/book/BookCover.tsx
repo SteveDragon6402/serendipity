@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { displayTitle } from "@/lib/recommend/similarity";
 
 type Props = {
@@ -67,25 +67,29 @@ export function BookCover({
       ) : (
         <div
           className="book-cover__typo"
-          style={{
-            background: `
-              radial-gradient(90% 70% at 80% 0%, hsl(${(hue + 40) % 360} 40% 34% / 0.35), transparent 60%),
-              radial-gradient(120% 80% at 12% 8%, hsl(${hue} 38% 30% / 0.5), transparent 55%),
-              linear-gradient(168deg,
-                hsl(${hue} 28% 17%) 0%,
-                hsl(${(hue + 24) % 360} 34% 11%) 52%,
-                hsl(${(hue + 52) % 360} 24% 8%) 100%)`,
-          }}
+          style={
+            {
+              "--plate-hue": String(hue),
+              background: `
+              radial-gradient(ellipse 80% 55% at 70% 18%, hsl(${(hue + 28) % 360} 42% 52% / 0.42), transparent 62%),
+              radial-gradient(ellipse 90% 70% at 18% 88%, hsl(${(hue + 200) % 360} 28% 28% / 0.35), transparent 55%),
+              linear-gradient(155deg,
+                hsl(${hue} 32% 38%) 0%,
+                hsl(${(hue + 18) % 360} 28% 26%) 46%,
+                hsl(${(hue + 40) % 360} 22% 16%) 100%)`,
+            } as CSSProperties
+          }
         >
+          <span className="book-cover__grain" aria-hidden />
           <span className="book-cover__rule" aria-hidden />
           <span className="book-cover__mark" aria-hidden>
-            {initials}
+            {initials.slice(0, 1)}
           </span>
           <span className="book-cover__press" aria-hidden>
-            Serendipity
+            Press plate
           </span>
           <span className="book-cover__title">{label}</span>
-          <span className="book-cover__author">{byline}</span>
+          <span className="book-cover__author">{byline || "—"}</span>
         </div>
       )}
       <span className="book-cover__sheen" aria-hidden />

@@ -186,21 +186,21 @@ const botanical: Painter = (m) => {
   // Herbarium spore field — rising pollen with Brownian drift (no god-rays)
   baseWash(m);
   const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.55, w * 0.35, glow, 0.14);
+  softOrb(m, w * 0.5, h * 0.62, w * 0.4, glow, 0.18);
   const ax = pointer.active ? pointer.x : w * 0.5;
   const ay = pointer.active ? pointer.y : h * 0.5;
-  for (let i = 0; i < 48; i++) {
-    const rise = 0.008 + hash2(i, 3) * 0.01;
-    let x = hash2(i, 2) * w + Math.sin(t * 0.4 + i) * 14;
+  for (let i = 0; i < 72; i++) {
+    const rise = 0.01 + hash2(i, 3) * 0.014;
+    let x = hash2(i, 2) * w + Math.sin(t * 0.45 + i) * 18;
     let y = h - ((t * rise * h + hash2(i, 5) * h) % (h * 1.1));
     if (pointer.active) {
-      x += (ax - x) * 0.015;
-      y += (ay - y) * 0.01;
+      x += (ax - x) * 0.02;
+      y += (ay - y) * 0.012;
     }
-    ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.055 + hash2(i, 9) * 0.05;
+    ctx.fillStyle = i % 5 === 0 ? glow : accent;
+    ctx.globalAlpha = 0.08 + hash2(i, 9) * 0.08;
     ctx.beginPath();
-    ctx.arc(x, y, 0.7 + hash2(i, 11) * 1.8, 0, Math.PI * 2);
+    ctx.arc(x, y, 1.1 + hash2(i, 11) * 2.4, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
@@ -374,41 +374,41 @@ const midnightJazz: Painter = (m) => {
 };
 
 const coralReef: Painter = (m) => {
-  // Dual-phase warm shallow caustics + biolume motes (not ocean's deep bands)
+  // Warm shallow columns + biolume motes — NO horizontal wave bands (ocean owns those)
   baseWash(m);
   const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.15, w * 0.5, glow, 0.22);
-  const drift = pointer.active ? (pointer.x / w - 0.5) * 12 : 0;
-  for (let phase = 0; phase < 2; phase++) {
-    for (let i = 0; i < 4; i++) {
-      ctx.beginPath();
-      ctx.strokeStyle = phase === 0 ? accent : glow;
-      ctx.globalAlpha = 0.05 + i * 0.01;
-      ctx.lineWidth = 1.4;
-      const y0 =
-        h * (0.22 + i * 0.12) +
-        Math.sin(t * (0.35 + phase * 0.15) + i + phase) * 10;
-      ctx.moveTo(0, y0);
-      for (let x = 0; x <= w; x += 9) {
-        const n = fbm(x * 0.014 + t * 0.25 + phase * 1.7, i + phase, 3);
-        ctx.lineTo(
-          x,
-          y0 +
-            Math.sin(x * 0.02 + t * 0.7 + phase * 1.7) * (8 + i * 2) +
-            n * 14 +
-            drift
-        );
-      }
-      ctx.stroke();
-    }
-  }
-  for (let i = 0; i < 28; i++) {
-    const x = hash2(i, 20) * w;
-    const y = h * 0.4 + hash2(i, 21) * h * 0.5;
-    ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.08;
+  softOrb(m, w * 0.5, h * 0.78, w * 0.55, glow, 0.28);
+  const lean = pointer.active ? (pointer.x / w - 0.5) * 18 : 0;
+  // Coral-like vertical light shafts rising from sand floor
+  for (let i = 0; i < 9; i++) {
+    const x0 = w * (0.08 + i * 0.1) + Math.sin(t * 0.12 + i * 0.7) * 10;
+    const g = ctx.createLinearGradient(x0, h, x0 + lean, h * 0.15);
+    g.addColorStop(0, accent);
+    g.addColorStop(0.45, glow);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.07 + (i % 3) * 0.015;
+    ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(x, y + Math.sin(t * 0.9 + i) * 5, 1.4 + hash2(i, 22) * 2, 0, Math.PI * 2);
+    ctx.moveTo(x0 - 10, h);
+    ctx.quadraticCurveTo(
+      x0 + lean * 0.5 + Math.sin(t * 0.3 + i) * 8,
+      h * 0.55,
+      x0 + lean,
+      h * 0.12
+    );
+    ctx.lineTo(x0 + lean + 14, h * 0.12);
+    ctx.quadraticCurveTo(x0 + 12, h * 0.55, x0 + 12, h);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // Biolume motes drifting upward
+  for (let i = 0; i < 42; i++) {
+    const x = hash2(i, 20) * w + Math.sin(t * 0.5 + i) * 6;
+    const y = h - ((t * (0.02 + hash2(i, 21) * 0.03) * h + hash2(i, 22) * h) % h);
+    ctx.fillStyle = i % 2 === 0 ? accent : glow;
+    ctx.globalAlpha = 0.1 + hash2(i, 23) * 0.12;
+    ctx.beginPath();
+    ctx.arc(x, y, 1.2 + hash2(i, 24) * 2.2, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;

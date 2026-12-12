@@ -43,11 +43,11 @@
 
 | ID | Severity | Flag | Owner | Fix | Re-check |
 |---|---|---|---|---|---|
-| F01 | HIGH | Typographic fallback covers still read as dark slabs | Graphic | Stronger plate recipe + specimens (see `02`) | OPEN |
+| F01 | HIGH | Typographic fallback covers still read as dark slabs | Graphic | Brighter plate + grain + press lockup | PARTIAL — re-shot pending |
 | F02 | HIGH | Many books still `scoring_method=rubric` (pre-LLM) | Scoring | Resume LLM score batches | OPEN |
 | F03 | MED | Snapshot export path missing `data/catalogues/serendipity-snapshot.jsonl` | Ingest | Create dir + fix async end + re-export (7.2MB, 6790 books) | FIXED |
-| F04 | MED | Mobile float footer previously overlapped buy links | UX/UI | Footer section outside scroll | OPEN — re-verify |
-| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | Distinct techniques for colliding pairs (coral/deep-well/moss/ember/cinema/forest/botanical/paper-lantern) | OPEN — re-gallery |
+| F04 | MED | Mobile float footer previously overlapped buy links | UX/UI | Footer section outside scroll | FIXED — re-verified in tree-375-float |
+| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | Distinct techniques for colliding pairs; coral columns + botanical pollen boost | PARTIAL — see `13` |
 | F06 | LOW | Next.js dev badge overlaps mobile demos | Env | Ignore in prod; note in report | NOTED |
 | F07 | HIGH | Creative Director has NOT signed off any screen yet | CD | Await specialist briefs + gallery + Phase 3 | BLOCKED |
 | F08 | HIGH | Celestial still described as “Night sky, orbits” in definitions/profiles | Motion / content | Rewrite to starfield/nebula; no orbit language | FIXED |
@@ -85,8 +85,8 @@
 |---|---|---|
 | One coherent brand look vs multi-design worlds | Earlier CD brief vs Aryan 2026-12-12 | **Multi-design wins.** Per-theme SOTD bar; usability-only lock across themes. Documented in `00-MULTI_DESIGN_MANDATE.md`, DESIGN.md, this log, verdict. |
 | Site-wide single type pairing vs per-theme optical shifts | DESIGN.md §4 interim vs multi-design | Default pairing + optional per-theme role remaps via `displayFont`/`bodyFont` tokens in ThemeProvider |
-| UI direction A vs B | Specialists 05 vs 06 | **PENDING** — CD writes `07-ui-direction-chosen.md` when both exist |
-| Layout direction A vs B | Specialists 08 vs 09 | **PENDING** — CD writes `10-layout-direction-chosen.md` when both exist |
+| UI direction A vs B | Specialists 05 vs 06 | **Hybrid.** QUIET RULE default + PRESS SLAB on press themes (`07`) |
+| Layout direction A vs B | Specialists 08 vs 09 | **A mechanics + B accent.** Optical Well + φ-fan optional (`10`) |
 | Celestial “orbits” nostalgia vs atmosphere ban | definitions/profiles vs DESIGN §10.1 | **Ban wins.** Copy + painter stroke must go (F08/F09) |
 
 ---
@@ -133,5 +133,6 @@
 | [Layout Direction A](bc-9cff6b2a-e6cf-5bd2-bddd-16d0f6109adb) | Optical Well Cascade | Already chosen as mechanics lock (`10`) |
 | [UI Direction B](bc-2d64d9fe-104b-5079-be53-94501b9e37cf) | PRESS SLAB | Already hybrid-adopted (`07`) |
 | [Icon specialist](bc-fc8166be-c1f4-5c43-b903-e116ce4479b8) | Typographic marks | Already adopted (`12`) |
+| [Layout Direction B](bc-e3d73ca4-3fdf-572b-abfc-f784c600e6dd) | Golden-Angle Constellation Fan | Full brief in `09`; accent only in `10` |
 
-**Flag raised by motion:** current painters still share paths (coral→ocean, moss→fog). F05/F11 OPEN — implement distinct techniques next.
+**Post-gallery:** colliding pairs diversified; coral no longer uses ocean waves; botanical pollen boosted; F01 plate recipe mid-fix. See `13` / `14`. Verdict remains NOT APPROVED.
