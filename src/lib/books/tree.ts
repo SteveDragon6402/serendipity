@@ -11,16 +11,20 @@ import {
 import { buyLinks } from "@/lib/books/buy";
 import { isThemeId, THEME_IDS, type ThemeId } from "@/lib/themes/definitions";
 
-function themeForExpansion(
-  bookId: string,
-  childThemes: Array<string | null | undefined>
-): ThemeId {
-  for (const t of childThemes) {
-    if (isThemeId(t) && t !== "celestial") return t;
-  }
+function themeForExpansion(bookId: string, avoid?: string | null): ThemeId {
   let h = 0;
-  for (let i = 0; i < bookId.length; i++) h = (h * 31 + bookId.charCodeAt(i)) >>> 0;
-  return THEME_IDS[h % THEME_IDS.length];
+  for (let i = 0; i < bookId.length; i++) {
+    h = (h * 31 + bookId.charCodeAt(i)) >>> 0;
+  }
+  let theme = THEME_IDS[h % THEME_IDS.length];
+  // Always change atmosphere on + — skip celestial default and current theme
+  if (theme === "celestial" || theme === avoid) {
+    theme = THEME_IDS[(h + 11) % THEME_IDS.length];
+  }
+  if (theme === avoid) {
+    theme = THEME_IDS[(h + 23) % THEME_IDS.length];
+  }
+  return theme;
 }
 
 function parseTraits(raw: string | null | undefined): string[] {
@@ -154,7 +158,7 @@ export function expandTreeNode(
   }
 
   // Rotate theme on every + expand (delightful but restrained crossfade)
-  const themeKey = themeForExpansion(bookId, picks.map((p) => p.book.themeKey));
+  const themeKey = themeForExpansion(bookId, source.themeKey);
 
   return {
     source,
