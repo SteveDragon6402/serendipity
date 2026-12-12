@@ -1,0 +1,37 @@
+{
+  "booksScored": 20,
+  "wallSeconds": 51.9,
+  "wallNote": "Pilot had already finished 100 books (~259s). Report uses the 20 Ollama-overlap books only; wall time scaled linearly from full-pilot timing (2 of 10 batches).",
+  "overlapN": 20,
+  "meanAbsVibeDeltaOverall": 11.66,
+  "meanAbsVibeDeltaPerDim": {
+    "warm_cold": 12.25,
+    "light_dark": 8.85,
+    "calm_charged": 16.05,
+    "languid_propulsive": 8.9,
+    "plain_ornate": 8.45,
+    "lucid_strange": 13.9,
+    "intimate_distant": 14.05,
+    "earnest_ironic": 14.3,
+    "airy_dense": 8.9,
+    "tender_severe": 10.9
+  },
+  "meanTraitJaccard": 0.156,
+  "genreMatchRate": 0.45,
+  "notes": [
+    "Stopped at 20-book overlap set; discarded extra 80 agent scores for this decision.",
+    "Ollama cloud scorers left running untouched.",
+    "Genre disagreements often: agent prefers literary-fiction from English blurbs vs Ollama translated-fiction from subjects.",
+    "Trait Jaccard low — both pick from vocab but different subsets; vibes closer than labels.",
+    "Some Fitzcarraldo descriptions are magazine boilerplate → noisy for both systems."
+  ],
+  "estimate": {
+    "books6500Across20AgentsHours": 0.2,
+    "books6500Across20AgentsMinutes": 14.1,
+    "assumptions": [
+      "Same agent-model pace as first 20 overlap books (~2.6s/book wall in batched mode).",
+      "20 parallel agents partition 6500 (~325 each).",
+      "Formula: (wallSeconds/20)*6500/20 minutes."
+    ]
+  }
+}
