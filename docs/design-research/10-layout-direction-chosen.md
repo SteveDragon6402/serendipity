@@ -5,7 +5,7 @@
 
 ## Competing briefs
 - **A — Optical Well Cascade** (`08-layout-direction-a.md`): seed high, fan down, clear-floor spacing, camera holds the well  
-- **B — Asymmetric Constellation** (`09-layout-direction-b.md`): unequal arcs, slight A-offset, chance-as-space  
+- **B — Golden-Angle Constellation Fan** (`09-layout-direction-b.md`): polar φ-fan, unequal radii, tighter trunk / wider canopy  
 
 ## Decision: **A as mechanics lock; B as optional theme accent**
 
