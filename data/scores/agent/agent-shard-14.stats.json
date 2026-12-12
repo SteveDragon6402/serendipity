@@ -1,0 +1,48 @@
+{
+  "shard": 14,
+  "scorer": "cursor-agent",
+  "scoringMethod": "agent-model",
+  "noOllama": true,
+  "calib": 16,
+  "main": 255,
+  "total": 271,
+  "batchesApprox": 28,
+  "translated": {
+    "calib": 6,
+    "main": 19
+  },
+  "lowConfidence_le_0_35": {
+    "calib": 1,
+    "main": 216
+  },
+  "fullyScored": {
+    "calib": 14,
+    "main": 39
+  },
+  "meanConfidence": {
+    "calib": 0.816,
+    "main": 0.348
+  },
+  "genresMain": {
+    "literary-fiction": 168,
+    "speculative": 39,
+    "poetry": 20,
+    "crime": 8,
+    "essay": 5,
+    "short-fiction": 5,
+    "hybrid": 4,
+    "horror-weird": 4,
+    "memoir": 2
+  },
+  "genresCalib": {
+    "literary-fiction": 13,
+    "speculative": 2,
+    "crime": 1
+  },
+  "translatedFictionGenreCount": 0,
+  "scoredAt": "2026-12-12T22:03:20Z",
+  "files": [
+    "data/scores/agent/agent-calib-14.jsonl",
+    "data/scores/agent/agent-shard-14.jsonl"
+  ]
+}
