@@ -1,0 +1,30 @@
+{
+  "shard": 11,
+  "status": "DONE",
+  "calib": 16,
+  "main": 393,
+  "fullyScored": 53,
+  "lowConf": 337,
+  "translatedMain": 36,
+  "translatedCalib": 6,
+  "avgConfMain": 0.307,
+  "avgConfCalib": 0.844,
+  "genreCounts": {
+    "short-fiction": 10,
+    "speculative": 3,
+    "horror-weird": 5,
+    "literary-fiction": 338,
+    "poetry": 19,
+    "essay": 5,
+    "crime": 6,
+    "memoir": 2,
+    "novella": 1,
+    "hybrid": 4
+  },
+  "files": [
+    "data/scores/agent/agent-calib-11.jsonl",
+    "data/scores/agent/agent-shard-11.jsonl"
+  ],
+  "model": "cursor-agent",
+  "ollama": false
+}
