@@ -90,6 +90,7 @@ export async function scoreBookWithLlm(
     const thin = scoreWithRubric(input);
     return {
       ...thin,
+      scoringMethod: "rubric-thin",
       confidence: Math.min(thin.confidence, 0.15),
       fullyScored: false,
       evidence: `LOW CONFIDENCE: only ${textChars} chars of descriptive text — not LLM-scored.`,
@@ -106,73 +107,87 @@ Publisher: ${input.publisherName || "unknown"}
 Descriptive text (${textChars} chars):
 ${body.slice(0, 2400)}
 
-JSON only.`;
+Push vibes off the midpoint when the text supports it. JSON only.`;
 
-  const raw = await llm.complete(
-    [
-      { role: "system", content: SYSTEM },
-      { role: "user", content: user },
-    ],
-    { temperature: 0.1 }
-  );
-
-  const parsed = ScoreSchema.parse(extractJson(raw));
-  const vibes = emptyVibeVector(50);
-  for (const id of VIBE_IDS) {
-    const n = parsed.vibes[id];
-    vibes[id] = typeof n === "number" ? clampVibe(n) : 50;
-  }
-
-  // Reject collapsed "everything is 50" answers — not real scoring
-  const distinct = new Set(VIBE_IDS.map((id) => vibes[id]));
-  const spread =
-    Math.max(...VIBE_IDS.map((id) => vibes[id])) -
-    Math.min(...VIBE_IDS.map((id) => vibes[id]));
-  if (distinct.size <= 2 && spread < 15) {
-    throw new Error(
-      "LLM returned near-uniform vibe vector; refusing to store fake scores"
+  try {
+    const raw = await llm.complete(
+      [
+        { role: "system", content: SYSTEM },
+        { role: "user", content: user },
+      ],
+      { temperature: 0.2 }
     );
-  }
 
-  let genre: GenreId = isGenreId(parsed.genre)
-    ? parsed.genre
-    : "literary-fiction";
-  let subgenre = parsed.subgenre;
-  if (!isValidGenrePair(genre, subgenre)) {
-    subgenre = GENRE_TAXONOMY[genre].subgenres[0];
-  }
-
-  const traits = parsed.traits
-    .map(String)
-    .filter((t) => TRAITS.includes(t))
-    .slice(0, 24);
-
-  // If LLM returned almost no traits, fill lightly from keyword rubric traits
-  if (traits.length < 4) {
-    const fallback = scoreWithRubric(input);
-    for (const t of fallback.traits) {
-      if (!traits.includes(t)) traits.push(t);
-      if (traits.length >= 8) break;
+    const parsed = ScoreSchema.parse(extractJson(raw));
+    const vibes = emptyVibeVector(50);
+    for (const id of VIBE_IDS) {
+      const n = parsed.vibes[id];
+      vibes[id] = typeof n === "number" ? clampVibe(n) : 50;
     }
+
+    const spread =
+      Math.max(...VIBE_IDS.map((id) => vibes[id])) -
+      Math.min(...VIBE_IDS.map((id) => vibes[id]));
+    const offMid = VIBE_IDS.filter((id) => Math.abs(vibes[id] - 50) >= 8).length;
+    // Only reject total collapse (everything ~50). Partial spreads are kept.
+    if (spread < 8 && offMid < 2) {
+      const fallback = scoreWithRubric(input);
+      return {
+        ...fallback,
+        scoringMethod: "rubric-text",
+        evidence: `LLM vibes collapsed; used keyword rubric. (${textChars} chars)`,
+      };
+    }
+
+    let genre: GenreId = isGenreId(parsed.genre)
+      ? parsed.genre
+      : "literary-fiction";
+    let subgenre = parsed.subgenre;
+    if (!isValidGenrePair(genre, subgenre)) {
+      subgenre = GENRE_TAXONOMY[genre].subgenres[0];
+    }
+
+    const traits = parsed.traits
+      .map(String)
+      .filter((t) => TRAITS.includes(t))
+      .slice(0, 24);
+
+    if (traits.length < 4) {
+      const fallback = scoreWithRubric(input);
+      for (const t of fallback.traits) {
+        if (!traits.includes(t)) traits.push(t);
+        if (traits.length >= 8) break;
+      }
+    }
+
+    const confidence =
+      textChars >= GOOD_TEXT_CHARS
+        ? 0.85
+        : 0.55 +
+          ((textChars - MIN_TEXT_CHARS) /
+            (GOOD_TEXT_CHARS - MIN_TEXT_CHARS)) *
+            0.25;
+
+    return {
+      genre,
+      subgenre,
+      vibes,
+      traits,
+      themeKey: themeForBook(vibes, genre),
+      scoringMethod: "llm",
+      fullyScored: true,
+      confidence: Math.min(0.95, confidence),
+      evidence:
+        parsed.evidence ||
+        `LLM-scored from ${textChars} chars of description/subjects.`,
+      textChars,
+    };
+  } catch (err) {
+    const fallback = scoreWithRubric(input);
+    return {
+      ...fallback,
+      scoringMethod: "rubric-text",
+      evidence: `LLM failed (${err instanceof Error ? err.message : "error"}); keyword rubric used. (${textChars} chars)`,
+    };
   }
-
-  const confidence =
-    textChars >= GOOD_TEXT_CHARS
-      ? 0.85
-      : 0.55 + (textChars - MIN_TEXT_CHARS) / (GOOD_TEXT_CHARS - MIN_TEXT_CHARS) * 0.25;
-
-  return {
-    genre,
-    subgenre,
-    vibes,
-    traits,
-    themeKey: themeForBook(vibes, genre),
-    scoringMethod: "llm",
-    fullyScored: true,
-    confidence: Math.min(0.95, confidence),
-    evidence:
-      parsed.evidence ||
-      `LLM-scored from ${textChars} chars of description/subjects.`,
-    textChars,
-  };
 }
