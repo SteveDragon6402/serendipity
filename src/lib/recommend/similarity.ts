@@ -217,10 +217,17 @@ export function pickBranches(
         relaxationLog.push(msg);
         console.info(`[branch-relax] ${msg}`);
       }
+      const closeness =
+        kind === "A" ? "Closest in feel" : kind === "B" ? "A lateral step" : "A wider turn";
+      const genreNote = hit.sameSubgenre
+        ? "same subgenre"
+        : hit.sameGenre
+          ? "same genre family"
+          : `${hit.c.genre.replace(/-/g, " ")}`;
       const reason =
         level === 0
-          ? `Branch ${kind} · strict · vibe ${hit.vibeSim.toFixed(3)} · trait ${hit.traitSim.toFixed(3)} · genre ${hit.c.genre}/${hit.c.subgenre}`
-          : `Branch ${kind} · relaxed L${level} · vibe ${hit.vibeSim.toFixed(3)} · trait ${hit.traitSim.toFixed(3)} · genre ${hit.c.genre}/${hit.c.subgenre}`;
+          ? `${closeness} — ${genreNote}, vibe affinity ${Math.round(hit.vibeSim * 100)}%.`
+          : `${closeness} — ${genreNote}; matched with a wider net.`;
       return {
         kind,
         book: hit.c,

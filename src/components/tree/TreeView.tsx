@@ -138,29 +138,36 @@ export function TreeView({
         }}
       >
         <svg className="tree-edges" aria-hidden>
-          {edges.map(({ from, to }) => {
-            const x1 = from.x;
-            const y1 = from.y + NODE_H / 2 - 4;
-            const x2 = to.x;
-            const y2 = to.y - NODE_H / 2 + 4;
-            const midY = (y1 + y2) / 2;
-            const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
-            const delay = reduced ? 0 : branchDelay(to.radialRank);
-            return (
-              <motion.path
-                key={`${from.id}-${to.id}`}
-                d={d}
-                className={`tree-edge tree-edge--${to.branchKind || "A"}`}
-                fill="none"
-                initial={reduced ? false : { pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{
-                  pathLength: { ...tweenBranch, delay },
-                  opacity: { duration: 0.35, delay, ease: [0.22, 1, 0.36, 1] },
-                }}
-              />
-            );
-          })}
+          {/* SVG canvas is offset -4000,-4000 so paths need matching translate */}
+          <g transform="translate(4000, 4000)">
+            {edges.map(({ from, to }) => {
+              const x1 = from.x;
+              const y1 = from.y + NODE_H / 2 - 4;
+              const x2 = to.x;
+              const y2 = to.y - NODE_H / 2 + 4;
+              const midY = (y1 + y2) / 2;
+              const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+              const delay = reduced ? 0 : branchDelay(to.radialRank);
+              return (
+                <motion.path
+                  key={`${from.id}-${to.id}`}
+                  d={d}
+                  className={`tree-edge tree-edge--${to.branchKind || "A"}`}
+                  fill="none"
+                  initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{
+                    pathLength: { ...tweenBranch, delay },
+                    opacity: {
+                      duration: 0.35,
+                      delay,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  }}
+                />
+              );
+            })}
+          </g>
         </svg>
 
         {list.map((n) => {
@@ -256,6 +263,12 @@ export const TREE_LAYOUT = {
   nodeH: NODE_H,
 };
 
+function siblingGap(): number {
+  if (typeof window !== "undefined" && window.innerWidth < 480) return 148;
+  if (typeof window !== "undefined" && window.innerWidth < 700) return 180;
+  return TREE_LAYOUT.siblingGap;
+}
+
 /** A on centre line; B/C fan outward — closer to centre = closer match */
 export function layoutChildren(
   parent: TreeNode,
@@ -268,7 +281,7 @@ export function layoutChildren(
     2: 1,
   };
   const out: Record<string, { x: number; y: number; side: number }> = {};
-  const spread = TREE_LAYOUT.siblingGap * (1 + parent.depth * 0.06);
+  const spread = siblingGap() * (1 + parent.depth * 0.06);
   for (const ch of children) {
     const side = slots[ch.radialRank];
     // Push C further from the global centre line than B

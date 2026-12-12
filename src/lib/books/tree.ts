@@ -9,7 +9,19 @@ import {
   type ScoredBookRef,
 } from "@/lib/recommend/similarity";
 import { buyLinks } from "@/lib/books/buy";
-import { isThemeId, type ThemeId } from "@/lib/themes/definitions";
+import { isThemeId, THEME_IDS, type ThemeId } from "@/lib/themes/definitions";
+
+function themeForExpansion(
+  bookId: string,
+  childThemes: Array<string | null | undefined>
+): ThemeId {
+  for (const t of childThemes) {
+    if (isThemeId(t) && t !== "celestial") return t;
+  }
+  let h = 0;
+  for (let i = 0; i < bookId.length; i++) h = (h * 31 + bookId.charCodeAt(i)) >>> 0;
+  return THEME_IDS[h % THEME_IDS.length];
+}
 
 function parseTraits(raw: string | null | undefined): string[] {
   try {
@@ -141,9 +153,8 @@ export function expandTreeNode(
     throw new Error("expandTreeNode invariant failed: duplicate ids");
   }
 
-  const themeKey: ThemeId = isThemeId(source.themeKey)
-    ? source.themeKey
-    : "celestial";
+  // Rotate theme on every + expand (delightful but restrained crossfade)
+  const themeKey = themeForExpansion(bookId, picks.map((p) => p.book.themeKey));
 
   return {
     source,

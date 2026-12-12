@@ -1173,5 +1173,28 @@ a {
   }
   .plant-bar--compact {
     top: 3.4rem;
+    left: 0.85rem;
+    right: 0.85rem;
+    max-width: none;
+  }
+  .float-root {
+    padding: 0.65rem;
+  }
+  .float-card {
+    width: min(100%, 100vw - 1.3rem);
+  }
+  .tree-node {
+    max-width: 148px;
+  }
+}
+
+@media (max-width: 420px) {
+  .plant-bar--compact input {
+    font-size: 0.92rem;
+    min-width: 0;
+  }
+  .tree-topbar {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
   }
 }
