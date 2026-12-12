@@ -398,11 +398,12 @@ const inkPaper: Painter = (m) => {
 const botanical: Painter = (m) => {
   baseWash(m);
   const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.9, w * 0.55, "rgba(210,180,90,0.9)", 0.35);
-  softOrb(m, w * 0.5, h * 0.85, w * 0.4, glow, 0.28);
+  softOrb(m, w * 0.5, h * 0.9, w * 0.55, "rgba(210,180,90,0.9)", 0.48);
+  softOrb(m, w * 0.35, h * 0.75, w * 0.35, accent, 0.22);
+  softOrb(m, w * 0.5, h * 0.85, w * 0.4, glow, 0.35);
   const ax = pointer.active ? pointer.x : w * 0.5;
   const ay = pointer.active ? pointer.y : h * 0.55;
-  for (let i = 0; i < 110; i++) {
+  for (let i = 0; i < 160; i++) {
     const rise = 0.008 + hash2(i, 3) * 0.018;
     let x =
       hash2(i, 2) * w +
@@ -1140,34 +1141,39 @@ const cinemaRed: Painter = (m) => {
   ctx.fillRect(0, 0, w, h);
   const aimX = pointer.active ? pointer.x : w * 0.72;
   const aimY = pointer.active ? pointer.y : h * 0.55;
-  const flicker = 0.35 + Math.sin(t * 14) * 0.04;
-  // Projector beam cone
-  const g = ctx.createLinearGradient(0, h * 0.1, aimX, aimY);
-  g.addColorStop(0, "rgba(255,220,200,0.85)");
-  g.addColorStop(0.25, accent);
-  g.addColorStop(0.55, "rgba(255,60,90,0.35)");
+  const flicker = 0.55 + Math.sin(t * 14) * 0.06;
+  // Hard projector lamp hotspot (left booth)
+  softOrb(m, w * 0.02, h * 0.12, 90, "rgba(255,240,220,0.95)", 0.55);
+  // Projector beam cone — must read at thumbnail
+  const g = ctx.createLinearGradient(0, h * 0.08, aimX, aimY);
+  g.addColorStop(0, "rgba(255,245,230,0.95)");
+  g.addColorStop(0.15, "rgba(255,180,140,0.75)");
+  g.addColorStop(0.4, accent);
+  g.addColorStop(0.7, "rgba(255,40,70,0.28)");
   g.addColorStop(1, "rgba(0,0,0,0)");
   ctx.globalAlpha = flicker;
   ctx.fillStyle = g;
   ctx.beginPath();
-  ctx.moveTo(0, h * 0.04);
-  ctx.lineTo(w * 0.12, h * 0.22);
-  ctx.lineTo(aimX + 60, aimY + 40);
-  ctx.lineTo(aimX - 80, aimY + 60);
+  ctx.moveTo(-10, h * 0.02);
+  ctx.lineTo(w * 0.08, h * 0.28);
+  ctx.lineTo(aimX + 110, aimY + 70);
+  ctx.lineTo(aimX - 120, aimY + 90);
   ctx.closePath();
   ctx.fill();
+  // Screen wash at beam end
+  softOrb(m, aimX, aimY, 160, accent, 0.28);
   // Dust along shaft
-  for (let i = 0; i < 55; i++) {
+  for (let i = 0; i < 90; i++) {
     const u = hash2(i, 60);
-    const x = u * aimX * 0.95;
+    const x = u * aimX * 0.98;
     const y =
-      h * 0.1 +
-      u * (aimY - h * 0.1) +
-      Math.sin(t * 0.5 + i) * 5 +
-      (hash2(i, 61) - 0.5) * 35;
-    ctx.fillStyle = "rgba(255,230,210,0.75)";
-    ctx.globalAlpha = 0.18 + hash2(i, 62) * 0.15;
-    ctx.fillRect(x, y, 1.5, 1.5);
+      h * 0.08 +
+      u * (aimY - h * 0.08) +
+      Math.sin(t * 0.5 + i) * 6 +
+      (hash2(i, 61) - 0.5) * 40;
+    ctx.fillStyle = "rgba(255,240,220,0.9)";
+    ctx.globalAlpha = 0.25 + hash2(i, 62) * 0.25;
+    ctx.fillRect(x, y, 1.8, 1.8);
   }
   ctx.globalAlpha = 1;
 };
@@ -1222,13 +1228,13 @@ const deepWell: Painter = (m) => {
   col.addColorStop(0, "rgba(0,0,0,0)");
   col.addColorStop(0.5, "rgba(80,160,220,0.35)");
   col.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.globalAlpha = 0.45;
+  ctx.globalAlpha = 0.65;
   ctx.fillStyle = col;
-  ctx.fillRect(c.x - 50, c.y, 100, h - c.y);
+  ctx.fillRect(c.x - 70, c.y, 140, h - c.y);
   // Concentric rings descending
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 1.6;
-  ctx.globalAlpha = 0.3;
+  ctx.lineWidth = 2.2;
+  ctx.globalAlpha = 0.45;
   ctx.beginPath();
   ctx.ellipse(
     c.x,

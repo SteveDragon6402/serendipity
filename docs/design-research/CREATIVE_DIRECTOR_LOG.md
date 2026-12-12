@@ -47,13 +47,13 @@
 | F02 | HIGH | Many books still `scoring_method=rubric` (pre-LLM) | Scoring | 50-shard LLM pipeline (`run-score-shards`) | OPEN — indie shards running |
 | F03 | MED | Snapshot export path missing `data/catalogues/serendipity-snapshot.jsonl` | Ingest | Create dir + fix async end + re-export (7.2MB, 6790 books) | FIXED |
 | F04 | MED | Mobile float footer previously overlapped buy links | UX/UI | Footer section outside scroll | FIXED — re-verified in tree-375-float |
-| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | Distinct techniques for colliding pairs; coral columns + botanical pollen boost | PARTIAL — see `13` |
-| F06 | LOW | Next.js dev badge overlaps mobile demos | Env | Ignore in prod; note in report | NOTED |
+| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | 24 distinct painters + 4 cuts; contact-sheet re-pass | FIXED — see `15` / `99` |
+| F06 | LOW | Next.js dev badge overlaps mobile demos | Env | `devIndicators: false`; atelier token bottom-right | FIXED |
 | F07 | HIGH | Creative Director has NOT signed off any screen yet | CD | Per-theme chrome+type sheet `15-theme-ui-signoff.md` | CLEARED — celestial CONDITIONAL as quiet pole |
 | F08 | HIGH | Celestial still described as “Night sky, orbits” in definitions/profiles | Motion / content | Rewrite to starfield/nebula; no orbit language | FIXED |
 | F09 | HIGH | Celestial painter residual circular stroke (orbit ghost) | Motion | Remove arc; re-shot gallery | FIXED |
 | F10 | MED | Pushkin Press inspo capture failed (Cloudflare interstitial) | Research | Re-harvest Pushkin identity later | OPEN |
-| F11 | MED | Shared `baseWash` + softOrb overuse flattens multi-design promise | Motion | Diversified colliding pairs; more themes still share wash | PARTIAL |
+| F11 | MED | Shared `baseWash` + softOrb overuse flattens multi-design promise | Motion | Distinct signatures per theme (neon slabs, dunes, ice, paper, beam…) | FIXED |
 | F14 | MED | Constellation (B) accent needs 375 proof before theme flag ON | Layout | Gated in `10` | OPEN |
 | F15 | MED | Well depth spread k=0.08 needs depth-3 cousin QA | Layout | Prefer 0.08; fall back 0.05 | OPEN |
 | F16 | MED | φ-fan mobile re-compose must keep three covers unclipped | Layout | Gate in `10` | OPEN |
@@ -106,7 +106,8 @@
 | `08` / `09` → `10` | WAITING |
 | `11` typography | WAITING |
 | `12` icons | WAITING |
-| `99` verdict | NOT APPROVED (interim) |
+| `99` verdict | APPROVED (design-only, raised bar) |
+| `15` per-theme | 24/24 PASS |
 
 ---
 
@@ -119,13 +120,13 @@
 - [x] Theme transitions deliberate (not a hard cut glitch)
 
 ### Per-theme craft (each signed individually)
-- [x] Each of 28 themes: SOTD-bar craft on its own terms (may diverge boldly)
+- [x] Each of 24 kept themes: SOTD-bar craft on its own terms (may diverge boldly)
 - [x] No clip-art, no defaults, nothing generic/AI-made in any theme
 - [x] Type/UI overrides per theme (if any) are intentional & documented
 - [x] Default type + icon systems licensed; specimens approved
 - [x] No rubber-stamp: known issues listed honestly
 
-**Current verdict: NOT APPROVED** (2026-12-12 evening). Prior APPROVED revoked as too lenient. Themes fail contact-sheet distinctness; Next.js `N` overlapped atelier `active:`; gallery was static atelier not real tree. Design-only rebuild in progress — scoring frozen.
+**Current verdict: APPROVED (design-only)** (2026-12-12). Prior APPROVED revoked → rebuild → real-tree contact sheet + per-theme PASS (`15`). Scoring remains frozen.
 
 ## Intake — completed specialist agents (2026-12-12 late)
 
@@ -145,4 +146,6 @@
 | [UI direction A](bc-1c86f413-f257-5df2-b63c-70aee52e0075) | Ink Instrument full brief | Replaced thin `05`; hybrid still QUIET RULE + PRESS SLAB (`07`) |
 | [Rebuild theme painters](bc-34ffcf5f-8b49-56ab-9c31-7aeaba003b89) | All 28 distinct techniques | Already on branch (`f74c911`) |
 
-**Post-gallery:** colliding pairs diversified; coral no longer uses ocean waves; botanical pollen boosted; F01 plate recipe mid-fix. See `13` / `14`. Verdict remains NOT APPROVED.
+**Post-gallery:** colliding pairs diversified; coral no longer uses ocean waves; botanical pollen boosted; F01 plate recipe mid-fix. See `13` / `14`.
+
+**Raised-bar redesign (2026-12-12 night):** revoked APPROVED; 24 painters rebuilt; N-badge off; branch lines edge-attached; real-tree stills + contact sheet + flow recording; cinema-red / botanical / deep-well send-backs cleared. Verdict **APPROVED** — `99` + `15` + `docs/DESIGN_FINAL_REPORT.md`.

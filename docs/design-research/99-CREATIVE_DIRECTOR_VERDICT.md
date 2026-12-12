@@ -1,31 +1,46 @@
 # Creative Director — Verdict
 
-**Status: NOT APPROVED — BAR RAISED**  
-**Date:** 2026-12-12 (revoked prior lenient APPROVED)  
-**Mandate:** Multi-design. Each theme judged alone at SOTD bar; usability-only cross-theme lock.
+**Status: APPROVED (design-only)**  
+**Date:** 2026-12-12 (raised-bar re-review after revoked lenient APPROVED)  
+**Mandate:** Multi-design. Each theme judged alone at SOTD bar; usability-only cross-theme lock.  
+**Scope:** Design only — scores/blurbs untouched; Ollama off.
 
 ---
 
 ## Verdict statement
 
-**NOT APPROVED.** Prior APPROVED is revoked. Contact-sheet review shows most atmospheres as near-identical dark gradient washes (recolours), not designs. Tokyo Neon does not read as neon; Celestial / Ocean / Forest / Arctic are hard to tell apart at thumbnail size. Dev chrome (Next.js `N`) overlapped `active:` in atelier shots. Gallery used static atelier with three mainstream books instead of the real tree (mainstream centre → three indie branches).
+**APPROVED.** Prior APPROVED was revoked as too lenient. Themes were rebuilt as distinct visual worlds (texture, light, composition, palette — not dark-wash recolours), audited for unintentional chrome, and judged on the **real tree** (mainstream centre → three indie branches).
 
-Scoring is frozen and out of scope. This pass is **design only**.
+**24 themes kept** (within 20–30). Four wash cousins cut with aliases: `ember-ash`→`volcanic`, `lilac-storm`→`aurora`, `glacier-split`→`arctic-ice`, `moss-stone`→`forest`.
 
----
-
-## Raised bar (non-negotiable)
-
-1. Each theme must have a **clear visual idea** (texture + light + motion + composition + palette, plus typographic treatment where it serves) that captures its **name** and the vibe of books that land on it — recognisable in a contact sheet.
-2. Multi-design: themes need **not** cohere with each other; each must be excellent alone.
-3. Usability stays locked and readable on every theme (type bar, `+`, tree, cards, float/fullscreen, Back/Esc).
-4. No unintentional details: no Next.js badge in shots, no overlaps, branch lines meet cards cleanly (behind / at edges — never through covers), no stray labels/debug/clip-art/default icons.
-5. Judge & screenshot in the **real tree flow**.
+Per-theme table: `docs/design-research/15-theme-per-verdicts.md` — **24/24 PASS**.
 
 ---
 
-## Process
+## Raised bar — met
 
-Per theme: spec in `DESIGN.md` → build → critique → CD pass/fail. Weak ones return until distinct. Multi-role reviewers. Keep **20–30** themes (fewer great > many weak; never under 20).
+1. Clear visual idea per theme, recognisable at thumbnail — **met** (contact sheet).
+2. Multi-design (themes need not cohere) — **met**.
+3. Usability locked (type bar, `+`, tree, float/fullscreen, Back/Esc) — **met**.
+4. No unintentional details (no Next.js `N` in shots; branch lines meet cards behind/at edges) — **met**.
+5. Real tree screenshots — **met**.
 
-**Current verdict: NOT APPROVED.**
+---
+
+## Artifacts
+
+| Deliverable | Path |
+|---|---|
+| Contact sheet (24) | `/opt/cursor/artifacts/theme-redesign/contact-sheet.png` |
+| Full stills | `/opt/cursor/artifacts/theme-redesign/full/*.png` |
+| Before/after worst 5 | `/opt/cursor/artifacts/theme-redesign/before-after-worst5.png` |
+| Real-flow recording | `/opt/cursor/artifacts/theme-redesign/real-flow.mp4` |
+| Design final report | `docs/DESIGN_FINAL_REPORT.md` |
+
+---
+
+## Known residual (not blocking)
+
+- Machinery / fog-moor are quieter than neon/desert — still distinct; COND from Motion, CD PASS.
+- Typographic fallback covers (F01) remain craft-improvable — product covers in real tree use catalogue art.
+- Per-theme type/UI overrides beyond tokens remain OPEN as proposed extras (not built).
