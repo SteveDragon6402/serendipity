@@ -231,14 +231,18 @@ Theme-specific *accent* display (e.g. Instrument Serif on `orchard-dusk`) is a P
 
 ## 6. Migration notes (Cormorant + Outfit → Newsreader + Instrument Sans)
 
-### Code touchpoints
+### Status
 
-1. `src/app/layout.tsx` — replace `Cormorant_Garamond` + `Outfit` imports with `Newsreader` + `Instrument_Sans`; rename CSS variables `--font-cormorant` / `--font-outfit` → `--font-newsreader` / `--font-instrument`.
-2. `src/app/globals.css` — update fallback stacks in `:root`; add `font-optical-sizing: auto` on display/body rules.
-3. `src/components/themes/ThemeProvider.tsx` — update comment (pairing site-wide).
-4. `DESIGN.md` §4 — replace scale table with §4 of this brief.
+**Applied in product** as of this brief: `layout.tsx`, `globals.css` `:root` stacks, `DESIGN.md` §4, and `ThemeProvider` multi-design role remaps already point at Newsreader + Instrument Sans. Specimen at `/atelier/type` retains Systems A/C for CD comparison.
+
+### Code touchpoints (checklist)
+
+1. `src/app/layout.tsx` — ✅ `Newsreader` + `Instrument_Sans`; variables `--font-newsreader` / `--font-instrument-sans`.
+2. `src/app/globals.css` — ✅ `:root` fallbacks; **still add** `font-optical-sizing: auto` on display/body rules if missing.
+3. `src/components/themes/ThemeProvider.tsx` — ✅ remaps `--font-display` / `--font-body` / `--font-ui` per theme role tokens.
+4. `DESIGN.md` §4 — ✅ chosen pairing table.
 5. Cover fallback plates (`BookCover.tsx`) — inherit `--font-display` / `--font-ui` (no hard-coded family names).
-6. Atelier `/atelier` wordmark — inherits tokens automatically once layout swaps.
+6. Atelier `/atelier` wordmark — inherits product tokens; `/atelier/type` loads A/B/C for critique.
 
 ### Visual QA checklist
 

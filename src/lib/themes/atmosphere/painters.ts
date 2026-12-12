@@ -86,14 +86,26 @@ const ocean: Painter = (m) => {
 };
 
 const forest: Painter = (m) => {
+  // Canopy god-ray shafts + dapples (distinct from botanical pollen / moss mottle)
   baseWash(m);
-  const { w, h, t, accent, glow } = m;
-  softOrb(m, w * 0.5, h * 0.15, w * 0.4, glow, 0.2);
-  for (let i = 0; i < 14; i++) {
-    const x = ((Math.sin(i * 1.7 + t * 0.04) + 1) / 2) * w;
-    const y = ((Math.cos(i * 1.3 + t * 0.035) + 1) / 2) * h * 0.75;
-    softOrb(m, x, y, 70 + (i % 5) * 12, accent, 0.045);
+  const { ctx, w, h, t, accent, glow, pointer } = m;
+  softOrb(m, w * 0.5, h * 0.08, w * 0.55, glow, 0.28);
+  const lean = pointer.active ? (pointer.x / w - 0.5) * 14 : 0;
+  for (let i = 0; i < 7; i++) {
+    const x0 = w * (0.15 + i * 0.12) + Math.sin(t * 0.04 + i) * 10;
+    const g = ctx.createLinearGradient(x0, 0, x0 + lean * 8, h * 0.85);
+    g.addColorStop(0, accent);
+    g.addColorStop(0.55, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.045;
+    ctx.fillStyle = g;
+    ctx.fillRect(x0 - 18, 0, 36, h * 0.85);
   }
+  for (let i = 0; i < 18; i++) {
+    const x = ((Math.sin(i * 1.7 + t * 0.04) + 1) / 2) * w;
+    const y = ((Math.cos(i * 1.3 + t * 0.035) + 1) / 2) * h * 0.7;
+    softOrb(m, x, y, 28 + (i % 4) * 8, accent, 0.04);
+  }
+  ctx.globalAlpha = 1;
 };
 
 const desertDusk: Painter = (m) => {
@@ -171,18 +183,24 @@ const inkPaper: Painter = (m) => {
 };
 
 const botanical: Painter = (m) => {
+  // Herbarium spore field — rising pollen with Brownian drift (no god-rays)
   baseWash(m);
-  const { ctx, w, h, t, accent, glow } = m;
-  softOrb(m, w * 0.45, h * 0.3, w * 0.4, glow, 0.22);
-  for (let i = 0; i < 40; i++) {
-    const x =
-      ((hash2(i, 2) + t * 0.01 * (0.2 + hash2(i, 3))) % 1) * w;
-    const y =
-      ((hash2(i, 5) + t * 0.008 * (0.15 + hash2(i, 7))) % 1) * h;
+  const { ctx, w, h, t, accent, glow, pointer } = m;
+  softOrb(m, w * 0.5, h * 0.55, w * 0.35, glow, 0.14);
+  const ax = pointer.active ? pointer.x : w * 0.5;
+  const ay = pointer.active ? pointer.y : h * 0.5;
+  for (let i = 0; i < 48; i++) {
+    const rise = 0.008 + hash2(i, 3) * 0.01;
+    let x = hash2(i, 2) * w + Math.sin(t * 0.4 + i) * 14;
+    let y = h - ((t * rise * h + hash2(i, 5) * h) % (h * 1.1));
+    if (pointer.active) {
+      x += (ax - x) * 0.015;
+      y += (ay - y) * 0.01;
+    }
     ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.06 + hash2(i, 9) * 0.05;
+    ctx.globalAlpha = 0.055 + hash2(i, 9) * 0.05;
     ctx.beginPath();
-    ctx.arc(x, y, 0.8 + hash2(i, 11) * 1.6, 0, Math.PI * 2);
+    ctx.arc(x, y, 0.7 + hash2(i, 11) * 1.8, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
@@ -356,16 +374,41 @@ const midnightJazz: Painter = (m) => {
 };
 
 const coralReef: Painter = (m) => {
-  ocean(m);
-  const { ctx, w, h, t, accent } = m;
-  for (let i = 0; i < 35; i++) {
+  // Dual-phase warm shallow caustics + biolume motes (not ocean's deep bands)
+  baseWash(m);
+  const { ctx, w, h, t, accent, glow, pointer } = m;
+  softOrb(m, w * 0.5, h * 0.15, w * 0.5, glow, 0.22);
+  const drift = pointer.active ? (pointer.x / w - 0.5) * 12 : 0;
+  for (let phase = 0; phase < 2; phase++) {
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.strokeStyle = phase === 0 ? accent : glow;
+      ctx.globalAlpha = 0.05 + i * 0.01;
+      ctx.lineWidth = 1.4;
+      const y0 =
+        h * (0.22 + i * 0.12) +
+        Math.sin(t * (0.35 + phase * 0.15) + i + phase) * 10;
+      ctx.moveTo(0, y0);
+      for (let x = 0; x <= w; x += 9) {
+        const n = fbm(x * 0.014 + t * 0.25 + phase * 1.7, i + phase, 3);
+        ctx.lineTo(
+          x,
+          y0 +
+            Math.sin(x * 0.02 + t * 0.7 + phase * 1.7) * (8 + i * 2) +
+            n * 14 +
+            drift
+        );
+      }
+      ctx.stroke();
+    }
+  }
+  for (let i = 0; i < 28; i++) {
     const x = hash2(i, 20) * w;
-    const y = h * 0.35 + hash2(i, 21) * h * 0.55;
-    const bob = Math.sin(t * 0.6 + i) * 6;
+    const y = h * 0.4 + hash2(i, 21) * h * 0.5;
     ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.07;
+    ctx.globalAlpha = 0.08;
     ctx.beginPath();
-    ctx.arc(x, y + bob, 1.2 + hash2(i, 22) * 2, 0, Math.PI * 2);
+    ctx.arc(x, y + Math.sin(t * 0.9 + i) * 5, 1.4 + hash2(i, 22) * 2, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
@@ -413,15 +456,19 @@ const mercury: Painter = (m) => {
 };
 
 const emberAsh: Painter = (m) => {
+  // Cooling ash FALL (volcanic rises) + residual low glow
   baseWash(m);
-  const { ctx, w, h, t, accent, glow } = m;
-  softOrb(m, w * 0.5, h * 0.95, h * 0.45, glow, 0.28);
-  for (let i = 0; i < 50; i++) {
-    const x = hash2(i, 30) * w + Math.sin(t * 0.3 + i) * 10;
-    const y = h - ((t * (0.03 + hash2(i, 31) * 0.06) * h + hash2(i, 32) * h) % h);
+  const { ctx, w, h, t, accent, glow, pointer } = m;
+  softOrb(m, w * 0.5, h * 0.92, h * 0.35, glow, 0.22);
+  for (let i = 0; i < 56; i++) {
+    let x = hash2(i, 30) * w + Math.sin(t * 0.25 + i) * 8;
+    let y = ((t * (0.014 + hash2(i, 31) * 0.02) * h + hash2(i, 32) * h) % h);
+    if (pointer.active) {
+      x += (x - pointer.x) * 0.02; // soft repel
+    }
     ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.05 + hash2(i, 33) * 0.08;
-    ctx.fillRect(x, y, 1.2, 1.2);
+    ctx.globalAlpha = 0.04 + hash2(i, 33) * 0.07;
+    ctx.fillRect(x, y, 1.1 + hash2(i, 34), 1.1);
   }
   ctx.globalAlpha = 1;
 };
@@ -487,11 +534,36 @@ const machinery: Painter = (m) => {
 };
 
 const paperLantern: Painter = (m) => {
+  // Multi-orb festival glow with paper grain bands (vs single candle pool)
   baseWash(m);
-  const { w, h, t, accent, glow } = m;
-  softOrb(m, w * 0.35 + Math.sin(t * 0.15) * 12, h * 0.38, 150, glow, 0.35);
-  softOrb(m, w * 0.65 + Math.cos(t * 0.12) * 10, h * 0.48, 130, accent, 0.12);
-  softOrb(m, w * 0.5, h * 0.7, 180, glow, 0.15);
+  const { ctx, w, h, t, accent, glow, pointer } = m;
+  const orbs = [
+    [0.28, 0.36, 110],
+    [0.62, 0.42, 95],
+    [0.48, 0.62, 130],
+    [0.78, 0.28, 80],
+  ] as const;
+  for (let i = 0; i < orbs.length; i++) {
+    const [ux, uy, r] = orbs[i];
+    let x = w * ux + Math.sin(t * 0.15 + i) * 14;
+    let y = h * uy + Math.cos(t * 0.12 + i) * 10;
+    if (pointer.active) {
+      x += (pointer.x - x) * 0.04;
+      y += (pointer.y - y) * 0.04;
+    }
+    softOrb(m, x, y, r, i % 2 === 0 ? glow : accent, 0.22 + (i % 3) * 0.04);
+  }
+  // Soft paper fibre bands
+  ctx.globalAlpha = 0.03;
+  ctx.strokeStyle = accent;
+  for (let i = 0; i < 10; i++) {
+    const y = h * (0.2 + i * 0.07) + Math.sin(t * 0.1 + i) * 4;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y + 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
 };
 
 const glacierSplit: Painter = (m) => {
@@ -517,31 +589,64 @@ const glacierSplit: Painter = (m) => {
 };
 
 const mossStone: Painter = (m) => {
-  fogMoor(m);
-  const { ctx, w, h, accent } = m;
-  for (let i = 0; i < 60; i++) {
+  // Turbulence mottle + seepage drips (not fog sheets)
+  baseWash(m);
+  const { ctx, w, h, t, accent, glow } = m;
+  softOrb(m, w * 0.5, h * 0.6, w * 0.4, glow, 0.12);
+  for (let i = 0; i < 90; i++) {
     const x = hash2(i, 40) * w;
-    const y = h * 0.4 + hash2(i, 41) * h * 0.55;
+    const y = hash2(i, 41) * h;
+    const n = fbm(x * 0.008 + t * 0.02, y * 0.008, 4);
+    if (n < 0.48) continue;
     ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.05;
+    ctx.globalAlpha = 0.035 + (n - 0.48) * 0.12;
     ctx.beginPath();
-    ctx.arc(x, y, 1 + hash2(i, 42) * 2.2, 0, Math.PI * 2);
+    ctx.arc(x, y, 1.2 + n * 3.5, 0, Math.PI * 2);
     ctx.fill();
+  }
+  // Seepage drips
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 6; i++) {
+    const x = w * (0.15 + i * 0.14);
+    const len = 40 + hash2(i, 44) * 80;
+    const y0 = h * 0.25 + Math.sin(t * 0.2 + i) * 8;
+    ctx.globalAlpha = 0.06;
+    ctx.beginPath();
+    ctx.moveTo(x, y0);
+    ctx.lineTo(x + Math.sin(t * 0.3 + i) * 4, y0 + len);
+    ctx.stroke();
   }
   ctx.globalAlpha = 1;
 };
 
 const cinemaRed: Painter = (m) => {
+  // Projector dust shaft + gate flicker (not neon scan slabs)
   baseWash(m);
-  const { ctx, w, h, t, accent, glow } = m;
-  softOrb(m, w * 0.5, h * 0.5, w * 0.55, glow, 0.2);
-  const g = ctx.createLinearGradient(0, h * 0.35, w * 0.75, h * 0.55);
+  const { ctx, w, h, t, accent, glow, pointer } = m;
+  softOrb(m, w * 0.55, h * 0.45, w * 0.4, glow, 0.15);
+  const aimX = pointer.active ? pointer.x : w * 0.7;
+  const aimY = pointer.active ? pointer.y : h * 0.55;
+  const g = ctx.createLinearGradient(0, h * 0.15, aimX, aimY);
   g.addColorStop(0, accent);
-  g.addColorStop(0.5, "rgba(255,60,90,0.08)");
+  g.addColorStop(0.35, "rgba(255,60,90,0.12)");
   g.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.globalAlpha = 0.18 + Math.sin(t * 0.5) * 0.03;
+  ctx.globalAlpha = 0.16 + Math.sin(t * 12) * 0.015; // gate flicker
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.08);
+  ctx.lineTo(w * 0.12, h * 0.22);
+  ctx.lineTo(aimX + 40, aimY + 30);
+  ctx.lineTo(aimX - 60, aimY + 50);
+  ctx.closePath();
+  ctx.fill();
+  for (let i = 0; i < 40; i++) {
+    const x = hash2(i, 60) * w * 0.7;
+    const y = h * 0.15 + hash2(i, 61) * h * 0.5;
+    ctx.fillStyle = "rgba(255,220,200,0.5)";
+    ctx.globalAlpha = 0.04 + hash2(i, 62) * 0.05;
+    ctx.fillRect(x, y + Math.sin(t + i) * 3, 1.2, 1.2);
+  }
   ctx.globalAlpha = 1;
 };
 
@@ -563,19 +668,38 @@ const saffronDust: Painter = (m) => {
 };
 
 const deepWell: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  const c = mixPointer(w * 0.5, h * 0.45, pointer, 0.12);
-  softOrb(m, c.x, c.y, Math.min(w, h) * 0.35, glow, 0.28);
+  // Vertical abyss — descending rings + shy bubbles (not horizontal caustics)
+  const { ctx, w, h, t, accent, glow, pointer, bg } = m;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  // Depth gradient downward
+  const depth = ctx.createLinearGradient(0, 0, 0, h);
+  depth.addColorStop(0, "rgba(255,255,255,0.04)");
+  depth.addColorStop(0.35, "rgba(0,0,0,0)");
+  depth.addColorStop(1, "rgba(0,0,0,0.55)");
+  ctx.fillStyle = depth;
+  ctx.fillRect(0, 0, w, h);
+  const c = mixPointer(w * 0.5, h * 0.28, pointer, 0.1);
+  softOrb(m, c.x, c.y, Math.min(w, h) * 0.28, glow, 0.2);
   ctx.strokeStyle = accent;
   ctx.lineWidth = 1;
-  for (let i = 1; i <= 8; i++) {
-    const r =
-      i * Math.min(w, h) * 0.045 + Math.sin(t * 0.35 + i) * 3;
-    ctx.globalAlpha = 0.045;
+  for (let i = 1; i <= 5; i++) {
+    const descend = ((t * 0.025 + i * 0.18) % 1);
+    const r = 20 + descend * Math.min(w, h) * 0.42;
+    const y = c.y + descend * h * 0.55;
+    ctx.globalAlpha = 0.06 * (1 - descend);
     ctx.beginPath();
-    ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+    ctx.ellipse(c.x, y, r, r * 0.28, 0, 0, Math.PI * 2);
     ctx.stroke();
+  }
+  for (let i = 0; i < 16; i++) {
+    const x = c.x + (hash2(i, 70) - 0.5) * 80;
+    const y = h * 0.4 + ((t * 0.02 + hash2(i, 71)) % 1) * h * 0.5;
+    ctx.globalAlpha = 0.05;
+    ctx.beginPath();
+    ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+    ctx.fillStyle = accent;
+    ctx.fill();
   }
   ctx.globalAlpha = 1;
 };

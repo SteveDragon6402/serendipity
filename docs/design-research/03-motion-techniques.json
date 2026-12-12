@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "rendererPreference": "canvas2d-or-fullscreen-fragment",
+  "shared": {
+    "dprCap": 2,
+    "grainTile": 128,
+    "vignetteDefault": { "centerY": 0.42, "strength": 0.45 },
+    "cursorMaxUvWarp": 0.04,
+    "fpsFloor": 50,
+    "reducedMotion": "single-frame-then-stop"
+  },
+  "techniques": {
+    "celestial": {
+      "name": "starfield-drift-nebula-bloom",
+      "renderer": "canvas2d",
+      "speed": 0.08,
+      "density": 100,
+      "noiseScale": 0.45,
+      "grainAlpha": 0.06,
+      "cursor": "nebula-center-pull",
+      "params": {
+        "starCount": [80, 120],
+        "twinkleAmp": 0.35,
+        "parallaxNear": 0.015,
+        "parallaxFar": 0.006
+      }
+    },
+    "ocean": {
+      "name": "tileable-caustic-nets",
+      "renderer": "fragment-preferred",
+      "speed": 0.45,
+      "density": "medium",
+      "noiseScale": null,
+      "grainAlpha": 0.07,
+      "cursor": "uv-swell",
+      "params": { "maxIter": 5, "inten": 0.005, "powBright": 6, "overlayAlpha": 0.12 },
+      "refs": ["shadertoy:MdlXz8"]
+    },
+    "forest": {
+      "name": "canopy-god-ray-dapples",
+      "renderer": "canvas2d",
+      "speed": 0.04,
+      "density": 7,
+      "noiseScale": 1.8,
+      "grainAlpha": 0.07,
+      "cursor": "shaft-lean",
+      "params": { "shaftCount": 7, "dappleAlpha": 0.06, "swayAmpPx": 12 }
+    },
+    "desert-dusk": {
+      "name": "heat-haze-mirage-bands",
+      "renderer": "canvas2d-or-fragment",
+      "speed": 1.8,
+      "density": "warp",
+      "noiseScale": 2.2,
+      "grainAlpha": 0.08,
+      "cursor": "local-warp-amp",
+      "params": { "warpAmp": 0.004, "warpFreq": 38, "groundGlowH": 0.42 }
+    },
+    "rain-glass": {
+      "name": "stick-slide-droplet-trails",
+      "renderer": "fragment-preferred",
+      "speed": 0.2,
+      "density": 0.55,
+      "noiseScale": null,
+      "grainAlpha": 0.05,
+      "cursor": "rain-amount-and-fog-clear",
+      "params": { "fogAlpha": 0.35, "staticDensity": 40, "dropSpeed": 0.75 },
+      "refs": ["shadertoy:ltffzl-inspiration-only-nc"]
+    },
+    "tokyo-neon": {
+      "name": "wet-asphalt-neon-scanlines",
+      "renderer": "canvas2d",
+      "speed": 0.035,
+      "density": 3,
+      "noiseScale": null,
+      "grainAlpha": 0.06,
+      "cursor": "bloom-follow",
+      "params": { "scanlineGap": 3, "chromaPx": 1.5, "puddleCount": 4 }
+    },
+    "ink-paper": {
+      "name": "letterpress-grain-ink-bleed",
+      "renderer": "canvas2d-or-fragment",
+      "speed": 0.06,
+      "density": 0.04,
+      "noiseScale": 2.8,
+      "grainAlpha": 0.09,
+      "cursor": "micro-speckle-spawn",
+      "params": { "fbmOctaves": 4, "inkMultiply": 0.92 }
+    },
+    "botanical": {
+      "name": "herbarium-spore-pollen-field",
+      "renderer": "canvas2d",
+      "speed": 0.008,
+      "density": 42,
+      "noiseScale": 0.35,
+      "grainAlpha": 0.06,
+      "cursor": "soft-attract",
+      "params": { "rise": 0.008, "brownian": 0.012 }
+    },
+    "aurora": {
+      "name": "vertical-ribbon-curtains",
+      "renderer": "canvas2d-offscreen-blur",
+      "speed": 0.12,
+      "density": 14,
+      "noiseScale": 0.0025,
+      "grainAlpha": 0.05,
+      "cursor": "ribbon-brightness",
+      "params": { "blurPx": 8, "heightBand": [0.15, 0.85] },
+      "refs": ["shadertoy:XtGGRt", "codrops-ambient-aurora"]
+    },
+    "candlelit-library": {
+      "name": "flickering-pooled-amber-light",
+      "renderer": "canvas2d",
+      "speed": 8,
+      "density": 1,
+      "noiseScale": null,
+      "grainAlpha": 0.07,
+      "cursor": "pool-ease",
+      "params": { "flickerAmp": 0.05, "moteCount": 18, "maxCursorOffsetPx": 60 }
+    },
+    "brutalist": {
+      "name": "hard-daylight-concrete-grain",
+      "renderer": "canvas2d",
+      "speed": 0.008,
+      "density": "high-grain",
+      "noiseScale": 6.5,
+      "grainAlpha": 0.14,
+      "cursor": "micro-dodge-highlight",
+      "params": { "edgeAngleDeg": -18, "washContrast": 0.22 }
+    },
+    "fog-moor": {
+      "name": "layered-volumetric-fog-sheets",
+      "renderer": "canvas2d-or-fragment",
+      "speed": [0.015, 0.055],
+      "density": 1.2,
+      "noiseScale": 1.1,
+      "grainAlpha": 0.08,
+      "cursor": "fog-clear-hole",
+      "params": { "layers": 4, "heightBand": 0.55, "clearRadiusPx": 140 }
+    },
+    "volcanic": {
+      "name": "basalt-ember-rise-heat-warp",
+      "renderer": "canvas2d",
+      "speed": "rise-life",
+      "density": 36,
+      "noiseScale": null,
+      "grainAlpha": 0.07,
+      "cursor": "ember-attract",
+      "params": { "lifeSec": [3.5, 7], "warpAmp": 0.003, "glowH": 0.35 },
+      "refs": ["shadertoy:MdX3zr"]
+    },
+    "arctic-ice": {
+      "name": "crystalline-diagonals-frost-sparkle",
+      "renderer": "canvas2d",
+      "speed": 0.1,
+      "density": 10,
+      "noiseScale": 3,
+      "grainAlpha": 0.05,
+      "cursor": "local-shimmer",
+      "params": { "angleDeg": 62, "sparkleCount": 40 }
+    },
+    "orchard-dusk": {
+      "name": "fruit-fall-pollen-haze",
+      "renderer": "canvas2d",
+      "speed": 0.01,
+      "density": 28,
+      "noiseScale": 6,
+      "grainAlpha": 0.06,
+      "cursor": "swirl-center",
+      "params": { "swirlSteps": 6, "hazeAlpha": 0.08 }
+    },
+    "midnight-jazz": {
+      "name": "jazz-smoke-ribbons-rim-light",
+      "renderer": "canvas2d-offscreen-trail",
+      "speed": 0.35,
+      "density": 90,
+      "noiseScale": 8,
+      "grainAlpha": 0.07,
+      "cursor": "flow-angle-bias",
+      "params": { "noiseSteps": 8, "trailFade": 0.08, "blurPx": 6 }
+    },
+    "coral-reef": {
+      "name": "warm-shallow-dual-caustics",
+      "renderer": "fragment-preferred",
+      "speed": 0.55,
+      "density": "dual",
+      "noiseScale": 1.35,
+      "grainAlpha": 0.06,
+      "cursor": "uv-nudge-motes",
+      "params": { "maxIter": 5, "layerPhase": 1.7, "moteCount": 24 }
+    },
+    "wheatfield": {
+      "name": "wind-driven-grain-wave-field",
+      "renderer": "canvas2d",
+      "speed": 1.1,
+      "density": 140,
+      "noiseScale": 0.8,
+      "grainAlpha": 0.07,
+      "cursor": "local-wind-amp",
+      "params": { "windAmpPx": 10, "stemCount": 140 }
+    },
+    "mercury": {
+      "name": "liquid-metal-anisotropic-sheen",
+      "renderer": "fragment-preferred",
+      "speed": 0.2,
+      "density": null,
+      "noiseScale": 1.4,
+      "grainAlpha": 0.05,
+      "cursor": "specular-lobe-follow",
+      "params": { "warpStrength": 3.0, "specSharp": 18 },
+      "refs": ["shadertoy:3tGXz3"]
+    },
+    "ember-ash": {
+      "name": "cooling-ash-fall",
+      "renderer": "canvas2d",
+      "speed": 0.014,
+      "density": 50,
+      "noiseScale": null,
+      "grainAlpha": 0.08,
+      "cursor": "ash-repel",
+      "params": { "glowPulseHz": 0.05, "sparkChance": 0.002 }
+    },
+    "lilac-storm": {
+      "name": "stormfront-sheets-lightning-veil",
+      "renderer": "canvas2d",
+      "speed": 0.03,
+      "density": 3,
+      "noiseScale": 1.3,
+      "grainAlpha": 0.07,
+      "cursor": "front-warp",
+      "params": { "angleDeg": 25, "flashIntervalSec": [8, 14], "flashDecaySec": 0.6 }
+    },
+    "machinery": {
+      "name": "industrial-pulse-scanner-hatch",
+      "renderer": "canvas2d",
+      "speed": 2.4,
+      "density": "hatch",
+      "noiseScale": 48,
+      "grainAlpha": 0.06,
+      "cursor": "scanner-bias",
+      "params": { "arcSpanDeg": 40, "blipCount": 5 }
+    },
+    "paper-lantern": {
+      "name": "multi-orb-festival-glow",
+      "renderer": "canvas2d",
+      "speed": 0.35,
+      "density": 4,
+      "noiseScale": null,
+      "grainAlpha": 0.06,
+      "cursor": "nearest-orb-ease",
+      "params": { "bobAmpPx": 14, "orbRadiusPx": [80, 160] }
+    },
+    "glacier-split": {
+      "name": "deep-crevasse-fracture-light",
+      "renderer": "canvas2d",
+      "speed": 6,
+      "density": 3,
+      "noiseScale": null,
+      "grainAlpha": 0.05,
+      "cursor": "edge-highlight-slide",
+      "params": { "cleftCount": 3, "breathPeriodSec": 6 }
+    },
+    "moss-stone": {
+      "name": "damp-stone-mottle-seepage",
+      "renderer": "canvas2d-or-fragment",
+      "speed": 0.02,
+      "density": 6,
+      "noiseScale": 2.6,
+      "grainAlpha": 0.08,
+      "cursor": "wet-speck-congregate",
+      "params": { "octaves": 5, "seepageCount": 6 }
+    },
+    "cinema-red": {
+      "name": "velvet-projector-dust-shaft",
+      "renderer": "canvas2d",
+      "speed": 0.02,
+      "density": 40,
+      "noiseScale": null,
+      "grainAlpha": 0.09,
+      "cursor": "shaft-aim",
+      "params": { "shaftAngleDeg": -28, "shaftWidth": 0.18, "gateFlickerAmp": 0.02 }
+    },
+    "saffron-dust": {
+      "name": "spice-particulate-suspension",
+      "renderer": "canvas2d",
+      "speed": "brownian",
+      "density": 180,
+      "noiseScale": null,
+      "grainAlpha": 0.07,
+      "cursor": "local-vortex",
+      "params": { "brownian": 0.02, "swirlIntervalSec": 5 }
+    },
+    "deep-well": {
+      "name": "vertical-dark-water-descent",
+      "renderer": "canvas2d",
+      "speed": 0.025,
+      "density": 4,
+      "noiseScale": null,
+      "grainAlpha": 0.06,
+      "cursor": "ring-warp-bubble-shy",
+      "params": { "ringCount": 4, "abyssStart": 0.35, "vignette": 0.65 }
+    }
+  },
+  "references": [
+    { "name": "Codrops Ambient Canvas Backgrounds", "url": "https://tympanus.net/codrops/2018/12/13/ambient-canvas-backgrounds/" },
+    { "name": "Book of Shaders Noise", "url": "https://thebookofshaders.com/11/" },
+    { "name": "Book of Shaders fBm", "url": "https://thebookofshaders.com/13/" },
+    { "name": "Tileable Water Caustic", "id": "MdlXz8", "url": "https://www.shadertoy.com/view/MdlXz8" },
+    { "name": "Heartfelt (inspiration only)", "id": "ltffzl", "url": "https://www.shadertoy.com/view/ltffzl" },
+    { "name": "Auroras nimitz", "id": "XtGGRt", "url": "https://www.shadertoy.com/view/XtGGRt" },
+    { "name": "Flame XT95", "id": "MdX3zr", "url": "https://www.shadertoy.com/view/MdX3zr" },
+    { "name": "Star Nest", "id": "XlfGRj", "url": "https://www.shadertoy.com/view/XlfGRj" },
+    { "name": "Neon Road", "id": "WllSDM", "url": "https://www.shadertoy.com/view/WllSDM" },
+    { "name": "Interactive Liquid Metal", "id": "3tGXz3", "url": "https://www.shadertoy.com/view/3tGXz3" },
+    { "name": "Domain Warping IQ", "id": "4s23zz", "url": "https://www.shadertoy.com/view/4s23zz" },
+    { "name": "Active Theory", "url": "https://activetheory.net" },
+    { "name": "Lusion", "url": "https://lusion.co" },
+    { "name": "Locomotive", "url": "https://locomotive.ca" },
+    { "name": "Resn", "url": "https://resn.co.nz" },
+    { "name": "Shader background how-to", "url": "https://frontenddesignbasics.vercel.app/docs/how-to/shader-background" },
+    { "name": "ATMOS case study", "url": "https://www.awwwards.com/case-study-atmos.html" }
+  ]
+}

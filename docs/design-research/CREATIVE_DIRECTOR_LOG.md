@@ -47,13 +47,13 @@
 | F02 | HIGH | Many books still `scoring_method=rubric` (pre-LLM) | Scoring | Resume LLM score batches | OPEN |
 | F03 | MED | Snapshot export path missing `data/catalogues/serendipity-snapshot.jsonl` | Ingest | Create dir + fix async end + re-export (7.2MB, 6790 books) | FIXED |
 | F04 | MED | Mobile float footer previously overlapped buy links | UX/UI | Footer section outside scroll | OPEN — re-verify |
-| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | Technique-forward painters; neighbour still test | OPEN — gallery |
+| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | Distinct techniques for colliding pairs (coral/deep-well/moss/ember/cinema/forest/botanical/paper-lantern) | OPEN — re-gallery |
 | F06 | LOW | Next.js dev badge overlaps mobile demos | Env | Ignore in prod; note in report | NOTED |
 | F07 | HIGH | Creative Director has NOT signed off any screen yet | CD | Await specialist briefs + gallery + Phase 3 | BLOCKED |
-| F08 | HIGH | Celestial still described as “Night sky, orbits” in definitions/profiles | Motion / content | Rewrite to starfield/nebula; no orbit language | OPEN |
-| F09 | HIGH | Celestial painter residual circular stroke (orbit ghost) | Motion | Remove arc; re-shot gallery | OPEN |
+| F08 | HIGH | Celestial still described as “Night sky, orbits” in definitions/profiles | Motion / content | Rewrite to starfield/nebula; no orbit language | FIXED |
+| F09 | HIGH | Celestial painter residual circular stroke (orbit ghost) | Motion | Remove arc; re-shot gallery | FIXED |
 | F10 | MED | Pushkin Press inspo capture failed (Cloudflare interstitial) | Research | Re-harvest Pushkin identity later | OPEN |
-| F11 | MED | Shared `baseWash` + softOrb overuse flattens multi-design promise | Motion | Diversify base construction per theme | OPEN |
+| F11 | MED | Shared `baseWash` + softOrb overuse flattens multi-design promise | Motion | Diversified colliding pairs; more themes still share wash | PARTIAL |
 
 ---
 
@@ -123,3 +123,15 @@
 - [ ] No rubber-stamp: known issues listed honestly
 
 **Current verdict: NOT APPROVED.** Studio still in research + rebuild. Nothing ships until this flips.
+
+## Intake — completed specialist agents (2026-12-12 late)
+
+| Agent | Deliverable | CD action |
+|---|---|---|
+| [UX interaction research](bc-d5e9db03-d8ed-5cd6-80b5-2f48878a8a13) | Full UX brief + refs | Replaced thin `04-ux-interaction.md` with artifact brief; adopt spatial/float IA rules |
+| [Motion shader research](bc-cd6447ac-165e-50f4-ba26-defa01a3e7e0) | 28 distinct techniques + JSON | Replace grouped painters; priority colliding pairs |
+| [Layout Direction A](bc-9cff6b2a-e6cf-5bd2-bddd-16d0f6109adb) | Optical Well Cascade | Already chosen as mechanics lock (`10`) |
+| [UI Direction B](bc-2d64d9fe-104b-5079-be53-94501b9e37cf) | PRESS SLAB | Already hybrid-adopted (`07`) |
+| [Icon specialist](bc-fc8166be-c1f4-5c43-b903-e116ce4479b8) | Typographic marks | Already adopted (`12`) |
+
+**Flag raised by motion:** current painters still share paths (coral→ocean, moss→fog). F05/F11 OPEN — implement distinct techniques next.

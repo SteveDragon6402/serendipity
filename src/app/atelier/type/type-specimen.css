@@ -1,6 +1,9 @@
 /* Type specimen — atelier only. Does not alter product tokens. */
 
 .type-specimen {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
   min-height: 100vh;
   padding: 3rem 1.5rem 4rem;
   background:
