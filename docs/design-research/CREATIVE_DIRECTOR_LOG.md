@@ -43,7 +43,7 @@
 
 | ID | Severity | Flag | Owner | Fix | Re-check |
 |---|---|---|---|---|---|
-| F01 | HIGH | Typographic fallback covers still read as dark slabs | Graphic | Deckle + colophon + denser grain + author rule | PARTIAL — craft up; gallery re-shot pending |
+| F01 | MED | Typographic fallback covers approaching press-object | Graphic | Deckle + colophon + grain; atelier `?plates=1` re-shot | PARTIAL — improved; SOTD bar still open |
 | F02 | HIGH | Many books still `scoring_method=rubric` (pre-LLM) | Scoring | 50-shard LLM pipeline (`run-score-shards`) | OPEN — indie shards running |
 | F03 | MED | Snapshot export path missing `data/catalogues/serendipity-snapshot.jsonl` | Ingest | Create dir + fix async end + re-export (7.2MB, 6790 books) | FIXED |
 | F04 | MED | Mobile float footer previously overlapped buy links | UX/UI | Footer section outside scroll | FIXED — re-verified in tree-375-float |
