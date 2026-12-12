@@ -389,6 +389,7 @@ async function main() {
       description: book.description,
       publisherName: book.publisherName,
     });
+    const knownPub = pubs.some((p) => p.id === book.publisherId);
     upsertScoredBook({
       title: book.title,
       author: book.author,
@@ -400,7 +401,7 @@ async function main() {
         (book.isbn13
           ? `https://covers.openlibrary.org/b/isbn/${book.isbn13}-L.jpg`
           : null),
-      publisherId: book.publisherId,
+      publisherId: knownPub ? book.publisherId : null,
       publisherName: book.publisherName,
       publisherUrl: book.publisherUrl,
       indie: true,
