@@ -46,6 +46,8 @@ export function BookCover({
     .map((w) => w[0])
     .join("")
     .toUpperCase();
+  const folio = String((hue % 89) + 11).padStart(2, "0");
+  const paperShift = (hue % 7) - 3;
 
   return (
     <div
@@ -71,12 +73,13 @@ export function BookCover({
             {
               "--plate-hue": String(hue),
               background: `
-              radial-gradient(ellipse 70% 48% at 78% 12%, hsl(${(hue + 22) % 360} 38% 58% / 0.28), transparent 58%),
-              radial-gradient(ellipse 85% 60% at 12% 92%, hsl(${(hue + 195) % 360} 22% 18% / 0.45), transparent 52%),
-              linear-gradient(162deg,
-                hsl(${hue} 26% 34%) 0%,
-                hsl(${(hue + 12) % 360} 24% 24%) 48%,
-                hsl(${(hue + 28) % 360} 18% 14%) 100%)`,
+              radial-gradient(ellipse 55% 42% at 82% 8%, hsl(${(hue + 28) % 360} 42% 62% / 0.22), transparent 62%),
+              radial-gradient(ellipse 70% 48% at 18% 18%, hsl(${(hue + 8) % 360} 18% 72% / 0.1), transparent 55%),
+              radial-gradient(ellipse 90% 58% at 10% 94%, hsl(${(hue + 200) % 360} 24% 14% / 0.55), transparent 58%),
+              linear-gradient(168deg,
+                hsl(${hue} ${26 + paperShift}% ${36 + paperShift}%) 0%,
+                hsl(${(hue + 14) % 360} 22% ${26 + paperShift}%) 42%,
+                hsl(${(hue + 32) % 360} 16% ${13 + Math.max(0, paperShift)}%) 100%)`,
             } as CSSProperties
           }
         >
@@ -89,7 +92,10 @@ export function BookCover({
             {initials.slice(0, 1)}
           </span>
           <span className="book-cover__press" aria-hidden>
-            Serendipity press
+            Serendipity press · plate {folio}
+          </span>
+          <span className="book-cover__folio" aria-hidden>
+            {folio}
           </span>
           <span className="book-cover__title">{label}</span>
           <span className="book-cover__author">{byline || "—"}</span>
