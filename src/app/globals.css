@@ -626,7 +626,7 @@ a {
   stroke: color-mix(in srgb, var(--accent) 42%, transparent);
   stroke-width: 0.85;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--glow) 35%, transparent));
+  /* no drop-shadow — shadows can paint over cover faces */
 }
 
 .tree-node {
@@ -638,7 +638,13 @@ a {
   align-items: center;
   gap: 0.65rem;
   will-change: transform;
-  z-index: 1;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.tree-node .book-cover {
+  z-index: 3;
+  background: color-mix(in srgb, var(--bg-elevated) 92%, #000);
 }
 
 .tree-node__hit {
