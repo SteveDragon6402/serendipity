@@ -58,3 +58,8 @@ next-env.d.ts
 
 # Live LLM scoring checkpoint (local only)
 data/catalogues/score-llm-progress.json
+# Parallel shard score outputs + logs (regenerable; keep reports if committed intentionally)
+data/scores/shard-*.jsonl
+data/scores/calib-shard-*.jsonl
+data/scores/spot-check-*.jsonl
+data/scores/logs/

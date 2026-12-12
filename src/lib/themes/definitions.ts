@@ -69,7 +69,7 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#0b140e", "--bg-elevated": "#15241a", "--fg": "#e4ecd8", "--fg-muted": "#8ea387",
     "--accent": "#a3c26b", "--accent-soft": "rgba(163,194,107,0.16)", "--line": "rgba(228,236,216,0.12)",
     "--glow": "rgba(120,170,90,0.28)", "--panel": "rgba(10,22,14,0.55)", "--danger": "#d4a28a",
-  }, { musicMood: "canopy" }),
+  }, { displayFont: "humanist", musicMood: "canopy" }),
   "desert-dusk": base("desert-dusk", "Desert Dusk", "Heat haze", {
     "--bg": "#1a0f0c", "--bg-elevated": "#2a1712", "--fg": "#f3e2d0", "--fg-muted": "#b58d72",
     "--accent": "#e08a4d", "--accent-soft": "rgba(224,138,77,0.16)", "--line": "rgba(243,226,208,0.12)",
@@ -94,12 +94,12 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#142016", "--bg-elevated": "#1e3022", "--fg": "#e9f0df", "--fg-muted": "#93a788",
     "--accent": "#d2c07a", "--accent-soft": "rgba(210,192,122,0.16)", "--line": "rgba(233,240,223,0.12)",
     "--glow": "rgba(150,180,100,0.22)", "--panel": "rgba(18,30,20,0.55)", "--danger": "#c4876e",
-  }, { musicMood: "garden" }),
+  }, { displayFont: "serif-sharp", musicMood: "garden" }),
   aurora: base("aurora", "Aurora", "Northern curtains", {
     "--bg": "#070b14", "--bg-elevated": "#101828", "--fg": "#e7f2ff", "--fg-muted": "#8799b5",
     "--accent": "#6dffb5", "--accent-soft": "rgba(109,255,181,0.14)", "--line": "rgba(231,242,255,0.12)",
     "--glow": "rgba(120,160,255,0.35)", "--panel": "rgba(8,12,24,0.55)", "--danger": "#ff9a9a",
-  }, { bodyFont: "sans", musicMood: "north" }),
+  }, { displayFont: "geometric", bodyFont: "sans", musicMood: "north" }),
   "candlelit-library": base("candlelit-library", "Candlelit Library", "Amber hush", {
     "--bg": "#0f0c0a", "--bg-elevated": "#1a1410", "--fg": "#f3eadc", "--fg-muted": "#9a8b78",
     "--accent": "#e0a45a", "--accent-soft": "rgba(224,164,90,0.16)", "--line": "rgba(240,226,200,0.12)",
@@ -129,7 +129,7 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#1a1220", "--bg-elevated": "#281830", "--fg": "#f0e4ef", "--fg-muted": "#a890a4",
     "--accent": "#d98bb0", "--accent-soft": "rgba(217,139,176,0.14)", "--line": "rgba(240,228,239,0.12)",
     "--glow": "rgba(200,120,160,0.25)", "--panel": "rgba(24,16,32,0.55)", "--danger": "#d08080",
-  }, { musicMood: "fruit" }),
+  }, { displayFont: "humanist", musicMood: "fruit" }),
   "midnight-jazz": base("midnight-jazz", "Midnight Jazz", "Smoky blue club", {
     "--bg": "#0c1020", "--bg-elevated": "#171d33", "--fg": "#e6e0ff", "--fg-muted": "#8f93b8",
     "--accent": "#7aa2ff", "--accent-soft": "rgba(122,162,255,0.16)", "--line": "rgba(230,224,255,0.12)",
@@ -144,7 +144,7 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#1c160c", "--bg-elevated": "#2c2212", "--fg": "#f3e6c4", "--fg-muted": "#b5a278",
     "--accent": "#e0b84a", "--accent-soft": "rgba(224,184,74,0.16)", "--line": "rgba(243,230,196,0.12)",
     "--glow": "rgba(224,184,74,0.25)", "--panel": "rgba(28,22,12,0.55)", "--danger": "#d08070",
-  }, { musicMood: "heat" }),
+  }, { displayFont: "serif-sharp", bodyFont: "slab", musicMood: "heat" }),
   mercury: base("mercury", "Mercury", "Liquid metal sheen", {
     "--bg": "#121416", "--bg-elevated": "#1c2024", "--fg": "#e8ecef", "--fg-muted": "#8b949e",
     "--accent": "#c0c8d0", "--accent-soft": "rgba(192,200,208,0.14)", "--line": "rgba(232,236,239,0.12)",
@@ -154,12 +154,12 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#161210", "--bg-elevated": "#261c18", "--fg": "#f0e4dc", "--fg-muted": "#a89088",
     "--accent": "#ff8a5c", "--accent-soft": "rgba(255,138,92,0.14)", "--line": "rgba(240,228,220,0.12)",
     "--glow": "rgba(255,120,60,0.22)", "--panel": "rgba(22,18,16,0.55)", "--danger": "#ff7070",
-  }, { musicMood: "magma" }),
+  }, { displayFont: "geometric", bodyFont: "sans", musicMood: "magma" }),
   "lilac-storm": base("lilac-storm", "Lilac Storm", "Purple weather front", {
     "--bg": "#14101c", "--bg-elevated": "#221830", "--fg": "#ece4f8", "--fg-muted": "#9a90b0",
     "--accent": "#b49cff", "--accent-soft": "rgba(180,156,255,0.14)", "--line": "rgba(236,228,248,0.12)",
     "--glow": "rgba(160,140,255,0.28)", "--panel": "rgba(20,16,28,0.55)", "--danger": "#ff90b0",
-  }, { musicMood: "north" }),
+  }, { displayFont: "humanist", musicMood: "north" }),
   machinery: base("machinery", "Machinery", "Industrial pulse", {
     "--bg": "#101214", "--bg-elevated": "#1a1e22", "--fg": "#e4e8ea", "--fg-muted": "#8a9298",
     "--accent": "#ffb000", "--accent-soft": "rgba(255,176,0,0.14)", "--line": "rgba(228,232,234,0.12)",
@@ -169,7 +169,7 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#1a1210", "--bg-elevated": "#2a1c16", "--fg": "#ffe8d4", "--fg-muted": "#b89880",
     "--accent": "#ffb070", "--accent-soft": "rgba(255,176,112,0.16)", "--line": "rgba(255,232,212,0.12)",
     "--glow": "rgba(255,160,80,0.3)", "--panel": "rgba(26,18,16,0.55)", "--danger": "#ff8080",
-  }, { musicMood: "ember" }),
+  }, { displayFont: "serif-sharp", musicMood: "ember" }),
   "glacier-split": base("glacier-split", "Glacier Split", "Blue fracture", {
     "--bg": "#0c1820", "--bg-elevated": "#142830", "--fg": "#e0f0f8", "--fg-muted": "#7aa0b0",
     "--accent": "#7ad4ff", "--accent-soft": "rgba(122,212,255,0.14)", "--line": "rgba(224,240,248,0.12)",
@@ -179,7 +179,7 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#121612", "--bg-elevated": "#1c241c", "--fg": "#e4ece0", "--fg-muted": "#90a088",
     "--accent": "#8cba6c", "--accent-soft": "rgba(140,186,108,0.14)", "--line": "rgba(228,236,224,0.12)",
     "--glow": "rgba(140,186,108,0.22)", "--panel": "rgba(18,22,18,0.55)", "--danger": "#c89080",
-  }, { musicMood: "canopy" }),
+  }, { bodyFont: "slab", musicMood: "canopy" }),
   "cinema-red": base("cinema-red", "Cinema Red", "Velvet darkroom", {
     "--bg": "#14080c", "--bg-elevated": "#240e14", "--fg": "#f8e8ec", "--fg-muted": "#b88898",
     "--accent": "#ff3a5c", "--accent-soft": "rgba(255,58,92,0.14)", "--line": "rgba(248,232,236,0.12)",
@@ -189,12 +189,12 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--bg": "#1a140c", "--bg-elevated": "#2a2010", "--fg": "#fff0d8", "--fg-muted": "#b8a078",
     "--accent": "#ffb020", "--accent-soft": "rgba(255,176,32,0.16)", "--line": "rgba(255,240,216,0.12)",
     "--glow": "rgba(255,176,32,0.28)", "--panel": "rgba(26,20,12,0.55)", "--danger": "#e07070",
-  }, { musicMood: "heat" }),
+  }, { displayFont: "serif-sharp", musicMood: "heat" }),
   "deep-well": base("deep-well", "Deep Well", "Vertical dark water", {
     "--bg": "#060a10", "--bg-elevated": "#0e1620", "--fg": "#dce6f0", "--fg-muted": "#7a90a8",
     "--accent": "#4a90c8", "--accent-soft": "rgba(74,144,200,0.14)", "--line": "rgba(220,230,240,0.12)",
     "--glow": "rgba(74,144,200,0.28)", "--panel": "rgba(6,10,16,0.55)", "--danger": "#d08080",
-  }, { musicMood: "tide" }),
+  }, { displayFont: "humanist", bodyFont: "sans", musicMood: "tide" }),
 };
 
 export const THEME_IDS = Object.keys(THEMES) as ThemeId[];

@@ -71,17 +71,19 @@ export function BookCover({
             {
               "--plate-hue": String(hue),
               background: `
-              radial-gradient(ellipse 80% 55% at 70% 18%, hsl(${(hue + 28) % 360} 42% 52% / 0.42), transparent 62%),
-              radial-gradient(ellipse 90% 70% at 18% 88%, hsl(${(hue + 200) % 360} 28% 28% / 0.35), transparent 55%),
-              linear-gradient(155deg,
-                hsl(${hue} 32% 38%) 0%,
-                hsl(${(hue + 18) % 360} 28% 26%) 46%,
-                hsl(${(hue + 40) % 360} 22% 16%) 100%)`,
+              radial-gradient(ellipse 70% 48% at 78% 12%, hsl(${(hue + 22) % 360} 38% 58% / 0.28), transparent 58%),
+              radial-gradient(ellipse 85% 60% at 12% 92%, hsl(${(hue + 195) % 360} 22% 18% / 0.45), transparent 52%),
+              linear-gradient(162deg,
+                hsl(${hue} 26% 34%) 0%,
+                hsl(${(hue + 12) % 360} 24% 24%) 48%,
+                hsl(${(hue + 28) % 360} 18% 14%) 100%)`,
             } as CSSProperties
           }
         >
+          <span className="book-cover__deckle" aria-hidden />
           <span className="book-cover__grain" aria-hidden />
           <span className="book-cover__plate-band" aria-hidden />
+          <span className="book-cover__colophon" aria-hidden />
           <span className="book-cover__rule" aria-hidden />
           <span className="book-cover__mark" aria-hidden>
             {initials.slice(0, 1)}

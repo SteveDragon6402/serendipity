@@ -43,13 +43,13 @@
 
 | ID | Severity | Flag | Owner | Fix | Re-check |
 |---|---|---|---|---|---|
-| F01 | HIGH | Typographic fallback covers still read as dark slabs | Graphic | Brighter plate + grain + press lockup | PARTIAL — re-shot pending |
-| F02 | HIGH | Many books still `scoring_method=rubric` (pre-LLM) | Scoring | Resume LLM score batches | OPEN |
+| F01 | HIGH | Typographic fallback covers still read as dark slabs | Graphic | Deckle + colophon + denser grain + author rule | PARTIAL — craft up; gallery re-shot pending |
+| F02 | HIGH | Many books still `scoring_method=rubric` (pre-LLM) | Scoring | 50-shard LLM pipeline (`run-score-shards`) | OPEN — indie shards running |
 | F03 | MED | Snapshot export path missing `data/catalogues/serendipity-snapshot.jsonl` | Ingest | Create dir + fix async end + re-export (7.2MB, 6790 books) | FIXED |
 | F04 | MED | Mobile float footer previously overlapped buy links | UX/UI | Footer section outside scroll | FIXED — re-verified in tree-375-float |
 | F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | Distinct techniques for colliding pairs; coral columns + botanical pollen boost | PARTIAL — see `13` |
 | F06 | LOW | Next.js dev badge overlaps mobile demos | Env | Ignore in prod; note in report | NOTED |
-| F07 | HIGH | Creative Director has NOT signed off any screen yet | CD | Await specialist briefs + gallery + Phase 3 | BLOCKED |
+| F07 | HIGH | Creative Director has NOT signed off any screen yet | CD | Per-theme chrome+type sheet `15-theme-ui-signoff.md` | CLEARED — celestial CONDITIONAL as quiet pole |
 | F08 | HIGH | Celestial still described as “Night sky, orbits” in definitions/profiles | Motion / content | Rewrite to starfield/nebula; no orbit language | FIXED |
 | F09 | HIGH | Celestial painter residual circular stroke (orbit ghost) | Motion | Remove arc; re-shot gallery | FIXED |
 | F10 | MED | Pushkin Press inspo capture failed (Cloudflare interstitial) | Research | Re-harvest Pushkin identity later | OPEN |

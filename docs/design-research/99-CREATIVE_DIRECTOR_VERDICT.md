@@ -8,7 +8,7 @@
 
 ## Verdict statement
 
-**NOT APPROVED.** Direction is correct and atmospheres now pass the neighbour test. I will not rubber-stamp shipping while fallback plates, indie LLM coverage, and per-theme UI signatures remain open.
+**NOT APPROVED.** Direction is correct; atmospheres pass the neighbour test; per-theme chrome/type is signed in `15`. I will not approve shipping while indie LLM coverage (F02) is still open and fallback plates (F01) remain short of press-object SOTD.
 
 ---
 
@@ -29,9 +29,9 @@
 
 ## What still blocks APPROVED
 
-1. **F01 — Typographic fallback plates** — Better midtones/grain/press lockup; not yet press-object SOTD.  
-2. **F02 — Indie LLM scoring** — Resumable (`scripts/score-llm.ts --status`); batch in progress; exact counts belong in the final report when frozen.  
-3. **F07 — Per-theme product sign-off** — Atmosphere techniques cleared; full chrome/type-bias per theme not individually signed.
+1. **F01 — Typographic fallback plates** — Deckle/colophon/grain pass landed; still not press-object SOTD.  
+2. **F02 — Indie LLM scoring** — 50-shard pipeline running (`npm run db:score:shards`); exact counts freeze in the final report.  
+3. ~~**F07 — Per-theme product sign-off**~~ — Cleared in `15-theme-ui-signoff.md` (celestial CONDITIONAL as quiet pole).
 
 ---
 
