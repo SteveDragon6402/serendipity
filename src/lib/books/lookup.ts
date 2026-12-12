@@ -4,7 +4,7 @@ import { enrichBookWithLlm, enrichBookHeuristic } from "@/lib/llm";
 import { persistEnrichment } from "@/lib/books/persist";
 import { getVibesForBook } from "@/lib/recommend/engine";
 import { parseJsonArray, topVibes } from "@/lib/recommend/scoring";
-import { isThemeId } from "@/lib/themes/definitions";
+import { resolveThemeId } from "@/lib/themes/definitions";
 
 function serializeBook(book: Awaited<ReturnType<typeof getBookById>>) {
   if (!book) return null;
@@ -99,7 +99,7 @@ export async function getBookDeep(id: string) {
   if (!book) return null;
   const vibes = await getVibesForBook(id);
   const recs = await recommendIndieForBook(book, 3);
-  const themeKey = isThemeId(book.themeKey) ? book.themeKey : recs.themeKey;
+  const themeKey = resolveThemeId(book.themeKey) ?? recs.themeKey;
 
   return {
     book: {

@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { useTheme } from "@/components/themes/ThemeProvider";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { BookCard } from "@/components/book/BookCard";
-import { isThemeId, type ThemeId } from "@/lib/themes/definitions";
+import { resolveThemeId } from "@/lib/themes/definitions";
 
 type DeepPayload = {
   themeKey: string;
@@ -52,7 +52,8 @@ export function BookDeepView({ id }: { id: string }) {
         if (!res.ok) throw new Error(json.error || "Not found");
         if (!cancelled) {
           setData(json);
-          if (isThemeId(json.themeKey)) setTheme(json.themeKey as ThemeId);
+          const themeId = resolveThemeId(json.themeKey);
+          if (themeId) setTheme(themeId);
         }
       })
       .catch((err) => {

@@ -21,7 +21,7 @@ import {
   tweenFade,
   tweenSoft,
 } from "./motion";
-import { isThemeId } from "@/lib/themes/definitions";
+import { resolveThemeId } from "@/lib/themes/definitions";
 import type { CameraState, TreeBook, TreeBranch, TreeNode } from "./types";
 
 type FloatState = {
@@ -65,11 +65,13 @@ export function TreeApp() {
     (key?: string | null) => {
       // ?theme= wins for design gallery captures of the real tree.
       const forced = new URLSearchParams(window.location.search).get("theme");
-      if (forced && isThemeId(forced)) {
-        setTheme(forced);
+      const forcedId = resolveThemeId(forced);
+      if (forcedId) {
+        setTheme(forcedId);
         return;
       }
-      if (isThemeId(key)) setTheme(key);
+      const id = resolveThemeId(key);
+      if (id) setTheme(id);
     },
     [setTheme]
   );

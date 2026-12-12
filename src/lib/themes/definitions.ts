@@ -18,12 +18,8 @@ export type ThemeId =
   | "coral-reef"
   | "wheatfield"
   | "mercury"
-  | "ember-ash"
-  | "lilac-storm"
   | "machinery"
   | "paper-lantern"
-  | "glacier-split"
-  | "moss-stone"
   | "cinema-red"
   | "saffron-dust"
   | "deep-well";
@@ -150,16 +146,6 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--accent": "#c0c8d0", "--accent-soft": "rgba(192,200,208,0.14)", "--line": "rgba(232,236,239,0.12)",
     "--glow": "rgba(200,220,240,0.25)", "--panel": "rgba(18,20,24,0.55)", "--danger": "#d08080",
   }, { displayFont: "mono-lit", bodyFont: "sans", musicMood: "concrete" }),
-  "ember-ash": base("ember-ash", "Ember Ash", "Cooling fire", {
-    "--bg": "#161210", "--bg-elevated": "#261c18", "--fg": "#f0e4dc", "--fg-muted": "#a89088",
-    "--accent": "#ff8a5c", "--accent-soft": "rgba(255,138,92,0.14)", "--line": "rgba(240,228,220,0.12)",
-    "--glow": "rgba(255,120,60,0.22)", "--panel": "rgba(22,18,16,0.55)", "--danger": "#ff7070",
-  }, { displayFont: "geometric", bodyFont: "sans", musicMood: "magma" }),
-  "lilac-storm": base("lilac-storm", "Lilac Storm", "Purple weather front", {
-    "--bg": "#14101c", "--bg-elevated": "#221830", "--fg": "#ece4f8", "--fg-muted": "#9a90b0",
-    "--accent": "#b49cff", "--accent-soft": "rgba(180,156,255,0.14)", "--line": "rgba(236,228,248,0.12)",
-    "--glow": "rgba(160,140,255,0.28)", "--panel": "rgba(20,16,28,0.55)", "--danger": "#ff90b0",
-  }, { displayFont: "humanist", musicMood: "north" }),
   machinery: base("machinery", "Machinery", "Industrial pulse", {
     "--bg": "#101214", "--bg-elevated": "#1a1e22", "--fg": "#e4e8ea", "--fg-muted": "#8a9298",
     "--accent": "#ffb000", "--accent-soft": "rgba(255,176,0,0.14)", "--line": "rgba(228,232,234,0.12)",
@@ -170,16 +156,6 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--accent": "#ffb070", "--accent-soft": "rgba(255,176,112,0.16)", "--line": "rgba(255,232,212,0.12)",
     "--glow": "rgba(255,160,80,0.3)", "--panel": "rgba(26,18,16,0.55)", "--danger": "#ff8080",
   }, { displayFont: "serif-sharp", musicMood: "ember" }),
-  "glacier-split": base("glacier-split", "Glacier Split", "Blue fracture", {
-    "--bg": "#0c1820", "--bg-elevated": "#142830", "--fg": "#e0f0f8", "--fg-muted": "#7aa0b0",
-    "--accent": "#7ad4ff", "--accent-soft": "rgba(122,212,255,0.14)", "--line": "rgba(224,240,248,0.12)",
-    "--glow": "rgba(120,200,255,0.3)", "--panel": "rgba(12,24,32,0.55)", "--danger": "#ff9a9a",
-  }, { displayFont: "humanist", bodyFont: "sans", musicMood: "glass" }),
-  "moss-stone": base("moss-stone", "Moss Stone", "Damp stone green", {
-    "--bg": "#121612", "--bg-elevated": "#1c241c", "--fg": "#e4ece0", "--fg-muted": "#90a088",
-    "--accent": "#8cba6c", "--accent-soft": "rgba(140,186,108,0.14)", "--line": "rgba(228,236,224,0.12)",
-    "--glow": "rgba(140,186,108,0.22)", "--panel": "rgba(18,22,18,0.55)", "--danger": "#c89080",
-  }, { bodyFont: "slab", musicMood: "canopy" }),
   "cinema-red": base("cinema-red", "Cinema Red", "Velvet darkroom", {
     "--bg": "#14080c", "--bg-elevated": "#240e14", "--fg": "#f8e8ec", "--fg-muted": "#b88898",
     "--accent": "#ff3a5c", "--accent-soft": "rgba(255,58,92,0.14)", "--line": "rgba(248,232,236,0.12)",
@@ -197,8 +173,26 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "tide" }),
 };
 
+/** Retired theme ids remapped onto kept cousins (snapshot / stored keys). */
+export const THEME_ALIASES: Record<string, ThemeId> = {
+  "lilac-storm": "aurora",
+  "ember-ash": "volcanic",
+  "glacier-split": "arctic-ice",
+  "moss-stone": "forest",
+};
+
 export const THEME_IDS = Object.keys(THEMES) as ThemeId[];
 
+/** Map aliases → ThemeId, then accept only keys present in THEMES. */
+export function resolveThemeId(
+  value: string | null | undefined
+): ThemeId | null {
+  if (!value) return null;
+  const mapped = THEME_ALIASES[value] ?? value;
+  return mapped in THEMES ? (mapped as ThemeId) : null;
+}
+
+/** True only for current ThemeIds (not retired aliases). Prefer resolveThemeId for stored keys. */
 export function isThemeId(value: string | null | undefined): value is ThemeId {
   return !!value && value in THEMES;
 }

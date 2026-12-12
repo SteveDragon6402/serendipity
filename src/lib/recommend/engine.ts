@@ -14,7 +14,7 @@ import {
   vibeToArray,
   type VibeVector,
 } from "./scoring";
-import { isThemeId, type ThemeId } from "@/lib/themes/definitions";
+import { resolveThemeId, type ThemeId } from "@/lib/themes/definitions";
 
 export interface Recommendation {
   book: Book;
@@ -34,8 +34,11 @@ export interface RecommendResult {
 }
 
 function bookTheme(book: Book, vibes: VibeVector): ThemeId {
-  if (isThemeId(book.themeKey)) return book.themeKey;
-  return themeFromVibes(vibes);
+  return (
+    resolveThemeId(book.themeKey) ??
+    resolveThemeId(themeFromVibes(vibes)) ??
+    "celestial"
+  );
 }
 
 export async function findBooksByQuery(query: string, limit = 8): Promise<Book[]> {

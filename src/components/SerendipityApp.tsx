@@ -6,7 +6,7 @@ import { SearchBox } from "@/components/search/SearchBox";
 import { BookCard } from "@/components/book/BookCard";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { useTheme } from "@/components/themes/ThemeProvider";
-import { isThemeId, type ThemeId } from "@/lib/themes/definitions";
+import { resolveThemeId } from "@/lib/themes/definitions";
 import Link from "next/link";
 
 type RecResponse = {
@@ -68,7 +68,8 @@ export function SerendipityApp() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed");
         setResult(data);
-        if (isThemeId(data.themeKey)) setTheme(data.themeKey as ThemeId);
+        const themeId = resolveThemeId(data.themeKey);
+        if (themeId) setTheme(themeId);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {

@@ -12,6 +12,7 @@ import {
 } from "react";
 import {
   THEMES,
+  resolveThemeId,
   type ThemeDefinition,
   type ThemeId,
 } from "@/lib/themes/definitions";
@@ -115,9 +116,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Gallery / QA: ?theme=<id> forces atmosphere without changing scoring.
   useEffect(() => {
     const raw = new URLSearchParams(window.location.search).get("theme");
-    if (!raw) return;
-    const id = raw as ThemeId;
-    if (id in THEMES) setThemeState(id);
+    const id = resolveThemeId(raw);
+    if (id) setThemeState(id);
   }, []);
 
   useEffect(() => {
