@@ -57,12 +57,8 @@ const celestial: Painter = (m) => {
     ctx.fillStyle = `rgba(255,255,255,${tw * 0.4})`;
     ctx.fillRect(x, y, 1.15, 1.15);
   }
-  ctx.globalAlpha = 0.04;
-  ctx.strokeStyle = accent;
-  ctx.beginPath();
-  ctx.arc(c.x, c.y, Math.min(w, h) * 0.22, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.globalAlpha = 1;
+  // No orbital ellipses / arcs — starfield + nebula only (CD F09)
+  void accent;
 };
 
 const ocean: Painter = (m) => {

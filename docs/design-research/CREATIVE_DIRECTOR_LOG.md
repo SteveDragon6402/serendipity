@@ -31,7 +31,11 @@
 | 2026-12-12 | Atelier route `/atelier` for theme QA only | “No new features” | Allowed as design tool, not linked from product | ADOPTED |
 | 2026-12-12 | CD intake briefs 01–04 synthesised from inspo + DESIGN | — | Art / covers / motion / UX intake locked as studio baseline | ADOPTED |
 | 2026-12-12 | Interim verdict NOT APPROVED until gallery + Phase 3 | — | Written to `99-CREATIVE_DIRECTOR_VERDICT.md` | ADOPTED |
-| 2026-12-12 | Celestial “orbits” language banned in copy + painters | Residual arc + definitions/profiles copy | Kill stroke; rewrite mood lines to nebula/starfield only | OPEN — flagged F08/F09 |
+| 2026-12-12 | Celestial “orbits” language banned in copy + painters | Residual arc + definitions/profiles copy | Kill stroke; rewrite mood lines to nebula/starfield only | FIXED |
+| 2026-12-12 | Type: Newsreader + Instrument Sans | Specialist Optical Codex | Adopted; specimens at `/atelier/type` | ADOPTED |
+| 2026-12-12 | UI hybrid QUIET RULE + PRESS SLAB | A vs B | See `07-ui-direction-chosen.md` | ADOPTED |
+| 2026-12-12 | Layout Well + constellation accent | A vs B | See `10-layout-direction-chosen.md` | ADOPTED |
+| 2026-12-12 | Icons = typographic marks | Icon specialist | No library | ADOPTED |
 
 ---
 

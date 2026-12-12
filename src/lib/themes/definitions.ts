@@ -55,7 +55,7 @@ const base = (
 });
 
 export const THEMES: Record<ThemeId, ThemeDefinition> = {
-  celestial: base("celestial", "Celestial", "Night sky, orbits", {
+  celestial: base("celestial", "Celestial", "Night vault, nebula hush", {
     "--bg": "#07090f", "--bg-elevated": "#0e1420", "--fg": "#e8e6df", "--fg-muted": "#9aa3b5",
     "--accent": "#c9b896", "--accent-soft": "rgba(201,184,150,0.18)", "--line": "rgba(232,230,223,0.12)",
     "--glow": "rgba(170,190,255,0.35)", "--panel": "rgba(10,14,24,0.55)", "--danger": "#d48b8b",
