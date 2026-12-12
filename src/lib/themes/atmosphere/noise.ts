@@ -45,6 +45,50 @@ export function fbm(
   return norm > 0 ? sum / norm : 0;
 }
 
+/** Absolute-value turbulence — moss mottling, heat. */
+export function turbulence(
+  x: number,
+  y: number,
+  octaves = 5,
+  lacunarity = 2.1,
+  gain = 0.5
+): number {
+  let amp = 1;
+  let freq = 1;
+  let sum = 0;
+  let norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    const n = valueNoise(x * freq, y * freq);
+    sum += amp * Math.abs(n * 2 - 1);
+    norm += amp;
+    amp *= gain;
+    freq *= lacunarity;
+  }
+  return norm > 0 ? sum / norm : 0;
+}
+
+/** Ridge noise — ice scars, sharp creases. */
+export function ridge(
+  x: number,
+  y: number,
+  octaves = 4,
+  lacunarity = 2.2,
+  gain = 0.5
+): number {
+  let amp = 1;
+  let freq = 1;
+  let sum = 0;
+  let norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    const n = 1 - Math.abs(valueNoise(x * freq, y * freq) * 2 - 1);
+    sum += amp * n * n;
+    norm += amp;
+    amp *= gain;
+    freq *= lacunarity;
+  }
+  return norm > 0 ? sum / norm : 0;
+}
+
 export type Pointer = { x: number; y: number; active: boolean };
 
 export type AtmosphereContext = {
