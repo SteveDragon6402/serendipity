@@ -212,7 +212,7 @@ export default function TypeSpecimenPage() {
           {
             ["--spec-display" as string]: chosen.displayVar,
             ["--spec-ui" as string]: chosen.uiVar,
-          } as React.CSSProperties
+          } as CSSProperties
         }
       >
         <div className="type-specimen__ladder-head">

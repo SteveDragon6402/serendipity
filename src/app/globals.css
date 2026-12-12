@@ -11,10 +11,11 @@
   --glow: rgba(170, 190, 255, 0.28);
   --panel: rgba(12, 14, 18, 0.72);
   --danger: #c97a7a;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Cormorant Garamond", Georgia, serif;
-  --font-ui: "Outfit", system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Newsreader", Georgia, serif;
+  --font-ui: "Instrument Sans", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --control-radius: 999px;
 }
 
 html,
@@ -623,6 +624,28 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  border-radius: 0;
+}
+
+/* PRESS SLAB theme language — opaque plate, no glass */
+html[data-ui-lang="press-slab"] .float-card {
+  background: var(--bg-elevated);
+  backdrop-filter: none;
+  border: 1px solid var(--control-border);
+  border-top: 2px solid var(--fg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+html[data-ui-lang="press-slab"] .serp-typebar {
+  border: 1px solid var(--control-border);
+  border-bottom-width: 2px;
+  padding: 0.75rem 0.85rem 0.85rem;
+}
+
+html[data-ui-lang="press-slab"] .sound-toggle {
+  border: 1px solid var(--control-border);
+  padding: 0.35rem 0.55rem;
+  letter-spacing: 0.18em;
 }
 
 .float-scroll {

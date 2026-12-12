@@ -39,17 +39,21 @@ export function useTheme() {
  * --font-display / --font-body / --font-ui to those roles.
  */
 const DISPLAY_STACK: Record<ThemeDefinition["displayFont"], string> = {
-  editorial: "var(--font-cormorant), 'Iowan Old Style', Georgia, serif",
-  "serif-sharp": "var(--font-cormorant), Georgia, serif",
-  humanist: "var(--font-outfit), 'Avenir Next', system-ui, sans-serif",
-  geometric: "var(--font-outfit), system-ui, sans-serif",
+  editorial:
+    "var(--font-newsreader), 'Iowan Old Style', Georgia, serif",
+  "serif-sharp":
+    "var(--font-newsreader), Georgia, serif",
+  humanist:
+    "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif",
+  geometric:
+    "var(--font-instrument-sans), system-ui, sans-serif",
   "mono-lit": "ui-monospace, 'IBM Plex Mono', Menlo, monospace",
 };
 
 const BODY_STACK: Record<ThemeDefinition["bodyFont"], string> = {
-  serif: "var(--font-cormorant), Georgia, serif",
-  sans: "var(--font-outfit), 'Avenir Next', system-ui, sans-serif",
-  slab: "var(--font-cormorant), 'Rockwell', Georgia, serif",
+  serif: "var(--font-newsreader), Georgia, serif",
+  sans: "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif",
+  slab: "var(--font-newsreader), 'Rockwell', Georgia, serif",
 };
 
 function applyThemeTokens(theme: ThemeId) {
@@ -66,21 +70,30 @@ function applyThemeTokens(theme: ThemeId) {
   root.style.setProperty("--font-body", BODY_STACK[def.bodyFont]);
   root.style.setProperty(
     "--font-ui",
-    def.bodyFont === "sans" || def.displayFont === "geometric" || def.displayFont === "humanist"
+    def.bodyFont === "sans" ||
+      def.displayFont === "geometric" ||
+      def.displayFont === "humanist"
       ? BODY_STACK.sans
-      : "var(--font-outfit), 'Avenir Next', system-ui, sans-serif"
+      : "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif"
   );
-  // Control chrome can restyle via data-theme in CSS
+  // PRESS SLAB themes (CD pick 07) — zero radius, harder rules
+  const pressSlab = new Set([
+    "brutalist",
+    "ink-paper",
+    "machinery",
+    "mercury",
+  ]);
   root.style.setProperty(
     "--control-radius",
-    def.displayFont === "geometric" || def.id === "brutalist" ? "0px" : "999px"
+    pressSlab.has(def.id) || def.displayFont === "geometric" ? "0px" : "999px"
   );
   root.style.setProperty(
     "--control-border",
-    def.id === "ink-paper" || def.id === "brutalist" || def.id === "arctic-ice"
+    pressSlab.has(def.id) || def.id === "arctic-ice"
       ? "color-mix(in srgb, var(--fg) 28%, transparent)"
       : "color-mix(in srgb, var(--fg) 16%, transparent)"
   );
+  root.dataset.uiLang = pressSlab.has(def.id) ? "press-slab" : "quiet-rule";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

@@ -74,24 +74,25 @@ Research agent briefs (Phase 1) are archived under `/opt/cursor/artifacts/inspo-
 
 ## 4. Type system
 
-**Pairing:** Cormorant Garamond (display + body literary) + Outfit (UI grotesk).
+**Chosen pairing (OFL):** Newsreader (display + literary body, optical sizes) + Instrument Sans (UI).  
+See `docs/design-research/11-typography.md`. Specimens: `/atelier/type`.
 
 | Role | Face | Size | Weight | Tracking |
 |---|---|---|---|---|
-| Landing wordmark | Cormorant | clamp(3.2–5.6rem) | 500 | −0.02em |
-| Landing whisper | Outfit | 0.72rem | 400 | 0.08em |
-| Type bar input | Cormorant | clamp(1.65–2.35rem) | 400 | −0.015em |
-| Chrome mark | Cormorant | 1.2rem | 500 | 0.01em |
-| Tree title | Cormorant | 0.95rem | 500 | 0 |
-| Tree author | Outfit | 0.6rem | 400 | 0.06em · uppercase |
-| Float H2 | Cormorant | clamp(1.6–2.1rem) | 500 | 0 |
-| Fullscreen H1 | Cormorant | clamp(2.4–3.6rem) | 500 | 0 |
-| UI chrome / Sound | Outfit | 0.65rem | 400 | 0.16em · uppercase |
-| + mark | Outfit | 0.95rem | 400 | 0 |
+| Landing wordmark | Newsreader | clamp(3.2–5.6rem) | 500 | −0.02em |
+| Landing whisper | Instrument Sans | 0.72rem | 400 | 0.08em |
+| Type bar input | Newsreader | clamp(1.65–2.35rem) | 400 | −0.015em |
+| Chrome mark | Newsreader | 1.2rem | 500 | 0.01em |
+| Tree title | Newsreader | 0.95rem | 500 | 0 |
+| Tree author | Instrument Sans | 0.6rem | 400 | 0.06em · uppercase |
+| Float H2 | Newsreader | clamp(1.6–2.1rem) | 500 | 0 |
+| Fullscreen H1 | Newsreader | clamp(2.4–3.6rem) | 500 | 0 |
+| UI chrome / Sound | Instrument Sans | 0.65rem | 400 | 0.16em · uppercase |
+| + mark | Instrument Sans | 0.95rem | 400 | 0 |
 
-No Inter, Roboto, Arial, system-ui as primary.
+No Inter, Roboto, Arial, system-ui as primary. Rejected alternatives: Cormorant+Outfit (hairline fragility / soft SaaS UI), Instrument Serif+Sans (weaker weight ladder).
 
-**Default pairing** holds for the empty state and as a fallback. Under the multi-design mandate, individual themes **may** shift display/UI face, weight, tracking, or optical size when documented in §10 and still open-licensed + legible. Colour and atmosphere always carry mood; type/UI overrides are optional amplifiers, not mandatory.
+**Default pairing** holds for the empty state and as a fallback. Under the multi-design mandate, individual themes **may** shift display/UI role stacks (`displayFont` / `bodyFont` tokens) when documented and still open-licensed + legible. UI chrome languages: **QUIET RULE** default vs **PRESS SLAB** on brutalist / ink-paper / machinery / mercury (`07-ui-direction-chosen.md`).
 
 ---
 
@@ -142,7 +143,7 @@ Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 ### Covers
 - Perspective hint (~2° Y) on tree; flatten on hover/float/hero.
 - Sheen (soft-light) + spine edge gradient.
-- Fallback: dual radial + linear wash from title hue; initials; thin rule; micro “Serendipity” press mark; title + author. Never `#888` slab.
+- Fallback: typographic **press plate** (series system), not a dark slab — title optically dominant; thin rule; micro “Serendipity” press mark; author; optional initials secondary. Material grain / ink contrast required. Never `#888` slab. CD flag **F01** until specimens clear.
 
 ### Branches
 - Hairline (~0.85px) accent-mixed stroke; soft glow via drop-shadow.
@@ -177,7 +178,7 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Vibes:** lucid_strange↑, calm_charged↓, light_dark mid-high.
 - **Refs:** Active Theory night fields; Fitzcarraldo hush; Shadertoy starfields (no cartoon orbits).
 - **Palette:** bg `#07090f` (void) · elevated `#0e1420` · fg `#e8e6df` · muted `#9aa3b5` · accent `#c9b896` (starlight metal) · glow `rgba(170,190,255,0.35)`.
-- **Technique:** Slow nebula FBM blobs (3) + pinprick stars with soft twinkle; **no** orbital ellipses.
+- **Technique:** Slow nebula FBM fields + pinprick stars with soft twinkle; **no** orbital ellipses, **no** circular orbit strokes, **no** “orbits” copy in product or atelier blurbs.
 - **Motion/cursor:** Stars phase on time; cursor gently brightens local glow.
 - **Adapt:** Branch lines cool-silver; covers keep warm paper sheen.
 - **Why:** Default empty-state — discovery as looking up.

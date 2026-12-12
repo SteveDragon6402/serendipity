@@ -24,11 +24,14 @@
 | 2026-12-12 | North star (product feel) | — | *Quiet constellation of books — discovered by feel, never by label — atmospheres as weather, not wallpaper.* | ADOPTED |
 | 2026-12-12 | **MULTI-DESIGN themes** | Earlier “one coherent product” CD brief | Superseded: judge each theme alone; usability-only cross-theme lock | ADOPTED |
 | 2026-12-12 | Atmosphere = canvas painters, no clip-art | Prior v2 had orbit ellipses / shelf motifs | ThemeCanvas rebuilt; orbital ellipses banned in celestial | ADOPTED — pending gallery critique |
-| 2026-12-12 | Type: default pairing + optional per-theme optical overrides | Pending typography specialist | Allow theme-level display/UI shifts if licensed & legible | OPEN — awaiting type brief |
+| 2026-12-12 | Type: default pairing + optional per-theme optical overrides | Pending typography specialist | Allow theme-level display/UI shifts if licensed & legible | OPEN — brief in `11-typography.md` (Newsreader + Instrument Sans) |
 | 2026-12-12 | UI chrome may restyle per theme | Competing UI A/B | Default language + theme tokens for controls; no one chrome for all | OPEN — awaiting UI pick |
 | 2026-12-12 | No theme-name UI; no ORIGIN/BRANCH | Aryan trash critique | Removed from TreeApp / BookDeepView | ADOPTED |
 | 2026-12-12 | Covers as tactile objects + typographic plates | Wireframe brown rectangles | BookCover component | ADOPTED — fallbacks still flagged as weak |
 | 2026-12-12 | Atelier route `/atelier` for theme QA only | “No new features” | Allowed as design tool, not linked from product | ADOPTED |
+| 2026-12-12 | CD intake briefs 01–04 synthesised from inspo + DESIGN | — | Art / covers / motion / UX intake locked as studio baseline | ADOPTED |
+| 2026-12-12 | Interim verdict NOT APPROVED until gallery + Phase 3 | — | Written to `99-CREATIVE_DIRECTOR_VERDICT.md` | ADOPTED |
+| 2026-12-12 | Celestial “orbits” language banned in copy + painters | Residual arc + definitions/profiles copy | Kill stroke; rewrite mood lines to nebula/starfield only | OPEN — flagged F08/F09 |
 
 ---
 
@@ -36,13 +39,17 @@
 
 | ID | Severity | Flag | Owner | Fix | Re-check |
 |---|---|---|---|---|---|
-| F01 | HIGH | Typographic fallback covers still read as dark slabs | Graphic | Stronger plate recipe + specimens | OPEN |
+| F01 | HIGH | Typographic fallback covers still read as dark slabs | Graphic | Stronger plate recipe + specimens (see `02`) | OPEN |
 | F02 | HIGH | Many books still `scoring_method=rubric` (pre-LLM) | Scoring | Resume LLM score batches | OPEN |
 | F03 | MED | Snapshot export path missing `data/catalogues/serendipity-snapshot.jsonl` | Ingest | Create dir + fix async end + re-export (7.2MB, 6790 books) | FIXED |
 | F04 | MED | Mobile float footer previously overlapped buy links | UX/UI | Footer section outside scroll | OPEN — re-verify |
-| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” | Motion | Per-theme distinct painters in atmosphere/ | OPEN — gallery |
+| F05 | MED | Theme atmospheres risk “dark wash + accent recolour” / soft-orb cousins | Motion | Technique-forward painters; neighbour still test | OPEN — gallery |
 | F06 | LOW | Next.js dev badge overlaps mobile demos | Env | Ignore in prod; note in report | NOTED |
 | F07 | HIGH | Creative Director has NOT signed off any screen yet | CD | Await specialist briefs + gallery + Phase 3 | BLOCKED |
+| F08 | HIGH | Celestial still described as “Night sky, orbits” in definitions/profiles | Motion / content | Rewrite to starfield/nebula; no orbit language | OPEN |
+| F09 | HIGH | Celestial painter residual circular stroke (orbit ghost) | Motion | Remove arc; re-shot gallery | OPEN |
+| F10 | MED | Pushkin Press inspo capture failed (Cloudflare interstitial) | Research | Re-harvest Pushkin identity later | OPEN |
+| F11 | MED | Shared `baseWash` + softOrb overuse flattens multi-design promise | Motion | Diversify base construction per theme | OPEN |
 
 ---
 
@@ -74,6 +81,25 @@
 |---|---|---|
 | One coherent brand look vs multi-design worlds | Earlier CD brief vs Aryan 2026-12-12 | **Multi-design wins.** Per-theme SOTD bar; usability-only lock across themes. Documented in `00-MULTI_DESIGN_MANDATE.md`, DESIGN.md, this log, verdict. |
 | Site-wide single type pairing vs per-theme optical shifts | DESIGN.md §4 interim vs multi-design | Default pairing + optional per-theme role remaps via `displayFont`/`bodyFont` tokens in ThemeProvider |
+| UI direction A vs B | Specialists 05 vs 06 | **PENDING** — CD writes `07-ui-direction-chosen.md` when both exist |
+| Layout direction A vs B | Specialists 08 vs 09 | **PENDING** — CD writes `10-layout-direction-chosen.md` when both exist |
+| Celestial “orbits” nostalgia vs atmosphere ban | definitions/profiles vs DESIGN §10.1 | **Ban wins.** Copy + painter stroke must go (F08/F09) |
+
+---
+
+## Intake status
+
+| Doc | Status |
+|---|---|
+| `01-art-direction.md` | WRITTEN (CD) |
+| `02-graphic-type-covers.md` | WRITTEN (CD) |
+| `03-motion-atmospheres.md` | WRITTEN (CD) |
+| `04-ux-interaction.md` | WRITTEN (CD) |
+| `05` / `06` → `07` | WAITING |
+| `08` / `09` → `10` | WAITING |
+| `11` typography | WAITING |
+| `12` icons | WAITING |
+| `99` verdict | NOT APPROVED (interim) |
 
 ---
 
