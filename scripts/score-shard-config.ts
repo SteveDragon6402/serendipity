@@ -5,7 +5,7 @@
 export const SHARD_COUNT = 50;
 export const SPOT_CHECK_AGENTS = 20;
 export const OLLAMA_MODEL = "qwen2.5:7b";
-export const OLLAMA_TEMPERATURE = 0.2;
+export const OLLAMA_TEMPERATURE = 0;
 export const SCORES_DIR = "data/scores";
 
 /** Spot-check samples ~2.5% of books overall, covering every shard. */

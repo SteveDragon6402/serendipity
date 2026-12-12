@@ -13,7 +13,7 @@
     "db:ingest:indie": "tsx scripts/ingest-catalogues.ts",
     "db:ingest:mainstream": "tsx scripts/ingest-mainstream.ts",
     "db:score": "OLLAMA_MODEL=qwen2.5:7b tsx scripts/score-llm.ts",
-    "db:score:shards": "OLLAMA_MODEL=qwen2.5:7b tsx scripts/run-score-shards.ts --concurrency=2 --skip-calib --indie-only",
+    "db:score:shards": "OLLAMA_MODEL=qwen2.5:7b tsx scripts/run-score-shards.ts --concurrency=1",
     "db:score:calib": "OLLAMA_MODEL=qwen2.5:7b tsx scripts/run-score-shards.ts --concurrency=2 --calib-only",
     "db:score:merge": "tsx scripts/merge-score-shards.ts",
     "db:score:calibrate": "tsx scripts/calibrate-shards.ts",

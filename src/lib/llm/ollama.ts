@@ -14,7 +14,7 @@ export function createOllamaProvider(): LlmProvider {
           model,
           stream: false,
           options: {
-            temperature: options?.temperature ?? 0.2,
+            temperature: options?.temperature ?? 0,
             num_predict: options?.maxTokens ?? 900,
           },
           messages,

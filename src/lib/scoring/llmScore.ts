@@ -115,7 +115,7 @@ Push vibes off the midpoint when the text supports it. JSON only.`;
         { role: "system", content: SYSTEM },
         { role: "user", content: user },
       ],
-      { temperature: 0.2 }
+      { temperature: 0 }
     );
 
     const parsed = ScoreSchema.parse(extractJson(raw));
