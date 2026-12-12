@@ -30,7 +30,7 @@
 ## What still blocks APPROVED
 
 1. **F01 — Typographic fallback plates** — Deckle/colophon/grain pass landed; still not press-object SOTD.  
-2. **F02 — Indie LLM scoring** — 50-shard pipeline running (`npm run db:score:shards`); exact counts freeze in the final report.  
+2. **F02 — Catalogue scoring** — Switched to 20× agent self-scoring (translated=flag); exact counts freeze in the final report.  
 3. ~~**F07 — Per-theme product sign-off**~~ — Cleared in `15-theme-ui-signoff.md` (celestial CONDITIONAL as quiet pole).
 
 ---
