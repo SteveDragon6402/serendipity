@@ -40,7 +40,7 @@ type DeepPayload = {
 };
 
 export function BookDeepView({ id }: { id: string }) {
-  const { setTheme, theme } = useTheme();
+  const { setTheme } = useTheme();
   const [data, setData] = useState<DeepPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -71,7 +71,6 @@ export function BookDeepView({ id }: { id: string }) {
         </Link>
         <div className="topbar__right">
           <SoundToggle />
-          <span className="theme-pill">{theme.replace(/-/g, " ")}</span>
         </div>
       </header>
 

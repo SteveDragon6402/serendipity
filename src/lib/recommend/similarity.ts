@@ -119,6 +119,21 @@ type Scored = {
  * B — similar vibe + similar traits + different genre → mid
  * C — similar vibe + different traits + different genre → outer
  */
+/** Collapse catalogue dupes / ePub variants / translator-prefix noise. */
+export function titleKey(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/^tr\.\s*[^,]+,\s*/i, "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+export function displayTitle(title: string): string {
+  const cleaned = title.replace(/^tr\.\s*[^,]+,\s*/i, "").trim();
+  return cleaned || title;
+}
+
 export function pickBranches(
   source: ScoredBookRef,
   candidates: ScoredBookRef[],
@@ -126,9 +141,20 @@ export function pickBranches(
   df: DocFreq,
   nDocs: number
 ): PickBranchesResult {
-  const pool = candidates.filter(
-    (c) => c.indie && c.id !== source.id && !excludeIds.has(c.id)
-  );
+  const excludedTitles = new Set<string>();
+  excludedTitles.add(titleKey(source.title));
+  for (const id of excludeIds) {
+    const hit = candidates.find((c) => c.id === id);
+    if (hit) excludedTitles.add(titleKey(hit.title));
+  }
+
+  const pool = candidates.filter((c) => {
+    if (!c.indie) return false;
+    if (c.id === source.id || excludeIds.has(c.id)) return false;
+    const tk = titleKey(c.title);
+    if (tk && excludedTitles.has(tk)) return false;
+    return true;
+  });
 
   const scored: Scored[] = pool.map((c) => {
     const vibeSim = vibeSimilarity(source.vibes, c.vibes);
@@ -144,6 +170,7 @@ export function pickBranches(
   });
 
   const used = new Set<string>();
+  const usedTitles = new Set<string>(excludedTitles);
   const relaxationLog: string[] = [];
   let relaxed = false;
 
@@ -207,10 +234,16 @@ export function pickBranches(
   ): BranchPick => {
     for (let level = 0; level < filters.length; level++) {
       const hit = scored
-        .filter((s) => !used.has(s.c.id) && filters[level](s))
+        .filter(
+          (s) =>
+            !used.has(s.c.id) &&
+            !usedTitles.has(titleKey(s.c.title)) &&
+            filters[level](s)
+        )
         .sort(rankSort(kind))[0];
       if (!hit) continue;
       used.add(hit.c.id);
+      usedTitles.add(titleKey(hit.c.title));
       if (level > 0) {
         relaxed = true;
         const msg = `Branch ${kind} relaxed to level ${level} for source=${source.id} picked=${hit.c.id}`;
@@ -243,13 +276,16 @@ export function pickBranches(
     }
 
     // Absolute last resort: any unused indie candidate (should be unreachable if catalogue > 3)
-    const any = scored.filter((s) => !used.has(s.c.id)).sort(rankSort(kind))[0];
+    const any = scored
+      .filter((s) => !used.has(s.c.id) && !usedTitles.has(titleKey(s.c.title)))
+      .sort(rankSort(kind))[0];
     if (!any) {
       throw new Error(
         `Cannot fill branch ${kind}: fewer than 3 available indie candidates after exclusions`
       );
     }
     used.add(any.c.id);
+    usedTitles.add(titleKey(any.c.title));
     relaxed = true;
     const msg = `Branch ${kind} emergency fill source=${source.id} picked=${any.c.id}`;
     relaxationLog.push(msg);

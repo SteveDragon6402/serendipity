@@ -43,8 +43,15 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local database
+# local database (rebuild via npm run setup from committed snapshot)
 /data/*.db
 /data/*.db-*
 /data/*.db-wal
 /data/*.db-shm
+# keep catalogue snapshots + seed data
+!/data/catalogues/
+!/data/catalogues/**
+!/data/seed/
+!/data/seed/**
+!/data/taxonomy/
+!/data/taxonomy/**

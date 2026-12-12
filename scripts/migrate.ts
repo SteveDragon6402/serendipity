@@ -68,6 +68,22 @@ CREATE TABLE IF NOT EXISTS vibe_scores (
 export function migrate() {
   const sqlite = getSqlite();
   sqlite.exec(ddl);
+  // Additive columns for confidence / evidence (safe on existing DBs)
+  const cols = sqlite.prepare(`PRAGMA table_info(books)`).all() as Array<{
+    name: string;
+  }>;
+  const names = new Set(cols.map((c) => c.name));
+  if (!names.has("score_confidence")) {
+    sqlite.exec(
+      `ALTER TABLE books ADD COLUMN score_confidence REAL NOT NULL DEFAULT 0`
+    );
+  }
+  if (!names.has("score_evidence")) {
+    sqlite.exec(`ALTER TABLE books ADD COLUMN score_evidence TEXT`);
+  }
+  sqlite.exec(
+    `CREATE INDEX IF NOT EXISTS books_fully_scored_idx ON books(fully_scored)`
+  );
   console.log(`Migrated v2 schema at ${getDbPath()}`);
 }
 

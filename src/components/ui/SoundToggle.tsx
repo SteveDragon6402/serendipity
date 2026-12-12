@@ -12,10 +12,7 @@ export function SoundToggle() {
       aria-pressed={soundOn}
       aria-label={soundOn ? "Mute ambient sound" : "Enable ambient sound"}
     >
-      <span className="sound-toggle__glyph" aria-hidden>
-        {soundOn ? "♪" : "♯"}
-      </span>
-      <span>{soundOn ? "Sound on" : "Sound off"}</span>
+      {soundOn ? "Sound on" : "Sound"}
     </button>
   );
 }

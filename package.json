@@ -10,9 +10,13 @@
     "lint": "eslint",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
-    "db:ingest:openlibrary": "tsx scripts/ingest-openlibrary.ts",
-    "db:enrich:covers": "tsx scripts/enrich-covers.ts",
-    "setup": "npm run db:seed"
+    "db:ingest:indie": "tsx scripts/ingest-catalogues.ts",
+    "db:ingest:mainstream": "tsx scripts/ingest-mainstream.ts",
+    "db:score": "OLLAMA_MODEL=qwen2.5:3b tsx scripts/score-llm.ts",
+    "db:export-snapshot": "tsx scripts/export-catalogue-snapshot.ts",
+    "db:load-snapshot": "tsx scripts/load-catalogue-snapshot.ts",
+    "db:test-branches": "tsx scripts/test-branch-invariants.ts",
+    "setup": "npm run db:migrate && npm run db:load-snapshot"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

@@ -15,9 +15,12 @@ export function createOllamaProvider(): LlmProvider {
           stream: false,
           options: {
             temperature: options?.temperature ?? 0.2,
+            num_predict: 700,
           },
           messages,
         }),
+        // Scoring prompts can take >60s on CPU
+        signal: AbortSignal.timeout(180_000),
       });
 
       if (!res.ok) {

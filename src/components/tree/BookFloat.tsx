@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { TreeBook } from "./types";
 import { buyLinks } from "@/lib/books/buy";
+import { BookCover } from "@/components/book/BookCover";
+import { displayTitle } from "@/lib/recommend/similarity";
 import { springFloat, springSoft, tweenFade } from "./motion";
 
 type Props = {
@@ -13,6 +15,15 @@ type Props = {
   onClose: () => void;
   onExpand: () => void;
 };
+
+function cleanBlurb(raw: string): string {
+  const text = raw
+    .replace(/^\s*synopsis\s+/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= 260) return text;
+  return `${text.slice(0, 260).replace(/\s+\S*$/, "")}…`;
+}
 
 export function BookFloat({ book, reason, buy, onClose, onExpand }: Props) {
   const reduced = !!useReducedMotion();
@@ -56,87 +67,77 @@ export function BookFloat({ book, reason, buy, onClose, onExpand }: Props) {
         className="float-card"
         role="dialog"
         aria-modal="true"
-        aria-label={book.title}
+        aria-label={displayTitle(book.title)}
         layoutId={reduced ? undefined : `book-shell-${book.id}`}
-        initial={reduced ? false : { opacity: 0, y: 20, scale: 0.97 }}
+        initial={reduced ? false : { opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={reduced ? undefined : { opacity: 0, y: 10, scale: 0.985 }}
+        exit={reduced ? undefined : { opacity: 0, y: 12, scale: 0.985 }}
         transition={springFloat}
       >
         <button type="button" className="float-close" onClick={onClose}>
-          Esc
+          Close
         </button>
-        <div className="float-layout">
-          <motion.div
-            className="float-cover"
-            layoutId={reduced ? undefined : `book-cover-${book.id}`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={book.coverUrl || "/cover-fallback.svg"}
-              alt=""
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "/cover-fallback.svg";
-              }}
-              onLoad={(e) => {
-                const img = e.target as HTMLImageElement;
-                if (img.naturalWidth <= 2) img.src = "/cover-fallback.svg";
-              }}
-            />
-          </motion.div>
-          <div className="float-body">
-            <p className="eyebrow">
-              {book.genre} · {book.subgenre}
-            </p>
-            <h2>{book.title}</h2>
-            <p className="float-author">{book.author}</p>
-            {book.publisherName && (
-              <p className="muted">{book.publisherName}</p>
-            )}
-            {book.description && (
-              <p className="float-desc">
-                {book.description.length > 280
-                  ? `${book.description.slice(0, 280)}…`
-                  : book.description}
+        <div className="float-scroll">
+          <div className="float-layout">
+            <motion.div
+              className="float-cover-wrap"
+              layoutId={reduced ? undefined : `book-cover-${book.id}`}
+            >
+              <BookCover
+                title={book.title}
+                author={book.author}
+                coverUrl={book.coverUrl}
+                size="float"
+              />
+            </motion.div>
+            <div className="float-body">
+              <h2>{displayTitle(book.title)}</h2>
+              <p className="float-author">
+                {book.author.replace(/\s*\(ePub\)\s*/gi, "")}
               </p>
-            )}
-            {reason && (
-              <p className="float-why">
-                <span className="eyebrow">Why here</span>
-                {reason}
-              </p>
-            )}
-            <div className="buy-row">
+              {book.publisherName && (
+                <p className="float-pub">{book.publisherName}</p>
+              )}
+              {book.description && (
+                <p className="float-desc">
+                  {cleanBlurb(book.description)}
+                </p>
+              )}
+              {reason && <p className="float-why">{reason}</p>}
+            </div>
+          </div>
+        </div>
+        <div className="float-footer">
+          <div className="buy-row">
+            <a
+              className="buy-btn"
+              href={links.bookshop}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Bookshop.org UK
+            </a>
+            {links.publisher && (
               <a
-                className="buy-btn"
-                href={links.bookshop}
+                className="buy-btn buy-btn--ghost"
+                href={links.publisher}
                 target="_blank"
                 rel="noreferrer"
               >
-                Bookshop.org UK
+                Publisher
               </a>
-              {links.publisher && (
-                <a
-                  className="buy-btn buy-btn--ghost"
-                  href={links.publisher}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Publisher
-                </a>
-              )}
-            </div>
-            <motion.button
-              type="button"
-              className="float-expand"
-              onClick={onExpand}
-              whileHover={reduced ? undefined : { y: -1 }}
-              whileTap={reduced ? undefined : { scale: 0.985 }}
-              transition={springSoft}
-            >
-              Expand full page
-            </motion.button>
+            )}
           </div>
+          <motion.button
+            type="button"
+            className="float-expand"
+            onClick={onExpand}
+            whileHover={reduced ? undefined : { y: -1 }}
+            whileTap={reduced ? undefined : { scale: 0.985 }}
+            transition={springSoft}
+          >
+            Open full page
+          </motion.button>
         </div>
       </motion.aside>
     </motion.div>

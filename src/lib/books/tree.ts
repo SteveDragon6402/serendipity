@@ -5,27 +5,13 @@ import { vibesFromRow } from "@/lib/scoring/rubric";
 import {
   buildDocFreq,
   pickBranches,
+  titleKey,
   type BranchPick,
   type ScoredBookRef,
 } from "@/lib/recommend/similarity";
 import { buyLinks } from "@/lib/books/buy";
-import { isThemeId, THEME_IDS, type ThemeId } from "@/lib/themes/definitions";
-
-function themeForExpansion(bookId: string, avoid?: string | null): ThemeId {
-  let h = 0;
-  for (let i = 0; i < bookId.length; i++) {
-    h = (h * 31 + bookId.charCodeAt(i)) >>> 0;
-  }
-  let theme = THEME_IDS[h % THEME_IDS.length];
-  // Always change atmosphere on + — skip celestial default and current theme
-  if (theme === "celestial" || theme === avoid) {
-    theme = THEME_IDS[(h + 11) % THEME_IDS.length];
-  }
-  if (theme === avoid) {
-    theme = THEME_IDS[(h + 23) % THEME_IDS.length];
-  }
-  return theme;
-}
+import { type ThemeId } from "@/lib/themes/definitions";
+import { themeForBook } from "@/lib/themes/profiles";
 
 function parseTraits(raw: string | null | undefined): string[] {
   try {
@@ -141,9 +127,22 @@ export function expandTreeNode(
   const exclude = new Set(excludeIds);
   exclude.add(bookId);
 
+  // Also block catalogue title-dupes of anything already on the tree
+  // (e.g. "The Study Circle" vs "The Study Circle (ePub)")
+  const knownTitles = new Set<string>([titleKey(source.title)]);
+  for (const id of exclude) {
+    const row = loadScoredBook(id);
+    if (row) knownTitles.add(titleKey(row.title));
+  }
+  const filteredIndie = indie.filter((c) => {
+    if (exclude.has(c.id)) return false;
+    const tk = titleKey(c.title);
+    return !tk || !knownTitles.has(tk) || c.id === source.id;
+  });
+
   const { picks, relaxed, relaxationLog } = pickBranches(
     source,
-    indie,
+    filteredIndie,
     exclude,
     df,
     nDocs
@@ -157,8 +156,12 @@ export function expandTreeNode(
     throw new Error("expandTreeNode invariant failed: duplicate ids");
   }
 
-  // Rotate theme on every + expand (delightful but restrained crossfade)
-  const themeKey = themeForExpansion(bookId, source.themeKey);
+  // Theme fits the expanded book's vibes/genre; next-best if same as current
+  const themeKey = themeForBook(
+    source.vibes,
+    source.genre,
+    source.themeKey
+  );
 
   return {
     source,

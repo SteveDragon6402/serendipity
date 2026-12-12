@@ -100,8 +100,8 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--accent": "#6dffb5", "--accent-soft": "rgba(109,255,181,0.14)", "--line": "rgba(231,242,255,0.12)",
     "--glow": "rgba(120,160,255,0.35)", "--panel": "rgba(8,12,24,0.55)", "--danger": "#ff9a9a",
   }, { bodyFont: "sans", musicMood: "north" }),
-  "candlelit-library": base("candlelit-library", "Candlelit Library", "Amber shelves", {
-    "--bg": "#140e09", "--bg-elevated": "#24180f", "--fg": "#f0e2c8", "--fg-muted": "#a89070",
+  "candlelit-library": base("candlelit-library", "Candlelit Library", "Amber hush", {
+    "--bg": "#0f0c0a", "--bg-elevated": "#1a1410", "--fg": "#f3eadc", "--fg-muted": "#9a8b78",
     "--accent": "#e0a45a", "--accent-soft": "rgba(224,164,90,0.16)", "--line": "rgba(240,226,200,0.12)",
     "--glow": "rgba(230,160,70,0.28)", "--panel": "rgba(22,14,8,0.55)", "--danger": "#d07070",
   }, { musicMood: "ember" }),

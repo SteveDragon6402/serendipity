@@ -10,7 +10,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { THEMES, type ThemeId } from "@/lib/themes/definitions";
+import {
+  THEMES,
+  type ThemeDefinition,
+  type ThemeId,
+} from "@/lib/themes/definitions";
 import { ThemeCanvas } from "./ThemeCanvas";
 
 type ThemeContextValue = {
@@ -29,15 +33,54 @@ export function useTheme() {
   return ctx;
 }
 
+/**
+ * Multi-design: each theme may shift optical type roles.
+ * Default stacks come from next/font CSS variables; themes remap
+ * --font-display / --font-body / --font-ui to those roles.
+ */
+const DISPLAY_STACK: Record<ThemeDefinition["displayFont"], string> = {
+  editorial: "var(--font-cormorant), 'Iowan Old Style', Georgia, serif",
+  "serif-sharp": "var(--font-cormorant), Georgia, serif",
+  humanist: "var(--font-outfit), 'Avenir Next', system-ui, sans-serif",
+  geometric: "var(--font-outfit), system-ui, sans-serif",
+  "mono-lit": "ui-monospace, 'IBM Plex Mono', Menlo, monospace",
+};
+
+const BODY_STACK: Record<ThemeDefinition["bodyFont"], string> = {
+  serif: "var(--font-cormorant), Georgia, serif",
+  sans: "var(--font-outfit), 'Avenir Next', system-ui, sans-serif",
+  slab: "var(--font-cormorant), 'Rockwell', Georgia, serif",
+};
+
 function applyThemeTokens(theme: ThemeId) {
   const def = THEMES[theme];
   const root = document.documentElement;
   root.dataset.theme = theme;
-  root.dataset.display = def.displayFont;
-  root.dataset.bodyfont = def.bodyFont;
+  root.dataset.displayFont = def.displayFont;
+  root.dataset.bodyFont = def.bodyFont;
   for (const [k, v] of Object.entries(def.vars)) {
     root.style.setProperty(k, v);
   }
+  // Per-theme type roles (multi-design) — still open-licence stacks only
+  root.style.setProperty("--font-display", DISPLAY_STACK[def.displayFont]);
+  root.style.setProperty("--font-body", BODY_STACK[def.bodyFont]);
+  root.style.setProperty(
+    "--font-ui",
+    def.bodyFont === "sans" || def.displayFont === "geometric" || def.displayFont === "humanist"
+      ? BODY_STACK.sans
+      : "var(--font-outfit), 'Avenir Next', system-ui, sans-serif"
+  );
+  // Control chrome can restyle via data-theme in CSS
+  root.style.setProperty(
+    "--control-radius",
+    def.displayFont === "geometric" || def.id === "brutalist" ? "0px" : "999px"
+  );
+  root.style.setProperty(
+    "--control-border",
+    def.id === "ink-paper" || def.id === "brutalist" || def.id === "arctic-ice"
+      ? "color-mix(in srgb, var(--fg) 28%, transparent)"
+      : "color-mix(in srgb, var(--fg) 16%, transparent)"
+  );
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

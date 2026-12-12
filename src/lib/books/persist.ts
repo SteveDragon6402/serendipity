@@ -44,6 +44,8 @@ export function upsertScoredBook(input: {
   themeKey?: string | null;
   scoringMethod?: string;
   fullyScored?: boolean;
+  scoreConfidence?: number;
+  scoreEvidence?: string | null;
 }): Book {
   const db = getDb();
   const id =
@@ -75,8 +77,10 @@ export function upsertScoredBook(input: {
     source: input.source || "seed",
     receptionSummary: input.receptionSummary || null,
     themeKey: input.themeKey || null,
-    scoringMethod: input.scoringMethod || "rubric",
-    fullyScored: input.fullyScored !== false,
+    scoringMethod: input.scoringMethod || "unscored",
+    fullyScored: !!input.fullyScored,
+    scoreConfidence: input.scoreConfidence ?? 0,
+    scoreEvidence: input.scoreEvidence || null,
     createdAt: now,
     updatedAt: now,
   };
@@ -107,6 +111,8 @@ export function upsertScoredBook(input: {
         themeKey: row.themeKey,
         scoringMethod: row.scoringMethod,
         fullyScored: row.fullyScored,
+        scoreConfidence: row.scoreConfidence,
+        scoreEvidence: row.scoreEvidence,
         updatedAt: now,
       },
     })

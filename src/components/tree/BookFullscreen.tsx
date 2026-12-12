@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { VIBE_DIMENSIONS } from "@/lib/taxonomy/vibes";
 import type { TreeBook } from "./types";
 import { buyLinks } from "@/lib/books/buy";
+import { BookCover } from "@/components/book/BookCover";
 import { springSoft, tweenSoft } from "./motion";
 
 type Props = {
@@ -97,23 +98,21 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
     <div className="fs-root" role="dialog" aria-modal="true">
       <header className="fs-top">
         <button type="button" className="fs-back" onClick={onBack}>
-          ← Back to tree
+          ← Back
         </button>
       </header>
       {!book && <p className="muted loading-line">Opening…</p>}
       {book && (
         <div className="fs-grid">
           <motion.div
-            className="fs-cover"
+            className="fs-cover-wrap"
             layoutId={reduced ? undefined : `book-cover-${bookId}`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={book.coverUrl || "/cover-fallback.svg"}
-              alt=""
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "/cover-fallback.svg";
-              }}
+            <BookCover
+              title={book.title}
+              author={book.author}
+              coverUrl={book.coverUrl}
+              size="hero"
             />
           </motion.div>
           <motion.div
@@ -122,14 +121,10 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...tweenSoft, delay: reduced ? 0 : 0.08 }}
           >
-            <p className="eyebrow">
-              {book.genre} / {book.subgenre}
-              {book.indie ? " · indie" : " · input catalogue"}
-            </p>
             <h1>{book.title}</h1>
-            <p className="deep__author">{book.author}</p>
+            <p className="fs-author">{book.author}</p>
             {book.publisherName && (
-              <p className="muted">
+              <p className="fs-pub">
                 {book.publisherUrl ? (
                   <a href={book.publisherUrl} target="_blank" rel="noreferrer">
                     {book.publisherName}
@@ -139,16 +134,11 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
                 )}
               </p>
             )}
-            {book.description && <p className="deep__desc">{book.description}</p>}
-            {reason && (
-              <p className="float-why">
-                <span className="eyebrow">Why on this branch</span>
-                {reason}
-              </p>
-            )}
+            {book.description && <p className="fs-desc">{book.description}</p>}
+            {reason && <p className="float-why">{reason}</p>}
 
             <section className="fs-vibes">
-              <h2>Vibe profile</h2>
+              <h2>Feel</h2>
               <ul className="vibe-bars">
                 {VIBE_DIMENSIONS.map((d, i) => {
                   const v = Math.round(book.vibes?.[d.id] ?? 50);
@@ -159,7 +149,7 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
                         ...tweenSoft,
-                        delay: reduced ? 0 : 0.12 + i * 0.03,
+                        delay: reduced ? 0 : 0.1 + i * 0.025,
                       }}
                     >
                       <div className="vibe-bars__labels">
@@ -174,7 +164,6 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
                           transition={springSoft}
                         />
                       </div>
-                      <span className="vibe-bars__val">{v}</span>
                     </motion.li>
                   );
                 })}
@@ -184,9 +173,9 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
             {book.traits && book.traits.length > 0 && (
               <section>
                 <h2>Traits</h2>
-                <ul className="vibe-row vibe-row--quiet">
+                <ul className="trait-list">
                   {book.traits.map((t) => (
-                    <li key={t}>{t}</li>
+                    <li key={t}>{t.replace(/-/g, " ")}</li>
                   ))}
                 </ul>
               </section>

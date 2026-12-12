@@ -9,6 +9,8 @@ import {
   type WheelEvent as ReactWheelEvent,
 } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { BookCover } from "@/components/book/BookCover";
+import { displayTitle } from "@/lib/recommend/similarity";
 import type { CameraState, TreeNode } from "./types";
 import {
   branchDelay,
@@ -27,8 +29,9 @@ type Props = {
   onOpenBook: (nodeId: string) => void;
 };
 
-const NODE_W = 176;
-const NODE_H = 72;
+/** Cover-forward footprint (approx 2:3) */
+const NODE_W = 118;
+const NODE_H = 210;
 
 export function TreeView({
   nodes,
@@ -44,7 +47,6 @@ export function TreeView({
     null
   );
   const reduced = !!useReducedMotion();
-
   const list = useMemo(() => Object.values(nodes), [nodes]);
 
   const edges = useMemo(() => {
@@ -72,12 +74,10 @@ export function TreeView({
 
   const onPointerMove = (e: ReactPointerEvent) => {
     if (!drag.current) return;
-    const dx = e.clientX - drag.current.x;
-    const dy = e.clientY - drag.current.y;
     onCameraChange({
       ...camera,
-      x: drag.current.cx + dx,
-      y: drag.current.cy + dy,
+      x: drag.current.cx + (e.clientX - drag.current.x),
+      y: drag.current.cy + (e.clientY - drag.current.y),
     });
   };
 
@@ -92,8 +92,8 @@ export function TreeView({
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
     const nextZoom = Math.min(
-      2.2,
-      Math.max(0.35, camera.zoom * (e.deltaY > 0 ? 0.92 : 1.08))
+      2.1,
+      Math.max(0.4, camera.zoom * (e.deltaY > 0 ? 0.92 : 1.08))
     );
     const wx = (mx - camera.x) / camera.zoom;
     const wy = (my - camera.y) / camera.zoom;
@@ -108,10 +108,14 @@ export function TreeView({
     if (!rootId || !nodes[rootId] || !wrapRef.current) return;
     const rect = wrapRef.current.getBoundingClientRect();
     const n = nodes[rootId];
+    const narrow = rect.width < 480;
+    // Fit three sibling covers (+ padding) into the viewport width.
+    const needed = siblingGap() * 2.6;
+    const zoom = narrow ? Math.min(0.78, Math.max(0.55, (rect.width - 24) / needed)) : 1;
     onCameraChange({
-      zoom: 1,
-      x: rect.width / 2 - n.x,
-      y: rect.height * 0.26 - n.y,
+      zoom,
+      x: rect.width / 2 - n.x * zoom,
+      y: rect.height * (narrow ? 0.14 : 0.2) - n.y * zoom,
     });
   }, [rootId, nodes, onCameraChange]);
 
@@ -138,28 +142,28 @@ export function TreeView({
         }}
       >
         <svg className="tree-edges" aria-hidden>
-          {/* SVG canvas is offset -4000,-4000 so paths need matching translate */}
           <g transform="translate(4000, 4000)">
             {edges.map(({ from, to }) => {
               const x1 = from.x;
-              const y1 = from.y + NODE_H / 2 - 4;
+              const y1 = from.y + 92;
               const x2 = to.x;
-              const y2 = to.y - NODE_H / 2 + 4;
-              const midY = (y1 + y2) / 2;
-              const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+              const y2 = to.y - 96;
+              // Slight S-curve — constellation / root, not hard elbows
+              const pull = Math.min(90, Math.abs(x2 - x1) * 0.22 + 36);
+              const d = `M ${x1} ${y1} C ${x1} ${y1 + pull}, ${x2} ${y2 - pull}, ${x2} ${y2}`;
               const delay = reduced ? 0 : branchDelay(to.radialRank);
               return (
                 <motion.path
                   key={`${from.id}-${to.id}`}
                   d={d}
-                  className={`tree-edge tree-edge--${to.branchKind || "A"}`}
+                  className="tree-edge"
                   fill="none"
                   initial={reduced ? false : { pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
                   transition={{
                     pathLength: { ...tweenBranch, delay },
                     opacity: {
-                      duration: 0.35,
+                      duration: 0.55,
                       delay,
                       ease: [0.22, 1, 0.36, 1],
                     },
@@ -174,7 +178,7 @@ export function TreeView({
           const delay = reduced
             ? 0
             : n.parentId
-              ? 0.05 + branchDelay(n.radialRank)
+              ? 0.06 + branchDelay(n.radialRank)
               : 0;
           const isExpanding = expandingId === n.id;
           return (
@@ -184,14 +188,11 @@ export function TreeView({
               data-node
               style={{ width: NODE_W }}
               initial={
-                reduced
-                  ? false
-                  : { opacity: 0, scale: 0.94, filter: "blur(2px)" }
+                reduced ? false : { opacity: 0, scale: 0.94, y: n.y - NODE_H / 2 + 12 }
               }
               animate={{
                 opacity: 1,
                 scale: 1,
-                filter: "blur(0px)",
                 x: n.x - NODE_W / 2,
                 y: n.y - NODE_H / 2,
               }}
@@ -201,26 +202,36 @@ export function TreeView({
                   : {
                       x: springSettle,
                       y: springSettle,
-                      opacity: { duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] },
+                      opacity: { duration: 0.45, delay },
                       scale: { ...springSettle, delay },
-                      filter: { duration: 0.45, delay },
                     }
               }
             >
               <motion.button
                 type="button"
-                className="tree-node__book"
+                className="tree-node__hit"
                 onClick={() => onOpenBook(n.id)}
-                whileHover={reduced ? undefined : { y: -2 }}
+                whileHover={reduced ? undefined : { y: -4 }}
                 whileTap={reduced ? undefined : { scale: 0.985 }}
                 transition={springSoft}
+                aria-label={`${displayTitle(n.book.title)} by ${n.book.author}`}
               >
-                <span className="tree-node__kind">
-                  {n.branchKind ? `Branch ${n.branchKind}` : "Origin"}
+                <BookCover
+                  title={n.book.title}
+                  author={n.book.author}
+                  coverUrl={n.book.coverUrl}
+                  size="tree"
+                />
+                <span className="tree-node__meta">
+                  <span className="tree-node__title">
+                    {displayTitle(n.book.title)}
+                  </span>
+                  <span className="tree-node__author">
+                    {n.book.author.replace(/\s*\(ePub\)\s*/gi, "")}
+                  </span>
                 </span>
-                <span className="tree-node__title">{n.book.title}</span>
-                <span className="tree-node__author">{n.book.author}</span>
               </motion.button>
+
               <motion.button
                 type="button"
                 className="tree-node__plus"
@@ -233,20 +244,18 @@ export function TreeView({
                 }}
                 animate={
                   isExpanding && !reduced
-                    ? { rotate: 90, opacity: 0.55 }
+                    ? { rotate: 90, opacity: 0.5 }
                     : { rotate: 0, opacity: 1 }
                 }
                 whileHover={
                   reduced || n.expanded || isExpanding
                     ? undefined
-                    : { scale: 1.06 }
+                    : { scale: 1.08 }
                 }
-                whileTap={
-                  reduced || n.expanded ? undefined : { scale: 0.94 }
-                }
+                whileTap={reduced || n.expanded ? undefined : { scale: 0.94 }}
                 transition={springSoft}
               >
-                {isExpanding ? "…" : n.expanded ? "·" : "+"}
+                {isExpanding ? "…" : n.expanded ? "" : "+"}
               </motion.button>
             </motion.div>
           );
@@ -257,15 +266,16 @@ export function TreeView({
 }
 
 export const TREE_LAYOUT = {
-  levelGap: 156,
-  siblingGap: 220,
+  levelGap: 248,
+  siblingGap: 168,
   nodeW: NODE_W,
   nodeH: NODE_H,
 };
 
 function siblingGap(): number {
-  if (typeof window !== "undefined" && window.innerWidth < 480) return 148;
-  if (typeof window !== "undefined" && window.innerWidth < 700) return 180;
+  // Must clear cover footprint (NODE_W) so siblings never overlap.
+  if (typeof window !== "undefined" && window.innerWidth < 480) return 138;
+  if (typeof window !== "undefined" && window.innerWidth < 700) return 152;
   return TREE_LAYOUT.siblingGap;
 }
 
@@ -275,17 +285,12 @@ export function layoutChildren(
   children: Array<{ radialRank: 0 | 1 | 2; id: string }>
 ): Record<string, { x: number; y: number; side: number }> {
   const y = parent.y + TREE_LAYOUT.levelGap;
-  const slots: Record<0 | 1 | 2, number> = {
-    0: 0,
-    1: -1,
-    2: 1,
-  };
+  const slots: Record<0 | 1 | 2, number> = { 0: 0, 1: -1, 2: 1 };
   const out: Record<string, { x: number; y: number; side: number }> = {};
-  const spread = siblingGap() * (1 + parent.depth * 0.06);
+  const spread = siblingGap() * (1 + parent.depth * 0.05);
   for (const ch of children) {
     const side = slots[ch.radialRank];
-    // Push C further from the global centre line than B
-    const dist = Math.abs(side) === 1 && ch.radialRank === 2 ? 1.35 : 1;
+    const dist = Math.abs(side) === 1 && ch.radialRank === 2 ? 1.28 : 1;
     out[ch.id] = {
       x: parent.x + side * spread * dist,
       y,

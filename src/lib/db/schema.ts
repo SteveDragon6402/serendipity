@@ -41,8 +41,12 @@ export const books = sqliteTable(
     source: text("source").notNull().default("seed"),
     receptionSummary: text("reception_summary"),
     themeKey: text("theme_key"),
-    scoringMethod: text("scoring_method").default("rubric"), // rubric | llm | hybrid
+    scoringMethod: text("scoring_method").default("unscored"), // llm | rubric-text | rubric-thin | unscored
     fullyScored: integer("fully_scored", { mode: "boolean" }).notNull().default(false),
+    /** 0–1 evidence quality for vibe/trait scores */
+    scoreConfidence: real("score_confidence").notNull().default(0),
+    /** What text/evidence drove the score */
+    scoreEvidence: text("score_evidence"),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .$defaultFn(() => new Date()),
@@ -55,6 +59,7 @@ export const books = sqliteTable(
     indieIdx: index("books_indie_idx").on(t.indie),
     isbnIdx: index("books_isbn_idx").on(t.isbn13),
     genreIdx: index("books_genre_idx").on(t.genre),
+    scoredIdx: index("books_fully_scored_idx").on(t.fullyScored),
   })
 );
 

@@ -21,7 +21,7 @@ import {
   tweenFade,
   tweenSoft,
 } from "./motion";
-import { isThemeId, type ThemeId } from "@/lib/themes/definitions";
+import { isThemeId } from "@/lib/themes/definitions";
 import type { CameraState, TreeBook, TreeBranch, TreeNode } from "./types";
 
 type FloatState = {
@@ -36,7 +36,7 @@ type HistorySnap =
   | { view: "fullscreen"; bookId: string; nodeId: string };
 
 export function TreeApp() {
-  const { theme, setTheme, reducedMotion: themeReduced } = useTheme();
+  const { setTheme, reducedMotion: themeReduced } = useTheme();
   const prefersReduced = useReducedMotion();
   const reduced = themeReduced || !!prefersReduced;
 
@@ -336,21 +336,17 @@ export function TreeApp() {
     <div className="tree-app">
       <CursorField enabled={!fullscreen && !reduced} />
 
-      <header className="topbar tree-topbar">
-        <button type="button" className="brand" onClick={reset}>
-          Serendipity
-        </button>
-        <div className="topbar__right">
+      {/* Quiet chrome — no theme name, no system labels */}
+      <header className={`serp-chrome ${!rootId ? "serp-chrome--landing" : ""}`}>
+        {rootId ? (
+          <button type="button" className="serp-mark" onClick={reset}>
+            Serendipity
+          </button>
+        ) : (
+          <span className="serp-chrome__spacer" aria-hidden />
+        )}
+        <div className="serp-chrome__right">
           <SoundToggle />
-          <motion.span
-            className="theme-pill"
-            key={theme}
-            initial={reduced ? false : { opacity: 0.4, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={tweenFade}
-          >
-            {theme.replace(/-/g, " ")}
-          </motion.span>
         </div>
       </header>
 
@@ -358,35 +354,34 @@ export function TreeApp() {
         {!rootId && (
           <motion.section
             key="empty"
-            className="tree-empty"
+            className="serp-landing"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={reduced ? undefined : { opacity: 0, y: -12 }}
+            exit={reduced ? undefined : { opacity: 0 }}
             transition={tweenSoft}
           >
             <motion.h1
-              className="landing__brand"
-              initial={reduced ? false : { opacity: 0, y: 16 }}
+              className="serp-landing__mark"
+              initial={reduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ ...tweenSoft, delay: 0.05 }}
+              transition={{ ...tweenSoft, delay: 0.04 }}
             >
               Serendipity
             </motion.h1>
             <motion.p
-              className="landing__lede tree-empty__lede"
-              initial={reduced ? false : { opacity: 0, y: 10 }}
+              className="serp-landing__whisper"
+              initial={reduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ ...tweenSoft, delay: 0.12 }}
+              transition={{ ...tweenSoft, delay: 0.1 }}
             >
-              Plant a book. Watch three indie branches grow — closer to the
-              centre, closer in feel.
+              Name a book. Three indie companions grow from how it feels.
             </motion.p>
             <motion.form
-              className="plant-bar"
+              className="serp-typebar"
               onSubmit={onSubmit}
-              initial={reduced ? false : { opacity: 0, y: 12 }}
+              initial={reduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ ...tweenSoft, delay: 0.18 }}
+              transition={{ ...tweenSoft, delay: 0.16 }}
             >
               <label className="sr-only" htmlFor="plant-query">
                 Book title
@@ -395,54 +390,30 @@ export function TreeApp() {
                 id="plant-query"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type any book title"
+                placeholder="Type a title"
                 autoFocus
                 autoComplete="off"
                 disabled={busy}
               />
               <motion.button
                 type="submit"
-                className="plant-plus"
+                className="serp-typebar__go"
                 disabled={busy || !query.trim()}
-                whileHover={reduced ? undefined : { scale: 1.04 }}
-                whileTap={reduced ? undefined : { scale: 0.97 }}
+                whileHover={reduced ? undefined : { scale: 1.03 }}
+                whileTap={reduced ? undefined : { scale: 0.98 }}
                 transition={springSoft}
-                aria-label="Place book and grow three branches"
+                aria-label="Plant book"
               >
-                {busy ? "…" : "+"}
+                {busy ? "…" : "→"}
               </motion.button>
             </motion.form>
-            {error && <p className="error">{error}</p>}
-            <p className="landing__credit">Aryan · local only</p>
+            {error && <p className="error serp-landing__error">{error}</p>}
           </motion.section>
         )}
       </AnimatePresence>
 
       {rootId && !fullscreen && (
         <>
-          <motion.div
-            className="plant-bar plant-bar--compact"
-            initial={reduced ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={tweenFade}
-          >
-            <form onSubmit={onSubmit}>
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Plant another book"
-                disabled={busy}
-              />
-              <button
-                type="submit"
-                className="plant-plus"
-                disabled={busy || !query.trim()}
-                aria-label="Replant"
-              >
-                +
-              </button>
-            </form>
-          </motion.div>
           <TreeView
             nodes={nodes}
             rootId={rootId}

@@ -1,0 +1,379 @@
+# Serendipity — Design Direction
+
+> North star: *A quiet constellation of books — discovered by feel, never by label — in atmospheres that behave like weather, not wallpaper.*
+
+This document is the single source of truth for visual, motion, and interaction craft. Interaction features are frozen; only look, feel, and atmosphere evolve here.
+
+## Multi-design system (Aryan correction)
+
+Serendipity is **not** one visual brand stretched across 28 skins. It is a **MULTI-DESIGN** system:
+
+- Each theme is its **own visual world** — own palette, atmosphere technique, and, when it serves the mood, own type treatment and UI chrome styling.
+- **Bold divergence between themes is welcome.** Themes are not required to look related.
+- What every theme must be: exceptionally designed on its own terms — intentional, crafted, no clip-art, no defaults, nothing generic.
+- What must stay shared: **usability only** — interaction patterns, legibility/contrast, always-3 tree mechanics, float → fullscreen → back, 375px behaviour, deliberate theme transitions.
+
+The Creative Director signs off **each theme individually** against a world-class bar, not against consistency with its neighbours.
+
+---
+
+## 1. Concept & essence
+
+Serendipity is a **literary instrument**, not a recommendation dashboard. The empty state may open like a private press catalogue in a dark room — but once themes shift, the product may feel like an entirely different exhibition each time.
+
+Once a book is planted, covers become the only heroes. Branches are fine root/constellation lines. Themes are **complete design worlds that belong to the book** — felt as light, grain, fog, water, heat, paper, neon, concrete — never announced as UI labels, never illustrated with clip-art objects.
+
+**Chance** appears as: restrained cursor fields, slow atmospheric drift, branch lines that draw themselves, and deliberate theme transitions on every `+`. Never as confetti, never as random clip-art moons.
+
+### Emotional keywords
+celestial · literary · hush · discovery · chance · tactile · editorial · void · craft · warmth-through-restraint
+
+### Anti-keywords (refuse)
+dashboard · wireframe · clip-art · stock-gradient · AI-purple · comic · skeuomorphic-shelf · system-label · glassmorphism-soup · Inter-default
+
+---
+
+## 2. Principles
+
+1. **Brand first.** On landing, “Serendipity” is the hero. Nothing outranks it.
+2. **Covers are objects.** Real art with edge light and depth; elegant typographic plates when missing — never grey boxes.
+3. **Atmosphere, not illustration.** Shader/canvas fields only. No literal bookshelves, moons, trees-as-icons, neon signs drawn as props.
+4. **One job per surface.** Landing = plant. Tree = navigate. Float = decide. Fullscreen = read.
+5. **No system language.** Never show ORIGIN, BRANCH A/B/C, theme names, radial ranks.
+6. **Restrained motion.** Delightful, 60fps, `prefers-reduced-motion` freezes fields and shortens springs.
+7. **Every element deliberate.** If it looks default, it is wrong.
+8. **Themes are ideas, not recolours.** Each of the 28 moods has a distinct technique — and may carry its own type/UI accent language.
+9. **Multi-design over false consistency.** Do not sand themes into one look. Judge each world on its own craft.
+
+---
+
+## 3. References (synthesised)
+
+### Publishing identities
+| Reference | Steal |
+|---|---|
+| [Fitzcarraldo Editions](https://fitzcarraldoeditions.com) / [Fonts In Use](https://fontsinuse.com/uses/50700/fitzcarraldo-editions-book-series) | Uniform typographic courage; IKB discipline; democracy of covers; French-flap quiet |
+| Faber & Faber identity | Literary serif authority; British press restraint |
+| Penguin Modern Classics | Colour-blocked series systems; covers as series objects |
+| NYRB / Pushkin / Semiotext(e) | Flat colour + type; intellectual cool; no decorative noise |
+| Charco / Galley Beggar / Daunt | Indie UK texture; covers as primary marketing |
+
+### Design-forward digital
+| Reference | Steal |
+|---|---|
+| [Obys Design Books](https://www.awwwards.com/obys-design-books.html) | Tactile book objects; reduce visual noise when everything is visible |
+| [Miranda Paper Portfolio](https://www.awwwards.com/inspiration/miranda-paper-portfolio-horizontal-slider-navigation) | Editorial empty space; magazine microcopy restraint |
+| [KIM SEUNGHYUK — Project Constellations](https://www.awwwards.com/inspiration/project-constellations-scroll-scrubbing-kim-seunghyuk) | Constellation spatial metaphor |
+| Locomotive / Active Theory / Lusion / Resn | Atmospheric WebGL as mood, not demo reel |
+| Are.na / Readymag / Godly.website | Curated emptiness; portfolio-grade hierarchy |
+| TUNDRÄ aurora write-up / Book of Shaders / Shadertoy | FBM, domain warp, caustics, grain dither |
+
+Research agent briefs (Phase 1) are archived under `/opt/cursor/artifacts/inspo-*` and folded into §§4–9.
+
+---
+
+## 4. Type system
+
+**Pairing:** Cormorant Garamond (display + body literary) + Outfit (UI grotesk).
+
+| Role | Face | Size | Weight | Tracking |
+|---|---|---|---|---|
+| Landing wordmark | Cormorant | clamp(3.2–5.6rem) | 500 | −0.02em |
+| Landing whisper | Outfit | 0.72rem | 400 | 0.08em |
+| Type bar input | Cormorant | clamp(1.65–2.35rem) | 400 | −0.015em |
+| Chrome mark | Cormorant | 1.2rem | 500 | 0.01em |
+| Tree title | Cormorant | 0.95rem | 500 | 0 |
+| Tree author | Outfit | 0.6rem | 400 | 0.06em · uppercase |
+| Float H2 | Cormorant | clamp(1.6–2.1rem) | 500 | 0 |
+| Fullscreen H1 | Cormorant | clamp(2.4–3.6rem) | 500 | 0 |
+| UI chrome / Sound | Outfit | 0.65rem | 400 | 0.16em · uppercase |
+| + mark | Outfit | 0.95rem | 400 | 0 |
+
+No Inter, Roboto, Arial, system-ui as primary.
+
+**Default pairing** holds for the empty state and as a fallback. Under the multi-design mandate, individual themes **may** shift display/UI face, weight, tracking, or optical size when documented in §10 and still open-licensed + legible. Colour and atmosphere always carry mood; type/UI overrides are optional amplifiers, not mandatory.
+
+---
+
+## 5. Colour system
+
+### Tokens (per theme)
+`--bg` · `--bg-elevated` · `--fg` · `--fg-muted` · `--accent` · `--accent-soft` · `--line` · `--glow` · `--panel` · `--danger`
+
+### Rules
+- Covers cast their own colour; UI never fights the cover.
+- Light themes (`ink-paper`, `brutalist`, `arctic-ice`) invert shadow language (softer, cooler drop shadows).
+- Accent is for branch lines, plus hover, and pooled light — not for large fills.
+- No stock purple→indigo hero gradients. Lilac Storm is a *weather* idea, not “AI purple.”
+
+Exact hex + rationale live in **§10 Theme specs**.
+
+---
+
+## 6. Spacing & layout
+
+Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
+
+- Landing: vertically centred; generous void above/below type bar.
+- Tree level gap: 248px world; sibling gap ≥ cover width + 16px (138 mobile / 168 desktop).
+- Float: max 640px; footer (buy + open) outside scroll.
+- Fullscreen: ~980px measure; cover column + reading column.
+
+---
+
+## 7. Motion language
+
+| Event | Feel | Spec |
+|---|---|---|
+| Landing enter | Soft fade/rise | 0.45s ease-out-expo, stagger 80ms |
+| Branch line | Drawn ink | pathLength 0→1, ~0.7s, radial delay |
+| Cover settle | Spring soft | stiffness ~280, damping ~28 |
+| Theme crossfade | Weather change | 700ms canvas opacity; tokens at 180ms |
+| Float | Lift | spring, y 24→0 |
+| Fullscreen | Expand | shared layoutId cover |
+| Cursor field | Breath | low-alpha particles; disabled if reduced motion |
+
+`prefers-reduced-motion`: freeze atmosphere to a single painted frame; zero path draws; instant theme swap.
+
+---
+
+## 8. Covers, branches, cursor, iconography
+
+### Covers
+- Perspective hint (~2° Y) on tree; flatten on hover/float/hero.
+- Sheen (soft-light) + spine edge gradient.
+- Fallback: dual radial + linear wash from title hue; initials; thin rule; micro “Serendipity” press mark; title + author. Never `#888` slab.
+
+### Branches
+- Hairline (~0.85px) accent-mixed stroke; soft glow via drop-shadow.
+- S-curves (root/constellation), not orthogonal elbows.
+- No arrowheads, no labels.
+
+### Cursor
+- Subtle field only on empty/tree; never a branded gimmick cursor shape.
+
+### Iconography
+- Only: `→` submit, `+` expand, `←` back, text “Sound”. No icon packs.
+
+---
+
+## 9. Explicit DON'Ts
+
+- No ORIGIN / BRANCH A/B/C / theme name pills / radial ranks in UI.
+- No clip-art shelves, moons, books-as-props, cartoon rain drops.
+- No default shadcn/MUI look; no multi-layer neon glow stacks.
+- No stock purple-on-white; no cream+#terracotta cliché as the *default* brand (ink-paper may use cream as one of 28 moods).
+- No cards in the hero; float panel is the only interaction card.
+- No new features in this pass (extras listed at end of report only).
+
+---
+
+## 10. Theme specs (28)
+
+Each theme: **mood** · **vibe region** · **references** · **palette** · **technique** · **motion/cursor** · **type/cover/branch adapt** · **why**.
+
+### 10.1 `celestial`
+- **Mood:** Quiet night vault; wonder without kitsch.
+- **Vibes:** lucid_strange↑, calm_charged↓, light_dark mid-high.
+- **Refs:** Active Theory night fields; Fitzcarraldo hush; Shadertoy starfields (no cartoon orbits).
+- **Palette:** bg `#07090f` (void) · elevated `#0e1420` · fg `#e8e6df` · muted `#9aa3b5` · accent `#c9b896` (starlight metal) · glow `rgba(170,190,255,0.35)`.
+- **Technique:** Slow nebula FBM blobs (3) + pinprick stars with soft twinkle; **no** orbital ellipses.
+- **Motion/cursor:** Stars phase on time; cursor gently brightens local glow.
+- **Adapt:** Branch lines cool-silver; covers keep warm paper sheen.
+- **Why:** Default empty-state — discovery as looking up.
+
+### 10.2 `ocean`
+- **Mood:** Deep water pressure; slow tide.
+- **Vibes:** calm↑, languid↑, warm_cold cold.
+- **Refs:** Shoaling caustics (shader.gallery); Lusion water pieces.
+- **Palette:** `#04131a` / `#0a2230` / `#d7efe8` / `#7fa8b0` / accent `#5ec4c0` / glow teal.
+- **Technique:** Horizontal caustic bands (sin-warped polylines) + deep vertical wash.
+- **Motion/cursor:** Band phase drifts; cursor adds local ripple offset.
+- **Why:** Translated/coastal cool literary fiction.
+
+### 10.3 `forest`
+- **Mood:** Canopy dapples; chlorophyll hush.
+- **Refs:** Book of Shaders noise; forest light photography (not trees drawn).
+- **Palette:** `#0b140e` / `#15241a` / `#e4ecd8` / `#8ea387` / `#a3c26b`.
+- **Technique:** Soft radial dapples drifting on FBM positions (god-rays lite).
+- **Why:** Ecology, essays, pastoral literary.
+
+### 10.4 `desert-dusk`
+- **Mood:** Heat haze at blue hour.
+- **Palette:** `#1a0f0c` / `#2a1712` / `#f3e2d0` / `#b58d72` / `#e08a4d`.
+- **Technique:** Rising heat shimmer (stacked bottom radials) + horizontal mirage wobble.
+- **Why:** Hot, propulsive, arid narratives.
+
+### 10.5 `rain-glass`
+- **Mood:** City window; grey light.
+- **Refs:** Codrops rain/glass; film still wet glass.
+- **Palette:** `#12151a` / `#1c222b` / `#dce3ec` / `#8b95a5` / `#8eb0d4`.
+- **Technique:** Thin vertical streaks with varying alpha + slow lateral drift (not emoji rain).
+- **Why:** Melancholy contemporary realism.
+
+### 10.6 `tokyo-neon`
+- **Mood:** Wet asphalt neon bleed.
+- **Palette:** `#0a0612` / `#160d24` / `#f0e8ff` / `#9a88b8` / `#ff4fd8` + cyan glow.
+- **Technique:** Diagonal light slabs scanning slowly; bloom via soft gradients only.
+- **Why:** Charged, urban, strange.
+
+### 10.7 `ink-paper`
+- **Mood:** Letterpress quiet; gallery daylight.
+- **Refs:** Fitzcarraldo cream nonfiction; paper grain close-ups.
+- **Palette:** `#f4efe6` / `#ebe4d7` / `#1c1a17` / `#6e675c` / `#2a2a2a`.
+- **Technique:** Nearly empty field + monochrome film grain + soft corner vignette (print, not UI card).
+- **Adapt:** Darker cover shadows; branch lines charcoal.
+- **Why:** Severe lucid essays / plain prose.
+
+### 10.8 `botanical`
+- **Mood:** Herbarium light; pressed specimen calm.
+- **Palette:** `#142016` / `#1e3022` / `#e9f0df` / `#93a788` / `#d2c07a`.
+- **Technique:** Sparse floating pollen motes + soft green canopy wash (no leaf clip-art).
+- **Why:** Nature writing, quiet gardens.
+
+### 10.9 `aurora`
+- **Mood:** Northern curtains.
+- **Refs:** TUNDRÄ aurora FBM+domain-warp; Crucible Corona.
+- **Palette:** `#070b14` / `#101828` / `#e7f2ff` / `#8799b5` / `#6dffb5` + violet glow.
+- **Technique:** Domain-warped FBM ribbons with vertical ray filaments; teal→ice ramp.
+- **Why:** Strange, airy, luminous books.
+
+### 10.10 `candlelit-library`
+- **Mood:** Amber hush; single pool of warm light.
+- **Palette:** `#0f0c0a` / `#1a1410` / `#f3eadc` / `#9a8b78` / `#e0a45a`.
+- **Technique:** One breathing warm radial (candle flicker via sin on radius) — **no** drawn shelves.
+- **Why:** Intimate literary fiction.
+
+### 10.11 `brutalist`
+- **Mood:** Hard daylight on concrete.
+- **Palette:** `#c8c6c1` / `#b7b4ae` / `#161616` / `#4a4a46` / `#111111`.
+- **Technique:** Flat wash + harsh top-left light slab + micro grit; almost anti-atmosphere.
+- **Why:** Severe, plain, architectural prose.
+
+### 10.12 `fog-moor`
+- **Mood:** Heather cloud; distance erased.
+- **Palette:** `#1a1d1c` / `#262b29` / `#e4e6df` / `#929990` / `#b7c4a8`.
+- **Technique:** Horizontal fog sheets (alpha bands) drifting on sin.
+- **Why:** Gothic, rural, withheld.
+
+### 10.13 `volcanic`
+- **Mood:** Basalt; underlit ember.
+- **Palette:** `#100808` / `#1e0e0c` / `#f5e6de` / `#a88880` / `#ff5a2a`.
+- **Technique:** Bottom-weighted ember radials + sparse rising spark particles.
+- **Why:** Charged, severe, catastrophic.
+
+### 10.14 `arctic-ice`
+- **Mood:** Fracture light on pale ice.
+- **Palette:** `#dce8ef` / `#cfdde8` / `#132029` / `#4d6472` / `#2f6f86`.
+- **Technique:** Pale crystalline diagonals + high-key grain; cold specular orb.
+- **Why:** Lucid, distant, crystalline structure.
+
+### 10.15 `orchard-dusk`
+- **Mood:** Late fruit; violet air.
+- **Palette:** `#1a1220` / `#281830` / `#f0e4ef` / `#a890a4` / `#d98bb0`.
+- **Technique:** Soft fruit-bloom radials (2–3) at dusk positions; slow breathe.
+- **Why:** Tender, intimate, dusk narratives.
+
+### 10.16 `midnight-jazz`
+- **Mood:** Smoky blue club; brass warmth at edge.
+- **Palette:** `#0c1020` / `#171d33` / `#e6e0ff` / `#8f93b8` / `#7aa2ff` + warm glow.
+- **Technique:** Vertical smoke plumes (warped sin columns) + rare warm accent mote.
+- **Why:** Rhythmic, nocturnal, stylish.
+
+### 10.17 `coral-reef`
+- **Mood:** Warm shallow reef; living colour under cool water.
+- **Palette:** `#071820` / `#0f2c38` / `#dff7f2` / `#7eb0a8` / `#ff7f6a`.
+- **Technique:** Caustic bands + warm accent particles (coral flecks) — abstract, not fish.
+- **Why:** Lush translated fiction; warm-strange.
+
+### 10.18 `wheatfield`
+- **Mood:** Late summer grain; wind.
+- **Palette:** `#1c160c` / `#2c2212` / `#f3e6c4` / `#b5a278` / `#e0b84a`.
+- **Technique:** Horizontal wind lines (many thin strokes) with phase noise.
+- **Why:** Pastoral, languid, golden hour.
+
+### 10.19 `mercury`
+- **Mood:** Liquid metal sheen.
+- **Palette:** `#121416` / `#1c2024` / `#e8ecef` / `#8b949e` / `#c0c8d0`.
+- **Technique:** Slow metallic sweep gradient + specular blob following weak cursor.
+- **Why:** Cool modernism; lucid-severe.
+
+### 10.20 `ember-ash`
+- **Mood:** Fire after; ash drift.
+- **Palette:** `#161210` / `#261c18` / `#f0e4dc` / `#a89088` / `#ff8a5c`.
+- **Technique:** Upward ash particles (heavier than celestial stars) + cooling bottom glow.
+- **Why:** Aftermath, grief, heat residual.
+
+### 10.21 `lilac-storm`
+- **Mood:** Purple weather front — pressure, not “AI purple UI”.
+- **Palette:** `#14101c` / `#221830` / `#ece4f8` / `#9a90b0` / `#b49cff`.
+- **Technique:** Slanted storm sheets + occasional lightning-thin flash line (rare, low alpha).
+- **Why:** Charged emotional weather.
+
+### 10.22 `machinery`
+- **Mood:** Industrial pulse; measured.
+- **Palette:** `#101214` / `#1a1e22` / `#e4e8ea` / `#8a9298` / `#ffb000`.
+- **Technique:** Faint grid ticks + scanning horizontal rule (oscilloscope calm) — not steampunk gears.
+- **Why:** Systems, essays on labour/tech.
+
+### 10.23 `paper-lantern`
+- **Mood:** Warm festival glow through paper.
+- **Palette:** `#1a1210` / `#2a1c16` / `#ffe8d4` / `#b89880` / `#ffb070`.
+- **Technique:** Soft multilobed warm glows (2–3 lanterns) with paper grain; no drawn lantern shapes.
+- **Why:** Tender communal warmth.
+
+### 10.24 `glacier-split`
+- **Mood:** Blue fracture; deep cold crack.
+- **Palette:** `#0c1820` / `#142830` / `#e0f0f8` / `#7aa0b0` / `#7ad4ff`.
+- **Technique:** Angular fracture polylines revealing brighter ice beneath + slow pulse.
+- **Why:** Structural, severe, cold beauty.
+
+### 10.25 `moss-stone`
+- **Mood:** Damp stone; quiet green.
+- **Palette:** `#121612` / `#1c241c` / `#e4ece0` / `#90a088` / `#8cba6c`.
+- **Technique:** Low fog sheets + moss speck clusters (pointillist, not leaves).
+- **Why:** Earthbound, calm, essayistic.
+
+### 10.26 `cinema-red`
+- **Mood:** Velvet darkroom; projector bleed.
+- **Palette:** `#14080c` / `#240e14` / `#f8e8ec` / `#b88898` / `#ff3a5c`.
+- **Technique:** Horizontal projector ray from left + deep red vignette.
+- **Why:** Dramatic, narrative, charged intimacy.
+
+### 10.27 `saffron-dust`
+- **Mood:** Spice-light air; suspended dust.
+- **Palette:** `#1a140c` / `#2a2010` / `#fff0d8` / `#b8a078` / `#ffb020`.
+- **Technique:** Volumetric dust motes in warm cone light (many particles, low alpha).
+- **Why:** Sensory, ornate-leaning, heat.
+
+### 10.28 `deep-well`
+- **Mood:** Vertical dark water; looking down.
+- **Palette:** `#060a10` / `#0e1620` / `#dce6f0` / `#7a90a8` / `#4a90c8`.
+- **Technique:** Concentric well ripples from centre + depth vignette; cursor shifts centre slightly.
+- **Why:** Introspective, deep, submerged psyche.
+
+---
+
+## 11. Implementation map
+
+- `src/lib/themes/atmosphere/` — shared noise + per-theme painters
+- `src/components/themes/ThemeCanvas.tsx` — thin host (resize, grain, vignette, dispatch)
+- `src/lib/themes/definitions.ts` — tokens only
+- `DESIGN.md` — this file; update when a theme is rebuilt
+
+### Critique checklist (per theme screenshot)
+- [ ] Distinct from neighbours at a glance (not a recolour)
+- [ ] No literal objects
+- [ ] Covers readable; branch lines visible but quiet
+- [ ] Light themes still editorial
+- [ ] Reduced-motion: still frame OK
+- [ ] 375px: no clip-art compensation issues
+
+---
+
+## 12. Extras proposed (not building now)
+
+- Optional subtle cover tilt on pointer
+- Saved “trail” of previous themes as a private history (no UI chrome)
+- Prefetch next-branch covers
+- Printable constellation export

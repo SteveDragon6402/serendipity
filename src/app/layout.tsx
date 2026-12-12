@@ -1,57 +1,28 @@
 import type { Metadata } from "next";
-import {
-  Fraunces,
-  Source_Serif_4,
-  DM_Sans,
-  Syne,
-  Libre_Baskerville,
-  Literata,
-} from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { ThemeProvider } from "@/components/themes/ThemeProvider";
 import { AmbientAudio } from "@/components/music/AmbientAudio";
 import "./globals.css";
 
-const fraunces = Fraunces({
+/** Editorial display — high-contrast serif, literary press feel (Fitzcarraldo / Faber adjacent). */
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: ["400", "500", "600"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
+/** Refined grotesk for UI chrome — quiet, almost invisible next to the serif. */
+const ui = Outfit({
   subsets: ["latin"],
-  variable: "--font-source-serif",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const libre = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-libre",
-  display: "swap",
-});
-
-const literata = Literata({
-  subsets: ["latin"],
-  variable: "--font-literata",
+  variable: "--font-outfit",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Serendipity — indie book recommendations",
+  title: "Serendipity",
   description:
-    "Name any book. Receive three indie-published companions matched by genre, mood, and vibe.",
+    "Name any book. Three indie companions, grown by feel.",
 };
 
 export default function RootLayout({
@@ -60,16 +31,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en-GB"
-      className={`${fraunces.variable} ${sourceSerif.variable} ${dmSans.variable} ${syne.variable} ${libre.variable} ${literata.variable}`}
-    >
+    <html lang="en-GB" className={`${display.variable} ${ui.variable}`}>
       <body
         style={{
-          // Wire next/font CSS variables into the design tokens
-          ["--font-display" as string]: "var(--font-fraunces), Georgia, serif",
-          ["--font-body" as string]: "var(--font-source-serif), Georgia, serif",
-          ["--font-ui" as string]: "var(--font-dm-sans), system-ui, sans-serif",
+          // Defaults only — ThemeProvider remaps these per theme (multi-design)
+          ["--font-display" as string]:
+            "var(--font-cormorant), 'Iowan Old Style', Georgia, serif",
+          ["--font-body" as string]:
+            "var(--font-cormorant), Georgia, serif",
+          ["--font-ui" as string]:
+            "var(--font-outfit), 'Avenir Next', system-ui, sans-serif",
+          ["--control-radius" as string]: "999px",
+          ["--control-border" as string]:
+            "color-mix(in srgb, var(--fg) 16%, transparent)",
         }}
       >
         <ThemeProvider>
