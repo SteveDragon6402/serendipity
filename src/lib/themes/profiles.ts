@@ -36,7 +36,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
   celestial: {
     id: "celestial",
     label: "Celestial",
-    atmosphere: "Night sky, orbits, contemplative wonder",
+    atmosphere: "Night vault, nebula hush, contemplative wonder",
     genres: ["literary-fiction", "poetry", "essay"],
     vibes: v({
       warm_cold: 45,
