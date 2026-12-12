@@ -1,0 +1,26 @@
+{
+  "shard": 6,
+  "calib": 16,
+  "main": 287,
+  "batches": 29,
+  "fullyScored": 40,
+  "lowConf": 245,
+  "translated": 16,
+  "meanConfidence": 0.356,
+  "genres": {
+    "horror-weird": 10,
+    "literary-fiction": 205,
+    "short-fiction": 6,
+    "speculative": 13,
+    "crime": 23,
+    "poetry": 19,
+    "hybrid": 2,
+    "essay": 2,
+    "memoir": 4,
+    "drama": 3
+  },
+  "calibTranslated": 6,
+  "calibMeanConf": 0.831,
+  "noOllama": true,
+  "model": "cursor-agent"
+}
