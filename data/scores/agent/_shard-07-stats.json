@@ -1,0 +1,72 @@
+{
+  "shard": 7,
+  "model": "cursor-agent",
+  "scoringMethod": "agent-model",
+  "batchSize": 10,
+  "calib": {
+    "label": "calib",
+    "n": 16,
+    "fullyScored": 14,
+    "lowConf": 2,
+    "translated": 6,
+    "meanConf": 0.817,
+    "genres": {
+      "literary-fiction": 13,
+      "crime": 1,
+      "speculative": 2
+    },
+    "vibeMeans": {
+      "warm_cold": 48.1,
+      "light_dark": 62.6,
+      "calm_charged": 59.7,
+      "languid_propulsive": 56.2,
+      "plain_ornate": 40.1,
+      "lucid_strange": 42.8,
+      "intimate_distant": 38.2,
+      "earnest_ironic": 44.8,
+      "airy_dense": 54.3,
+      "tender_severe": 62.6
+    }
+  },
+  "main": {
+    "label": "main",
+    "n": 428,
+    "fullyScored": 67,
+    "lowConf": 357,
+    "translated": 54,
+    "meanConf": 0.297,
+    "genres": {
+      "short-fiction": 10,
+      "literary-fiction": 379,
+      "crime": 11,
+      "horror-weird": 3,
+      "poetry": 15,
+      "hybrid": 3,
+      "memoir": 2,
+      "speculative": 3,
+      "essay": 2
+    },
+    "vibeMeans": {
+      "warm_cold": 44.1,
+      "light_dark": 52.6,
+      "calm_charged": 47.0,
+      "languid_propulsive": 48.5,
+      "plain_ornate": 45.1,
+      "lucid_strange": 43.7,
+      "intimate_distant": 38.3,
+      "earnest_ironic": 46.4,
+      "airy_dense": 48.1,
+      "tender_severe": 50.5
+    }
+  },
+  "files": [
+    "/agent/repos/tmp-d871f94397f378be/data/scores/agent/agent-calib-07.jsonl",
+    "/agent/repos/tmp-d871f94397f378be/data/scores/agent/agent-shard-07.jsonl"
+  ],
+  "notes": [
+    "No Ollama. translated is boolean flag only.",
+    "357/428 main rows have <80 char blurbs \u2192 confidence\u22640.35.",
+    "Description overrides subjects where form/content conflict (e.g. Swanna in Love, Animals at Night, Earn Your Milk)."
+  ],
+  "scoredAt": "2026-12-12T22:02:58Z"
+}
