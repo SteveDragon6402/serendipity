@@ -59,23 +59,48 @@ function applyThemeTokens(theme: ThemeId) {
   root.style.setProperty("--display-tracking", type.optics.displayTracking);
   root.style.setProperty("--title-tracking", type.optics.titleTracking);
 
+  /** PRESS SLAB: zero radius + stronger rules (brief 07 / 15). */
   const pressSlab = new Set([
     "brutalist",
     "ink-paper",
     "machinery",
     "mercury",
   ]);
+  const isPress = pressSlab.has(def.id);
+  /** Light paper worlds need denser chrome so ghosts stay readable. */
+  const lightChrome = new Set(["ink-paper", "brutalist", "arctic-ice"]);
+  const isLight = lightChrome.has(def.id);
+
   root.style.setProperty(
     "--control-radius",
-    pressSlab.has(def.id) || def.displayFont === "geometric" ? "0px" : "999px"
+    isPress || def.displayFont === "geometric" ? "0px" : "999px"
+  );
+  root.style.setProperty(
+    "--control-radius-rect",
+    isPress ? "0px" : "2px"
   );
   root.style.setProperty(
     "--control-border",
-    pressSlab.has(def.id) || def.id === "arctic-ice"
-      ? "color-mix(in srgb, var(--fg) 28%, transparent)"
-      : "color-mix(in srgb, var(--fg) 16%, transparent)"
+    isPress
+      ? "color-mix(in srgb, var(--fg) 34%, transparent)"
+      : isLight
+        ? "color-mix(in srgb, var(--fg) 26%, transparent)"
+        : "color-mix(in srgb, var(--fg) 16%, transparent)"
   );
-  root.dataset.uiLang = pressSlab.has(def.id) ? "press-slab" : "quiet-rule";
+  root.style.setProperty(
+    "--control-border-strong",
+    isPress
+      ? "color-mix(in srgb, var(--fg) 55%, transparent)"
+      : isLight
+        ? "color-mix(in srgb, var(--fg) 38%, transparent)"
+        : "color-mix(in srgb, var(--fg) 28%, transparent)"
+  );
+  root.style.setProperty(
+    "--control-ghost-opacity",
+    isLight ? "0.88" : "0.72"
+  );
+  root.dataset.uiLang = isPress ? "press-slab" : "quiet-rule";
+  root.dataset.chromeLight = isLight ? "true" : "false";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

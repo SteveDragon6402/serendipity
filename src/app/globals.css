@@ -16,6 +16,14 @@
   --font-ui: "Instrument Sans", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --control-radius: 999px;
+  --control-radius-rect: 2px;
+  --control-border: color-mix(in srgb, var(--fg) 16%, transparent);
+  --control-border-strong: color-mix(in srgb, var(--fg) 28%, transparent);
+  --control-ghost-opacity: 0.72;
+  --control-track: 0.14em;
+  --control-size: 0.65rem;
+  --control-dur: 0.26s;
+  --control-press-scale: 0.985;
 }
 
 html,
@@ -194,9 +202,9 @@ a {
   align-items: center;
 }
 
-/* Sound — QUIET RULE default: ghost word + ink underline when on.
-   PRESS SLAB themes (data-ui-lang) restyle as a hanko seal below.
-   Visual language owned by music-ui brief; chrome brief owns grammar. */
+/* Sound appearance from music-UI #3 — chrome owns grammar (labels / uiLang).
+   QUIET RULE default: ghost word + ink underline when on.
+   PRESS SLAB themes (data-ui-lang) restyle as a hanko seal below. */
 .sound-toggle {
   appearance: none;
   position: relative;
@@ -868,26 +876,47 @@ a {
 
 .tree-node__plus {
   position: relative;
-  z-index: 5; /* above connector corridor */
+  z-index: 5; /* above connector corridor — owned by tree #12 */
   width: 1.7rem;
   height: 1.7rem;
   flex-shrink: 0;
   border-radius: var(--control-radius, 999px);
   border: 1px solid var(--control-border, color-mix(in srgb, var(--fg) 14%, transparent));
-  background: color-mix(in srgb, var(--bg) 42%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: none;
   color: var(--fg);
   cursor: pointer;
+  font-family: var(--font-ui);
   font-size: 0.95rem;
   line-height: 1;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition:
-    border-color 0.28s var(--ease),
-    background 0.28s var(--ease),
-    color 0.28s var(--ease),
+    border-color var(--control-dur) var(--ease),
+    background var(--control-dur) var(--ease),
+    color var(--control-dur) var(--ease),
+    opacity var(--control-dur) var(--ease),
     border-radius 0.45s var(--ease),
-    opacity 0.28s var(--ease);
+    transform 0.1s ease-out;
+}
+
+.tree-node__plus::before {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translate(-50%, -50%);
+}
+
+.tree-node__plus:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.tree-node__plus:active:not(:disabled) {
+  transform: scale(var(--control-press-scale));
 }
 
 .tree-node__plus-glyph {
@@ -1716,4 +1745,27 @@ html[data-ui-lang="press-slab"] .sound-toggle:active {
   .book-cover__img.is-ready {
     transition: none;
   }
+}
+
+html[data-ui-lang="press-slab"] .serp-typebar:focus-within {
+  border-color: var(--control-border-strong);
+  border-bottom-color: color-mix(in srgb, var(--accent) 55%, var(--fg));
+}
+
+html[data-ui-lang="press-slab"] .serp-typebar__go,
+html[data-ui-lang="press-slab"] .tree-node__plus {
+  border-radius: 0;
+  border-color: var(--control-border-strong);
+}
+
+html[data-ui-lang="press-slab"] .serp-typebar__go:not(:disabled) {
+  border-color: var(--control-border-strong);
+  color: color-mix(in srgb, var(--fg) 88%, transparent);
+}
+
+html[data-ui-lang="press-slab"] .serp-typebar__go:disabled {
+  /* Keep the square die readable at rest — do not dissolve to quiet 16% hairline */
+  opacity: 0.48;
+  border-color: var(--control-border-strong);
+  color: color-mix(in srgb, var(--fg) 55%, transparent);
 }
