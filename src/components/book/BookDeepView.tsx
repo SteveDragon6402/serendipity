@@ -110,8 +110,8 @@ export function BookDeepView({ id }: { id: string }) {
               <p className="deep__author">{data.book.author}</p>
               {data.book.publisherName && (
                 <p className="muted">
-                  {data.book.publisherUrl ? (
-                    <a href={data.book.publisherUrl} target="_blank" rel="noreferrer">
+                  {data.book.buy?.publisher ? (
+                    <a href={data.book.buy.publisher} target="_blank" rel="noreferrer">
                       {data.book.publisherName}
                     </a>
                   ) : (
