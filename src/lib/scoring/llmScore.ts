@@ -152,7 +152,7 @@ Push vibes off the midpoint when the text supports it. JSON only.`;
       parsed.genre || "literary-fiction",
       parsed.subgenre || "domestic"
     );
-    let genre = migrated.genre;
+    const genre = migrated.genre;
     let subgenre = migrated.subgenre;
     if (!isValidGenrePair(genre, subgenre)) {
       subgenre = GENRE_TAXONOMY[genre].subgenres[0];
@@ -175,7 +175,7 @@ Push vibes off the midpoint when the text supports it. JSON only.`;
       }
     }
 
-    let confidence =
+    const confidence =
       typeof parsed.confidence === "number"
         ? Math.max(0, Math.min(1, parsed.confidence))
         : textChars >= GOOD_TEXT_CHARS

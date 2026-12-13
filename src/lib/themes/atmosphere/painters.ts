@@ -779,7 +779,7 @@ const orchardDusk: Painter = (m) => {
   for (let i = 0; i < 40; i++) {
     const fall = 0.01 + hash2(i, 130) * 0.014;
     let x = hash2(i, 131) * w + Math.sin(t * 0.3 + i) * 22;
-    let y = ((t * fall * h + hash2(i, 132) * h) % (h + 30)) - 15;
+    const y = ((t * fall * h + hash2(i, 132) * h) % (h + 30)) - 15;
     x += (swirl.x - x) * 0.025 * Math.sin(t * 0.2 + i);
     ctx.fillStyle = i % 3 === 0 ? glow : accent;
     ctx.globalAlpha = 0.22 + hash2(i, 133) * 0.22;
