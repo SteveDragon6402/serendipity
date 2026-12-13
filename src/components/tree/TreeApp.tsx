@@ -204,10 +204,12 @@ export function TreeApp() {
         setNodes((prev) => {
           const parent = prev[nodeId];
           if (!parent) return prev;
-          const laid = layoutChildren(
-            parent,
-            branches.map((b) => ({ radialRank: b.radialRank, id: b.book.id }))
-          );
+          const childMeta = branches.map((b) => ({
+            radialRank: b.radialRank,
+            id: b.book.id,
+          }));
+          // Pass forest so cousin clear-floor can step the triad down.
+          const laid = layoutChildren(parent, childMeta, Object.values(prev));
           const next = { ...prev };
           const childIds: string[] = [];
           for (const b of branches) {
@@ -252,7 +254,8 @@ export function TreeApp() {
                 parent.childrenIds.map((id) => ({
                   radialRank: (prev[id]?.radialRank ?? 0) as 0 | 1 | 2,
                   id,
-                }))
+                })),
+                Object.values(prev)
               );
               const next = { ...prev };
               for (const id of parent.childrenIds) {
