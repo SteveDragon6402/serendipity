@@ -1,6 +1,11 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type CSSProperties,
+} from "react";
 import { displayTitle } from "@/lib/recommend/similarity";
 
 type Props = {
@@ -12,6 +17,8 @@ type Props = {
   size?: "tree" | "float" | "hero";
 };
 
+type ImgPhase = "plate" | "loading" | "ready" | "failed";
+
 /** Stable hue from title — for typographic fallback covers only. */
 function hueFrom(title: string): number {
   let h = 0;
@@ -21,6 +28,11 @@ function hueFrom(title: string): number {
 
 function cleanAuthor(author: string): string {
   return author.replace(/\s*\(ePub\)\s*/gi, "").trim();
+}
+
+function usableCoverUrl(coverUrl?: string | null): string | null {
+  if (!coverUrl || coverUrl === "/cover-fallback.svg") return null;
+  return coverUrl;
 }
 
 type PlateVars = CSSProperties & {
@@ -38,6 +50,7 @@ type PlateVars = CSSProperties & {
  * Cover as a tactile object. Real art when available;
  * otherwise an elegant typographic ink-smudge press plate — never a grey box,
  * never an invented illustrated cover.
+ * Image attempts sit on the plate so load/fail never flashes empty chrome.
  */
 export function BookCover({
   title,
@@ -46,8 +59,13 @@ export function BookCover({
   className = "",
   size = "tree",
 }: Props) {
-  const [failed, setFailed] = useState(false);
-  const showImg = !!coverUrl && !failed && coverUrl !== "/cover-fallback.svg";
+  const src = usableCoverUrl(coverUrl);
+  const [phase, setPhase] = useState<ImgPhase>(src ? "loading" : "plate");
+
+  useEffect(() => {
+    setPhase(src ? "loading" : "plate");
+  }, [src]);
+
   const label = useMemo(() => displayTitle(title), [title]);
   const byline = useMemo(() => cleanAuthor(author), [author]);
   const hue = useMemo(() => hueFrom(label), [label]);
@@ -60,6 +78,9 @@ export function BookCover({
     .toUpperCase();
   const folio = String((hue % 89) + 11).padStart(2, "0");
   const paperShift = (hue % 7) - 3;
+
+  const showImg = !!src && phase !== "failed" && phase !== "plate";
+  const artReady = phase === "ready";
 
   /* Stable blotch positions from title hue — ink smudge, not decoration. */
   const plateStyle = useMemo((): PlateVars => {
@@ -89,42 +110,47 @@ export function BookCover({
   return (
     <div
       className={`book-cover book-cover--${size} ${className}`}
-      data-fallback={!showImg || undefined}
+      data-fallback={!artReady || undefined}
+      data-cover-phase={phase}
     >
-      {showImg ? (
+      {/* Plate stays under art so load/fail never flashes empty chrome */}
+      <div className="book-cover__typo" style={plateStyle} aria-hidden={artReady || undefined}>
+        <span className="book-cover__smudge book-cover__smudge--a" aria-hidden />
+        <span className="book-cover__smudge book-cover__smudge--b" aria-hidden />
+        <span className="book-cover__smudge book-cover__smudge--c" aria-hidden />
+        <span className="book-cover__deckle" aria-hidden />
+        <span className="book-cover__grain" aria-hidden />
+        <span className="book-cover__plate-band" aria-hidden />
+        <span className="book-cover__colophon" aria-hidden />
+        <span className="book-cover__rule" aria-hidden />
+        <span className="book-cover__mark" aria-hidden>
+          {initials.slice(0, 1)}
+        </span>
+        <span className="book-cover__press" aria-hidden>
+          Serendipity press
+        </span>
+        <span className="book-cover__folio" aria-hidden>
+          {folio}
+        </span>
+        <span className="book-cover__title">{label}</span>
+        <span className="book-cover__author">{byline || "—"}</span>
+      </div>
+      {showImg && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={coverUrl!}
+          src={src!}
           alt=""
-          className="book-cover__img"
-          onError={() => setFailed(true)}
+          className={`book-cover__img${artReady ? " is-ready" : ""}`}
+          onError={() => setPhase("failed")}
           onLoad={(e) => {
             const img = e.target as HTMLImageElement;
-            if (img.naturalWidth <= 2) setFailed(true);
+            if (img.naturalWidth <= 2) {
+              setPhase("failed");
+              return;
+            }
+            setPhase("ready");
           }}
         />
-      ) : (
-        <div className="book-cover__typo" style={plateStyle}>
-          <span className="book-cover__smudge book-cover__smudge--a" aria-hidden />
-          <span className="book-cover__smudge book-cover__smudge--b" aria-hidden />
-          <span className="book-cover__smudge book-cover__smudge--c" aria-hidden />
-          <span className="book-cover__deckle" aria-hidden />
-          <span className="book-cover__grain" aria-hidden />
-          <span className="book-cover__plate-band" aria-hidden />
-          <span className="book-cover__colophon" aria-hidden />
-          <span className="book-cover__rule" aria-hidden />
-          <span className="book-cover__mark" aria-hidden>
-            {initials.slice(0, 1)}
-          </span>
-          <span className="book-cover__press" aria-hidden>
-            Serendipity press
-          </span>
-          <span className="book-cover__folio" aria-hidden>
-            {folio}
-          </span>
-          <span className="book-cover__title">{label}</span>
-          <span className="book-cover__author">{byline || "—"}</span>
-        </div>
       )}
       <span className="book-cover__sheen" aria-hidden />
       <span className="book-cover__edge" aria-hidden />
