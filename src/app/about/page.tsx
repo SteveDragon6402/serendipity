@@ -73,9 +73,57 @@ export default function AboutPage() {
 
         <h2>Music</h2>
         <p>
-          Ambient sound is generative Web Audio synthesis (original), muted until
-          you tap Sound. No copyrighted recordings are bundled.
+          Ambient loops are open-source <strong>CC0</strong> tracks from
+          OpenGameArt, mapped to each theme mood. Sound stays{" "}
+          <strong>off until you tap Sound</strong>. Full source list and mood
+          mapping live in the repo at <code>docs/MUSIC_LICENCES.md</code>.
         </p>
+        <ul className="music-credits">
+          <li>
+            Persistence — James Gargette (cinameng) ·{" "}
+            <a href="https://opengameart.org/content/persistence">source</a>
+          </li>
+          <li>
+            Aquaria — cynicmusic ·{" "}
+            <a href="https://opengameart.org/content/aquaria">source</a>
+          </li>
+          <li>
+            Forest Ambience — TinyWorlds ·{" "}
+            <a href="https://opengameart.org/content/forest-ambience">source</a>
+          </li>
+          <li>
+            Desert Loop — iamoneabe ·{" "}
+            <a href="https://opengameart.org/content/desert-loop-lo-fi-remaster">
+              source
+            </a>
+          </li>
+          <li>
+            AMB Rain Loop 1 — XeonFolf ·{" "}
+            <a href="https://opengameart.org/content/amb-rain-loop-1">source</a>
+          </li>
+          <li>
+            Scifi City Ambient Loop — TinyWorlds ·{" "}
+            <a href="https://opengameart.org/content/scifi-city-ambient-loop">
+              source
+            </a>
+          </li>
+          <li>
+            Calm Loop — wipics ·{" "}
+            <a href="https://opengameart.org/content/calm-loop">source</a>
+          </li>
+          <li>
+            Ethereal Loop — wipics ·{" "}
+            <a href="https://opengameart.org/content/ethereal-loop">source</a>
+          </li>
+          <li>
+            Overshadow — James Gargette (cinameng) ·{" "}
+            <a href="https://opengameart.org/content/overshadow">source</a>
+          </li>
+          <li>
+            Peaceful Theme — Pebonius ·{" "}
+            <a href="https://opengameart.org/content/peaceful-theme">source</a>
+          </li>
+        </ul>
       </article>
     </main>
   );

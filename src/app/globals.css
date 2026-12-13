@@ -1151,6 +1151,97 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   }
 }
 
+/* ——— Static pages (about / sources) ——— */
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 1.5rem 1.5rem 3rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.page .topbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.page .brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--title-tracking, 0.01em);
+  color: var(--fg);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.page .brand:hover {
+  opacity: 1;
+}
+
+.about h1,
+.about h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--display-tracking, -0.02em);
+  color: var(--fg);
+}
+
+.about h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin: 0 0 1rem;
+}
+
+.about h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.about p,
+.about li {
+  font-family: var(--font-body);
+  color: var(--fg-muted);
+  line-height: 1.55;
+  font-size: 0.98rem;
+}
+
+.about a {
+  color: var(--accent);
+}
+
+.about ul {
+  padding-left: 1.15rem;
+  margin: 0.5rem 0 0;
+}
+
+.about .music-credits {
+  font-size: 0.9rem;
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+}
+
+.footer a {
+  color: var(--fg-muted);
+}
+
+.footer a:hover {
+  color: var(--fg);
+}
+
 /* ——— Design atelier (not linked from product) ——— */
 .atelier {
   position: relative;
