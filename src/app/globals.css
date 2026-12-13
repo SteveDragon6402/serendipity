@@ -212,45 +212,82 @@ a {
   opacity: 1;
 }
 
-/* ——— Landing: big empty centre ——— */
+/* ——— Landing: private-press hush (brand + whisper + type bar only) ——— */
 .serp-landing {
   position: relative;
   z-index: 2;
+  isolation: isolate;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  /* Optical upward bias — composition sits above geometric mid */
   padding: 6rem 1.5rem 4rem;
   text-align: center;
+  /* Empty field is intentional atmosphere real estate */
+}
+
+.serp-landing__void {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Soft well — structure for the empty canvas, never an illustration */
+  background:
+    radial-gradient(
+      58% 42% at 50% 46%,
+      color-mix(in srgb, var(--accent-soft) 55%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 70% at 50% 100%,
+      color-mix(in srgb, var(--bg) 88%, transparent),
+      transparent 55%
+    );
+  opacity: 0.9;
+}
+
+.serp-landing__compose {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(32rem, 100%);
 }
 
 .serp-landing__mark {
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.15rem;
   font-family: var(--font-display);
   font-weight: var(--display-weight, 500);
-  font-size: clamp(3.2rem, 9vw, 5.6rem);
+  font-size: clamp(3.35rem, 10vw, 5.85rem);
   letter-spacing: var(--display-tracking, -0.02em);
-  line-height: 0.95;
+  line-height: 0.92;
   color: var(--fg);
+  /* Brand survives “remove the nav” — largest, densest signal */
+  text-wrap: balance;
 }
 
 .serp-landing__whisper {
   margin: 0 0 2.75rem;
-  max-width: 20rem;
+  max-width: 22rem;
   font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  line-height: 1.6;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1.65;
   color: var(--fg-muted);
   font-weight: 400;
+  text-wrap: pretty;
 }
 
 .serp-typebar {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  width: min(32rem, 100%);
+  width: 100%;
+  min-height: 2.75rem;
   padding-bottom: 0.95rem;
   border-bottom: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
   transition: border-color 0.35s var(--ease);
@@ -272,7 +309,8 @@ a {
   letter-spacing: -0.015em;
   line-height: 1.15;
   outline: none;
-  padding: 0.15rem 0;
+  padding: 0.35rem 0;
+  caret-color: var(--fg);
 }
 
 .serp-typebar input::placeholder {
@@ -282,6 +320,8 @@ a {
 .serp-typebar__go {
   width: 2.6rem;
   height: 2.6rem;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
   border-radius: var(--control-radius, 999px);
   border: 1px solid var(--control-border, color-mix(in srgb, var(--fg) 16%, transparent));
   background: transparent;
@@ -307,6 +347,11 @@ a {
   color: var(--accent);
 }
 
+.serp-typebar__go:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
 .serp-landing__error,
 .tree-error,
 .error {
@@ -317,6 +362,132 @@ a {
 
 .serp-landing__error {
   margin-top: 1.25rem;
+  max-width: 28rem;
+}
+
+/* —— Theme-distinct empty states (landing only; usability locked) —— */
+
+/* Celestial — night vault hush; brand floats in a soft well */
+html[data-theme="celestial"] .serp-landing__void {
+  background:
+    radial-gradient(
+      48% 36% at 50% 42%,
+      color-mix(in srgb, var(--glow) 22%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      70% 50% at 50% 58%,
+      color-mix(in srgb, var(--accent-soft) 40%, transparent),
+      transparent 75%
+    );
+}
+
+html[data-theme="celestial"] .serp-landing__mark {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+html[data-theme="celestial"] .serp-landing__whisper {
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--fg-muted) 92%, var(--accent) 8%);
+}
+
+html[data-theme="celestial"] .serp-typebar {
+  border-bottom-color: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+/* Ink & Paper — letterpress plate; opaque stock wash so blot can't read as a figure */
+html[data-theme="ink-paper"] .serp-landing__void {
+  background:
+    radial-gradient(
+      58% 44% at 50% 46%,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 96%, transparent) 42%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 68%,
+      transparent 86%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fg) 2.5%, transparent) 0%,
+      transparent 26%,
+      transparent 74%,
+      color-mix(in srgb, var(--fg) 3.5%, transparent) 100%
+    );
+  opacity: 1;
+}
+
+html[data-theme="ink-paper"] .serp-landing__compose {
+  padding: 1.85rem 1.35rem 1.55rem;
+  background: radial-gradient(
+    78% 72% at 50% 40%,
+    color-mix(in srgb, var(--bg) 97%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 55%,
+    transparent 82%
+  );
+}
+
+html[data-theme="ink-paper"] .serp-landing__mark {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme="ink-paper"] .serp-landing__whisper {
+  letter-spacing: 0.14em;
+  text-transform: none;
+  color: color-mix(in srgb, var(--fg-muted) 88%, var(--fg) 12%);
+}
+
+html[data-theme="ink-paper"] .serp-typebar input {
+  letter-spacing: -0.01em;
+}
+
+/* Tokyo Neon — hard contrast field; geometric brand; no soft pill glow */
+html[data-theme="tokyo-neon"] .serp-landing__void {
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--accent) 7%, transparent) 0%,
+      transparent 38%,
+      transparent 62%,
+      color-mix(in srgb, var(--glow) 10%, transparent) 100%
+    ),
+    radial-gradient(
+      42% 28% at 50% 52%,
+      color-mix(in srgb, var(--bg-elevated) 80%, transparent),
+      transparent 70%
+    );
+}
+
+html[data-theme="tokyo-neon"] .serp-landing__mark {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+html[data-theme="tokyo-neon"] .serp-landing__whisper {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  color: color-mix(in srgb, var(--fg-muted) 75%, var(--accent) 25%);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar {
+  border-bottom-width: 1px;
+  border-bottom-color: color-mix(in srgb, var(--fg) 28%, transparent);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar:focus-within {
+  border-bottom-color: color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar__go {
+  border-color: color-mix(in srgb, var(--fg) 32%, transparent);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
 }
 
 .tree-error {
@@ -332,20 +503,31 @@ a {
   overflow: hidden;
   background: var(--bg-elevated);
   border-radius: 1px;
+  /* White border + contact shadow + ambient drop — object, not flat chip */
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--fg) 6%, transparent),
-    1px 2px 0 color-mix(in srgb, var(--fg) 4%, transparent),
-    0 22px 48px rgba(0, 0, 0, 0.42),
-    0 8px 18px rgba(0, 0, 0, 0.28);
+    0 0 0 1.5px rgba(255, 255, 255, 0.88),
+    0 0 0 2.5px color-mix(in srgb, var(--fg) 8%, transparent),
+    1px 2px 0 color-mix(in srgb, var(--fg) 5%, transparent),
+    0 18px 40px rgba(0, 0, 0, 0.38),
+    0 6px 14px rgba(0, 0, 0, 0.24);
   transform: perspective(900px) rotateY(-2deg);
   transform-origin: left center;
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
-.tree-node__hit:hover .book-cover,
+.tree-node__hit:hover .book-cover {
+  transform: perspective(900px) rotateY(0deg) translateY(-1px);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.92),
+    0 0 0 2.5px color-mix(in srgb, var(--fg) 10%, transparent),
+    1px 2px 0 color-mix(in srgb, var(--fg) 5%, transparent),
+    0 22px 48px rgba(0, 0, 0, 0.4),
+    0 8px 18px rgba(0, 0, 0, 0.26);
+}
+
 .float-cover-wrap .book-cover,
 .fs-cover-wrap .book-cover {
-  transform: perspective(900px) rotateY(0deg);
+  transform: none;
 }
 
 .book-cover--tree {
@@ -365,7 +547,8 @@ a {
   aspect-ratio: 2 / 3;
   transform: none;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--fg) 5%, transparent),
+    0 0 0 1.5px rgba(255, 255, 255, 0.9),
+    0 0 0 2.5px color-mix(in srgb, var(--fg) 6%, transparent),
     0 28px 64px rgba(0, 0, 0, 0.4),
     0 10px 24px rgba(0, 0, 0, 0.25);
 }
@@ -383,90 +566,162 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.15rem 0.95rem 1.2rem;
+  padding: 1.05rem 0.85rem 1.05rem;
   color: #f3ebe0;
   position: relative;
   isolation: isolate;
-  box-shadow: inset 0 0 0 1px rgba(255, 248, 235, 0.08);
+  /* Midtone press plate — never #888 slab */
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 235, 0.1);
+}
+
+.book-cover--tree .book-cover__typo {
+  padding: 0.72rem 0.58rem 0.7rem;
+}
+
+.book-cover--float .book-cover__typo {
+  padding: 0.95rem 0.78rem 0.95rem;
+}
+
+.book-cover--hero .book-cover__typo {
+  padding: 1.35rem 1.1rem 1.4rem;
+}
+
+/* Ink smudge blotches — title-hash positioned, soft bleed */
+.book-cover__smudge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  filter: blur(0.5px);
+}
+.book-cover__smudge--a {
+  width: 42%;
+  height: 28%;
+  left: var(--smudge-a-x, 22%);
+  top: var(--smudge-a-y, 14%);
+  transform: translate(-50%, -50%) rotate(-12deg);
+  background: radial-gradient(
+    ellipse at center,
+    hsl(var(--plate-hue, 210) 28% 18% / 0.38) 0%,
+    hsl(var(--plate-hue, 210) 22% 22% / 0.12) 48%,
+    transparent 72%
+  );
+}
+.book-cover__smudge--b {
+  width: 56%;
+  height: 36%;
+  left: var(--smudge-b-x, 68%);
+  top: var(--smudge-b-y, 44%);
+  transform: translate(-50%, -50%) rotate(18deg);
+  background: radial-gradient(
+    ellipse at 40% 55%,
+    hsl(calc(var(--plate-hue, 210) + 40) 24% 12% / 0.32) 0%,
+    transparent 70%
+  );
+  opacity: 0.85;
+}
+.book-cover__smudge--c {
+  width: 48%;
+  height: 30%;
+  left: var(--smudge-c-x, 36%);
+  top: var(--smudge-c-y, 78%);
+  transform: translate(-50%, -50%) rotate(-6deg);
+  background: radial-gradient(
+    ellipse at center,
+    hsl(calc(var(--plate-hue, 210) + 180) 16% 10% / 0.45) 0%,
+    transparent 68%
+  );
 }
 
 /* Paper deckle — soft irregular inset border */
 .book-cover__deckle {
   position: absolute;
-  inset: 0.4rem;
-  border: 1px solid rgba(243, 235, 224, 0.16);
+  inset: 0.35rem;
+  border: 1px solid rgba(243, 235, 224, 0.18);
   box-shadow:
-    inset 0 0 0 1px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
     0 0 0 1px rgba(243, 235, 224, 0.04);
   pointer-events: none;
   z-index: 0;
   clip-path: polygon(
-    0.6% 1.2%,
-    98.8% 0.4%,
-    99.6% 98.5%,
-    1.1% 99.4%
+    0.8% 1.6%,
+    2.2% 0.5%,
+    97.4% 0.9%,
+    99.2% 2.1%,
+    99.5% 97.2%,
+    98.1% 99.3%,
+    1.4% 99.1%,
+    0.4% 97.8%
   );
+}
+
+.book-cover--tree .book-cover__deckle {
+  inset: 0.28rem;
 }
 
 .book-cover__grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.42;
+  opacity: 0.48;
   mix-blend-mode: overlay;
+  z-index: 0;
   background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
     repeating-linear-gradient(
       0deg,
       transparent,
       transparent 1px,
-      rgba(255, 255, 255, 0.035) 1px,
-      rgba(255, 255, 255, 0.035) 2px
+      rgba(255, 255, 255, 0.028) 1px,
+      rgba(255, 255, 255, 0.028) 2px
     ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 2px,
-      rgba(0, 0, 0, 0.045) 2px,
-      rgba(0, 0, 0, 0.045) 3px
-    ),
-    radial-gradient(circle at 28% 36%, rgba(255, 255, 255, 0.055), transparent 42%),
-    radial-gradient(circle at 72% 78%, rgba(0, 0, 0, 0.12), transparent 48%);
+    radial-gradient(circle at 28% 36%, rgba(255, 255, 255, 0.05), transparent 42%),
+    radial-gradient(circle at 72% 78%, rgba(0, 0, 0, 0.14), transparent 48%);
+  background-size: 140px 140px, auto, auto, auto;
 }
 
 .book-cover__plate-band {
   position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0.45rem;
-  height: 48%;
+  left: 0.4rem;
+  right: 0.4rem;
+  bottom: 0.35rem;
+  height: 46%;
   border-radius: 0;
   background: linear-gradient(
     180deg,
     transparent,
-    rgba(0, 0, 0, 0.22) 22%,
-    rgba(0, 0, 0, 0.52)
+    rgba(0, 0, 0, 0.18) 20%,
+    rgba(0, 0, 0, 0.48)
   );
   pointer-events: none;
-  border-top: 1px solid rgba(243, 235, 224, 0.06);
+  border-top: 1px solid rgba(243, 235, 224, 0.07);
+  z-index: 0;
 }
 
 /* Small printer’s mark (circle + cross) */
 .book-cover__colophon {
   position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  border: 1px solid rgba(243, 235, 224, 0.45);
+  top: 0.75rem;
+  right: 0.7rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid rgba(243, 235, 224, 0.48);
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
+}
+.book-cover--tree .book-cover__colophon {
+  top: 0.5rem;
+  right: 0.48rem;
+  width: 0.38rem;
+  height: 0.38rem;
 }
 .book-cover__colophon::before,
 .book-cover__colophon::after {
   content: "";
   position: absolute;
-  background: rgba(243, 235, 224, 0.45);
+  background: rgba(243, 235, 224, 0.48);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -482,109 +737,186 @@ a {
 
 .book-cover__rule {
   position: absolute;
-  top: 1.7rem;
-  left: 0.95rem;
-  width: 1.1rem;
+  top: 1.55rem;
+  left: 0.85rem;
+  width: 1rem;
   height: 1px;
-  background: color-mix(in srgb, #f3ebe0 48%, transparent);
+  background: color-mix(in srgb, #f3ebe0 52%, transparent);
   z-index: 1;
+}
+.book-cover--tree .book-cover__rule {
+  top: 1.05rem;
+  left: 0.55rem;
+  width: 0.7rem;
 }
 
 .book-cover__mark {
   position: absolute;
-  top: 2.15rem;
-  left: 0.85rem;
+  top: 1.95rem;
+  left: 0.75rem;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 30%, 3.6rem);
+  font-size: clamp(2.2rem, 28%, 3.4rem);
   line-height: 0.9;
-  opacity: 0.11;
+  opacity: 0.1;
   letter-spacing: -0.05em;
   font-weight: 600;
   z-index: 1;
+  pointer-events: none;
+}
+.book-cover--tree .book-cover__mark {
+  top: 1.25rem;
+  left: 0.48rem;
+  font-size: 1.65rem;
+  opacity: 0.09;
 }
 
 .book-cover__press {
   position: absolute;
-  top: 0.95rem;
-  left: 0.95rem;
+  top: 0.82rem;
+  left: 0.85rem;
   font-family: var(--font-ui);
-  font-size: 0.36rem;
-  letter-spacing: 0.22em;
+  font-size: 0.34rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  opacity: 0.58;
+  opacity: 0.55;
   z-index: 1;
-  max-width: 70%;
+  max-width: 68%;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.book-cover--tree .book-cover__press {
+  top: 0.48rem;
+  left: 0.55rem;
+  font-size: 0.28rem;
+  letter-spacing: 0.14em;
+  max-width: 62%;
+}
+.book-cover--hero .book-cover__press {
+  font-size: 0.42rem;
+  letter-spacing: 0.24em;
 }
 
 .book-cover__folio {
   position: absolute;
-  bottom: 0.7rem;
-  right: 0.85rem;
+  bottom: 0.58rem;
+  right: 0.7rem;
   font-family: var(--font-ui);
-  font-size: 0.42rem;
-  letter-spacing: 0.18em;
-  opacity: 0.4;
+  font-size: 0.4rem;
+  letter-spacing: 0.16em;
+  opacity: 0.38;
   z-index: 1;
+}
+.book-cover--tree .book-cover__folio {
+  bottom: 0.4rem;
+  right: 0.48rem;
+  font-size: 0.32rem;
 }
 
 .book-cover__title {
   font-family: var(--font-display);
-  font-size: clamp(0.95rem, 10%, 1.22rem);
-  line-height: 1.04;
+  font-size: 1.05rem;
+  line-height: 1.05;
   font-weight: 600;
   letter-spacing: -0.018em;
   text-wrap: balance;
   position: relative;
   z-index: 1;
   text-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.28),
-    0 0 18px rgba(0, 0, 0, 0.18);
+    0 1px 0 rgba(0, 0, 0, 0.32),
+    0 0 16px rgba(0, 0, 0, 0.16);
   max-width: 94%;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book-cover--tree .book-cover__title {
+  font-size: 0.68rem;
+  line-height: 1.08;
+  -webkit-line-clamp: 3;
+  letter-spacing: -0.012em;
+}
+.book-cover--float .book-cover__title {
+  font-size: 0.92rem;
+}
+.book-cover--hero .book-cover__title {
+  font-size: clamp(1.25rem, 4.5vw, 1.7rem);
+  line-height: 1.06;
+  -webkit-line-clamp: 5;
 }
 
 .book-cover__author {
-  margin-top: 0.55rem;
+  margin-top: 0.48rem;
   font-family: var(--font-ui);
-  font-size: 0.48rem;
-  letter-spacing: 0.16em;
+  font-size: 0.46rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.68;
   position: relative;
   z-index: 1;
-  padding-top: 0.4rem;
-  border-top: 1px solid rgba(243, 235, 224, 0.2);
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(243, 235, 224, 0.22);
   max-width: 88%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-cover--tree .book-cover__author {
+  margin-top: 0.32rem;
+  font-size: 0.34rem;
+  letter-spacing: 0.1em;
+  padding-top: 0.22rem;
+}
+.book-cover--hero .book-cover__author {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  margin-top: 0.65rem;
 }
 
+/* Soft-light sheen — paper, not plastic gloss */
 .book-cover__sheen {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    124deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0) 36%,
-    rgba(0, 0, 0, 0.1) 70%,
-    rgba(0, 0, 0, 0.22) 100%
+    118deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 22%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(0, 0, 0, 0.06) 72%,
+    rgba(0, 0, 0, 0.18) 100%
   );
   pointer-events: none;
   mix-blend-mode: soft-light;
+  z-index: 2;
 }
 
+/* Spine edge light — 3–5px physical metaphor */
 .book-cover__edge {
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: 5px;
+  width: 4px;
   background: linear-gradient(
     to right,
-    rgba(0, 0, 0, 0.55),
-    rgba(0, 0, 0, 0.2) 40%,
-    rgba(255, 255, 255, 0.08) 70%,
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0.18) 45%,
+    rgba(255, 255, 255, 0.12) 72%,
     transparent
   );
   pointer-events: none;
+  z-index: 3;
+}
+
+/* Inner white rim — consistent plate/art border */
+.book-cover__rim {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  z-index: 4;
+  border-radius: inherit;
 }
 
 /* ——— Tree ——— */
@@ -782,6 +1114,13 @@ html[data-ui-lang="press-slab"] .serp-typebar {
   border: 1px solid var(--control-border);
   border-bottom-width: 2px;
   padding: 0.75rem 0.85rem 0.85rem;
+  /* Letterpress baseline lock — double rule under the slab */
+  box-shadow: 0 3px 0 0 color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+html[data-ui-lang="press-slab"] .serp-typebar:focus-within {
+  border-color: color-mix(in srgb, var(--fg) 45%, transparent);
+  box-shadow: 0 3px 0 0 color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 html[data-ui-lang="press-slab"] .sound-toggle {
@@ -1077,11 +1416,31 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .serp-landing {
     padding: 5.5rem 1.1rem 3rem;
   }
+  .serp-landing__compose {
+    width: min(32rem, 100%);
+  }
   .serp-landing__mark {
-    font-size: clamp(2.8rem, 14vw, 4rem);
+    font-size: clamp(2.85rem, 14vw, 4.1rem);
+    margin-bottom: 1rem;
+  }
+  .serp-landing__whisper {
+    margin-bottom: 2.35rem;
+    max-width: 18.5rem;
+    font-size: 0.68rem;
+  }
+  .serp-typebar {
+    min-height: 2.85rem;
   }
   .serp-typebar input {
     font-size: clamp(1.45rem, 7.5vw, 1.95rem);
+    padding: 0.4rem 0;
+  }
+  .serp-typebar__go {
+    /* Visible die stays compact; hit pad via min size */
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
   .book-cover--tree {
     width: 96px;
@@ -1117,6 +1476,17 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .serp-chrome {
     padding: 0.95rem 0.85rem;
   }
+  .serp-landing {
+    padding: 5.5rem 1.125rem 3rem;
+  }
+  .serp-landing__mark {
+    font-size: clamp(2.7rem, 13.5vw, 3.6rem);
+    /* Still the largest text on the first viewport */
+  }
+  .serp-landing__whisper {
+    margin-bottom: 2.2rem;
+    letter-spacing: 0.09em;
+  }
   .book-cover--tree {
     width: 88px;
     height: 132px;
@@ -1149,6 +1519,97 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .fs-shell {
     padding: 0.75rem 0.85rem 1.25rem;
   }
+}
+
+/* ——— Static pages (about / sources) ——— */
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 1.5rem 1.5rem 3rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.page .topbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.page .brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--title-tracking, 0.01em);
+  color: var(--fg);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.page .brand:hover {
+  opacity: 1;
+}
+
+.about h1,
+.about h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--display-tracking, -0.02em);
+  color: var(--fg);
+}
+
+.about h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin: 0 0 1rem;
+}
+
+.about h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.about p,
+.about li {
+  font-family: var(--font-body);
+  color: var(--fg-muted);
+  line-height: 1.55;
+  font-size: 0.98rem;
+}
+
+.about a {
+  color: var(--accent);
+}
+
+.about ul {
+  padding-left: 1.15rem;
+  margin: 0.5rem 0 0;
+}
+
+.about .music-credits {
+  font-size: 0.9rem;
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+}
+
+.footer a {
+  color: var(--fg-muted);
+}
+
+.footer a:hover {
+  color: var(--fg);
 }
 
 /* ——— Design atelier (not linked from product) ——— */
@@ -1256,5 +1717,10 @@ html[data-ui-lang="press-slab"] .sound-toggle {
 
   .cursor-field {
     display: none;
+  }
+
+  .book-cover,
+  .tree-node__hit:hover .book-cover {
+    transform: none;
   }
 }
