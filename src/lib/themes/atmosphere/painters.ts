@@ -453,7 +453,7 @@ const botanical: Painter = (m) => {
       Math.cos(time * 0.22 + i * 0.9) * 7 +
       (fbm(i * 0.4 + time * 0.08, hash2(i, 8) * 2, 2) - 0.5) * 14;
     let x = hash2(i, 2) * w + brownian;
-    const y = reducedMotion
+    let y = reducedMotion
       ? hash2(i, 5) * h * 0.85 + h * 0.08
       : h - ((time * rise * h + hash2(i, 5) * h) % (h * 1.12));
     if (pointer.active) {
