@@ -1,0 +1,789 @@
+{
+  "scanned": 6790,
+  "titlesCleaned": 1,
+  "flagged": 50,
+  "fixed": 14,
+  "unresolved": 36,
+  "residualBad": 36,
+  "byMethod": {
+    "publisher_url": 13,
+    "title_embed": 1
+  },
+  "samples": [
+    {
+      "id": "isbn-9781913513627",
+      "title": "A Parallel Belonging",
+      "from": "Various",
+      "to": "Lucie Elven",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-ba6d11721536d015",
+      "title": "Charco OriginalES: Sin traducción, sin fronteras",
+      "from": "Charco Press",
+      "to": "Charco OriginalES.",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-6249759eeb21fe17",
+      "title": "The Fireside Collection",
+      "from": "Dead Ink Books",
+      "to": "Dan Coxon",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-513cfae6e18b3583",
+      "title": "Currently & Emotion: Translations",
+      "from": "Prototype Publishing",
+      "to": "Sophie Collins (ed.)",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-95e8ec78539612a3",
+      "title": "Republic Of Dogs/Republic Of Birds (1st edition)",
+      "from": "Prototype Publishing",
+      "to": "Stephen Watts",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-51599f2839cc661c",
+      "title": "Lorem Ipsum: Poster Version",
+      "from": "Prototype Publishing",
+      "to": "Oli Hazzard",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-213c8b56825f36b1",
+      "title": "Nights of Poor Sleep",
+      "from": "Prototype Publishing",
+      "to": "Marie Jacotey and Rachael Allen",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-3375d755ed761032",
+      "title": "Jerome's Study",
+      "from": "Prototype Publishing",
+      "to": "Catrin Morgan and Max Porter",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-fc7edb8833192077",
+      "title": "Dialogue with a Somnambulist: Stories, Essays & a Portrait Gallery (2nd ed)",
+      "from": "Prototype Publishing",
+      "to": "Chloe Aridjis",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-799ead0dbeefe311",
+      "title": "Another Great Unhoming poster/pamphlet",
+      "from": "Prototype Publishing",
+      "to": "Caroline Bergvall",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-f236e215c5609d36",
+      "title": "Intertitles",
+      "from": "Prototype Publishing",
+      "to": "Jess Chandler, Aimee Selby, Hana Noorali and Lynton Talbot",
+      "method": "title_embed"
+    },
+    {
+      "id": "b-99656d2372d8f763",
+      "title": "Home",
+      "from": "Prototype Publishing",
+      "to": "Emily Critchley",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-a343b28fbab7e428",
+      "title": "Doorways: Women, Homelessness, Trauma and Resistance",
+      "from": "Prototype Publishing",
+      "to": "Bekki Berriman",
+      "method": "publisher_url"
+    },
+    {
+      "id": "b-9dc37a64fccaa14f",
+      "title": "A Finger in the Fishes Mouth",
+      "from": "Prototype Publishing",
+      "to": "Derek Jarman",
+      "method": "publisher_url"
+    }
+  ],
+  "titleCleanSamples": [
+    {
+      "id": "b-f236e215c5609d36",
+      "from": "Intertitles ed. Jess Chandler, Aimee Selby, Hana Noorali & Lynton Talbot",
+      "to": "Intertitles"
+    }
+  ],
+  "unresolvedSamples": [
+    {
+      "id": "b-6b7dd70e9c5dbc77",
+      "title": "Edges & Localities",
+      "author": "Influx Press (anthology)",
+      "publisher_name": null,
+      "publisher_url": "https://www.influxpress.com/",
+      "isbn13": null
+    },
+    {
+      "id": "b-f25f2b1572601cee",
+      "title": "Saints and Charlatans",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": null
+    },
+    {
+      "id": "b-603e7c4f8255c274",
+      "title": "The Last Person to Understand",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": null
+    },
+    {
+      "id": "b-73c3404c3359797c",
+      "title": "The Matchstick Sparrow",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": null
+    },
+    {
+      "id": "b-5292391c72513b7b",
+      "title": "In the House of False Causes",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": null
+    },
+    {
+      "id": "b-50ca18fbbd001826",
+      "title": "ORPHANS OF AMRITSAR",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": null
+    },
+    {
+      "id": "b-a780c22152813bed",
+      "title": "Unchosen Encounter",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": null
+    },
+    {
+      "id": "isbn-9785550141694",
+      "title": "Rh Bestselling Fiction",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": "9785550141694"
+    },
+    {
+      "id": "isbn-9780953392117",
+      "title": "The Man Booker Prize",
+      "author": "ANON",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": "9780953392117"
+    },
+    {
+      "id": "isbn-9781845790578",
+      "title": "Man Booker Prize 2007 Shortlist Poster (Man Booker Prize 2007)",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": "9781845790578"
+    },
+    {
+      "id": "isbn-9781845790561",
+      "title": "Man Booker Prize 2007 S/List Stickers (Man Booker Prize 2007)",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": "9781845790561"
+    },
+    {
+      "id": "isbn-9781610420525",
+      "title": "Pulitzer Prize Collection",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": "9781610420525"
+    },
+    {
+      "id": "isbn-9781539005537",
+      "title": "Trivia: the Goldfinch: a Novel by Donna Tartt (Trivia-On-Books): (Pulitzer Prize for Fiction)",
+      "author": "Trivion Books",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": "9781539005537"
+    },
+    {
+      "id": "b-9733669062b2275e",
+      "title": "Premio de Literatrura \"Juan S. Netto\", 2006",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": null
+    },
+    {
+      "id": "isbn-9789861205786",
+      "title": "The death exam",
+      "author": "Unknown",
+      "publisher_name": null,
+      "publisher_url": null,
+      "isbn13": "9789861205786"
+    },
+    {
+      "id": "b-91e6bc7f8b73a8cb",
+      "title": "Stories That Stay With You",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press",
+      "publisher_url": "https://charcopress.com/products/stories-that-stay-with-you",
+      "isbn13": null
+    },
+    {
+      "id": "b-14cc2caf75188cf2",
+      "title": "Beautifully Strange",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press",
+      "publisher_url": "https://charcopress.com/products/beautifully-strange",
+      "isbn13": null
+    },
+    {
+      "id": "b-87d3bcc0e9c4359a",
+      "title": "Women Who (Re)Write the Rules",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press",
+      "publisher_url": "https://charcopress.com/products/women-who-rewrite-the-rules",
+      "isbn13": null
+    },
+    {
+      "id": "b-2a50d36e413c1110",
+      "title": "The Charco Starter Pack",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press",
+      "publisher_url": "https://charcopress.com/products/charco-starter-pack",
+      "isbn13": null
+    },
+    {
+      "id": "b-70e051b71b86fe97",
+      "title": "The Eden Book Society: 1993 Collection",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/the-eden-book-society-1993-collection-1",
+      "isbn13": null
+    },
+    {
+      "id": "b-d47f366f2ed32147",
+      "title": "Eden Cassette Tape",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/eden-casette-tape",
+      "isbn13": null
+    },
+    {
+      "id": "b-fc5f8df40d52b846",
+      "title": "Eden Archive pack",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/eden-archive-pack",
+      "isbn13": null
+    },
+    {
+      "id": "b-6504e6c790c6bbce",
+      "title": "Dead Ink Mug",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/dead-ink-mug",
+      "isbn13": null
+    },
+    {
+      "id": "b-6cea4baa9f6b2c57",
+      "title": "Bookmarks and Sticker Set",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/bookmarks-and-sticker-set",
+      "isbn13": null
+    },
+    {
+      "id": "b-bc8964d1d72c5b6d",
+      "title": "Tarot Christmas Card",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/tarot-christmas-card",
+      "isbn13": null
+    },
+    {
+      "id": "b-f0a5774fbc0bd3f6",
+      "title": "Lay-flat Notebook",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/lay-flat-notebook",
+      "isbn13": null
+    },
+    {
+      "id": "b-75f731b5cb52cef0",
+      "title": "Two-Tone Vintage Denim Cap",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/two-tone-vintage-denim-cap",
+      "isbn13": null
+    },
+    {
+      "id": "b-be544eac19803d09",
+      "title": "Tarot Knight Vintage Sweatshirt",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/long-sleeve-death-tarot-t-shirt-with-sleeve-print",
+      "isbn13": null
+    },
+    {
+      "id": "b-56761609ce3a3958",
+      "title": "Death Tarot T-shirt",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/death-tarot-t-shirt",
+      "isbn13": null
+    },
+    {
+      "id": "b-3e3f3e58c198a41c",
+      "title": "Big Book Energy Shopper Bag",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/big-book-energy-shopper-bag",
+      "isbn13": null
+    },
+    {
+      "id": "b-b692324bc02e80a3",
+      "title": "Scrawl Sweatshirt",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books",
+      "publisher_url": "https://deadinkbooks.com/products/scrawl-sweatshirt",
+      "isbn13": null
+    },
+    {
+      "id": "b-6385f15fc25384e4",
+      "title": "Paul Buck's Pressed Curtains Tape Project",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing",
+      "publisher_url": "https://prototypepublishing.co.uk/product/paul-bucks-pressed-curtains-tape-project/",
+      "isbn13": null
+    },
+    {
+      "id": "isbn-9781913513566",
+      "title": "PROTOTYPE 6",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing",
+      "publisher_url": "https://prototypepublishing.co.uk/product/prototype-6/",
+      "isbn13": "9781913513566"
+    },
+    {
+      "id": "b-868239774b17e4ea",
+      "title": "PROTOTYPE 5",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing",
+      "publisher_url": "https://prototypepublishing.co.uk/product/prototype-5/",
+      "isbn13": null
+    },
+    {
+      "id": "b-8a81baaf18febcd7",
+      "title": "PROTOTYPE 1",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing",
+      "publisher_url": "https://prototypepublishing.co.uk/product/prototype-1/",
+      "isbn13": null
+    },
+    {
+      "id": "b-5b1b0cd51eec2752",
+      "title": "Donate to Salt",
+      "author": "Salt Publishing",
+      "publisher_name": "Salt Publishing",
+      "publisher_url": "https://www.saltpublishing.com/products/donate-to-salt",
+      "isbn13": null
+    }
+  ],
+  "residualSamples": [
+    {
+      "id": "b-6b7dd70e9c5dbc77",
+      "title": "Edges & Localities",
+      "author": "Influx Press (anthology)",
+      "publisher_name": null
+    },
+    {
+      "id": "b-f25f2b1572601cee",
+      "title": "Saints and Charlatans",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "b-603e7c4f8255c274",
+      "title": "The Last Person to Understand",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "b-73c3404c3359797c",
+      "title": "The Matchstick Sparrow",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "b-5292391c72513b7b",
+      "title": "In the House of False Causes",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "b-50ca18fbbd001826",
+      "title": "ORPHANS OF AMRITSAR",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "b-a780c22152813bed",
+      "title": "Unchosen Encounter",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "isbn-9785550141694",
+      "title": "Rh Bestselling Fiction",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "isbn-9780953392117",
+      "title": "The Man Booker Prize",
+      "author": "ANON",
+      "publisher_name": null
+    },
+    {
+      "id": "isbn-9781845790578",
+      "title": "Man Booker Prize 2007 Shortlist Poster (Man Booker Prize 2007)",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "isbn-9781845790561",
+      "title": "Man Booker Prize 2007 S/List Stickers (Man Booker Prize 2007)",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "isbn-9781610420525",
+      "title": "Pulitzer Prize Collection",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "isbn-9781539005537",
+      "title": "Trivia: the Goldfinch: a Novel by Donna Tartt (Trivia-On-Books): (Pulitzer Prize for Fiction)",
+      "author": "Trivion Books",
+      "publisher_name": null
+    },
+    {
+      "id": "b-9733669062b2275e",
+      "title": "Premio de Literatrura \"Juan S. Netto\", 2006",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "isbn-9789861205786",
+      "title": "The death exam",
+      "author": "Unknown",
+      "publisher_name": null
+    },
+    {
+      "id": "b-91e6bc7f8b73a8cb",
+      "title": "Stories That Stay With You",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press"
+    },
+    {
+      "id": "b-14cc2caf75188cf2",
+      "title": "Beautifully Strange",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press"
+    },
+    {
+      "id": "b-87d3bcc0e9c4359a",
+      "title": "Women Who (Re)Write the Rules",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press"
+    },
+    {
+      "id": "b-2a50d36e413c1110",
+      "title": "The Charco Starter Pack",
+      "author": "Charco Press",
+      "publisher_name": "Charco Press"
+    },
+    {
+      "id": "b-5b1b0cd51eec2752",
+      "title": "Donate to Salt",
+      "author": "Salt Publishing",
+      "publisher_name": "Salt Publishing"
+    },
+    {
+      "id": "b-70e051b71b86fe97",
+      "title": "The Eden Book Society: 1993 Collection",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-d47f366f2ed32147",
+      "title": "Eden Cassette Tape",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-fc5f8df40d52b846",
+      "title": "Eden Archive pack",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-6504e6c790c6bbce",
+      "title": "Dead Ink Mug",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-6cea4baa9f6b2c57",
+      "title": "Bookmarks and Sticker Set",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-bc8964d1d72c5b6d",
+      "title": "Tarot Christmas Card",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-f0a5774fbc0bd3f6",
+      "title": "Lay-flat Notebook",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-75f731b5cb52cef0",
+      "title": "Two-Tone Vintage Denim Cap",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-be544eac19803d09",
+      "title": "Tarot Knight Vintage Sweatshirt",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-56761609ce3a3958",
+      "title": "Death Tarot T-shirt",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-3e3f3e58c198a41c",
+      "title": "Big Book Energy Shopper Bag",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-b692324bc02e80a3",
+      "title": "Scrawl Sweatshirt",
+      "author": "Dead Ink Books",
+      "publisher_name": "Dead Ink Books"
+    },
+    {
+      "id": "b-6385f15fc25384e4",
+      "title": "Paul Buck's Pressed Curtains Tape Project",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing"
+    },
+    {
+      "id": "isbn-9781913513566",
+      "title": "PROTOTYPE 6",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing"
+    },
+    {
+      "id": "b-868239774b17e4ea",
+      "title": "PROTOTYPE 5",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing"
+    },
+    {
+      "id": "b-8a81baaf18febcd7",
+      "title": "PROTOTYPE 1",
+      "author": "Prototype Publishing",
+      "publisher_name": "Prototype Publishing"
+    }
+  ],
+  "final": {
+    "booksAfterCleanup": 6778,
+    "publisherAsAuthorRemaining": 0,
+    "unknownAuthorRemaining": 13,
+    "variousAnthologies": 12,
+    "variousTitles": [
+      {
+        "title": "Edges & Localities",
+        "author": "Various",
+        "publisher_name": null,
+        "source": "indie-seed"
+      },
+      {
+        "title": "A Parallel Belonging",
+        "author": "Various",
+        "publisher_name": null,
+        "source": "indie-seed"
+      },
+      {
+        "title": "Charco OriginalES: Sin traducción, sin fronteras",
+        "author": "Various",
+        "publisher_name": "Charco Press",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "Stories That Stay With You",
+        "author": "Various",
+        "publisher_name": "Charco Press",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "Beautifully Strange",
+        "author": "Various",
+        "publisher_name": "Charco Press",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "Women Who (Re)Write the Rules",
+        "author": "Various",
+        "publisher_name": "Charco Press",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "The Charco Starter Pack",
+        "author": "Various",
+        "publisher_name": "Charco Press",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "The Eden Book Society: 1993 Collection",
+        "author": "Various",
+        "publisher_name": "Dead Ink Books",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "Paul Buck's Pressed Curtains Tape Project",
+        "author": "Various",
+        "publisher_name": "Prototype Publishing",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "PROTOTYPE 6",
+        "author": "Various",
+        "publisher_name": "Prototype Publishing",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "PROTOTYPE 5",
+        "author": "Various",
+        "publisher_name": "Prototype Publishing",
+        "source": "indie-catalogue"
+      },
+      {
+        "title": "PROTOTYPE 1",
+        "author": "Various",
+        "publisher_name": "Prototype Publishing",
+        "source": "indie-catalogue"
+      }
+    ],
+    "unknownRows": [
+      {
+        "title": "Saints and Charlatans",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "The Last Person to Understand",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "The Matchstick Sparrow",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "In the House of False Causes",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "ORPHANS OF AMRITSAR",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "Unchosen Encounter",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "Rh Bestselling Fiction",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "The Man Booker Prize",
+        "author": "ANON",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "Man Booker Prize 2007 Shortlist Poster (Man Booker Prize 2007)",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "Man Booker Prize 2007 S/List Stickers (Man Booker Prize 2007)",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "Pulitzer Prize Collection",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "Premio de Literatrura \"Juan S. Netto\", 2006",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      },
+      {
+        "title": "The death exam",
+        "author": "Unknown",
+        "source": "mainstream-openlibrary",
+        "indie": 0
+      }
+    ]
+  },
+  "cumulativeFixedAuthorsApprox": 396,
+  "titlesCleanedTranslatorPrefix": 232
+}
