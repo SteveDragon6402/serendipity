@@ -24,6 +24,8 @@
     "db:load-snapshot": "tsx scripts/load-catalogue-snapshot.ts",
     "db:fix-authors": "tsx scripts/fix-authors.ts",
     "db:test-branches": "tsx scripts/test-branch-invariants.ts",
+    "rec:baseline": "tsx scripts/rec-baseline.ts",
+    "db:phase-b-reclassify": "tsx scripts/phase-b-reclassify.ts",
     "setup": "npm run db:migrate && npm run db:load-snapshot"
   },
   "dependencies": {

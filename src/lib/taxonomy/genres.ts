@@ -1,11 +1,84 @@
 /**
- * Serendipity genre → sub-genre taxonomy.
+ * Serendipity genre → sub-genre taxonomy (approved Phase B, Dec 2026).
  * Every book is assigned exactly one genre and one sub-genre from this tree.
  *
+ * Form rule: prefer commercial genre + trait `novella` (or short-story traits)
+ * over filing genre fiction under form genres.
+ *
  * TRANSLATED is NOT a genre. Use the boolean `translated` flag on the book
- * (and/or trait "translated") so literary-fiction vs translated-fiction never compete.
+ * (and/or trait "translated").
  */
 export const GENRE_TAXONOMY = {
+  fantasy: {
+    label: "Fantasy",
+    subgenres: [
+      "epic",
+      "grimdark",
+      "cosy",
+      "literary-fantasy",
+      "magical-realism",
+      "folk",
+      "mythic-retelling",
+      "portal-secondary",
+      "urban-fantasy",
+    ],
+  },
+  "science-fiction": {
+    label: "Science fiction",
+    subgenres: [
+      "hard-sf",
+      "space-opera",
+      "social-sf",
+      "literary-sf",
+      "near-future",
+      "dystopian",
+      "climate-fiction",
+      "alternate-history",
+      "cyberpunk-biopunk",
+    ],
+  },
+  speculative: {
+    label: "Speculative",
+    subgenres: [
+      "slipstream",
+      "fabulist",
+      "literary-dystopia",
+      "weird-adjacent",
+    ],
+  },
+  "horror-weird": {
+    label: "Horror & weird",
+    subgenres: [
+      "folk-horror",
+      "body-horror",
+      "gothic",
+      "cosmic-weird",
+      "psychological-horror",
+      "hauntology",
+    ],
+  },
+  crime: {
+    label: "Crime & mystery",
+    subgenres: [
+      "noir",
+      "police-procedural",
+      "psychological-thriller",
+      "literary-crime",
+      "eco-noir",
+      "political-thriller",
+      "cosy-mystery",
+    ],
+  },
+  romance: {
+    label: "Romance",
+    subgenres: [
+      "contemporary-romance",
+      "historical-romance",
+      "romantasy",
+      "queer-romance",
+      "literary-love-story",
+    ],
+  },
   "literary-fiction": {
     label: "Literary fiction",
     subgenres: [
@@ -19,7 +92,6 @@ export const GENRE_TAXONOMY = {
       "family-saga",
       "campus",
       "war-aftermath",
-      // region flavors formerly under translated-fiction (use with translated=true)
       "european-contemporary",
       "latin-american",
       "east-asian",
@@ -40,7 +112,7 @@ export const GENRE_TAXONOMY = {
       "classic-story-collection",
       "fabulist-stories",
       "realist-stories",
-      "translated-stories",
+      "genre-stories",
     ],
   },
   novella: {
@@ -51,39 +123,6 @@ export const GENRE_TAXONOMY = {
       "political-novella",
       "lyric-novella",
       "uncanny-novella",
-    ],
-  },
-  speculative: {
-    label: "Speculative",
-    subgenres: [
-      "literary-fantasy",
-      "near-future",
-      "dystopian",
-      "alternate-history",
-      "slipstream",
-      "climate-fiction",
-      "mythic-retelling",
-    ],
-  },
-  "horror-weird": {
-    label: "Horror & weird",
-    subgenres: [
-      "folk-horror",
-      "body-horror",
-      "gothic",
-      "cosmic-weird",
-      "psychological-horror",
-      "hauntology",
-    ],
-  },
-  crime: {
-    label: "Crime & mystery",
-    subgenres: [
-      "literary-crime",
-      "noir",
-      "procedural",
-      "eco-noir",
-      "political-thriller",
     ],
   },
   poetry: {
@@ -108,6 +147,8 @@ export const GENRE_TAXONOMY = {
       "reportage",
       "hybrid-essay",
       "philosophy-essay",
+      "history-narrative",
+      "popular-science",
     ],
   },
   memoir: {
@@ -144,16 +185,43 @@ export type SubgenreId = string;
 /** Legacy genre id kept only for migration of old rows. */
 export const LEGACY_TRANSLATED_GENRE = "translated-fiction";
 
+/** Adjacent genre families for ranking soft-fallback / branch C. */
+export const GENRE_FAMILIES: Record<string, readonly GenreId[]> = {
+  speculative: ["fantasy", "science-fiction", "speculative", "horror-weird"],
+  crime: ["crime"],
+  literary: ["literary-fiction", "short-fiction", "novella", "hybrid"],
+  nonfiction: ["essay", "memoir"],
+  poetry: ["poetry", "drama"],
+  romance: ["romance"],
+};
+
+export function genreFamilyOf(genre: string): string | null {
+  for (const [family, members] of Object.entries(GENRE_FAMILIES)) {
+    if ((members as readonly string[]).includes(genre)) return family;
+  }
+  return null;
+}
+
+export function sameGenreFamily(genreA: string, genreB: string): boolean {
+  if (!genreA || !genreB) return false;
+  if (genreA === genreB) return true;
+  const fa = genreFamilyOf(genreA);
+  const fb = genreFamilyOf(genreB);
+  return !!fa && fa === fb;
+}
+
 export function isGenreId(value: string): value is GenreId {
   return value in GENRE_TAXONOMY;
 }
 
 export function isValidGenrePair(genre: string, subgenre: string): boolean {
   if (!isGenreId(genre)) return false;
-  return (GENRE_TAXONOMY[genre].subgenres as readonly string[]).includes(subgenre);
+  return (GENRE_TAXONOMY[genre].subgenres as readonly string[]).includes(
+    subgenre
+  );
 }
 
-/** Map legacy translated-fiction (+ optional subgenre) onto current taxonomy. */
+/** Map legacy translated-fiction / old speculative pairs onto current taxonomy. */
 export function migrateLegacyGenre(
   genre: string,
   subgenre: string
@@ -163,6 +231,38 @@ export function migrateLegacyGenre(
     const sub = lit.includes(subgenre) ? subgenre : "european-contemporary";
     return { genre: "literary-fiction", subgenre: sub, translated: true };
   }
+
+  // Old speculative bucket → fantasy / SF / speculative
+  if (genre === "speculative") {
+    const map: Record<string, { genre: GenreId; subgenre: string }> = {
+      "literary-fantasy": { genre: "fantasy", subgenre: "literary-fantasy" },
+      "mythic-retelling": { genre: "fantasy", subgenre: "mythic-retelling" },
+      dystopian: { genre: "science-fiction", subgenre: "dystopian" },
+      "climate-fiction": { genre: "science-fiction", subgenre: "climate-fiction" },
+      "near-future": { genre: "science-fiction", subgenre: "near-future" },
+      "alternate-history": {
+        genre: "science-fiction",
+        subgenre: "alternate-history",
+      },
+      slipstream: { genre: "speculative", subgenre: "slipstream" },
+    };
+    if (map[subgenre]) {
+      return { ...map[subgenre], translated: false };
+    }
+    return { genre: "speculative", subgenre: "slipstream", translated: false };
+  }
+
+  if (genre === "crime" && subgenre === "procedural") {
+    return { genre: "crime", subgenre: "police-procedural", translated: false };
+  }
+  if (genre === "crime" && subgenre === "political-thriller") {
+    return { genre: "crime", subgenre: "political-thriller", translated: false };
+  }
+  // Drop old short-fiction translated-stories → realist + translated flag elsewhere
+  if (genre === "short-fiction" && subgenre === "translated-stories") {
+    return { genre: "short-fiction", subgenre: "realist-stories", translated: true };
+  }
+
   if (!isGenreId(genre)) {
     return { genre: "literary-fiction", subgenre: "domestic", translated: false };
   }

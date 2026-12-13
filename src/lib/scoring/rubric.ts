@@ -16,6 +16,7 @@ import {
   type VibeVector,
 } from "@/lib/taxonomy/vibes";
 import { themeForBook } from "@/lib/themes/profiles";
+import { classifyBook } from "@/lib/scoring/classify";
 
 export interface RubricInput {
   title: string;
@@ -83,89 +84,23 @@ export function scoreWithRubric(input: RubricInput): RubricResult {
   const subjects = (input.subjects || []).map((s) => s.toLowerCase());
   const chars = body.length;
 
-  let genre: GenreId = "literary-fiction";
-  let subgenre = "domestic";
-
-  if (has(t, "poem", "poetry", "sonnet", "verse")) {
-    genre = "poetry";
-    subgenre = has(t, "experiment")
-      ? "experimental-poetry"
-      : has(t, "translat")
-        ? "translated-poetry"
-        : "lyric";
-  } else if (has(t, "memoir", "autobiograph", "my life")) {
-    genre = "memoir";
-    subgenre = has(t, "grief")
-      ? "grief-memoir"
-      : has(t, "illness")
-        ? "illness-memoir"
-        : "coming-of-age-memoir";
-  } else if (
-    has(t, "essay", "criticism", "reportage", "nonfiction", "non-fiction")
+  // Delegate shelf assignment to Phase B classifier (fantasy/SF/romance tops).
+  const classified = classifyBook({
+    title: input.title,
+    author: input.author,
+    description: input.description,
+    subjects: input.subjects,
+  });
+  let genre: GenreId = classified.genre;
+  let subgenre = classified.subgenre;
+  // Form rule: novella keyword → trait later; keep commercial genre when SFF.
+  if (
+    has(t, "novella") &&
+    (genre === "literary-fiction" || genre === "novella") &&
+    !has(t, "fantasy", "science fiction", "sci-fi", "horror", "crime")
   ) {
-    genre = "essay";
-    subgenre = has(t, "nature", "ecology")
-      ? "nature-writing"
-      : has(t, "politic")
-        ? "political-essay"
-        : "personal-essay";
-  } else if (has(t, "horror", "ghost", "haunt", "gothic", "weird fiction")) {
-    genre = "horror-weird";
-    subgenre = has(t, "folk")
-      ? "folk-horror"
-      : has(t, "body")
-        ? "body-horror"
-        : "psychological-horror";
-  } else if (
-    has(
-      t,
-      "fantasy",
-      "dystop",
-      "sci-fi",
-      "science fiction",
-      "speculative",
-      "climate fiction",
-      "cli-fi"
-    )
-  ) {
-    genre = "speculative";
-    subgenre = has(t, "dystop")
-      ? "dystopian"
-      : has(t, "myth")
-        ? "mythic-retelling"
-        : has(t, "climate")
-          ? "climate-fiction"
-          : "slipstream";
-  } else if (has(t, "crime", "murder", "detective", "noir", "thriller", "mystery")) {
-    genre = "crime";
-    subgenre = has(t, "noir")
-      ? "noir"
-      : has(t, "eco")
-        ? "eco-noir"
-        : "literary-crime";
-  } else if (has(t, "short stor", "stories", "story collection")) {
-    genre = "short-fiction";
-    subgenre = has(t, "fabul") ? "fabulist-stories" : "realist-stories";
-  } else if (has(t, "novella")) {
     genre = "novella";
     subgenre = "european-novella";
-  } else if (has(t, "experiment", "hybrid", "fragment")) {
-    genre = "hybrid";
-    subgenre = "fragment-collage";
-  } else {
-    genre = "literary-fiction";
-    if (has(t, "historical")) subgenre = "historical-literary";
-    else if (has(t, "queer", "gay", "lesbian", "trans "))
-      subgenre = "queer-literary";
-    else if (has(t, "political", "revolution", "protest"))
-      subgenre = "political-literary";
-    else if (has(t, "campus", "university", "college")) subgenre = "campus";
-    else if (has(t, "family", "mother", "father", "daughter", "son"))
-      subgenre = "family-saga";
-    else if (has(t, "coming of age", "teenager", "adolescen"))
-      subgenre = "coming-of-age";
-    else if (has(t, "lyrical", "poetic prose")) subgenre = "lyrical-modernist";
-    else subgenre = "domestic";
   }
 
   if (!isValidGenrePair(genre, subgenre)) {

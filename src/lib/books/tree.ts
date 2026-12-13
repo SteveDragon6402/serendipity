@@ -9,6 +9,7 @@ import {
   type BranchPick,
   type ScoredBookRef,
 } from "@/lib/recommend/similarity";
+import { isNonBookSku } from "@/lib/recommend/nonbook";
 import { buyLinks } from "@/lib/books/buy";
 import { type ThemeId } from "@/lib/themes/definitions";
 import { themeForBook } from "@/lib/themes/profiles";
@@ -75,22 +76,24 @@ export function loadIndieCandidates(force = false): {
     .where(eq(books.indie, true))
     .all();
 
-  const indie: ScoredBookRef[] = rows.map(({ book, vibes }) => ({
-    id: book.id,
-    title: book.title,
-    author: book.author,
-    genre: book.genre,
-    subgenre: book.subgenre,
-    vibes: vibesFromRow(vibes as unknown as Record<string, unknown>),
-    traits: parseTraits(book.traits),
-    indie: true,
-    themeKey: book.themeKey,
-    coverUrl: book.coverUrl,
-    publisherName: book.publisherName,
-    publisherUrl: book.publisherUrl,
-    isbn13: book.isbn13,
-    description: book.description,
-  }));
+  const indie: ScoredBookRef[] = rows
+    .filter(({ book }) => !isNonBookSku(book.title, book.author))
+    .map(({ book, vibes }) => ({
+      id: book.id,
+      title: book.title,
+      author: book.author,
+      genre: book.genre,
+      subgenre: book.subgenre,
+      vibes: vibesFromRow(vibes as unknown as Record<string, unknown>),
+      traits: parseTraits(book.traits),
+      indie: true,
+      themeKey: book.themeKey,
+      coverUrl: book.coverUrl,
+      publisherName: book.publisherName,
+      publisherUrl: book.publisherUrl,
+      isbn13: book.isbn13,
+      description: book.description,
+    }));
 
   const allTraitLists = db
     .select({ traits: books.traits })
