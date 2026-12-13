@@ -13,7 +13,7 @@ Serendipity is **not** one visual brand stretched across 28 skins. It is a **MUL
 - What every theme must be: exceptionally designed on its own terms — intentional, crafted, no clip-art, no defaults, nothing generic.
 - What must stay shared: **usability only** — interaction patterns, legibility/contrast, always-3 tree mechanics, float → fullscreen → back, 375px behaviour, deliberate theme transitions.
 
-The Creative Director signs off **each theme individually** against a world-class bar, not against consistency with its neighbours.
+Each theme is judged **individually** against a world-class bar, not against consistency with its neighbours. Parallel design briefs (not a Creative Director gatekeeper) own craft slices; the design-system lead integrates.
 
 ---
 
@@ -90,6 +90,8 @@ Research agent briefs (Phase 1) are archived under `/opt/cursor/artifacts/inspo-
 
 Default empty-state stacks: Newsreader display/body + Instrument Sans UI. Specimens: `/atelier/type`. Optical weight/tracking overrides via `--display-weight` / `--display-tracking` / `--title-tracking` (ink-paper, brutalist, machinery, mercury, tokyo-neon, cinema-red, …).
 
+**Architecture:** `src/lib/themes/typography.ts` registries (`FONT_FACES`, role maps, `THEME_FACE_OVERRIDES`). ThemeProvider applies resolved stacks. Parallel typography agents add distinctive OFL faces via the override table + `layout.tsx` loads — not via painters.
+
 No Inter, Roboto, Arial as primary. UI chrome languages: **QUIET RULE** vs **PRESS SLAB** (`07-ui-direction-chosen.md`).
 
 **Extras proposed (not building):** per-theme italic quote faces; Fontshare General Sans self-host; Klim/Commercial Type purchase for a future “press” tier.
@@ -115,10 +117,10 @@ Exact hex + rationale live in **§10 Theme specs**.
 
 Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 
-**Default geometry (Optical Well Cascade — `10-layout-direction-chosen.md`):**
+**Default geometry (Optical Well Cascade — `10-layout-direction-chosen.md`, clear-floor raised 2026-12-13):**
 - Landing: vertically centred with slight upward optical bias; generous void above/below type bar.
-- Tree: root in upper optical third; children fan **down only**; `levelGap` 248; sibling base 168 / 152 / 138; clear-floor ≥ cover width + 16px; rank-2 stretch 1.28; depth spread factor prefer 0.08 (fall back 0.05 if collisions).
-- Camera: `focusRoot` on plant/first triad; no hard auto-reframe on every deep expand; Esc/back restores prior camera; 375 zoom fits triad (~0.55–0.78).
+- Tree: root in upper optical third; children fan **down only**; footprint = cover + meta + `+`; `levelGap` = footprint + ~56–64px connector corridor (runtime `treeMetrics()` ≈ 320–340 desktop); sibling base 176 / 160 / 148; clear-floor ≥ cover width + 16px; rank-2 stretch 1.28; depth spread factor prefer 0.08 (fall back 0.05 if collisions). **Zero overlaps** desktop + 375.
+- Camera: `focusRoot` on plant/first triad; no hard auto-reframe on every deep expand; Esc/back restores prior camera; 375 zoom fits triad (~0.52–0.78).
 - Float: max 640px; cover | type; footer (buy + open) outside scroll.
 - Fullscreen: ~980px; cover column + reading column → stack ≤700.
 

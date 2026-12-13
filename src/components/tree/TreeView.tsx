@@ -29,32 +29,83 @@ type Props = {
   onOpenBook: (nodeId: string) => void;
 };
 
-/** Cover-forward footprint (approx 2:3) */
-const NODE_W = 118;
-const NODE_H = 210;
+/**
+ * Optical Well footprint — must match CSS cover sizes + meta + plus.
+ * Previous NODE_H (210) was shorter than real content (~270+), so plus/meta
+ * overlapped child covers and edges had almost no downward run.
+ */
+type TreeMetrics = {
+  nodeW: number;
+  nodeH: number;
+  coverH: number;
+  metaH: number;
+  plusH: number;
+  stackGap: number;
+  /** Vertical centre-to-centre gap between parent and child */
+  levelGap: number;
+  siblingGap: number;
+  /** Clear air between parent plus bottom and child cover top */
+  corridor: number;
+};
 
-/** Cover height + title/author block under the cover — edges start below all text. */
-function coverHeightPx(): number {
-  if (typeof window === "undefined") return 168;
-  if (window.innerWidth < 480) return 132;
-  if (window.innerWidth < 700) return 144;
-  return 168;
-}
-
-function metaClearancePx(): number {
-  // gap + up to 2 title lines + author line + padding
-  if (typeof window === "undefined") return 62;
-  if (window.innerWidth < 480) return 56;
-  if (window.innerWidth < 700) return 58;
-  return 62;
-}
-
-function levelGapPx(): number {
-  if (typeof window === "undefined") return TREE_LAYOUT.levelGap;
-  // Extra vertical room on phones so fan + meta + plus stay clear
-  if (window.innerWidth < 480) return 268;
-  if (window.innerWidth < 700) return 256;
-  return TREE_LAYOUT.levelGap;
+function treeMetrics(): TreeMetrics {
+  const w = typeof window === "undefined" ? 1200 : window.innerWidth;
+  // cover CSS: 112×168 / 96×144 / 88×132 — nodeW slightly wider for title wrap
+  if (w < 480) {
+    const coverH = 132;
+    const metaH = 50;
+    const plusH = 26;
+    const stackGap = 7;
+    const corridor = 56;
+    const nodeH = coverH + stackGap + metaH + stackGap + plusH;
+    return {
+      nodeW: 96,
+      nodeH,
+      coverH,
+      metaH,
+      plusH,
+      stackGap,
+      corridor,
+      levelGap: nodeH + corridor,
+      siblingGap: 148, // ≥ cover 88 + 16 clear-floor; triad fits with mobile zoom
+    };
+  }
+  if (w < 700) {
+    const coverH = 144;
+    const metaH = 54;
+    const plusH = 28;
+    const stackGap = 8;
+    const corridor = 60;
+    const nodeH = coverH + stackGap + metaH + stackGap + plusH;
+    return {
+      nodeW: 108,
+      nodeH,
+      coverH,
+      metaH,
+      plusH,
+      stackGap,
+      corridor,
+      levelGap: nodeH + corridor,
+      siblingGap: 160,
+    };
+  }
+  const coverH = 168;
+  const metaH = 58;
+  const plusH = 30;
+  const stackGap = 10;
+  const corridor = 64;
+  const nodeH = coverH + stackGap + metaH + stackGap + plusH;
+  return {
+    nodeW: 118,
+    nodeH,
+    coverH,
+    metaH,
+    plusH,
+    stackGap,
+    corridor,
+    levelGap: nodeH + corridor,
+    siblingGap: TREE_LAYOUT.siblingGap,
+  };
 }
 
 export function TreeView({
@@ -71,6 +122,7 @@ export function TreeView({
     null
   );
   const reduced = !!useReducedMotion();
+  const metrics = treeMetrics();
   const list = useMemo(() => Object.values(nodes), [nodes]);
 
   const edges = useMemo(() => {
@@ -132,14 +184,17 @@ export function TreeView({
     if (!rootId || !nodes[rootId] || !wrapRef.current) return;
     const rect = wrapRef.current.getBoundingClientRect();
     const n = nodes[rootId];
+    const m = treeMetrics();
     const narrow = rect.width < 480;
     // Fit three sibling covers (+ padding) into the viewport width.
-    const needed = siblingGap() * 2.6;
-    const zoom = narrow ? Math.min(0.78, Math.max(0.55, (rect.width - 24) / needed)) : 1;
+    const needed = m.siblingGap * 2.6;
+    const zoom = narrow
+      ? Math.min(0.78, Math.max(0.52, (rect.width - 24) / needed))
+      : 1;
     onCameraChange({
       zoom,
       x: rect.width / 2 - n.x * zoom,
-      y: rect.height * (narrow ? 0.14 : 0.2) - n.y * zoom,
+      y: rect.height * (narrow ? 0.12 : 0.18) - n.y * zoom,
     });
   }, [rootId, nodes, onCameraChange]);
 
@@ -168,16 +223,15 @@ export function TreeView({
         <svg className="tree-edges" aria-hidden>
           <g transform="translate(4000, 4000)">
             {edges.map(({ from, to }) => {
-              // Attach below parent title+author text; land above child cover.
-              // Never through covers or through author lines (e.g. SALLY ROONEY).
-              const coverH = coverHeightPx();
-              const metaH = metaClearancePx();
+              // Attach below parent plus; land above child cover.
+              // Never through covers or through author lines.
               const x1 = from.x;
-              const y1 = from.y - NODE_H / 2 + coverH + metaH;
+              const y1 = from.y + metrics.nodeH / 2 + 4;
               const x2 = to.x;
-              const y2 = to.y - NODE_H / 2 - 12;
-              // Slight S-curve — constellation / root, not hard elbows
-              const pull = Math.min(90, Math.abs(x2 - x1) * 0.22 + 36);
+              const y2 = to.y - metrics.nodeH / 2 - 10;
+              // Vertical pull emphasises downward progression
+              const dy = Math.max(24, y2 - y1);
+              const pull = Math.min(dy * 0.55, Math.abs(x2 - x1) * 0.2 + 48);
               const d = `M ${x1} ${y1} C ${x1} ${y1 + pull}, ${x2} ${y2 - pull}, ${x2} ${y2}`;
               const delay = reduced ? 0 : branchDelay(to.radialRank);
               return (
@@ -214,15 +268,21 @@ export function TreeView({
               key={n.id}
               className="tree-node"
               data-node
-              style={{ width: NODE_W }}
+              style={{ width: metrics.nodeW }}
               initial={
-                reduced ? false : { opacity: 0, scale: 0.94, y: n.y - NODE_H / 2 + 12 }
+                reduced
+                  ? false
+                  : {
+                      opacity: 0,
+                      scale: 0.94,
+                      y: n.y - metrics.nodeH / 2 + 12,
+                    }
               }
               animate={{
                 opacity: 1,
                 scale: 1,
-                x: n.x - NODE_W / 2,
-                y: n.y - NODE_H / 2,
+                x: n.x - metrics.nodeW / 2,
+                y: n.y - metrics.nodeH / 2,
               }}
               transition={
                 reduced
@@ -294,29 +354,25 @@ export function TreeView({
 }
 
 export const TREE_LAYOUT = {
-  levelGap: 248,
-  siblingGap: 168,
-  nodeW: NODE_W,
-  nodeH: NODE_H,
+  /** Desktop defaults — runtime uses treeMetrics() for clear-floor */
+  levelGap: 340,
+  siblingGap: 176,
+  nodeW: 118,
+  nodeH: 276,
+  corridor: 64,
 };
-
-function siblingGap(): number {
-  // Must clear cover footprint (NODE_W) so siblings never overlap.
-  if (typeof window !== "undefined" && window.innerWidth < 480) return 138;
-  if (typeof window !== "undefined" && window.innerWidth < 700) return 152;
-  return TREE_LAYOUT.siblingGap;
-}
 
 /** A on centre line; B/C fan outward — closer to centre = closer match */
 export function layoutChildren(
   parent: TreeNode,
   children: Array<{ radialRank: 0 | 1 | 2; id: string }>
 ): Record<string, { x: number; y: number; side: number }> {
-  const y = parent.y + levelGapPx();
+  const m = treeMetrics();
+  const y = parent.y + m.levelGap;
   const slots: Record<0 | 1 | 2, number> = { 0: 0, 1: -1, 2: 1 };
   const out: Record<string, { x: number; y: number; side: number }> = {};
   // Prefer depth spread k=0.08 (layout pick); clear-floor via siblingGap floors.
-  const spread = siblingGap() * (1 + parent.depth * 0.08);
+  const spread = m.siblingGap * (1 + parent.depth * 0.08);
   for (const ch of children) {
     const side = slots[ch.radialRank];
     const dist = Math.abs(side) === 1 && ch.radialRank === 2 ? 1.28 : 1;

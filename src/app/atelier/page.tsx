@@ -2,7 +2,8 @@
 
 /**
  * Design atelier — not linked from product UI.
- * Used to review / screenshot every atmosphere against DESIGN.md §10.
+ * QA / screenshot tool for atmospheres (DESIGN.md §10).
+ * Not a Creative Director review stage (CD process retired 2026-12-13).
  */
 import { useEffect, useMemo, useState } from "react";
 import { THEME_IDS, THEMES, type ThemeId } from "@/lib/themes/definitions";

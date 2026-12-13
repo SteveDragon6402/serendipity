@@ -3,7 +3,7 @@
 **Date:** 2026-12-12  
 **Branch:** `cursor/serendipity-indie-recs-dca1`  
 **Scope:** Design only. Scoring frozen (`scoringMethod=agent-model`). Ollama off. Blurbs untouched.  
-**CD status:** **APPROVED** at raised bar (prior APPROVED revoked as too lenient).
+**CD status:** **APPROVED** at raised bar (historical). **Creative Director process retired 2026-12-13** — parallel design briefs replace CD; see `docs/design-research/00-MULTI_DESIGN_MANDATE.md`.
 
 ---
 

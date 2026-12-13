@@ -640,6 +640,7 @@ a {
   will-change: transform;
   z-index: 2;
   isolation: isolate;
+  /* Width set inline from treeMetrics() so JS layout and CSS stay aligned */
 }
 
 .tree-node .book-cover {

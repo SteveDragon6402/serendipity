@@ -15,7 +15,8 @@ import "./globals.css";
 /**
  * Multi-design type stacks (OFL via next/font/google).
  * Default literary pairing: Newsreader + Instrument Sans.
- * Themes remap --font-display / --font-body / --font-ui onto these roles.
+ * Face registry + per-theme resolution: `src/lib/themes/typography.ts`.
+ * Add new OFL faces here, then map via THEME_FACE_OVERRIDES / role tables.
  */
 const newsreader = Newsreader({
   subsets: ["latin"],
