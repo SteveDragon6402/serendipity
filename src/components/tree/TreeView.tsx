@@ -256,15 +256,18 @@ export function TreeView({
     const n = nodes[rootId];
     const m = treeMetrics();
     const narrow = rect.width < 480;
-    // Fit three sibling covers (+ padding) into the viewport width.
-    const needed = m.siblingGap * 2.6;
+    // Rank-2 stretches 1.28× — size zoom from the true half-span, not a flat 2.6× guess.
+    const halfSpan = m.siblingGap * 1.28 + m.nodeW / 2;
+    const inset = narrow ? 18 : 24;
     const zoom = narrow
-      ? Math.min(0.78, Math.max(0.52, (rect.width - 24) / needed))
+      ? Math.min(0.78, Math.max(0.52, (rect.width / 2 - inset) / halfSpan))
       : 1;
+    // Leave room under fixed chrome so the seed cover isn't flush with the mark.
+    const focusY = narrow ? 0.14 : 0.18;
     const next = {
       zoom,
       x: rect.width / 2 - n.x * zoom,
-      y: rect.height * (narrow ? 0.12 : 0.18) - n.y * zoom,
+      y: rect.height * focusY - n.y * zoom,
     };
     savedCamera.current = next;
     onCameraChange(next);
@@ -280,6 +283,7 @@ export function TreeView({
   cameraRef.current = camera;
 
   // Soft pan when a new triad lands mostly off-screen — no hard reframe.
+  // Narrow: edge-based nudge (area-fraction missed a single clipped sibling).
   useEffect(() => {
     const count = Object.keys(nodes).length;
     const grew = count > prevCount.current && count > 4;
@@ -311,6 +315,36 @@ export function TreeView({
     const sx1 = maxX * cam.zoom + cam.x;
     const sy0 = minY * cam.zoom + cam.y;
     const sy1 = maxY * cam.zoom + cam.y;
+    const narrow = rect.width < 480;
+
+    if (narrow) {
+      const padX = 16;
+      const padTop = 52;
+      const padBot = 20;
+      const clippedX = sx0 < padX || sx1 > rect.width - padX;
+      const midY = (sy0 + sy1) / 2;
+      const clippedY = midY < padTop || midY > rect.height - padBot;
+      if (!clippedX && !clippedY) return;
+      let dx = 0;
+      let dy = 0;
+      if (clippedX) {
+        if (sx0 < padX) dx += padX - sx0;
+        if (sx1 + dx > rect.width - padX) {
+          dx -= sx1 + dx - (rect.width - padX);
+        }
+        if (sx0 + dx < padX && sx1 + dx > rect.width - padX) {
+          dx += rect.width / 2 - (sx0 + sx1) / 2;
+        }
+      }
+      if (clippedY) {
+        const bandMid = (padTop + rect.height - padBot) / 2;
+        dy += bandMid - midY;
+      }
+      if (dx === 0 && dy === 0) return;
+      onCameraChange({ ...cam, x: cam.x + dx, y: cam.y + dy });
+      return;
+    }
+
     const visW = Math.max(0, Math.min(sx1, rect.width) - Math.max(sx0, 0));
     const visH = Math.max(0, Math.min(sy1, rect.height) - Math.max(sy0, 0));
     const area = Math.max(1, (sx1 - sx0) * (sy1 - sy0));

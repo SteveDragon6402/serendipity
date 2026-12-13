@@ -243,7 +243,7 @@ export function TreeApp() {
           return next;
         });
 
-        // settle into final fan positions on next frame
+        // settle into final fan positions on next frame (TreeView soft-pans if needed)
         if (!reduced) {
           requestAnimationFrame(() => {
             setNodes((prev) => {
