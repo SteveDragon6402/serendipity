@@ -335,62 +335,92 @@ const tokyoNeon: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── ink-paper: LIGHT paper field, letterpress grain, black ink blot ─── */
+/* ─── ink-paper: LIGHT warm paper, letterpress grain, slow ink bleed ─── */
 const inkPaper: Painter = (m) => {
-  const { ctx, w, h, bg, elevated, accent, t, pointer } = m;
+  const { ctx, w, h, bg, elevated, accent, t, pointer, reducedMotion } = m;
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
-  // Bright paper plane
-  const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, "#fffaf0");
-  g.addColorStop(0.4, elevated);
-  g.addColorStop(1, "#e8dfd0");
-  ctx.globalAlpha = 0.75;
+  // Warm gallery paper plane (cream — never cool ice blue)
+  const g = ctx.createLinearGradient(0, 0, w * 0.2, h);
+  g.addColorStop(0, "#fff9ef");
+  g.addColorStop(0.45, elevated);
+  g.addColorStop(1, "#e2d8c6");
+  ctx.globalAlpha = 0.82;
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
-  // Letterpress grain
-  for (let i = 0; i < 280; i++) {
+  // Soft print corner burn (letterpress plate, not UI card)
+  const corners: [number, number][] = [
+    [0, 0],
+    [w, 0],
+    [0, h],
+    [w, h],
+  ];
+  for (const [cx, cy] of corners) {
+    softOrb(m, cx, cy, Math.max(w, h) * 0.38, "rgba(28,24,18,0.55)", 0.28);
+  }
+  // Letterpress fibre grain (multiply feel via dark dots)
+  const grainT = reducedMotion ? 0 : t * 0.02;
+  for (let i = 0; i < 320; i++) {
     const x = hash2(i, 90) * w;
     const y = hash2(i, 91) * h;
-    const n = fbm(x * 0.02, y * 0.02 + t * 0.02, 3);
-    if (n < 0.48) continue;
+    const n = fbm(x * 0.018, y * 0.018 + grainT, 3);
+    if (n < 0.5) continue;
     ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.1 + (n - 0.48) * 0.22;
-    ctx.fillRect(x, y, 1.4, 1.4);
+    ctx.globalAlpha = 0.07 + (n - 0.5) * 0.2;
+    ctx.fillRect(x, y, 1.2 + (i % 3 === 0 ? 0.8 : 0), 1.2);
   }
-  // Black ink blot (clear signature on light paper)
-  const blot = mixPointer(w * 0.4, h * 0.42, pointer, 0.18);
-  const br = 100 + Math.sin(t * 0.06) * 20;
-  ctx.fillStyle = "rgba(18,16,14,0.92)";
-  for (let i = 0; i < 80; i++) {
-    const a = (i / 80) * Math.PI * 2;
-    const rr = br * (0.55 + fbm(Math.cos(a) + t * 0.05, Math.sin(a), 3) * 0.55);
+  // Domain-warped ink blot — signature on light paper
+  const blot = mixPointer(w * 0.38, h * 0.44, pointer, reducedMotion ? 0 : 0.16);
+  const breath = reducedMotion ? 0 : Math.sin(t * 0.055) * 14;
+  const br = 88 + breath;
+  ctx.fillStyle = "rgba(16,14,12,0.94)";
+  for (let i = 0; i < 72; i++) {
+    const a = (i / 72) * Math.PI * 2;
+    const warp = fbm(
+      Math.cos(a) * 1.4 + (reducedMotion ? 0 : t * 0.04),
+      Math.sin(a) * 1.4,
+      4
+    );
+    const rr = br * (0.48 + warp * 0.62);
     const x = blot.x + Math.cos(a) * rr;
-    const y = blot.y + Math.sin(a) * rr * 0.82;
-    ctx.globalAlpha = 0.12;
+    const y = blot.y + Math.sin(a) * rr * 0.78;
+    ctx.globalAlpha = 0.1;
     ctx.beginPath();
-    ctx.arc(x, y, 8, 0, Math.PI * 2);
+    ctx.arc(x, y, 7, 0, Math.PI * 2);
     ctx.fill();
   }
-  softOrb(m, blot.x, blot.y, br * 0.85, "rgba(20,18,16,0.9)", 0.55);
-  // Feathered bleed tendrils
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 1.5;
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2 + t * 0.02;
-    ctx.globalAlpha = 0.2;
-    ctx.beginPath();
-    ctx.moveTo(blot.x, blot.y);
-    const len = br * (0.7 + hash2(i, 92) * 0.5);
-    ctx.quadraticCurveTo(
-      blot.x + Math.cos(a + 0.4) * len * 0.5,
-      blot.y + Math.sin(a + 0.4) * len * 0.4,
-      blot.x + Math.cos(a) * len,
-      blot.y + Math.sin(a) * len * 0.75
-    );
-    ctx.stroke();
+  softOrb(m, blot.x, blot.y, br * 0.8, "rgba(18,16,14,0.92)", 0.5);
+  // Feathered bleed tendrils (slow settle)
+  if (!reducedMotion) {
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.35;
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2 + t * 0.018;
+      const len = br * (0.65 + hash2(i, 92) * 0.55);
+      ctx.globalAlpha = 0.16;
+      ctx.beginPath();
+      ctx.moveTo(blot.x, blot.y);
+      ctx.quadraticCurveTo(
+        blot.x + Math.cos(a + 0.35) * len * 0.48,
+        blot.y + Math.sin(a + 0.35) * len * 0.38,
+        blot.x + Math.cos(a) * len,
+        blot.y + Math.sin(a) * len * 0.72
+      );
+      ctx.stroke();
+    }
   }
-  softOrb(m, w * 0.5, h * 0.3, w * 0.5, "rgba(255,255,255,0.5)", 0.3);
+  // Gallery daylight pool (upper third)
+  softOrb(m, w * 0.52, h * 0.22, w * 0.48, "rgba(255,252,245,0.7)", 0.32);
+  // Cursor micro speckles (cap ~3 clusters)
+  if (pointer.active && !reducedMotion) {
+    for (let i = 0; i < 3; i++) {
+      const sx = pointer.x + (hash2(i, 93) - 0.5) * 28;
+      const sy = pointer.y + (hash2(i, 94) - 0.5) * 28;
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.22;
+      ctx.fillRect(sx, sy, 1.5, 1.5);
+    }
+  }
   ctx.globalAlpha = 1;
 };
 
@@ -487,62 +517,56 @@ const aurora: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── candlelit-library: warm amber pools + soft vignette shelves of light ─── */
+/* ─── candlelit-library: single amber pool + flicker — no shelves / candle art ─── */
 const candlelit: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, glow, accent, pointer } = m;
-  const flicker =
-    1 +
-    Math.sin(t * 8) * 0.05 +
-    Math.sin(t * 19) * 0.025 +
-    Math.sin(t * 1.7) * 0.018;
-  const c = mixPointer(w * 0.5, h * 0.48, pointer, 0.1);
-  // Deep vignette
+  const { ctx, w, h, t, glow, accent, pointer, reducedMotion } = m;
+  const flicker = reducedMotion
+    ? 1
+    : 1 +
+      Math.sin(t * 8) * 0.05 +
+      Math.sin(t * 19) * 0.025 +
+      Math.sin(t * 1.7) * 0.018;
+  // Floor-weighted intimate pool (eases toward cursor, max ~60px)
+  const c = mixPointer(w * 0.5, h * 0.58, pointer, reducedMotion ? 0 : 0.09);
+  // Deep room vignette around the single source
   const vig = ctx.createRadialGradient(
     c.x,
     c.y,
-    30,
+    24,
     c.x,
     c.y,
-    Math.max(w, h) * 0.72
+    Math.max(w, h) * 0.78
   );
   vig.addColorStop(0, "rgba(0,0,0,0)");
-  vig.addColorStop(0.45, "rgba(0,0,0,0)");
-  vig.addColorStop(1, "rgba(0,0,0,0.72)");
+  vig.addColorStop(0.4, "rgba(0,0,0,0)");
+  vig.addColorStop(1, "rgba(0,0,0,0.78)");
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, w, h);
-  // Amber pools
+  // One breathing warm radial — no multi-orb festival field
+  const swayX = reducedMotion ? 0 : Math.sin(t * 0.22) * 10;
   softOrb(
     m,
-    c.x + Math.sin(t * 0.25) * 12,
+    c.x + swayX,
     c.y,
-    Math.max(w, h) * 0.52 * flicker,
-    "rgba(255,190,100,0.35)",
+    Math.max(w, h) * 0.5 * flicker,
+    "rgba(255,186,96,0.38)",
     1
   );
-  softOrb(m, c.x, c.y + 18, Math.max(w, h) * 0.3 * flicker, glow, 0.75);
-  softOrb(m, c.x, c.y + 8, 55 * flicker, accent, 0.4);
-  // Soft shelf bands of light (horizontal bookcase read)
-  for (let i = 0; i < 5; i++) {
-    const y = h * (0.22 + i * 0.14) + Math.sin(t * 0.08 + i) * 3;
-    const sg = ctx.createLinearGradient(0, y, w, y);
-    sg.addColorStop(0, "rgba(0,0,0,0)");
-    sg.addColorStop(0.35, "rgba(255,180,90,0.0)");
-    sg.addColorStop(0.5, "rgba(255,200,120,0.35)");
-    sg.addColorStop(0.65, "rgba(255,180,90,0.0)");
-    sg.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.22 * flicker;
-    ctx.fillStyle = sg;
-    ctx.fillRect(0, y - 3, w, 8);
-  }
-  for (let i = 0; i < 22; i++) {
+  softOrb(m, c.x, c.y + 22, Math.max(w, h) * 0.28 * flicker, glow, 0.78);
+  softOrb(m, c.x, c.y + 10, 48 * flicker, accent, 0.42);
+  softOrb(m, c.x, c.y + 6, 18 * flicker, "rgba(255,236,200,0.95)", 0.35);
+  // Sparse dust motes drifting through the cone (not lantern orbs)
+  const moteN = reducedMotion ? 8 : 20;
+  for (let i = 0; i < moteN; i++) {
     const a = hash2(i, 100) * Math.PI * 2;
-    const r = hash2(i, 101) * Math.max(w, h) * 0.24;
-    const x = c.x + Math.cos(a + t * 0.1) * r;
-    const y = c.y + Math.sin(a * 0.7 + t * 0.08) * r * 0.7;
-    ctx.fillStyle = "rgba(255,220,170,0.7)";
-    ctx.globalAlpha = 0.14 + hash2(i, 102) * 0.12;
-    ctx.fillRect(x, y, 1.4, 1.4);
+    const r = hash2(i, 101) * Math.max(w, h) * 0.22;
+    const drift = reducedMotion ? 0 : t * 0.09;
+    const x = c.x + Math.cos(a + drift) * r;
+    const y = c.y + Math.sin(a * 0.65 + drift * 0.8) * r * 0.55 - 8;
+    ctx.fillStyle = "rgba(255,220,170,0.75)";
+    ctx.globalAlpha = 0.12 + hash2(i, 102) * 0.14;
+    ctx.fillRect(x, y, 1.3, 1.3);
   }
   ctx.globalAlpha = 1;
 };
@@ -700,68 +724,88 @@ const volcanic: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── arctic-ice: LIGHT ice field, fracture lines, cold specular ─── */
+/* ─── arctic-ice: LIGHT cool ice shelf, crystalline diagonals — ≠ ink cream ─── */
 const arcticIce: Painter = (m) => {
-  const { ctx, w, h, bg, elevated, accent, glow, t, pointer } = m;
+  const { ctx, w, h, bg, elevated, accent, glow, t, pointer, reducedMotion } = m;
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
-  softOrb(m, w * 0.5, h * 0.18, w * 0.55, "rgba(255,255,255,0.85)", 0.7);
-  softOrb(m, w * 0.5, h * 0.15, w * 0.28, glow, 0.3);
-  // Ice sheet floor
-  ctx.globalAlpha = 0.5;
+  // Cool high-key sky wash (blue-grey — never warm paper)
+  const sky = ctx.createLinearGradient(0, 0, 0, h * 0.7);
+  sky.addColorStop(0, "#eef6fb");
+  sky.addColorStop(0.55, elevated);
+  sky.addColorStop(1, bg);
+  ctx.globalAlpha = 0.85;
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+  softOrb(m, w * 0.5, h * 0.12, w * 0.58, "rgba(255,255,255,0.9)", 0.72);
+  softOrb(m, w * 0.48, h * 0.1, w * 0.26, glow, 0.28);
+  // Ice shelf floor — cold specular plane
+  const floorY = h * 0.66;
+  ctx.globalAlpha = 0.55;
   ctx.fillStyle = elevated;
-  ctx.fillRect(0, h * 0.68, w, h * 0.32);
-  const floor = ctx.createLinearGradient(0, h * 0.68, 0, h);
-  floor.addColorStop(0, "rgba(255,255,255,0.45)");
-  floor.addColorStop(1, "rgba(100,140,160,0.15)");
+  ctx.fillRect(0, floorY, w, h - floorY);
+  const floor = ctx.createLinearGradient(0, floorY, 0, h);
+  floor.addColorStop(0, "rgba(255,255,255,0.5)");
+  floor.addColorStop(0.45, "rgba(170,200,220,0.2)");
+  floor.addColorStop(1, "rgba(70,110,140,0.18)");
   ctx.fillStyle = floor;
-  ctx.fillRect(0, h * 0.68, w, h * 0.32);
-  // Fracture lines (cold specular)
+  ctx.fillRect(0, floorY, w, h - floorY);
+  // Primary crystalline diagonals (~62°)
+  const lineCount = 11;
+  ctx.lineWidth = 1.25;
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 1.4;
-  for (let i = 0; i < 14; i++) {
-    const x0 = (w / 13) * i - w * 0.08;
-    const shimmer = 0.18 + 0.14 * (0.5 + 0.5 * Math.sin(t * 0.12 + i));
+  for (let i = 0; i < lineCount; i++) {
+    const x0 = (w / (lineCount - 1)) * i - w * 0.12;
+    const shimmer = reducedMotion
+      ? 0.14
+      : 0.1 + 0.12 * (0.5 + 0.5 * Math.sin(t * 0.1 + i * 0.9));
     ctx.globalAlpha = shimmer;
     ctx.beginPath();
     ctx.moveTo(x0, 0);
-    ctx.lineTo(x0 + w * 0.24, h * 0.72);
+    ctx.lineTo(x0 + w * 0.28, floorY + 8);
     ctx.stroke();
   }
-  // Secondary fracture web
-  ctx.strokeStyle = "rgba(255,255,255,0.85)";
-  for (let i = 0; i < 8; i++) {
+  // Secondary fracture web (thin white edges — no snowflake icons)
+  ctx.strokeStyle = "rgba(255,255,255,0.9)";
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 9; i++) {
     const x0 = hash2(i, 125) * w;
-    const y0 = hash2(i, 126) * h * 0.7;
-    ctx.globalAlpha = 0.25;
+    const y0 = hash2(i, 126) * floorY;
+    const dx = (hash2(i, 127) - 0.35) * 140;
+    const dy = 28 + hash2(i, 128) * 70;
+    ctx.globalAlpha = 0.2 + hash2(i, 129) * 0.12;
     ctx.beginPath();
     ctx.moveTo(x0, y0);
-    ctx.lineTo(x0 + (hash2(i, 127) - 0.5) * 120, y0 + 40 + hash2(i, 128) * 60);
+    ctx.lineTo(x0 + dx, y0 + dy);
     ctx.stroke();
   }
-  // Frost sparkles
-  for (let i = 0; i < 48; i++) {
-    if (Math.sin(t * 2.2 + i * 3.1) < 0.7) continue;
-    const x = hash2(i, 120) * w;
-    const y = hash2(i, 121) * h * 0.75;
-    ctx.fillStyle = "rgba(255,255,255,0.95)";
-    ctx.globalAlpha = 0.4;
-    ctx.fillRect(x, y, 2, 2);
+  // Frost sparkles — hash flashes only
+  if (!reducedMotion) {
+    for (let i = 0; i < 44; i++) {
+      if (Math.sin(t * 2.1 + i * 3.05) < 0.72) continue;
+      const x = hash2(i, 120) * w;
+      const y = hash2(i, 121) * floorY;
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.globalAlpha = 0.38;
+      ctx.fillRect(x, y, 1.8, 1.8);
+    }
   }
+  // Shelf ridge noise along the ice plane
   ctx.strokeStyle = accent;
-  for (let i = 0; i < 5; i++) {
-    const y = h * (0.72 + i * 0.045);
-    ctx.globalAlpha = 0.22;
+  ctx.lineWidth = 1.1;
+  for (let i = 0; i < 4; i++) {
+    const y = floorY + i * h * 0.05;
+    ctx.globalAlpha = 0.18;
     ctx.beginPath();
     ctx.moveTo(0, y);
-    for (let x = 0; x <= w; x += 12) {
-      const r = ridge(x * 0.01, i + t * 0.02, 3);
-      ctx.lineTo(x, y + (r - 0.5) * 12);
+    for (let x = 0; x <= w; x += 14) {
+      const r = ridge(x * 0.009, i + (reducedMotion ? 0 : t * 0.018), 3);
+      ctx.lineTo(x, y + (r - 0.5) * 10);
     }
     ctx.stroke();
   }
   if (pointer.active) {
-    softOrb(m, pointer.x, pointer.y, 70, "rgba(255,255,255,0.85)", 0.2);
+    softOrb(m, pointer.x, pointer.y, 75, "rgba(255,255,255,0.88)", 0.22);
   }
   ctx.globalAlpha = 1;
 };
@@ -1071,51 +1115,45 @@ const machinery: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── paper-lantern: warm circular lantern glows floating ─── */
+/* ─── paper-lantern: soft multilobed festival glows — no lantern geometry ─── */
 const paperLantern: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
+  const { ctx, w, h, t, accent, glow, pointer, reducedMotion } = m;
+  // 4 floating warm lobes (festival field ≠ candlelit single pool)
   const orbs = [
-    [0.24, 0.32, 130],
-    [0.62, 0.38, 115],
-    [0.44, 0.62, 150],
-    [0.8, 0.24, 95],
-    [0.16, 0.58, 85],
-    [0.7, 0.7, 110],
+    [0.26, 0.34, 140],
+    [0.66, 0.36, 120],
+    [0.46, 0.64, 155],
+    [0.78, 0.58, 100],
   ] as const;
   ctx.globalCompositeOperation = "lighter";
   for (let i = 0; i < orbs.length; i++) {
     const [ux, uy, r] = orbs[i];
-    let x = w * ux + Math.sin(t * 0.35 + i * 1.2) * 16;
-    let y = h * uy + Math.cos(t * 0.28 + i) * 13;
-    if (pointer.active) {
+    const bobX = reducedMotion ? 0 : Math.sin(t * 0.32 + i * 1.15) * 14;
+    const bobY = reducedMotion ? 0 : Math.cos(t * 0.26 + i * 0.9) * 12;
+    let x = w * ux + bobX;
+    let y = h * uy + bobY;
+    if (pointer.active && !reducedMotion) {
       const d = Math.hypot(pointer.x - x, pointer.y - y);
-      if (d < 240) {
-        x += (pointer.x - x) * 0.07;
-        y += (pointer.y - y) * 0.07;
+      if (d < 260) {
+        x += (pointer.x - x) * 0.06;
+        y += (pointer.y - y) * 0.06;
       }
     }
-    softOrb(m, x, y, r, i % 2 === 0 ? glow : accent, 0.4 + (i % 3) * 0.08);
-    // Lantern core disk
-    ctx.globalAlpha = 0.35;
-    ctx.fillStyle = "rgba(255,200,120,0.9)";
-    ctx.beginPath();
-    ctx.arc(x, y, r * 0.22, 0, Math.PI * 2);
-    ctx.fill();
+    softOrb(m, x, y, r, i % 2 === 0 ? glow : accent, 0.38 + (i % 3) * 0.07);
+    // Soft inner bloom only — never hard lantern disks / outlines
+    softOrb(m, x, y, r * 0.35, "rgba(255,210,150,0.85)", 0.28);
   }
   ctx.globalCompositeOperation = "source-over";
-  // Paper fibre bands
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 14; i++) {
-    const y = h * (0.15 + i * 0.055) + Math.sin(t * 0.12 + i) * 3;
-    ctx.globalAlpha = 0.1;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    for (let x = 0; x <= w; x += 18) {
-      ctx.lineTo(x, y + Math.sin(x * 0.05 + i) * 1.8);
-    }
-    ctx.stroke();
+  // Paper grain speckles (not fibre shelf bands)
+  for (let i = 0; i < 90; i++) {
+    const x = hash2(i, 140) * w;
+    const y = hash2(i, 141) * h;
+    const n = fbm(x * 0.02, y * 0.02 + (reducedMotion ? 0 : t * 0.03), 2);
+    if (n < 0.52) continue;
+    ctx.fillStyle = accent;
+    ctx.globalAlpha = 0.06 + (n - 0.52) * 0.12;
+    ctx.fillRect(x, y, 1.2, 1.2);
   }
   ctx.globalAlpha = 1;
 };
