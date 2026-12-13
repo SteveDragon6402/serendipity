@@ -16,10 +16,9 @@ import { TreeView, layoutChildren } from "./TreeView";
 import { BookFloat } from "./BookFloat";
 import { BookFullscreen } from "./BookFullscreen";
 import {
+  easeOutExpo,
   springExpand,
   springSoft,
-  tweenFade,
-  tweenSoft,
 } from "./motion";
 import { resolveThemeId } from "@/lib/themes/definitions";
 import type { CameraState, TreeBook, TreeBranch, TreeNode } from "./types";
@@ -366,59 +365,74 @@ export function TreeApp() {
           <motion.section
             key="empty"
             className="serp-landing"
+            aria-label="Plant a book"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={reduced ? undefined : { opacity: 0 }}
-            transition={tweenSoft}
+            exit={
+              reduced
+                ? undefined
+                : { opacity: 0, y: -14, filter: "blur(2px)" }
+            }
+            transition={{ duration: 0.42, ease: easeOutExpo }}
           >
-            <motion.h1
-              className="serp-landing__mark"
-              initial={reduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...tweenSoft, delay: 0.04 }}
-            >
-              Serendipity
-            </motion.h1>
-            <motion.p
-              className="serp-landing__whisper"
-              initial={reduced ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...tweenSoft, delay: 0.1 }}
-            >
-              Name a book. Three indie companions grow from how it feels.
-            </motion.p>
-            <motion.form
-              className="serp-typebar"
-              onSubmit={onSubmit}
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...tweenSoft, delay: 0.16 }}
-            >
-              <label className="sr-only" htmlFor="plant-query">
-                Book title
-              </label>
-              <input
-                id="plant-query"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a title"
-                autoFocus
-                autoComplete="off"
-                disabled={busy}
-              />
-              <motion.button
-                type="submit"
-                className="serp-typebar__go"
-                disabled={busy || !query.trim()}
-                whileHover={reduced ? undefined : { scale: 1.03 }}
-                whileTap={reduced ? undefined : { scale: 0.98 }}
-                transition={springSoft}
-                aria-label="Plant book"
+            {/* Empty void — atmosphere well only; no illustration */}
+            <div className="serp-landing__void" aria-hidden="true" />
+
+            <div className="serp-landing__compose">
+              <motion.h1
+                className="serp-landing__mark"
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: easeOutExpo, delay: 0 }}
               >
-                {busy ? "…" : "→"}
-              </motion.button>
-            </motion.form>
-            {error && <p className="error serp-landing__error">{error}</p>}
+                Serendipity
+              </motion.h1>
+              <motion.p
+                className="serp-landing__whisper"
+                initial={reduced ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: easeOutExpo, delay: 0.08 }}
+              >
+                Name a book. Three indie companions grow from how it feels.
+              </motion.p>
+              <motion.form
+                className="serp-typebar"
+                onSubmit={onSubmit}
+                initial={reduced ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: easeOutExpo, delay: 0.16 }}
+                aria-busy={busy || undefined}
+              >
+                <label className="sr-only" htmlFor="plant-query">
+                  Book title
+                </label>
+                <input
+                  id="plant-query"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Name a book…"
+                  autoFocus
+                  autoComplete="off"
+                  disabled={busy}
+                />
+                <motion.button
+                  type="submit"
+                  className="serp-typebar__go"
+                  disabled={busy || !query.trim()}
+                  whileHover={reduced ? undefined : { scale: 1.02 }}
+                  whileTap={reduced ? undefined : { scale: 0.985 }}
+                  transition={springSoft}
+                  aria-label="Plant book"
+                >
+                  {busy ? "…" : "→"}
+                </motion.button>
+              </motion.form>
+              {error && (
+                <p className="error serp-landing__error" role="alert">
+                  {error}
+                </p>
+              )}
+            </div>
           </motion.section>
         )}
       </AnimatePresence>

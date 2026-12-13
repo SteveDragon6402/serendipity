@@ -212,45 +212,82 @@ a {
   opacity: 1;
 }
 
-/* ——— Landing: big empty centre ——— */
+/* ——— Landing: private-press hush (brand + whisper + type bar only) ——— */
 .serp-landing {
   position: relative;
   z-index: 2;
+  isolation: isolate;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  /* Optical upward bias — composition sits above geometric mid */
   padding: 6rem 1.5rem 4rem;
   text-align: center;
+  /* Empty field is intentional atmosphere real estate */
+}
+
+.serp-landing__void {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Soft well — structure for the empty canvas, never an illustration */
+  background:
+    radial-gradient(
+      58% 42% at 50% 46%,
+      color-mix(in srgb, var(--accent-soft) 55%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 70% at 50% 100%,
+      color-mix(in srgb, var(--bg) 88%, transparent),
+      transparent 55%
+    );
+  opacity: 0.9;
+}
+
+.serp-landing__compose {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(32rem, 100%);
 }
 
 .serp-landing__mark {
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.15rem;
   font-family: var(--font-display);
   font-weight: var(--display-weight, 500);
-  font-size: clamp(3.2rem, 9vw, 5.6rem);
+  font-size: clamp(3.35rem, 10vw, 5.85rem);
   letter-spacing: var(--display-tracking, -0.02em);
-  line-height: 0.95;
+  line-height: 0.92;
   color: var(--fg);
+  /* Brand survives “remove the nav” — largest, densest signal */
+  text-wrap: balance;
 }
 
 .serp-landing__whisper {
   margin: 0 0 2.75rem;
-  max-width: 20rem;
+  max-width: 22rem;
   font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  line-height: 1.6;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1.65;
   color: var(--fg-muted);
   font-weight: 400;
+  text-wrap: pretty;
 }
 
 .serp-typebar {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  width: min(32rem, 100%);
+  width: 100%;
+  min-height: 2.75rem;
   padding-bottom: 0.95rem;
   border-bottom: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
   transition: border-color 0.35s var(--ease);
@@ -272,7 +309,8 @@ a {
   letter-spacing: -0.015em;
   line-height: 1.15;
   outline: none;
-  padding: 0.15rem 0;
+  padding: 0.35rem 0;
+  caret-color: var(--fg);
 }
 
 .serp-typebar input::placeholder {
@@ -282,6 +320,8 @@ a {
 .serp-typebar__go {
   width: 2.6rem;
   height: 2.6rem;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
   border-radius: var(--control-radius, 999px);
   border: 1px solid var(--control-border, color-mix(in srgb, var(--fg) 16%, transparent));
   background: transparent;
@@ -307,6 +347,11 @@ a {
   color: var(--accent);
 }
 
+.serp-typebar__go:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
 .serp-landing__error,
 .tree-error,
 .error {
@@ -317,6 +362,132 @@ a {
 
 .serp-landing__error {
   margin-top: 1.25rem;
+  max-width: 28rem;
+}
+
+/* —— Theme-distinct empty states (landing only; usability locked) —— */
+
+/* Celestial — night vault hush; brand floats in a soft well */
+html[data-theme="celestial"] .serp-landing__void {
+  background:
+    radial-gradient(
+      48% 36% at 50% 42%,
+      color-mix(in srgb, var(--glow) 22%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      70% 50% at 50% 58%,
+      color-mix(in srgb, var(--accent-soft) 40%, transparent),
+      transparent 75%
+    );
+}
+
+html[data-theme="celestial"] .serp-landing__mark {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+html[data-theme="celestial"] .serp-landing__whisper {
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--fg-muted) 92%, var(--accent) 8%);
+}
+
+html[data-theme="celestial"] .serp-typebar {
+  border-bottom-color: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+/* Ink & Paper — letterpress plate; opaque stock wash so blot can't read as a figure */
+html[data-theme="ink-paper"] .serp-landing__void {
+  background:
+    radial-gradient(
+      58% 44% at 50% 46%,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 96%, transparent) 42%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 68%,
+      transparent 86%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fg) 2.5%, transparent) 0%,
+      transparent 26%,
+      transparent 74%,
+      color-mix(in srgb, var(--fg) 3.5%, transparent) 100%
+    );
+  opacity: 1;
+}
+
+html[data-theme="ink-paper"] .serp-landing__compose {
+  padding: 1.85rem 1.35rem 1.55rem;
+  background: radial-gradient(
+    78% 72% at 50% 40%,
+    color-mix(in srgb, var(--bg) 97%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 55%,
+    transparent 82%
+  );
+}
+
+html[data-theme="ink-paper"] .serp-landing__mark {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme="ink-paper"] .serp-landing__whisper {
+  letter-spacing: 0.14em;
+  text-transform: none;
+  color: color-mix(in srgb, var(--fg-muted) 88%, var(--fg) 12%);
+}
+
+html[data-theme="ink-paper"] .serp-typebar input {
+  letter-spacing: -0.01em;
+}
+
+/* Tokyo Neon — hard contrast field; geometric brand; no soft pill glow */
+html[data-theme="tokyo-neon"] .serp-landing__void {
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--accent) 7%, transparent) 0%,
+      transparent 38%,
+      transparent 62%,
+      color-mix(in srgb, var(--glow) 10%, transparent) 100%
+    ),
+    radial-gradient(
+      42% 28% at 50% 52%,
+      color-mix(in srgb, var(--bg-elevated) 80%, transparent),
+      transparent 70%
+    );
+}
+
+html[data-theme="tokyo-neon"] .serp-landing__mark {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+html[data-theme="tokyo-neon"] .serp-landing__whisper {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  color: color-mix(in srgb, var(--fg-muted) 75%, var(--accent) 25%);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar {
+  border-bottom-width: 1px;
+  border-bottom-color: color-mix(in srgb, var(--fg) 28%, transparent);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar:focus-within {
+  border-bottom-color: color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar__go {
+  border-color: color-mix(in srgb, var(--fg) 32%, transparent);
+}
+
+html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
 }
 
 .tree-error {
@@ -943,6 +1114,13 @@ html[data-ui-lang="press-slab"] .serp-typebar {
   border: 1px solid var(--control-border);
   border-bottom-width: 2px;
   padding: 0.75rem 0.85rem 0.85rem;
+  /* Letterpress baseline lock — double rule under the slab */
+  box-shadow: 0 3px 0 0 color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+html[data-ui-lang="press-slab"] .serp-typebar:focus-within {
+  border-color: color-mix(in srgb, var(--fg) 45%, transparent);
+  box-shadow: 0 3px 0 0 color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 html[data-ui-lang="press-slab"] .sound-toggle {
@@ -1238,11 +1416,31 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .serp-landing {
     padding: 5.5rem 1.1rem 3rem;
   }
+  .serp-landing__compose {
+    width: min(32rem, 100%);
+  }
   .serp-landing__mark {
-    font-size: clamp(2.8rem, 14vw, 4rem);
+    font-size: clamp(2.85rem, 14vw, 4.1rem);
+    margin-bottom: 1rem;
+  }
+  .serp-landing__whisper {
+    margin-bottom: 2.35rem;
+    max-width: 18.5rem;
+    font-size: 0.68rem;
+  }
+  .serp-typebar {
+    min-height: 2.85rem;
   }
   .serp-typebar input {
     font-size: clamp(1.45rem, 7.5vw, 1.95rem);
+    padding: 0.4rem 0;
+  }
+  .serp-typebar__go {
+    /* Visible die stays compact; hit pad via min size */
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
   .book-cover--tree {
     width: 96px;
@@ -1277,6 +1475,17 @@ html[data-ui-lang="press-slab"] .sound-toggle {
 @media (max-width: 480px) {
   .serp-chrome {
     padding: 0.95rem 0.85rem;
+  }
+  .serp-landing {
+    padding: 5.5rem 1.125rem 3rem;
+  }
+  .serp-landing__mark {
+    font-size: clamp(2.7rem, 13.5vw, 3.6rem);
+    /* Still the largest text on the first viewport */
+  }
+  .serp-landing__whisper {
+    margin-bottom: 2.2rem;
+    letter-spacing: 0.09em;
   }
   .book-cover--tree {
     width: 88px;
