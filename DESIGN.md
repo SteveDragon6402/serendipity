@@ -227,9 +227,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 ### 10.7 `ink-paper`
 - **Mood:** Letterpress quiet; gallery daylight.
 - **Refs:** Fitzcarraldo cream nonfiction; paper grain close-ups.
-- **Palette:** `#f4efe6` / `#ebe4d7` / `#1c1a17` / `#6e675c` / `#2a2a2a`.
-- **Technique:** Nearly empty field + monochrome film grain + soft corner vignette (print, not UI card).
-- **Adapt:** Darker cover shadows; branch lines charcoal.
+- **Palette:** `#f3eee4` / `#e9e2d4` / `#181612` / `#5a544a` / `#242220`.
+- **Technique:** Warm cream paper plane + soft print corner burn + letterpress fibre grain + domain-warped ink blot with slow bleed tendrils. **≠** arctic cool wash.
+- **Adapt:** Darker cover shadows; branch lines charcoal; muted meta stays ≥WCAG-ish on cream.
 - **Why:** Severe lucid essays / plain prose.
 
 ### 10.8 `botanical`
@@ -247,8 +247,8 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 
 ### 10.10 `candlelit-library`
 - **Mood:** Amber hush; single pool of warm light.
-- **Palette:** `#0f0c0a` / `#1a1410` / `#f3eadc` / `#9a8b78` / `#e0a45a`.
-- **Technique:** One breathing warm radial (candle flicker via sin on radius) — **no** drawn shelves.
+- **Palette:** `#100c09` / `#1c1510` / `#f4ebdd` / `#a0907c` / `#e2a65c`.
+- **Technique:** Floor-weighted single breathing amber radial with 1/f flicker + sparse dust motes — **no** shelves, candle PNGs, or multi-orb festival field (**≠** `paper-lantern`).
 - **Why:** Intimate literary fiction.
 
 ### 10.11 `brutalist`
@@ -271,8 +271,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 
 ### 10.14 `arctic-ice`
 - **Mood:** Fracture light on pale ice.
-- **Palette:** `#dce8ef` / `#cfdde8` / `#132029` / `#4d6472` / `#2f6f86`.
-- **Technique:** Pale crystalline diagonals + high-key grain; cold specular orb.
+- **Palette:** `#d4e4ee` / `#c4d6e4` / `#0f1c26` / `#3a5464` / `#2a6880`.
+- **Technique:** Cool high-key ice shelf + ~62° crystalline diagonals + ridge noise + hash frost sparkles — **no** snowflake icons; deliberately **≠** warm `ink-paper` cream.
+- **Adapt:** Soft/cool drop language on light field; tree meta charcoal-teal contrast.
 - **Why:** Lucid, distant, crystalline structure.
 
 ### 10.15 `orchard-dusk`
@@ -319,8 +320,8 @@ Purple-front wash cousin of `aurora` / celestial. Alias → `aurora`.
 
 ### 10.23 `paper-lantern`
 - **Mood:** Warm festival glow through paper.
-- **Palette:** `#1a1210` / `#2a1c16` / `#ffe8d4` / `#b89880` / `#ffb070`.
-- **Technique:** Soft multilobed warm glows (2–3 lanterns) with paper grain; no drawn lantern shapes.
+- **Palette:** `#1b110e` / `#2c1c16` / `#ffe9d6` / `#b89a82` / `#ffb478`.
+- **Technique:** Soft multilobed warm festival orbs (bob + additive bloom) + paper grain speckles — **no** lantern outlines/disks/clip-art; **≠** candlelit single pool.
 - **Why:** Tender communal warmth.
 
 ### ~~10.24 `glacier-split`~~ — CUT (2026-12-12)

@@ -82,9 +82,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(80,220,255,0.35)", "--panel": "rgba(12,6,22,0.55)", "--danger": "#ff7a7a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
   "ink-paper": base("ink-paper", "Ink & Paper", "Letterpress quiet", {
-    "--bg": "#f4efe6", "--bg-elevated": "#ebe4d7", "--fg": "#1c1a17", "--fg-muted": "#6e675c",
-    "--accent": "#2a2a2a", "--accent-soft": "rgba(28,26,23,0.08)", "--line": "rgba(28,26,23,0.14)",
-    "--glow": "rgba(28,26,23,0.08)", "--panel": "rgba(244,239,230,0.72)", "--danger": "#8b3a3a",
+    /* Warm gallery cream — not arctic cool wash; charcoal ink for meta contrast */
+    "--bg": "#f3eee4", "--bg-elevated": "#e9e2d4", "--fg": "#181612", "--fg-muted": "#5a544a",
+    "--accent": "#242220", "--accent-soft": "rgba(24,22,18,0.09)", "--line": "rgba(24,22,18,0.16)",
+    "--glow": "rgba(24,22,18,0.07)", "--panel": "rgba(243,238,228,0.78)", "--danger": "#8b3a3a",
   }, { displayFont: "serif-sharp", musicMood: "ink" }),
   botanical: base("botanical", "Botanical", "Herbarium light", {
     "--bg": "#142016", "--bg-elevated": "#1e3022", "--fg": "#e9f0df", "--fg-muted": "#93a788",
@@ -97,9 +98,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(120,160,255,0.35)", "--panel": "rgba(8,12,24,0.55)", "--danger": "#ff9a9a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "north" }),
   "candlelit-library": base("candlelit-library", "Candlelit Library", "Amber hush", {
-    "--bg": "#0f0c0a", "--bg-elevated": "#1a1410", "--fg": "#f3eadc", "--fg-muted": "#9a8b78",
-    "--accent": "#e0a45a", "--accent-soft": "rgba(224,164,90,0.16)", "--line": "rgba(240,226,200,0.12)",
-    "--glow": "rgba(230,160,70,0.28)", "--panel": "rgba(22,14,8,0.55)", "--danger": "#d07070",
+    /* Single-source amber pool; distinct from multi-orb paper-lantern */
+    "--bg": "#100c09", "--bg-elevated": "#1c1510", "--fg": "#f4ebdd", "--fg-muted": "#a0907c",
+    "--accent": "#e2a65c", "--accent-soft": "rgba(226,166,92,0.16)", "--line": "rgba(244,235,221,0.13)",
+    "--glow": "rgba(236,168,72,0.3)", "--panel": "rgba(24,16,10,0.58)", "--danger": "#d07070",
   }, { musicMood: "ember" }),
   brutalist: base("brutalist", "Brutalist Concrete", "Hard daylight", {
     "--bg": "#c8c6c1", "--bg-elevated": "#b7b4ae", "--fg": "#161616", "--fg-muted": "#4a4a46",
@@ -117,9 +119,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(255,80,40,0.3)", "--panel": "rgba(18,8,8,0.55)", "--danger": "#ff8080",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "magma" }),
   "arctic-ice": base("arctic-ice", "Arctic Ice", "Fracture light", {
-    "--bg": "#dce8ef", "--bg-elevated": "#cfdde8", "--fg": "#132029", "--fg-muted": "#4d6472",
-    "--accent": "#2f6f86", "--accent-soft": "rgba(47,111,134,0.12)", "--line": "rgba(19,32,41,0.14)",
-    "--glow": "rgba(255,255,255,0.55)", "--panel": "rgba(220,232,239,0.7)", "--danger": "#8b3a3a",
+    /* Cool high-key ice — deliberately not cream paper; deep ink for meta contrast */
+    "--bg": "#d4e4ee", "--bg-elevated": "#c4d6e4", "--fg": "#0f1c26", "--fg-muted": "#3a5464",
+    "--accent": "#2a6880", "--accent-soft": "rgba(42,104,128,0.13)", "--line": "rgba(15,28,38,0.16)",
+    "--glow": "rgba(255,255,255,0.62)", "--panel": "rgba(212,228,238,0.76)", "--danger": "#8b3a3a",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "glass" }),
   "orchard-dusk": base("orchard-dusk", "Orchard Dusk", "Late fruit", {
     "--bg": "#1a1220", "--bg-elevated": "#281830", "--fg": "#f0e4ef", "--fg-muted": "#a890a4",
@@ -152,9 +155,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(255,176,0,0.2)", "--panel": "rgba(16,18,20,0.55)", "--danger": "#ff6060",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "concrete" }),
   "paper-lantern": base("paper-lantern", "Paper Lantern", "Warm festival glow", {
-    "--bg": "#1a1210", "--bg-elevated": "#2a1c16", "--fg": "#ffe8d4", "--fg-muted": "#b89880",
-    "--accent": "#ffb070", "--accent-soft": "rgba(255,176,112,0.16)", "--line": "rgba(255,232,212,0.12)",
-    "--glow": "rgba(255,160,80,0.3)", "--panel": "rgba(26,18,16,0.55)", "--danger": "#ff8080",
+    /* Festival multi-glow — warmer/peachier than candlelit single pool */
+    "--bg": "#1b110e", "--bg-elevated": "#2c1c16", "--fg": "#ffe9d6", "--fg-muted": "#b89a82",
+    "--accent": "#ffb478", "--accent-soft": "rgba(255,180,120,0.16)", "--line": "rgba(255,233,214,0.13)",
+    "--glow": "rgba(255,168,88,0.32)", "--panel": "rgba(28,18,14,0.56)", "--danger": "#ff8080",
   }, { displayFont: "serif-sharp", musicMood: "ember" }),
   "cinema-red": base("cinema-red", "Cinema Red", "Velvet darkroom", {
     "--bg": "#14080c", "--bg-elevated": "#240e14", "--fg": "#f8e8ec", "--fg-muted": "#b88898",
