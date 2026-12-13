@@ -147,6 +147,33 @@ a {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* Under interactive tree chrome; never steals hit-testing */
+  touch-action: none;
+  opacity: 1;
+}
+
+.cursor-field--off {
+  display: none !important;
+}
+
+.cursor-field[data-blend="screen"] {
+  mix-blend-mode: screen;
+  opacity: 0.95;
+}
+
+.cursor-field[data-blend="multiply"] {
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+.cursor-field[data-blend="soft"] {
+  mix-blend-mode: soft-light;
+  opacity: 0.95;
+}
+
+.cursor-field[data-blend="normal"] {
+  mix-blend-mode: normal;
+  opacity: 0.9;
 }
 
 /* ——— App chrome ——— */
