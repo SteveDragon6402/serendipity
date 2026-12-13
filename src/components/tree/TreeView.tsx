@@ -402,6 +402,8 @@ export function TreeView({
               ? 0.06 + branchDelay(n.radialRank)
               : 0;
           const isExpanding = expandingId === n.id;
+          const treeBusy = !!expandingId;
+          const plusWaiting = treeBusy && !isExpanding && !n.expanded;
           return (
             <motion.div
               key={n.id}
@@ -461,28 +463,45 @@ export function TreeView({
 
               <motion.button
                 type="button"
-                className="tree-node__plus"
+                className={[
+                  "tree-node__plus",
+                  isExpanding ? "is-expanding" : "",
+                  plusWaiting ? "is-waiting" : "",
+                  n.expanded ? "is-grown" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 data-plus
-                disabled={n.expanded || isExpanding}
-                aria-label={`Grow three branches from ${n.book.title}`}
+                disabled={n.expanded || treeBusy}
+                aria-busy={isExpanding || undefined}
+                aria-label={
+                  isExpanding
+                    ? `Growing branches from ${n.book.title}`
+                    : `Grow three branches from ${n.book.title}`
+                }
                 onClick={(e) => {
                   e.stopPropagation();
                   onExpand(n.id);
                 }}
                 animate={
                   isExpanding && !reduced
-                    ? { rotate: 90, opacity: 0.5 }
-                    : { rotate: 0, opacity: 1 }
+                    ? { opacity: 0.72, scale: 1 }
+                    : { opacity: 1, scale: 1 }
                 }
                 whileHover={
-                  reduced || n.expanded || isExpanding
+                  reduced || n.expanded || treeBusy
                     ? undefined
                     : { scale: 1.08 }
                 }
-                whileTap={reduced || n.expanded ? undefined : { scale: 0.94 }}
+                whileTap={reduced || n.expanded || treeBusy ? undefined : { scale: 0.94 }}
                 transition={springSoft}
               >
-                {isExpanding ? "…" : n.expanded ? "" : "+"}
+                <span
+                  className="tree-node__plus-glyph"
+                  aria-hidden={isExpanding || n.expanded || undefined}
+                >
+                  {isExpanding ? "…" : n.expanded ? "" : "+"}
+                </span>
               </motion.button>
             </motion.div>
           );
