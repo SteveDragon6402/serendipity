@@ -190,12 +190,12 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Default empty-state — discovery as looking up.
 
 ### 10.2 `ocean`
-- **Mood:** Deep water pressure; slow tide.
+- **Mood:** Open-sea pressure; cool tide under surface light.
 - **Vibes:** calm↑, languid↑, warm_cold cold.
-- **Refs:** Shoaling caustics (shader.gallery); Lusion water pieces.
-- **Palette:** `#04131a` / `#0a2230` / `#d7efe8` / `#7fa8b0` / accent `#5ec4c0` / glow teal.
-- **Technique:** Horizontal caustic bands (sin-warped polylines) + deep vertical wash.
-- **Motion/cursor:** Band phase drifts; cursor adds local ripple offset.
+- **Refs:** Dave Hoskins / joltz0r caustic nets; Lusion water pieces.
+- **Palette:** `#031820` / `#0a2a38` / `#d5f2ec` / `#6f9ea8` / accent `#3ecfc4` / cyan glow.
+- **Technique:** Iterative caustic net (stacked trig feedback veins) + horizontal swell arcs; abyss floor glow. Cool cyan only — no rings, shafts, or warm coral.
+- **Motion/cursor:** Net phase drifts (`timeScale≈0.45`); cursor adds gentle UV swell. Reduced: frozen caustic frame.
 - **Why:** Translated/coastal cool literary fiction.
 
 ### 10.3 `forest`
@@ -213,10 +213,11 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Hot, propulsive, arid narratives.
 
 ### 10.5 `rain-glass`
-- **Mood:** City window; grey light.
-- **Refs:** Codrops rain/glass; film still wet glass.
-- **Palette:** `#12151a` / `#1c222b` / `#dce3ec` / `#8b95a5` / `#8eb0d4`.
-- **Technique:** Thin vertical streaks with varying alpha + slow lateral drift (not emoji rain).
+- **Mood:** Fogged cool pane; daylight grey (light world — not a dark-water twin).
+- **Refs:** BigWings Heartfelt technique (inspiration only); film still wet glass.
+- **Palette:** `#b8c4d0` / `#cdd6e0` / `#121820` / `#3e4e5e` / accent `#2a4a6a` / white glow.
+- **Technique:** Frost veils + stick–slide droplet trails with bead tips + condensation grit. Cursor clears local fog.
+- **Motion/cursor:** Trails fall with sawtooth stick/slide; reduced: static fog + ~12 frozen beads.
 - **Why:** Melancholy contemporary realism.
 
 ### 10.6 `tokyo-neon`
@@ -294,8 +295,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 
 ### 10.17 `coral-reef`
 - **Mood:** Warm shallow reef; living colour under cool water.
-- **Palette:** `#071820` / `#0f2c38` / `#dff7f2` / `#7eb0a8` / `#ff7f6a`.
-- **Technique:** Caustic bands + warm accent particles (coral flecks) — abstract, not fish.
+- **Palette:** `#0a1c22` / `#143640` / `#e8fff6` / `#7eb8a6` / accent `#ff6b55` / turquoise glow.
+- **Technique:** Dual-hue caustic nets (coral + cyan, out of phase, upper-weighted, freq↑) + warm fleck clusters + biolume motes. No vertical shafts (≠ forest), no cool-only ocean net.
+- **Motion/cursor:** Dual phase drift; motes attract to cursor. Reduced: static warm caustic + sparse motes.
 - **Why:** Lush translated fiction; warm-strange.
 
 ### 10.18 `wheatfield`
@@ -347,9 +349,10 @@ Green wash cousin of `forest` / `botanical`. Alias → `forest`.
 - **Why:** Sensory, ornate-leaning, heat.
 
 ### 10.28 `deep-well`
-- **Mood:** Vertical dark water; looking down.
-- **Palette:** `#060a10` / `#0e1620` / `#dce6f0` / `#7a90a8` / `#4a90c8`.
-- **Technique:** Concentric well ripples from centre + depth vignette; cursor shifts centre slightly.
+- **Mood:** Looking down a well; aperture into ink abyss.
+- **Palette:** `#04060c` / `#0a1018` / `#dce8f4` / `#6e849c` / accent `#5aa0d8` / pale aperture glow.
+- **Technique:** Bright circular mouth + narrow vertical column + concentric rings descending into black + shaft vignette. Vertical descent silhouette — not open-sea caustics.
+- **Motion/cursor:** Rings descend slowly; cursor shifts aperture; bubbles shy away. Reduced: static aperture + one ring.
 - **Why:** Introspective, deep, submerged psyche.
 
 ---
