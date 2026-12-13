@@ -237,57 +237,73 @@ const forest: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── desert-dusk: hard low sun disk + dune silhouettes + mirage shear ─── */
+/* ─── desert-dusk: blue-hour sky + dune silhouettes + mirage shear (no sun disk) ─── */
 const desertDusk: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  const sun = mixPointer(w * 0.7, h * 0.32, pointer, 0.06);
-  // Hard sun disk (reads at thumbnail)
-  softOrb(m, sun.x, sun.y, w * 0.38, glow, 0.55);
-  softOrb(m, sun.x, sun.y, w * 0.16, "rgba(255,200,100,0.95)", 0.65);
-  ctx.globalAlpha = 0.85;
-  ctx.fillStyle = "rgba(255,220,140,0.95)";
-  ctx.beginPath();
-  ctx.arc(sun.x, sun.y, Math.min(w, h) * 0.055, 0, Math.PI * 2);
-  ctx.fill();
-  softOrb(m, w * 0.5, h * 0.98, h * 0.45, accent, 0.28);
-  // Mirage shear bands
-  const amp = pointer.active ? 10 : 6;
+  const { ctx, w, h, t, accent, glow, pointer, bg, elevated } = m;
+  // Blue-hour sky → warm ground (heat world, not a sun icon)
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, "#1a2438");
+  sky.addColorStop(0.28, elevated);
+  sky.addColorStop(0.52, bg);
+  sky.addColorStop(1, "#120a08");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+  const heat = mixPointer(w * 0.68, h * 0.38, pointer, 0.05);
+  softOrb(m, heat.x, heat.y, w * 0.42, glow, 0.38);
+  softOrb(m, heat.x, heat.y + h * 0.06, w * 0.22, "rgba(255,170,90,0.85)", 0.28);
+  softOrb(m, w * 0.5, h * 0.98, h * 0.48, accent, 0.32);
+  // Mirage shear bands above dunes
+  const amp = pointer.active ? 11 : 7;
   ctx.strokeStyle = "rgba(255,210,150,0.9)";
-  ctx.lineWidth = 1.4;
-  for (let i = 0; i < 6; i++) {
-    const y = h * (0.46 + i * 0.055) + Math.sin(t * 1.8 + i) * 4;
-    ctx.globalAlpha = 0.18 + i * 0.02;
+  ctx.lineWidth = 1.35;
+  for (let i = 0; i < 7; i++) {
+    const y = h * (0.4 + i * 0.048) + Math.sin(t * 1.8 + i) * 4;
+    ctx.globalAlpha = 0.14 + i * 0.025;
     ctx.beginPath();
     ctx.moveTo(0, y);
     for (let x = 0; x <= w; x += 8) {
-      ctx.lineTo(
-        x,
-        y + Math.sin(x * 0.045 + t * 2 + i) * amp * (1 - i * 0.1)
-      );
+      const shear = Math.sin(x * 0.042 + t * 2.1 + i) * amp * (1 - i * 0.08);
+      const n = fbm(x * 0.012, t * 0.3 + i, 2) * 4;
+      ctx.lineTo(x, y + shear + n);
     }
     ctx.stroke();
   }
-  // Dune silhouettes
-  for (let i = 0; i < 4; i++) {
-    const yBase = h * (0.55 + i * 0.1);
-    ctx.globalAlpha = 0.18 + i * 0.08;
-    ctx.fillStyle = i === 3 ? "rgba(40,18,10,0.85)" : accent;
+  // Layered dune silhouettes (thumbnail signature)
+  for (let i = 0; i < 5; i++) {
+    const yBase = h * (0.5 + i * 0.095);
+    ctx.globalAlpha = 0.16 + i * 0.1;
+    ctx.fillStyle =
+      i >= 3 ? `rgba(${28 + i * 4},${12 + i},${8},0.9)` : accent;
     ctx.beginPath();
     ctx.moveTo(0, h);
-    for (let x = 0; x <= w; x += 8) {
-      const n = fbm(x * 0.005 + i * 2, t * 0.015, 2);
+    for (let x = 0; x <= w; x += 7) {
+      const n = fbm(x * 0.005 + i * 2.1, t * 0.012, 3);
       ctx.lineTo(
         x,
         yBase +
-          Math.sin(x * 0.007 + i * 1.6) * (28 + i * 10) +
-          Math.sin(x * 0.02 + i) * 8 +
-          n * 16
+          Math.sin(x * 0.0065 + i * 1.55) * (26 + i * 11) +
+          Math.sin(x * 0.019 + i) * 9 +
+          n * 18
       );
     }
     ctx.lineTo(w, h);
     ctx.closePath();
     ctx.fill();
+  }
+  // Rising heat shimmer columns (atmosphere, not flame art)
+  ctx.strokeStyle = "rgba(255,190,120,0.55)";
+  ctx.lineWidth = 1.1;
+  for (let i = 0; i < 12; i++) {
+    const x0 = w * (0.08 + i * 0.075) + Math.sin(t * 0.9 + i) * 6;
+    ctx.globalAlpha = 0.08 + (i % 3) * 0.03;
+    ctx.beginPath();
+    for (let s = 0; s < 18; s++) {
+      const y = h * 0.55 - s * (h * 0.018);
+      const x = x0 + Math.sin(s * 0.55 + t * 2.4 + i) * (4 + s * 0.35);
+      if (s === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
   }
   ctx.globalAlpha = 1;
 };
@@ -877,47 +893,81 @@ const fogMoor: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── volcanic: lava cracks / ember particles on basalt ─── */
+/* ─── volcanic: basalt magma cracks + bottom heat (≠ saffron dust swirl) ─── */
 const volcanic: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.95, h * 0.55, accent, 0.4);
-  softOrb(m, w * 0.5, h * 0.98, h * 0.35, glow, 0.5);
-  // Lava cracks across basalt
+  const { ctx, w, h, t, accent, glow, pointer, bg } = m;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  // Basalt mottling (turbulence — rock, not spice air)
+  for (let i = 0; i < 48; i++) {
+    const ux = hash2(i, 300);
+    const uy = hash2(i, 301);
+    const n = turbulence(ux * 4 + t * 0.02, uy * 4, 4);
+    if (n < 0.35) continue;
+    softOrb(
+      m,
+      ux * w,
+      h * 0.35 + uy * h * 0.7,
+      40 + n * 90,
+      "rgba(40,16,12,0.95)",
+      0.12 + n * 0.18
+    );
+  }
+  const glowX = pointer.active ? w * 0.5 + (pointer.x / w - 0.5) * w * 0.2 : w * 0.5;
+  softOrb(m, glowX, h * 0.98, h * 0.58, accent, 0.42);
+  softOrb(m, glowX, h * 1.02, h * 0.32, "rgba(255,120,40,0.95)", 0.48);
+  softOrb(m, glowX, h * 1.05, h * 0.18, "rgba(255,220,80,0.9)", 0.35);
+  // Magma crack network (primary thumbnail read)
   ctx.lineCap = "round";
-  for (let i = 0; i < 8; i++) {
-    const x0 = w * (0.1 + hash2(i, 200) * 0.8);
-    const y0 = h * (0.45 + hash2(i, 201) * 0.5);
+  ctx.lineJoin = "round";
+  for (let i = 0; i < 11; i++) {
+    const x0 = w * (0.06 + hash2(i, 200) * 0.88);
+    const y0 = h * (0.38 + hash2(i, 201) * 0.55);
+    const pulse = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.4 + i * 1.7));
     ctx.strokeStyle = glow;
-    ctx.globalAlpha = 0.45;
-    ctx.lineWidth = 2.5 + hash2(i, 202) * 2;
+    ctx.globalAlpha = 0.35 * pulse;
+    ctx.lineWidth = 3.2 + hash2(i, 202) * 2.4;
     ctx.beginPath();
     ctx.moveTo(x0, y0);
     let x = x0;
     let y = y0;
-    for (let s = 0; s < 8; s++) {
-      x += (hash2(i, 210 + s) - 0.45) * 50;
-      y += 18 + hash2(i, 220 + s) * 28;
-      ctx.lineTo(x, Math.min(h, y));
+    for (let s = 0; s < 10; s++) {
+      x += (hash2(i, 210 + s) - 0.48) * 48;
+      y += 14 + hash2(i, 220 + s) * 26;
+      ctx.lineTo(x, Math.min(h * 0.99, y));
     }
     ctx.stroke();
-    ctx.strokeStyle = "rgba(255,220,80,0.95)";
-    ctx.globalAlpha = 0.35;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(255,210,70,0.95)";
+    ctx.globalAlpha = 0.4 * pulse;
+    ctx.lineWidth = 1.1;
     ctx.stroke();
   }
-  // Rising ember particles
-  for (let i = 0; i < 55; i++) {
-    let x = hash2(i, 1) * w + Math.sin(t * 0.45 + i) * 14;
-    const speed = 0.05 + hash2(i, 2) * 0.1;
+  // Sparse rising sparks from crack mouths (not floating spice field)
+  for (let i = 0; i < 42; i++) {
+    let x = hash2(i, 1) * w + Math.sin(t * 0.5 + i) * 10;
+    const speed = 0.06 + hash2(i, 2) * 0.09;
     const life = (t * speed + hash2(i, 3)) % 1;
-    const y = h * 0.96 - life * h * 0.75;
-    if (pointer.active) x += (pointer.x - x) * 0.035 * (1 - life);
-    ctx.fillStyle = life < 0.25 ? "rgba(255,240,120,0.95)" : accent;
-    ctx.globalAlpha = (1 - life) * (0.35 + hash2(i, 4) * 0.35);
+    const y = h * 0.97 - life * h * 0.55;
+    if (pointer.active) x += (pointer.x - x) * 0.04 * (1 - life);
+    const hot = life < 0.2;
+    ctx.fillStyle = hot ? "rgba(255,240,140,0.95)" : accent;
+    ctx.globalAlpha = (1 - life) * (0.4 + hash2(i, 4) * 0.35);
+    const s = 1.1 + hash2(i, 5) * 2.2 * (1 - life * 0.5);
+    ctx.fillRect(x, y, s, s * 1.4);
+  }
+  // Mild heat distortion bands above magma
+  ctx.strokeStyle = "rgba(255,100,50,0.5)";
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 5; i++) {
+    const y = h * (0.55 + i * 0.06) + Math.sin(t * 1.3 + i) * 3;
+    ctx.globalAlpha = 0.1;
     ctx.beginPath();
-    ctx.arc(x, y, 1.2 + hash2(i, 5) * 2.8 * (1 - life * 0.4), 0, Math.PI * 2);
-    ctx.fill();
+    for (let x = 0; x <= w; x += 10) {
+      const yy = y + Math.sin(x * 0.05 + t * 1.8 + i) * 5;
+      if (x === 0) ctx.moveTo(x, yy);
+      else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
   }
   ctx.globalAlpha = 1;
 };
@@ -1234,46 +1284,62 @@ const coralReef: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── wheatfield: golden vertical grain stalks / field rows ─── */
+/* ─── wheatfield: light straw field + wind-driven grain texture (no stalk icons) ─── */
 const wheatfield: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.15, w * 0.55, glow, 0.4);
-  softOrb(m, w * 0.5, h * 0.85, w * 0.6, "rgba(200,150,40,0.8)", 0.25);
-  const windAmp = pointer.active ? 16 : 10;
-  // Dense vertical grain stalks in rows
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 1.3;
-  for (let i = 0; i < 160; i++) {
-    const col = i % 40;
-    const row = Math.floor(i / 40);
-    const x = (col / 39) * w + hash2(i, 140) * 8;
-    const yBase = h * (0.38 + row * 0.15) + hash2(i, 141) * 12;
-    const phase = x * 0.02 + t * 1.15 + row;
-    const bend = Math.sin(phase) * windAmp + fbm(x * 0.01, t * 0.2, 2) * 6;
-    ctx.globalAlpha = 0.22 + (i % 5) * 0.04;
+  const { ctx, w, h, t, accent, glow, pointer, bg, elevated } = m;
+  // Pale late-summer sky (light heat pole — UI stays dark-on-straw)
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, "#f4ecd0");
+  sky.addColorStop(0.35, bg);
+  sky.addColorStop(0.62, elevated);
+  sky.addColorStop(1, "#c4ae6a");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+  softOrb(m, w * 0.5, h * 0.12, w * 0.55, glow, 0.35);
+  softOrb(m, w * 0.5, h * 0.92, w * 0.7, "rgba(180,140,40,0.55)", 0.22);
+  const windAmp = pointer.active ? 14 : 9;
+  // Dense short grain strokes — field texture, not illustrated wheat
+  ctx.lineCap = "round";
+  for (let i = 0; i < 180; i++) {
+    const col = i % 45;
+    const row = Math.floor(i / 45);
+    const x = (col / 44) * w + (hash2(i, 140) - 0.5) * 10;
+    const yBase = h * (0.42 + row * 0.13) + hash2(i, 141) * 10;
+    const phase = x * 0.018 + t * 1.1 + row * 0.7;
+    const bend = Math.sin(phase) * windAmp + fbm(x * 0.01, t * 0.18, 2) * 5;
+    const len = 14 + hash2(i, 142) * 16;
+    ctx.strokeStyle = i % 4 === 0 ? "rgba(120,90,28,0.85)" : accent;
+    ctx.globalAlpha = 0.18 + (i % 6) * 0.035;
+    ctx.lineWidth = 1 + hash2(i, 143) * 0.8;
     ctx.beginPath();
-    ctx.moveTo(x, yBase + 28);
-    ctx.quadraticCurveTo(x + bend * 0.5, yBase + 10, x + bend, yBase - 8);
+    ctx.moveTo(x, yBase + len * 0.35);
+    ctx.lineTo(x + bend, yBase - len * 0.55);
     ctx.stroke();
-    // Grain head
-    ctx.globalAlpha *= 1.3;
-    ctx.beginPath();
-    ctx.ellipse(x + bend, yBase - 10, 2.5, 5, bend * 0.05, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255,210,80,0.9)";
-    ctx.fill();
   }
-  // Field row bands
-  for (let i = 0; i < 6; i++) {
-    const y = h * 0.42 + i * 18;
-    ctx.globalAlpha = 0.12;
-    ctx.strokeStyle = glow;
+  // Wind wave bands through the field
+  ctx.strokeStyle = "rgba(90,70,25,0.55)";
+  ctx.lineWidth = 1.15;
+  for (let i = 0; i < 8; i++) {
+    const y = h * (0.4 + i * 0.07) + Math.sin(t * 0.9 + i) * 3;
+    ctx.globalAlpha = 0.1 + (i % 2) * 0.04;
     ctx.beginPath();
-    ctx.moveTo(0, y);
-    for (let x = 0; x <= w; x += 10) {
-      ctx.lineTo(x, y + Math.sin(x * 0.028 + t * 1.3 + i) * 5);
+    for (let x = 0; x <= w; x += 9) {
+      const yy =
+        y +
+        Math.sin(x * 0.025 + t * 1.25 + i) * (6 + windAmp * 0.25) +
+        fbm(x * 0.008, i + t * 0.1, 2) * 4;
+      if (x === 0) ctx.moveTo(x, yy);
+      else ctx.lineTo(x, yy);
     }
     ctx.stroke();
+  }
+  // Soft paper grain over field (tactile, not clip-art)
+  for (let i = 0; i < 60; i++) {
+    const x = hash2(i, 150) * w;
+    const y = h * 0.35 + hash2(i, 151) * h * 0.65;
+    ctx.fillStyle = "rgba(60,45,15,0.35)";
+    ctx.globalAlpha = 0.06;
+    ctx.fillRect(x, y, 1.2, 1.2);
   }
   ctx.globalAlpha = 1;
 };
@@ -1569,31 +1635,58 @@ const cinemaRed: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── saffron-dust: spice particulate field + ochre light ─── */
+/* ─── saffron-dust: upper-left spice cone + Brownian ochre (≠ volcanic cracks) ─── */
 const saffronDust: Painter = (m) => {
   baseWash(m);
   const { ctx, w, h, t, accent, glow, pointer } = m;
-  const c = mixPointer(w * 0.45, h * 0.4, pointer, 0.22);
-  softOrb(m, c.x - w * 0.1, c.y - h * 0.1, w * 0.4, glow, 0.45);
-  softOrb(m, c.x, c.y, w * 0.25, accent, 0.3);
-  softOrb(m, c.x + w * 0.15, c.y + h * 0.1, w * 0.3, "rgba(255,160,40,0.9)", 0.25);
-  // Dense spice particulate field
-  for (let i = 0; i < 200; i++) {
+  const c = mixPointer(w * 0.38, h * 0.32, pointer, 0.2);
+  // Volumetric spice-light cone from upper-left (air, not magma floor)
+  softOrb(m, c.x - w * 0.08, c.y - h * 0.12, w * 0.48, glow, 0.5);
+  softOrb(m, c.x, c.y, w * 0.28, accent, 0.32);
+  softOrb(m, c.x + w * 0.18, c.y + h * 0.14, w * 0.34, "rgba(255,170,50,0.85)", 0.22);
+  const cone = ctx.createLinearGradient(
+    c.x - w * 0.15,
+    c.y - h * 0.2,
+    c.x + w * 0.35,
+    c.y + h * 0.55
+  );
+  cone.addColorStop(0, "rgba(255,200,80,0.22)");
+  cone.addColorStop(0.45, "rgba(255,160,40,0.1)");
+  cone.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalAlpha = 0.85;
+  ctx.fillStyle = cone;
+  ctx.beginPath();
+  ctx.moveTo(c.x - w * 0.12, c.y - h * 0.18);
+  ctx.lineTo(c.x + w * 0.08, c.y - h * 0.12);
+  ctx.lineTo(c.x + w * 0.42, c.y + h * 0.55);
+  ctx.lineTo(c.x - w * 0.28, c.y + h * 0.5);
+  ctx.closePath();
+  ctx.fill();
+  // Dense Brownian spice suspension (gold/ochre — never crack lines)
+  for (let i = 0; i < 210; i++) {
     const seed = hash2(i, 50);
-    const swirl = t * 0.12 + seed * Math.PI * 2;
-    const rad = 0.04 + hash2(i, 51) * 0.42;
-    const burst = 1 + 0.18 * Math.sin(t * 0.4 + seed * 6);
+    const swirl = t * 0.11 + seed * Math.PI * 2;
+    const rad = 0.05 + hash2(i, 51) * 0.48;
+    const burst = 1 + 0.2 * Math.sin(t * 0.35 + seed * 6);
+    const brownian =
+      Math.sin(t * 0.55 + i * 1.3) * 10 + Math.cos(t * 0.4 + seed * 8) * 8;
     const x =
       c.x +
-      Math.cos(swirl + t * 0.28 + seed) * rad * w * burst +
-      Math.sin(t * 0.18 + i) * 12;
+      Math.cos(swirl + t * 0.26 + seed) * rad * w * burst +
+      brownian;
     const y =
       c.y +
-      Math.sin(swirl * 0.85 + seed) * rad * h * 0.68 * burst +
-      (hash2(i, 52) - 0.5) * 55;
-    ctx.fillStyle = i % 5 === 0 ? "rgba(255,220,100,0.95)" : accent;
-    ctx.globalAlpha = 0.2 + hash2(i, 53) * 0.28;
-    const s = 0.8 + hash2(i, 54) * 1.8;
+      Math.sin(swirl * 0.9 + seed) * rad * h * 0.72 * burst +
+      (hash2(i, 52) - 0.5) * 60 +
+      Math.sin(t * 0.22 + i) * 6;
+    ctx.fillStyle =
+      i % 7 === 0
+        ? "rgba(255,230,140,0.95)"
+        : i % 3 === 0
+          ? "rgba(255,140,40,0.9)"
+          : accent;
+    ctx.globalAlpha = 0.16 + hash2(i, 53) * 0.3;
+    const s = 0.7 + hash2(i, 54) * 1.7;
     ctx.fillRect(x, y, s, s);
   }
   ctx.globalAlpha = 1;

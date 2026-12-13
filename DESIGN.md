@@ -207,9 +207,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Ecology, essays, pastoral literary.
 
 ### 10.4 `desert-dusk`
-- **Mood:** Heat haze at blue hour.
-- **Palette:** `#1a0f0c` / `#2a1712` / `#f3e2d0` / `#b58d72` / `#e08a4d`.
-- **Technique:** Rising heat shimmer (stacked bottom radials) + horizontal mirage wobble.
+- **Mood:** Heat haze at blue hour; layered dunes.
+- **Palette:** `#160e0b` / `#2a1712` / `#f6e6d4` / `#b58d72` / `#e08a4d` + cool blue-hour sky wash.
+- **Technique:** Blue-hour sky gradient → layered dune silhouettes + mirage shear bands + rising heat shimmer columns. **No sun disk / sun icon.**
 - **Why:** Hot, propulsive, arid narratives.
 
 ### 10.5 `rain-glass`
@@ -269,9 +269,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Gothic, rural, withheld.
 
 ### 10.13 `volcanic`
-- **Mood:** Basalt; underlit ember.
-- **Palette:** `#100808` / `#1e0e0c` / `#f5e6de` / `#a88880` / `#ff5a2a`.
-- **Technique:** Bottom-weighted ember radials + sparse rising spark particles.
+- **Mood:** Basalt; underlit magma.
+- **Palette:** `#0a0505` / `#1a0c0a` / `#f7ebe4` / `#a88880` / `#ff4a1a`.
+- **Technique:** Turbulent basalt mottling + pulsing magma crack network + bottom-weighted lava glow + sparse rising sparks. **≠ saffron-dust** (cracks/floor heat, not airborne spice).
 - **Why:** Charged, severe, catastrophic.
 
 ### 10.14 `arctic-ice`
@@ -303,9 +303,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Lush translated fiction; warm-strange.
 
 ### 10.18 `wheatfield`
-- **Mood:** Late summer grain; wind.
-- **Palette:** `#1c160c` / `#2c2212` / `#f3e6c4` / `#b5a278` / `#e0b84a`.
-- **Technique:** Horizontal wind lines (many thin strokes) with phase noise.
+- **Mood:** Late summer grain; wind; light heat pole.
+- **Palette:** `#ebe0b8` / `#ddd0a0` / `#2a2210` / `#6a5c38` / `#a67c1a` (light straw — dark UI on luminous field).
+- **Technique:** Pale sky wash + dense short golden grain strokes with shared wind phase + horizontal wind-wave bands. **No stalk/head illustrations.**
 - **Why:** Pastoral, languid, golden hour.
 
 ### 10.19 `mercury`
@@ -345,9 +345,9 @@ Green wash cousin of `forest` / `botanical`. Alias → `forest`.
 - **Why:** Dramatic, narrative, charged intimacy.
 
 ### 10.27 `saffron-dust`
-- **Mood:** Spice-light air; suspended dust.
-- **Palette:** `#1a140c` / `#2a2010` / `#fff0d8` / `#b8a078` / `#ffb020`.
-- **Technique:** Volumetric dust motes in warm cone light (many particles, low alpha).
+- **Mood:** Spice-light air; suspended ochre dust.
+- **Palette:** `#1c150c` / `#2e2412` / `#fff4e0` / `#b8a078` / `#ffb018`.
+- **Technique:** Upper-left volumetric spice cone + dense Brownian gold/ochre particulate (no crack network). **≠ volcanic.**
 - **Why:** Sensory, ornate-leaning, heat.
 
 ### 10.28 `deep-well`
