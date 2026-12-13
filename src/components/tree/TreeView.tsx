@@ -14,9 +14,15 @@ import { displayTitle } from "@/lib/recommend/similarity";
 import type { CameraState, TreeNode } from "./types";
 import {
   branchDelay,
+  hoverNode,
+  hoverPlus,
   springSettle,
   springSoft,
+  tapPlus,
+  tapSoft,
   tweenBranch,
+  tweenLand,
+  tweenNone,
 } from "./motion";
 
 type Props = {
@@ -379,16 +385,19 @@ export function TreeView({
                   d={d}
                   className="tree-edge"
                   fill="none"
-                  initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+                  // Reduced motion: zero path draws — appear fully inked.
+                  initial={
+                    reduced ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }
+                  }
                   animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{
-                    pathLength: { ...tweenBranch, delay },
-                    opacity: {
-                      duration: 0.55,
-                      delay,
-                      ease: [0.22, 1, 0.36, 1],
-                    },
-                  }}
+                  transition={
+                    reduced
+                      ? tweenNone
+                      : {
+                          pathLength: { ...tweenBranch, delay },
+                          opacity: { ...tweenLand, delay },
+                        }
+                  }
                 />
               );
             })}
@@ -427,11 +436,11 @@ export function TreeView({
               }}
               transition={
                 reduced
-                  ? { duration: 0 }
+                  ? tweenNone
                   : {
                       x: springSettle,
                       y: springSettle,
-                      opacity: { duration: 0.45, delay },
+                      opacity: { ...tweenLand, delay },
                       scale: { ...springSettle, delay },
                     }
               }
@@ -440,8 +449,8 @@ export function TreeView({
                 type="button"
                 className="tree-node__hit"
                 onClick={() => onOpenBook(n.id)}
-                whileHover={reduced ? undefined : { y: -4 }}
-                whileTap={reduced ? undefined : { scale: 0.985 }}
+                whileHover={reduced ? undefined : hoverNode}
+                whileTap={reduced ? undefined : tapSoft}
                 transition={springSoft}
                 aria-label={`${displayTitle(n.book.title)} by ${n.book.author}`}
               >
@@ -489,11 +498,11 @@ export function TreeView({
                     : { opacity: 1, scale: 1 }
                 }
                 whileHover={
-                  reduced || n.expanded || treeBusy
-                    ? undefined
-                    : { scale: 1.08 }
+                  reduced || n.expanded || treeBusy ? undefined : hoverPlus
                 }
-                whileTap={reduced || n.expanded || treeBusy ? undefined : { scale: 0.94 }}
+                whileTap={
+                  reduced || n.expanded || treeBusy ? undefined : tapPlus
+                }
                 transition={springSoft}
               >
                 <span
