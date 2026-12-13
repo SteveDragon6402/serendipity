@@ -51,16 +51,22 @@ type RawBook = {
 function parseFitzcarraldoPdfText(text: string, publisherId: string): RawBook[] {
   const rows: RawBook[] = [];
   const seen = new Set<string>();
-  // Author, Title, year, £price, ISBN — skip limited editions / duplicates by ISBN
+  // Catalogue lines: Author[, tr. Translator], Title, year, £price, ISBN
+  // Non-greedy author+title split collapses translator into the title field as
+  // "tr. Name, Real Title" — strip that before insert.
   const re =
     /^(.+?), (.+?), (20\d{2}), £[\d.]+, (978\d{10,13})\s*$/gm;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
-    let author = m[1].replace(/\s+tr\.\s+.+$/i, "").trim();
-    // "tr. X" forms: "Olga Tokarczuk, tr. Jennifer Croft, Flights"
-    const trSplit = m[1].match(/^(.+?), tr\.\s+(.+)$/i);
-    if (trSplit) author = trSplit[1].trim();
-    const title = m[2].replace(/\s*\(.*?edition.*?\)\s*/gi, "").trim();
+    let author = m[1].trim();
+    let title = m[2].trim();
+    // Author field sometimes includes ", tr. Translator"
+    const trInAuthor = author.match(/^(.+?),\s*tr\.\s+.+$/i);
+    if (trInAuthor) author = trInAuthor[1].trim();
+    // Title field often is "tr. Translator, Actual Title"
+    const trInTitle = title.match(/^tr\.\s+[^,]+,\s+(.+)$/i);
+    if (trInTitle) title = trInTitle[1].trim();
+    title = title.replace(/\s*\(.*?edition.*?\)\s*/gi, "").trim();
     const year = Number(m[3]);
     const isbn13 = m[4];
     if (/limited edition|first decade|trilogy box/i.test(m[0])) continue;
@@ -74,7 +80,10 @@ function parseFitzcarraldoPdfText(text: string, publisherId: string): RawBook[] 
       year,
       publisherId,
       publisherName: "Fitzcarraldo Editions",
-      publisherUrl: `https://fitzcarraldoeditions.com/`,
+      publisherUrl: `https://fitzcarraldoeditions.com/books/${title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")}/`,
       sourceUrl: "fitzcarraldo-catalogue-pdf",
     });
   }
@@ -85,6 +94,8 @@ type ShopifyProduct = {
   title: string;
   body_html?: string;
   vendor?: string;
+  tags?: string;
+  product_type?: string;
   variants?: Array<{ barcode?: string; sku?: string }>;
   images?: Array<{ src?: string }>;
   handle?: string;
@@ -111,7 +122,14 @@ function shopifyToBooks(
   const out: RawBook[] = [];
   for (const p of products) {
     const title = (p.title || "").replace(/\s+/g, " ").trim();
-    if (!title || /subscription|gift card|tote|bundle/i.test(title)) continue;
+    if (
+      !title ||
+      /subscription|gift card|\btote\b|bundle|\bkit\b|merch|\bmug\b|t-?shirt|sweatshirt|\bcap\b|shopper bag|bookmark|sticker set|christmas card|cassette tape|archive pack|^donate to\b/i.test(
+        title
+      )
+    ) {
+      continue;
+    }
     const barcode = p.variants?.map((v) => v.barcode).find((b) => b && /^978\d+/.test(b));
     const desc = (p.body_html || "")
       .replace(/<[^>]+>/g, " ")
@@ -119,18 +137,30 @@ function shopifyToBooks(
       .trim()
       .slice(0, 800);
     // Never default author to the press/vendor — that poisons the catalogue.
-    // Prefer "Title — Author" / "Title by Author"; else leave blank for OL enrich.
+    // Prefer Shopify "Author: …" tags (Charco), then "Title — Author" / "Title by Author".
     let author = "";
     let cleanTitle = title;
-    const byDash = title.match(/^(.+?)\s+[—–-]\s+(.+)$/);
-    if (byDash && byDash[2].length < 60) {
-      cleanTitle = byDash[1].trim();
-      author = byDash[2].trim();
+    const tags = p.tags || "";
+    const tagAuthor = tags.match(/(?:^|,\s*)Author:\s*([^,]+)/i);
+    if (tagAuthor) {
+      author = tagAuthor[1].trim();
     } else {
-      const byWord = title.match(/^(.+?)\s+by\s+(.+)$/i);
-      if (byWord && byWord[2].length < 60) {
-        cleanTitle = byWord[1].trim();
-        author = byWord[2].trim();
+      const editors = [...tags.matchAll(/(?:^|,\s*)Editor:\s*([^,]+)/gi)].map(
+        (m) => m[1].trim()
+      );
+      if (editors.length) author = editors.join(" and ");
+    }
+    if (!author) {
+      const byDash = title.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+      if (byDash && byDash[2].length < 60 && !/\(/.test(byDash[2])) {
+        cleanTitle = byDash[1].trim();
+        author = byDash[2].trim();
+      } else {
+        const byWord = title.match(/^(.+?)\s+by\s+(.+)$/i);
+        if (byWord && byWord[2].length < 60) {
+          cleanTitle = byWord[1].trim();
+          author = byWord[2].trim();
+        }
       }
     }
     if (
@@ -181,10 +211,29 @@ async function fetchSitemapBooks(
       let clean = title.replace(/\s*[|–-]\s*.*$/, "").trim();
       // strip site name
       clean = clean.replace(/\s*[|].*$/, "").trim();
-      // Author resolved later via enrichOl / fix-authors — never stamp publisher.
+      // Prefer on-page author markup — never stamp publisher as author.
+      const fromMarkup =
+        html.match(/<a class="book-author"[^>]*>([^<]+)/i)?.[1] ||
+        html.match(/class="artist_wrapper"[^>]*>([^<]+)/i)?.[1] ||
+        html.match(/itemprop="author"[^>]*content="([^"]+)"/i)?.[1] ||
+        html.match(/itemprop="author"[^>]*>\s*(?:<a[^>]*>)?([^<]+)/i)?.[1] ||
+        html.match(/class="publication__overlay--author"[^>]*>([^<]+)/i)?.[1] ||
+        html.match(
+          /(?:edited by|collection from)\s+([A-ZÀ-ÖØ-Þ][\p{L}'’.\-]+(?:\s+[A-ZÀ-ÖØ-Þ][\p{L}'’.\-]+){0,3})/iu
+        )?.[1] ||
+        null;
       const titleBy = clean.match(/^(.+?)\s+by\s+(.+)$/i);
       const pageTitle = titleBy ? titleBy[1].trim() : clean;
-      const pageAuthor = titleBy ? titleBy[2].trim() : "Unknown";
+      let pageAuthor = (fromMarkup || (titleBy ? titleBy[2].trim() : "") || "Unknown")
+        .replace(/&amp;/g, "&")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (
+        pageAuthor.toLowerCase() === publisherName.toLowerCase() ||
+        /\b(press|editions|publishing|books)\b/i.test(pageAuthor)
+      ) {
+        pageAuthor = "Unknown";
+      }
       out.push({
         title: pageTitle,
         author: pageAuthor,
@@ -204,21 +253,35 @@ async function fetchSitemapBooks(
   return out;
 }
 
+function authorNeedsEnrich(author: string, publisherName: string): boolean {
+  const a = (author || "").trim();
+  if (!a || /^unknown$/i.test(a)) return true;
+  if (a.toLowerCase() === publisherName.toLowerCase()) return true;
+  if (/\b(press|editions|publishing|publishers?|books|imprint)\b/i.test(a)) {
+    return true;
+  }
+  return false;
+}
+
 async function enrichOl(book: RawBook): Promise<RawBook> {
-  if (book.description && book.coverUrl && book.isbn13) return book;
+  const needsAuthor = authorNeedsEnrich(book.author, book.publisherName);
+  if (book.description && book.coverUrl && book.isbn13 && !needsAuthor) {
+    return book;
+  }
   try {
     const hits = await searchOpenLibrary(
-      book.isbn13 ? `isbn:${book.isbn13}` : `${book.title} ${book.author}`,
+      book.isbn13
+        ? `isbn:${book.isbn13}`
+        : needsAuthor
+          ? book.title
+          : `${book.title} ${book.author}`,
       3
     );
     const hit = hits[0];
     if (!hit) return book;
     return {
       ...book,
-      author:
-        book.author && book.author !== book.publisherName
-          ? book.author
-          : hit.author || book.author,
+      author: needsAuthor ? hit.author || book.author : book.author,
       isbn13: book.isbn13 || hit.isbn13,
       coverUrl: book.coverUrl || hit.coverUrl,
       description: book.description || hit.description,
