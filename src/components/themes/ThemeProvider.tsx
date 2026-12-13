@@ -19,7 +19,7 @@ import { resolveThemeTypography } from "@/lib/themes/typography";
 import { ThemeCanvas } from "./ThemeCanvas";
 import {
   THEME_TOKEN_DELAY_MS,
-  THEME_TRANSITION_CLEAR_MS,
+  THEME_CROSSFADE_MS,
 } from "@/components/tree/motion";
 
 type ThemeContextValue = {
@@ -31,6 +31,13 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+/**
+ * Theme weather crossfade timing (DESIGN.md §7 / brief 20).
+ * Aliased from motion.ts so brief 13 / 20 stay coordinated.
+ */
+export const THEME_TOKEN_MS = THEME_TOKEN_DELAY_MS;
+export const THEME_CANVAS_MS = THEME_CROSSFADE_MS;
 
 export function useTheme() {
   const ctx = useContext(ThemeContext);
@@ -113,22 +120,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReducedMotion(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   // Gallery / QA: ?theme=<id> forces atmosphere without changing scoring.
   useEffect(() => {
     const raw = new URLSearchParams(window.location.search).get("theme");
     const id = resolveThemeId(raw);
-    if (id) setThemeState(id);
+    if (id) {
+      setThemeState(id);
+      applyThemeTokens(id);
+    } else {
+      applyThemeTokens(theme);
+    }
+    // Initial token paint only — transitions apply tokens on a timer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount bootstrap
   }, []);
-
-  useEffect(() => {
-    applyThemeTokens(theme);
-  }, [theme]);
 
   useEffect(() => {
     return () => {
@@ -142,27 +152,31 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       for (const t of timers.current) window.clearTimeout(t);
       timers.current = [];
 
+      // Reduced motion: instant token + canvas swap (no dual layer).
       if (reducedMotion) {
         setPrevTheme(null);
         setThemeState(id);
         setTransitioning(false);
+        applyThemeTokens(id);
         return;
       }
 
+      // Weather crossfade: dual canvas immediately (old out / new in),
+      // chrome tokens retarget at THEME_TOKEN_MS, outgoing layer cleared
+      // after THEME_CANVAS_MS so there is no double-canvas leak.
       setPrevTheme(theme);
+      setThemeState(id);
       setTransitioning(true);
-      // Weather change: tokens mid-crossfade (THEME_CROSSFADE_MS in motion.ts).
-      // Instant swap when reducedMotion (handled above). Coordinated with brief 20.
       timers.current.push(
         window.setTimeout(() => {
-          setThemeState(id);
-        }, THEME_TOKEN_DELAY_MS)
+          applyThemeTokens(id);
+        }, THEME_TOKEN_MS)
       );
       timers.current.push(
         window.setTimeout(() => {
           setTransitioning(false);
           setPrevTheme(null);
-        }, THEME_TRANSITION_CLEAR_MS)
+        }, THEME_CANVAS_MS)
       );
     },
     [theme, reducedMotion]

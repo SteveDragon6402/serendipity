@@ -66,19 +66,22 @@ a {
 }
 
 /* ——— Theme shell ——— */
+/* Weather crossfade: canvas layers ~700ms; chrome tokens retarget ~180ms.
+   Layers stay pointer-events: none — no full-screen blocker. */
 .theme-shell {
   min-height: 100vh;
   position: relative;
   background-color: var(--bg);
   color: var(--fg);
+  /* Token flash window matches THEME_TOKEN_MS — colour settles with chrome. */
   transition:
-    background-color 0.75s var(--ease),
-    color 0.55s var(--ease),
-    opacity 0.55s var(--ease);
+    background-color 180ms var(--ease),
+    color 180ms var(--ease);
 }
 
+/* Marks active weather crossfade; do not dim UI (keeps controls hittable). */
 .theme-shell--fade {
-  opacity: 0.94;
+  --theme-crossfading: 1;
 }
 
 .theme-canvas {
@@ -99,7 +102,7 @@ a {
 
 .theme-canvas-layer--out {
   opacity: 1;
-  animation: theme-canvas-out 0.7s var(--ease) forwards;
+  animation: theme-canvas-out 700ms var(--ease) forwards;
 }
 
 .theme-canvas-layer--in {
@@ -108,7 +111,8 @@ a {
 
 .theme-canvas-layer--entering {
   opacity: 0;
-  animation: theme-canvas-in 0.7s var(--ease) 0.08s forwards;
+  /* Simultaneous dissolve with --out (no stagger) — reads as weather, not a wipe. */
+  animation: theme-canvas-in 700ms var(--ease) forwards;
 }
 
 @keyframes theme-canvas-out {
@@ -135,7 +139,7 @@ a {
     var(--accent-soft),
     transparent 70%
   );
-  transition: background 0.7s var(--ease);
+  transition: background 180ms var(--ease);
 }
 
 .cursor-field {
