@@ -42,39 +42,82 @@ function softOrb(
   ctx.globalAlpha = 1;
 }
 
-/* ─── celestial: dense starfield + purple/blue nebula blooms ─── */
+/* ─── celestial: quiet night vault — nebula hush + pinprick stars (no orbits) ─── */
 const celestial: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, glow, pointer } = m;
-  const c = mixPointer(w * 0.52, h * 0.34, pointer, 0.1);
-  // Dense nebula blooms (purple/blue — not a plain wash)
+  const { ctx, w, h, t, glow, accent, reducedMotion, pointer } = m;
+  const time = reducedMotion ? 0 : t;
+  const c = mixPointer(w * 0.5, h * 0.36, pointer, 0.08);
+
+  // Vault depth — cooler crown, deeper void floor (hush, not ocean cyan)
+  const vault = ctx.createLinearGradient(0, 0, 0, h);
+  vault.addColorStop(0, "rgba(28,36,68,0.55)");
+  vault.addColorStop(0.42, "rgba(12,16,32,0.2)");
+  vault.addColorStop(1, "rgba(2,4,10,0.55)");
+  ctx.fillStyle = vault;
+  ctx.fillRect(0, 0, w, h);
+
+  // Soft dust-lane darkeners (silhouette depth — abstract, not galaxies-as-props)
+  for (let i = 0; i < 4; i++) {
+    const ux = hash2(i, 40);
+    const uy = hash2(i, 41);
+    const lx = c.x + (ux - 0.5) * w * 0.7;
+    const ly = c.y + (uy - 0.5) * h * 0.4;
+    softOrb(m, lx, ly, 120 + ux * 90, "rgba(0,0,0,0.55)", 0.35 + uy * 0.2);
+  }
+
+  // Nebula blooms — indigo / violet / cool blue (point-field cousin, not vertical curtains)
+  ctx.globalCompositeOperation = "lighter";
   for (let layer = 0; layer < 3; layer++) {
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 42; i++) {
       const ux = hash2(i, 10 + layer);
       const uy = hash2(i, 20 + layer);
-      const x = c.x + (ux - 0.5) * w * (0.85 - layer * 0.12);
-      const y = c.y + (uy - 0.5) * h * (0.55 - layer * 0.08);
-      const n = fbm(ux * 3 + t * 0.04, uy * 3 + layer, 3);
-      if (n < 0.38) continue;
+      const n = fbm(ux * 3.2 + time * 0.035, uy * 3 + layer * 0.7, 4);
+      if (n < 0.4) continue;
+      const x = c.x + (ux - 0.5) * w * (0.92 - layer * 0.14);
+      const y = c.y + (uy - 0.5) * h * (0.58 - layer * 0.1) + (n - 0.5) * 40;
       const col =
         layer === 0
-          ? "rgba(140,100,255,0.95)"
+          ? "rgba(120,90,220,0.9)"
           : layer === 1
             ? glow
-            : "rgba(90,140,255,0.9)";
-      softOrb(m, x, y, 50 + n * 110, col, 0.14 + n * 0.18);
+            : "rgba(70,120,255,0.85)";
+      softOrb(m, x, y, 42 + n * 120, col, 0.1 + n * 0.16);
     }
   }
-  // Dense far + near parallax stars
-  for (let i = 0; i < 160; i++) {
-    const far = i < 80;
-    const px = far ? 0.006 : 0.015;
-    const x = ((hash2(i, 1) + Math.sin(t * px + i) * 0.01) % 1) * w;
-    const y = ((hash2(i, 2) + Math.cos(t * px * 0.7 + i) * 0.008) % 1) * h;
-    const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.75 + i * 1.7));
-    ctx.fillStyle = `rgba(255,255,255,${tw * (far ? 0.45 : 0.85)})`;
-    const s = far ? 1.1 : 1.7 + (i % 5 === 0 ? 1.2 : 0);
+  ctx.globalCompositeOperation = "source-over";
+
+  // Far + near parallax pinpricks (stars, not stickers)
+  for (let i = 0; i < 180; i++) {
+    const far = i < 100;
+    const px = far ? 0.005 : 0.014;
+    const x = ((hash2(i, 1) + Math.sin(time * px + i) * 0.008) % 1) * w;
+    const y = ((hash2(i, 2) + Math.cos(time * px * 0.7 + i) * 0.006) % 1) * h;
+    const twBase = 0.5 + 0.5 * Math.sin(i * 1.7);
+    const tw = reducedMotion
+      ? 0.4 + twBase * 0.45
+      : 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(time * 0.7 + i * 1.7));
+    ctx.fillStyle = `rgba(255,255,255,${tw * (far ? 0.4 : 0.88)})`;
+    const s = far ? 1 : 1.5 + (i % 7 === 0 ? 1.1 : 0);
     ctx.fillRect(x, y, s, s);
+  }
+
+  // Sparse brighter guide stars — soft metal glints (accent), never drawn constellations
+  for (let i = 0; i < 9; i++) {
+    const x = hash2(i, 50) * w;
+    const y = hash2(i, 51) * h * 0.72;
+    const pulse = reducedMotion
+      ? 0.55
+      : 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(time * 0.55 + i * 2.1));
+    softOrb(m, x, y, 10 + hash2(i, 52) * 8, glow, 0.18 * pulse);
+    softOrb(m, x, y, 3.5, accent, 0.35 * pulse);
+    ctx.fillStyle = `rgba(255,255,250,${0.75 * pulse})`;
+    ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+  }
+
+  // Cursor hush — local glow lift only
+  if (pointer.active) {
+    softOrb(m, pointer.x, pointer.y, 90, glow, 0.12);
   }
 };
 
@@ -564,53 +607,103 @@ const botanical: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── aurora: vertical green/violet curtains waving ─── */
+/* ─── aurora: northern curtains — vertical green→violet sheets (≠ nebula / ≠ jazz) ─── */
 const aurora: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  const pull = pointer.active ? (pointer.x / w - 0.5) * 0.14 : 0;
+  const { ctx, w, h, t, accent, glow, reducedMotion, pointer } = m;
+  const time = reducedMotion ? 0.35 : t;
+  const pull = pointer.active ? (pointer.x / w - 0.5) * 0.16 : 0;
+
+  // Cold northern horizon wash — grounds curtains as sky phenomena
+  const horizon = ctx.createLinearGradient(0, h * 0.55, 0, h);
+  horizon.addColorStop(0, "rgba(0,0,0,0)");
+  horizon.addColorStop(0.45, "rgba(40,70,90,0.18)");
+  horizon.addColorStop(1, "rgba(10,30,50,0.45)");
+  ctx.fillStyle = horizon;
+  ctx.fillRect(0, 0, w, h);
+  softOrb(m, w * 0.5, h * 0.12, w * 0.55, "rgba(80,140,180,0.35)", 0.22);
+
+  // Curtain sheets: domain-warped vertical ribbons with crown→tip color ramp
   ctx.globalCompositeOperation = "lighter";
-  for (let band = 0; band < 6; band++) {
-    const xBase = w * (0.1 + band * 0.16) + Math.sin(t * 0.12 + band) * 36;
-    ctx.beginPath();
-    for (let y = h * 0.05; y <= h * 0.85; y += 4) {
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (let band = 0; band < 7; band++) {
+    const xBase =
+      w * (0.08 + band * 0.14) + Math.sin(time * 0.11 + band * 1.3) * 40;
+    const left: { x: number; y: number }[] = [];
+    const right: { x: number; y: number }[] = [];
+    for (let y = h * 0.04; y <= h * 0.88; y += 5) {
       const u = y / h;
-      const n = fbm(band * 0.8 + t * 0.12, u * 2.5 + t * 0.07, 4);
-      const warp = fbm(u * 1.2 + band, t * 0.06, 3) - 0.5;
+      const n = fbm(band * 0.85 + time * 0.11, u * 2.6 + time * 0.06, 4);
+      const warp = fbm(u * 1.3 + band * 0.4, time * 0.05, 3) - 0.5;
       const x =
         xBase +
-        (n - 0.5) * 80 +
-        warp * 50 +
+        (n - 0.5) * 90 +
+        warp * 55 +
         pull * h * (1 - u) +
-        Math.sin(u * 6 + t * 0.35 + band) * 16;
-      if (y === h * 0.05) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+        Math.sin(u * 5.5 + time * 0.32 + band) * 18;
+      // Width breathes — curtain sheet, not a neon slab
+      const half = (18 + (1 - u) * 22 + n * 14) * (0.85 + (band % 3) * 0.08);
+      left.push({ x: x - half, y });
+      right.push({ x: x + half, y });
+    }
+    // Soft fill sheet
+    ctx.beginPath();
+    ctx.moveTo(left[0].x, left[0].y);
+    for (let i = 1; i < left.length; i++) ctx.lineTo(left[i].x, left[i].y);
+    for (let i = right.length - 1; i >= 0; i--)
+      ctx.lineTo(right[i].x, right[i].y);
+    ctx.closePath();
+    const midX = xBase + pull * 40;
+    const sheet = ctx.createLinearGradient(midX, 0, midX, h * 0.9);
+    if (band % 3 === 0) {
+      sheet.addColorStop(0, accent);
+      sheet.addColorStop(0.45, "rgba(90,220,200,0.85)");
+      sheet.addColorStop(1, "rgba(120,160,255,0.15)");
+    } else if (band % 3 === 1) {
+      sheet.addColorStop(0, "rgba(190,130,255,0.95)");
+      sheet.addColorStop(0.4, glow);
+      sheet.addColorStop(1, "rgba(80,100,200,0.12)");
+    } else {
+      sheet.addColorStop(0, "rgba(140,255,210,0.9)");
+      sheet.addColorStop(0.5, accent);
+      sheet.addColorStop(1, "rgba(160,120,255,0.18)");
+    }
+    ctx.globalAlpha = 0.16 + band * 0.028;
+    ctx.fillStyle = sheet;
+    ctx.fill();
+    // Bright spine
+    ctx.beginPath();
+    for (let i = 0; i < left.length; i++) {
+      const x = (left[i].x + right[i].x) * 0.5;
+      if (i === 0) ctx.moveTo(x, left[i].y);
+      else ctx.lineTo(x, left[i].y);
     }
     ctx.strokeStyle =
-      band % 3 === 0
-        ? accent
-        : band % 3 === 1
-          ? "rgba(180,120,255,0.95)"
-          : glow;
-    ctx.globalAlpha = 0.32 + band * 0.04;
-    ctx.lineWidth = 28 - band * 3;
-    ctx.lineCap = "round";
+      band % 3 === 0 ? accent : band % 3 === 1 ? "rgba(180,120,255,0.95)" : glow;
+    ctx.globalAlpha = 0.28 + band * 0.03;
+    ctx.lineWidth = 3.5;
     ctx.stroke();
   }
   ctx.globalCompositeOperation = "source-over";
-  // Fine vertical filaments
-  ctx.lineWidth = 1.4;
-  ctx.globalAlpha = 0.2;
+
+  // Fine vertical filaments — still-readable at reduced motion
+  ctx.lineWidth = 1.25;
   ctx.strokeStyle = accent;
-  for (let i = 0; i < 32; i++) {
-    const x = ((i / 32 + t * 0.015) % 1) * w;
-    const n = fbm(i * 0.3, t * 0.08, 2);
+  for (let i = 0; i < 36; i++) {
+    const x = ((i / 36 + time * 0.012) % 1) * w;
+    const n = fbm(i * 0.3, time * 0.07, 2);
+    ctx.globalAlpha = 0.14 + n * 0.12;
     ctx.beginPath();
-    ctx.moveTo(x, h * 0.1);
-    ctx.lineTo(x + (n - 0.5) * 24, h * (0.5 + n * 0.28));
+    ctx.moveTo(x, h * 0.08);
+    ctx.lineTo(x + (n - 0.5) * 28, h * (0.48 + n * 0.32));
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
+
+  if (pointer.active) {
+    softOrb(m, pointer.x, h * 0.28, 110, accent, 0.14);
+  }
 };
 
 /* ─── candlelit-library: single amber pool + flicker — no shelves / candle art ─── */
@@ -956,53 +1049,110 @@ const orchardDusk: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── midnight-jazz: smoky blue + warm brass spotlight ellipses ─── */
+/* ─── midnight-jazz: club shafts + smoke haze + amber floor orbs (≠ neon slabs) ─── */
 const midnightJazz: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.25, h * 0.8, 240, accent, 0.35);
-  softOrb(m, w * 0.78, h * 0.3, 150, glow, 0.22);
-  // Smoke plumes
-  for (let p = 0; p < 5; p++) {
+  const { ctx, w, h, t, accent, glow, reducedMotion, pointer } = m;
+  const time = reducedMotion ? 0.8 : t;
+
+  // Club indigo fill + warm floor rim (architecture of light, not signage)
+  softOrb(m, w * 0.22, h * 0.88, 280, accent, 0.32);
+  softOrb(m, w * 0.78, h * 0.82, 220, "rgba(40,50,110,0.9)", 0.28);
+  const floor = ctx.createLinearGradient(0, h * 0.62, 0, h);
+  floor.addColorStop(0, "rgba(0,0,0,0)");
+  floor.addColorStop(0.55, "rgba(20,24,48,0.35)");
+  floor.addColorStop(1, "rgba(8,10,22,0.65)");
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, 0, w, h);
+
+  // Vertical ceiling shafts — soft cones, organic edges (distinct from tokyo neon pillars)
+  const shafts = [
+    [0.22, 0.12],
+    [0.48, 0.08],
+    [0.72, 0.14],
+  ] as const;
+  const leanBias = pointer.active ? (pointer.x / w - 0.5) * 28 : 0;
+  for (let i = 0; i < shafts.length; i++) {
+    const [ux, top] = shafts[i];
+    const x0 = w * ux + Math.sin(time * 0.08 + i) * 10 + leanBias * (0.4 + i * 0.15);
+    const breath = reducedMotion
+      ? 1
+      : 1 + Math.sin(time * 0.9 + i * 1.4) * 0.06;
+    const g = ctx.createLinearGradient(x0, h * top, x0 + leanBias * 0.3, h * 0.78);
+    g.addColorStop(0, "rgba(200,220,255,0.55)");
+    g.addColorStop(0.35, accent);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.18 * breath;
+    ctx.fillStyle = g;
     ctx.beginPath();
-    const x0 = w * (0.18 + p * 0.16);
-    for (let s = 0; s < 40; s++) {
-      const u = s / 40;
-      const y = h * (0.88 - u * 0.72);
-      const n = fbm(p * 0.5 + t * 0.28, u * 3 + t * 0.12, 3);
-      const bias = pointer.active ? (pointer.x / w - 0.5) * 35 * u : 0;
+    ctx.moveTo(x0 - 10, h * top);
+    ctx.lineTo(x0 + 10, h * top);
+    ctx.lineTo(x0 + 55 * breath + leanBias * 0.2, h * 0.78);
+    ctx.lineTo(x0 - 55 * breath + leanBias * 0.2, h * 0.78);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Cigarette-smoke ribbons — curling columns, blue haze
+  for (let p = 0; p < 6; p++) {
+    ctx.beginPath();
+    const x0 = w * (0.14 + p * 0.14);
+    for (let s = 0; s < 48; s++) {
+      const u = s / 48;
+      const y = h * (0.92 - u * 0.78);
+      const n = fbm(p * 0.55 + time * 0.26, u * 3.2 + time * 0.1, 4);
+      const bias = pointer.active ? (pointer.x / w - 0.5) * 40 * u : 0;
       const x =
-        x0 + (n - 0.5) * 55 + Math.sin(u * 4 + t * 0.45 + p) * 20 + bias;
+        x0 +
+        (n - 0.5) * 60 +
+        Math.sin(u * 4.2 + time * 0.42 + p) * 22 +
+        bias;
       if (s === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = p % 2 === 0 ? accent : "rgba(140,160,220,0.9)";
-    ctx.globalAlpha = 0.18;
-    ctx.lineWidth = 18 - p * 2;
+    ctx.strokeStyle = p % 2 === 0 ? accent : "rgba(130,150,210,0.9)";
+    ctx.globalAlpha = 0.14 + (p % 3) * 0.025;
+    ctx.lineWidth = 20 - p * 2.2;
+    ctx.lineCap = "round";
     ctx.stroke();
   }
-  // Warm brass spotlight ellipses
+
+  // Warm brass spotlight ellipses on the floor / stage plane
   const spots = [
-    [0.3, 0.72, 90, 28],
-    [0.55, 0.55, 70, 22],
-    [0.75, 0.68, 100, 30],
+    [0.28, 0.74, 95, 30],
+    [0.52, 0.58, 72, 24],
+    [0.76, 0.7, 105, 32],
   ] as const;
-  const lx = pointer.active ? pointer.x : w * 0.48;
+  const lx = pointer.active ? pointer.x : w * 0.5;
   for (let i = 0; i < spots.length; i++) {
     const [ux, uy, rx, ry] = spots[i];
-    const x = w * ux + (i === 1 ? (lx / w - 0.5) * 40 : 0);
+    const x = w * ux + (i === 1 ? (lx / w - 0.5) * 48 : 0);
     const y = h * uy;
     const eg = ctx.createRadialGradient(x, y, 0, x, y, rx);
-    eg.addColorStop(0, "rgba(255,200,100,0.85)");
-    eg.addColorStop(0.35, glow);
+    eg.addColorStop(0, "rgba(255,205,110,0.9)");
+    eg.addColorStop(0.32, glow);
     eg.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.4 + 0.08 * Math.sin(t * 1.2 + i);
+    const pulse = reducedMotion
+      ? 0.42
+      : 0.38 + 0.1 * Math.sin(time * 1.15 + i);
+    ctx.globalAlpha = pulse;
     ctx.fillStyle = eg;
     ctx.beginPath();
-    ctx.ellipse(x, y, rx, ry, Math.sin(t * 0.1 + i) * 0.15, 0, Math.PI * 2);
+    ctx.ellipse(
+      x,
+      y,
+      rx,
+      ry,
+      Math.sin(time * 0.09 + i) * 0.18,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
   }
-  softOrb(m, lx, h * 0.28, 75, glow, 0.3);
+
+  // Rim brass mote near ceiling / follow soft cursor
+  softOrb(m, lx, h * 0.26, 70, glow, 0.28);
+  softOrb(m, w * 0.15, h * 0.2, 50, "rgba(255,190,100,0.5)", 0.12);
   ctx.globalAlpha = 1;
 };
 

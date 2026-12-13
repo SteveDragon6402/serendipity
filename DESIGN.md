@@ -180,14 +180,14 @@ Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 Each theme: **mood** · **vibe region** · **references** · **palette** · **technique** · **motion/cursor** · **type/cover/branch adapt** · **why**.
 
 ### 10.1 `celestial`
-- **Mood:** Quiet night vault; wonder without kitsch.
+- **Mood:** Quiet night vault; wonder without kitsch — deliberate quiet pole, not empty default.
 - **Vibes:** lucid_strange↑, calm_charged↓, light_dark mid-high.
 - **Refs:** Active Theory night fields; Fitzcarraldo hush; Shadertoy starfields (no cartoon orbits).
-- **Palette:** bg `#07090f` (void) · elevated `#0e1420` · fg `#e8e6df` · muted `#9aa3b5` · accent `#c9b896` (starlight metal) · glow `rgba(170,190,255,0.35)`.
-- **Technique:** Slow nebula FBM fields + pinprick stars with soft twinkle; **no** orbital ellipses, **no** circular orbit strokes, **no** “orbits” copy in product or atelier blurbs.
-- **Motion/cursor:** Stars phase on time; cursor gently brightens local glow.
+- **Palette:** bg `#06080e` (void) · elevated `#0c121c` · fg `#e8e6df` · muted `#9aa3b5` · accent `#c9b896` (starlight metal) · glow `rgba(150,170,255,0.32)`.
+- **Technique:** Cool vault gradient + soft dust-lane darkeners; indigo/violet/blue FBM nebula blooms; dense far/near pinprick starfield; sparse metal guide glints. **No** orbital ellipses, moons, star stickers, constellation drawings, or “orbits” copy.
+- **Motion/cursor:** Slow nebula drift + restrained twinkle; cursor lifts local hush glow. Reduced-motion freezes a readable starfield + nebula still.
 - **Adapt:** Branch lines cool-silver; covers keep warm paper sheen.
-- **Why:** Default empty-state — discovery as looking up.
+- **Why:** Default empty-state — discovery as looking up. Distinct from aurora (points ≠ curtains) and jazz (void ≠ club haze).
 
 ### 10.2 `ocean`
 - **Mood:** Open-sea pressure; cool tide under surface light.
@@ -242,10 +242,11 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Nature writing, quiet gardens.
 
 ### 10.9 `aurora`
-- **Mood:** Northern curtains.
-- **Refs:** TUNDRÄ aurora FBM+domain-warp; Crucible Corona.
-- **Palette:** `#070b14` / `#101828` / `#e7f2ff` / `#8799b5` / `#6dffb5` + violet glow.
-- **Technique:** Domain-warped FBM ribbons with vertical ray filaments; teal→ice ramp.
+- **Mood:** Northern curtains — hush chance of light sheets, not neon architecture.
+- **Refs:** TUNDRÄ aurora FBM+domain-warp; Crucible Corona; Codrops Ambient Aurora.
+- **Palette:** `#050a12` / `#0c1624` / `#e7f2ff` / `#8799b5` / accent `#5dffb0` · glow `rgba(160,110,255,0.34)` (violet).
+- **Technique:** Cold horizon wash + filled domain-warped curtain sheets (crown green/teal → violet tips) with bright spines; fine vertical filaments. Curtain geometry must read at thumbnail and at reduced-motion still — never as nebula blobs or jazz shafts.
+- **Motion/cursor:** Soft lateral wave + pointer pull on curtains; local accent bloom under cursor.
 - **Why:** Strange, airy, luminous books.
 
 ### 10.10 `candlelit-library`
@@ -288,10 +289,11 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Tender, intimate, dusk narratives.
 
 ### 10.16 `midnight-jazz`
-- **Mood:** Smoky blue club; brass warmth at edge.
-- **Palette:** `#0c1020` / `#171d33` / `#e6e0ff` / `#8f93b8` / `#7aa2ff` + warm glow.
-- **Technique:** Vertical smoke plumes (warped sin columns) + rare warm accent mote.
-- **Why:** Rhythmic, nocturnal, stylish.
+- **Mood:** Smoky blue club; brass warmth at the floor edge — nocturnal chance, not neon street.
+- **Palette:** `#0a0e1c` / `#141a2e` / `#ebe6ff` / `#8f93b8` / accent `#8aabff` · glow `rgba(255,186,92,0.26)` (brass).
+- **Technique:** Soft ceiling light shafts (organic cones — **not** tokyo neon slabs or signage); curling smoke ribbons; warm brass floor ellipses + rim motes. Reduced-motion keeps shafts + smoke wash + amber orbs readable.
+- **Motion/cursor:** Shaft breath + smoke curl; mid spotlight tracks pointer lightly.
+- **Why:** Rhythmic, nocturnal, stylish. Distinct from celestial void and aurora curtains.
 
 ### 10.17 `coral-reef`
 - **Mood:** Warm shallow reef; living colour under cool water.
