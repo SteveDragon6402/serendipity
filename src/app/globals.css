@@ -1626,6 +1626,7 @@ html[data-ui-lang="press-slab"] .sound-toggle:active {
   .float-card {
     width: calc(100vw - 1rem);
     margin: 0.5rem;
+  }
   .float-scroll {
     padding-left: 1.15rem;
     padding-right: 1.15rem;
