@@ -3,9 +3,8 @@
 import { useTheme } from "@/components/themes/ThemeProvider";
 
 /**
- * Ambient sound control — word-first, no speaker glyph.
- * Appearance (QUIET RULE underline / PRESS SLAB seal) lives in `.sound-toggle`
- * CSS; chrome brief owns surrounding control grammar.
+ * Sound control — word-first labels + aria-pressed (chrome grammar).
+ * Appearance (`.sound-toggle*` QUIET RULE / PRESS SLAB) owned by music-UI #3.
  */
 export function SoundToggle() {
   const { soundOn, toggleSound } = useTheme();

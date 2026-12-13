@@ -105,7 +105,7 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
     <div className="fs-root" role="dialog" aria-modal="true" aria-busy={awaitingDeep || undefined}>
       <header className="fs-top">
         <button type="button" className="fs-back" onClick={onBack}>
-          ← Back
+          ←{"\u2009"}Back
         </button>
       </header>
 
