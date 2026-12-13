@@ -162,17 +162,19 @@ Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 
 ## 7. Motion language
 
+Tokens live in `src/components/tree/motion.ts`. Hover micro-motion stays quiet (node lift −2px, `+` scale 1.05) — no bounce balloons, no new interaction patterns.
+
 | Event | Feel | Spec |
 |---|---|---|
-| Landing enter | Soft fade/rise | 0.45s ease-out-expo, stagger 80ms |
-| Branch line | Drawn ink | pathLength 0→1, ~0.7s, radial delay |
-| Cover settle | Spring soft | stiffness ~280, damping ~28 |
-| Theme crossfade | Weather change | 700ms canvas opacity; tokens at 180ms |
-| Float | Lift | spring, y 24→0 |
-| Fullscreen | Expand | shared layoutId cover |
+| Landing enter | Soft fade/rise | `tweenLand` 0.45s ease-out-expo, stagger 80ms via `branchDelay` |
+| Branch line | Drawn ink | pathLength 0→1, `tweenBranch` 0.7s, radial delay |
+| Cover settle | Spring soft | `springSettle` stiffness 280, damping 34 (near-critical) |
+| Theme crossfade | Weather change | 700ms canvas opacity; tokens at 180ms (`THEME_*_MS`) |
+| Float | Lift | `springFloat`, y 24→0 |
+| Fullscreen | Expand | shared layoutId cover + `springExpand` |
 | Cursor field | Breath | low-alpha particles; disabled if reduced motion |
 
-`prefers-reduced-motion`: freeze atmosphere to a single painted frame; zero path draws; instant theme swap.
+`prefers-reduced-motion`: freeze atmosphere to a single painted frame; zero path draws (paths appear fully inked); springs/tweens duration 0; instant theme swap; cover perspective tween off.
 
 ---
 

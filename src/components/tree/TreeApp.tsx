@@ -18,7 +18,7 @@ import { BookFullscreen } from "./BookFullscreen";
 import {
   springExpand,
   springSoft,
-  tweenFade,
+  tapSoft,
   tweenSoft,
 } from "./motion";
 import { resolveThemeId } from "@/lib/themes/definitions";
@@ -411,7 +411,7 @@ export function TreeApp() {
                 className="serp-typebar__go"
                 disabled={busy || !query.trim()}
                 whileHover={reduced ? undefined : { scale: 1.03 }}
-                whileTap={reduced ? undefined : { scale: 0.98 }}
+                whileTap={reduced ? undefined : tapSoft}
                 transition={springSoft}
                 aria-label="Plant book"
               >

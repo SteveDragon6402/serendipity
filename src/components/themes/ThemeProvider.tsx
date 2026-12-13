@@ -17,6 +17,10 @@ import {
 } from "@/lib/themes/definitions";
 import { resolveThemeTypography } from "@/lib/themes/typography";
 import { ThemeCanvas } from "./ThemeCanvas";
+import {
+  THEME_TOKEN_DELAY_MS,
+  THEME_TRANSITION_CLEAR_MS,
+} from "@/components/tree/motion";
 
 type ThemeContextValue = {
   theme: ThemeId;
@@ -122,16 +126,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
       setPrevTheme(theme);
       setTransitioning(true);
+      // Weather change: tokens mid-crossfade (THEME_CROSSFADE_MS in motion.ts).
+      // Instant swap when reducedMotion (handled above). Coordinated with brief 20.
       timers.current.push(
         window.setTimeout(() => {
           setThemeState(id);
-        }, 180)
+        }, THEME_TOKEN_DELAY_MS)
       );
       timers.current.push(
         window.setTimeout(() => {
           setTransitioning(false);
           setPrevTheme(null);
-        }, 720)
+        }, THEME_TRANSITION_CLEAR_MS)
       );
     },
     [theme, reducedMotion]

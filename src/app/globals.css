@@ -341,7 +341,10 @@ a {
     0 6px 14px rgba(0, 0, 0, 0.24);
   transform: perspective(900px) rotateY(-2deg);
   transform-origin: left center;
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  /* Quiet settle into face-on — matches cover micro-motion, not bounce */
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
 }
 
 .tree-node__hit:hover .book-cover {
@@ -1603,9 +1606,11 @@ html[data-ui-lang="press-slab"] .sound-toggle {
     display: none;
   }
 
+  /* Covers stay face-on; no perspective tween under reduced motion */
   .book-cover,
   .tree-node__hit:hover .book-cover {
     transform: none;
+    transition: none;
   }
 
   /* Busy without motion: steadier ink, still distinct from idle + */

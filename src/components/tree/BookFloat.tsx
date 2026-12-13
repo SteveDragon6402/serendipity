@@ -6,7 +6,7 @@ import type { TreeBook } from "./types";
 import { buyLinks } from "@/lib/books/buy";
 import { BookCover } from "@/components/book/BookCover";
 import { displayTitle } from "@/lib/recommend/similarity";
-import { springFloat, springSoft, tweenFade } from "./motion";
+import { hoverExpand, springFloat, springSoft, tapSoft, tweenFade } from "./motion";
 
 type Props = {
   book: TreeBook;
@@ -132,8 +132,8 @@ export function BookFloat({ book, reason, buy, onClose, onExpand }: Props) {
             type="button"
             className="float-expand"
             onClick={onExpand}
-            whileHover={reduced ? undefined : { y: -1 }}
-            whileTap={reduced ? undefined : { scale: 0.985 }}
+            whileHover={reduced ? undefined : hoverExpand}
+            whileTap={reduced ? undefined : tapSoft}
             transition={springSoft}
           >
             Open full page
