@@ -7,6 +7,7 @@ import type { TreeBook } from "./types";
 import { buyLinks } from "@/lib/books/buy";
 import { BookCover } from "@/components/book/BookCover";
 import { springSoft, tweenSoft } from "./motion";
+import { GlyphArrowLeft, Mark, Marks } from "@/components/ui/marks";
 
 type Props = {
   bookId: string;
@@ -105,7 +106,10 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
     <div className="fs-root" role="dialog" aria-modal="true" aria-busy={awaitingDeep || undefined}>
       <header className="fs-top">
         <button type="button" className="fs-back" onClick={onBack}>
-          ←{"\u2009"}Back
+          <Mark className="serp-glyph serp-glyph--inline">
+            <GlyphArrowLeft width={14} height={14} />
+          </Mark>
+          {Marks.backWord}
         </button>
       </header>
 

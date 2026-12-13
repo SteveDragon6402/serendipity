@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "@/components/themes/ThemeProvider";
+import { Marks } from "@/components/ui/marks";
 
 /**
  * Sound control — word-first labels + aria-pressed (chrome grammar).
@@ -16,7 +17,7 @@ export function SoundToggle() {
       aria-pressed={soundOn}
       aria-label={soundOn ? "Mute ambient sound" : "Enable ambient sound"}
     >
-      {soundOn ? "Sound on" : "Sound"}
+      {soundOn ? Marks.soundOn : Marks.soundOff}
     </button>
   );
 }

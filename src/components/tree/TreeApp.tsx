@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "@/components/themes/ThemeProvider";
 import { SoundToggle } from "@/components/ui/SoundToggle";
+import { GlyphArrowRight, Mark, Marks } from "@/components/ui/marks";
 import { CursorField } from "./CursorField";
 import { TreeView, layoutChildren } from "./TreeView";
 import { BookFloat } from "./BookFloat";
@@ -415,7 +416,9 @@ export function TreeApp() {
                 transition={springSoft}
                 aria-label="Plant book"
               >
-                {busy ? "…" : "→"}
+                <Mark className="serp-glyph serp-glyph--go">
+                  {busy ? Marks.busy : <GlyphArrowRight width={17} height={17} />}
+                </Mark>
               </motion.button>
             </motion.form>
             {error && <p className="error serp-landing__error">{error}</p>}

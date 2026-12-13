@@ -227,6 +227,47 @@ a {
   opacity: 1;
 }
 
+/* Decorative product glyphs — custom hairline SVG / busy ellipsis (not stock packs) */
+.serp-glyph {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-feature-settings: "tnum" 0;
+}
+
+.serp-glyph svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.serp-glyph--inline {
+  display: inline-flex;
+  margin-right: 0.4em;
+  transform: translateY(0.02em);
+}
+
+.serp-glyph--go {
+  font-size: 1.05rem;
+  transform: translateY(0.02em);
+}
+
+.serp-glyph--plus {
+  font-size: 0.95rem;
+  transform: translateY(-0.04em);
+}
+
+.serp-typebar__go:focus-visible,
+.tree-node__plus:focus-visible,
+.float-close:focus-visible,
+.fs-back:focus-visible,
+.sound-toggle:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  outline-offset: 3px;
+}
+
 .serp-chrome__right {
   display: flex;
   gap: 0.75rem;
@@ -363,8 +404,12 @@ a {
 }
 
 .serp-typebar__go {
+  display: grid;
+  place-items: center;
   width: 2.6rem;
   height: 2.6rem;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
   border-radius: var(--control-radius, 999px);
   border: 1px solid var(--control-border, color-mix(in srgb, var(--fg) 16%, transparent));
   background: transparent;
@@ -908,8 +953,12 @@ a {
 .tree-node__plus {
   position: relative;
   z-index: 5; /* above connector corridor — owned by tree #12 */
+  display: grid;
+  place-items: center;
   width: 1.7rem;
   height: 1.7rem;
+  min-width: 1.7rem;
+  min-height: 1.7rem;
   flex-shrink: 0;
   border-radius: var(--control-radius, 999px);
   border: 1px solid var(--control-border, color-mix(in srgb, var(--fg) 14%, transparent));
@@ -954,6 +1003,13 @@ a {
   display: block;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
+}
+
+/* Expand tap area without enlarging the optical circle */
+.tree-node__plus::before {
+  content: "";
+  position: absolute;
+  inset: -0.55rem;
 }
 
 .tree-node__plus:hover:not(:disabled) {
@@ -1153,8 +1209,10 @@ html[data-ui-lang="press-slab"] .sound-toggle:active {
   border: 0;
   color: var(--fg-muted);
   cursor: pointer;
-  padding: 0.35rem 0.45rem;
-  min-height: 2.5rem;
+  padding: 0.55rem 0.65rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
 }
 
 .float-close:hover {
@@ -1299,6 +1357,8 @@ html[data-ui-lang="press-slab"] .sound-toggle:active {
 }
 
 .fs-back {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-ui);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -1306,8 +1366,8 @@ html[data-ui-lang="press-slab"] .sound-toggle:active {
   background: transparent;
   border: 0;
   color: var(--fg-muted);
-  padding: 0.35rem 0;
-  min-height: 2.5rem;
+  padding: 0.55rem 0.35rem;
+  min-height: 2.75rem;
   cursor: pointer;
 }
 
@@ -1622,8 +1682,8 @@ html[data-ui-lang="press-slab"] .sound-toggle:active {
     font-size: 0.52rem;
   }
   .fs-back {
-    min-height: 2.5rem;
-    padding: 0.55rem 0.15rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.85rem;
   }
 }
 
@@ -1648,8 +1708,30 @@ html[data-ui-lang="press-slab"] .sound-toggle:active {
     font-size: 0.5rem;
   }
   .tree-node__plus {
-    width: 1.55rem;
-    height: 1.55rem;
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  /* Comfortable ≥44px hit — optical circle stays 1.7rem */
+  .tree-node__plus::before {
+    inset: -0.7rem;
+  }
+  .serp-typebar__go {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  .fs-back {
+    min-height: 2.75rem;
+    padding: 0.65rem 0.5rem;
+  }
+  .float-close {
+    min-height: 2.75rem;
+    padding: 0.65rem 0.75rem;
+  }
+  .sound-toggle {
+    min-height: 2.75rem;
+    padding: 0.55rem 0.15rem;
   }
   .tree-edge {
     stroke-width: 1;
