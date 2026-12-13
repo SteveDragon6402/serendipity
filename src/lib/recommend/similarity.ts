@@ -4,7 +4,12 @@ import {
   vibeDistance,
   type VibeVector,
 } from "@/lib/taxonomy/vibes";
-import { isGenreId, type GenreId } from "@/lib/taxonomy/genres";
+import {
+  isGenreId,
+  sameGenreFamily as genresInSameFamily,
+  type GenreId,
+} from "@/lib/taxonomy/genres";
+import { isNonBookSku } from "@/lib/recommend/nonbook";
 
 /**
  * Trait similarity: IDF-weighted Jaccard.
@@ -88,6 +93,7 @@ export interface BranchPick {
   traitSim: number;
   sameGenre: boolean;
   sameSubgenre: boolean;
+  adjacentFamily: boolean;
   /** 0 = nearest centre line, 1 = mid, 2 = furthest out */
   radialRank: 0 | 1 | 2;
   reason: string;
@@ -109,15 +115,18 @@ type Scored = {
   traitSim: number;
   sameGenre: boolean;
   sameSubgenre: boolean;
+  adjacentFamily: boolean;
 };
 
 /**
  * HARD RULE: always return exactly 3 distinct books (A, B, C).
  * Progressive relaxation rather than fewer results.
  *
- * A — similar vibe + same genre (prefer same subgenre) → centre
- * B — similar vibe + similar traits + different genre → mid
- * C — similar vibe + different traits + different genre → outer
+ * A — same subgenre preferred, else same genre, else adjacent family → centre
+ * B — same genre, different subgenre (nearby shelf) → mid
+ * C — adjacent genre family (or wider) → outer
+ *
+ * Subgenre match is a strong ranking signal. Non-book SKUs are excluded upstream.
  */
 /** Collapse catalogue dupes / ePub variants / translator-prefix noise. */
 export function titleKey(title: string): string {
@@ -151,6 +160,7 @@ export function pickBranches(
   const pool = candidates.filter((c) => {
     if (!c.indie) return false;
     if (c.id === source.id || excludeIds.has(c.id)) return false;
+    if (isNonBookSku(c.title, c.author)) return false;
     const tk = titleKey(c.title);
     if (tk && excludedTitles.has(tk)) return false;
     return true;
@@ -166,7 +176,17 @@ export function pickBranches(
       c.genre,
       c.subgenre
     );
-    return { c, vibeSim, vibeDist, traitSim, sameGenre, sameSubgenre };
+    const adjacentFamily =
+      !sameGenre && genresInSameFamily(source.genre, c.genre);
+    return {
+      c,
+      vibeSim,
+      vibeDist,
+      traitSim,
+      sameGenre,
+      sameSubgenre,
+      adjacentFamily,
+    };
   });
 
   const used = new Set<string>();
@@ -174,54 +194,69 @@ export function pickBranches(
   const relaxationLog: string[] = [];
   let relaxed = false;
 
+  /** Subgenre match dominates; then genre; then adjacent family; then vibe. */
   const rankSort = (kind: BranchKind) => (a: Scored, b: Scored) => {
     if (kind === "A") {
       if (b.sameSubgenre !== a.sameSubgenre)
         return Number(b.sameSubgenre) - Number(a.sameSubgenre);
       if (b.sameGenre !== a.sameGenre)
         return Number(b.sameGenre) - Number(a.sameGenre);
-      return b.vibeSim - a.vibeSim || b.traitSim - a.traitSim;
+      if (b.adjacentFamily !== a.adjacentFamily)
+        return Number(b.adjacentFamily) - Number(a.adjacentFamily);
+      // Strong subgenre signal already applied; vibe secondary
+      return b.vibeSim * 0.7 + b.traitSim * 0.3 - (a.vibeSim * 0.7 + a.traitSim * 0.3);
     }
     if (kind === "B") {
-      return (
-        b.vibeSim * 0.55 +
-        b.traitSim * 0.45 -
-        (a.vibeSim * 0.55 + a.traitSim * 0.45)
-      );
+      // Prefer same genre / different subgenre
+      const score = (s: Scored) => {
+        const shelf =
+          s.sameGenre && !s.sameSubgenre
+            ? 3
+            : s.sameGenre
+              ? 2
+              : s.adjacentFamily
+                ? 1
+                : 0;
+        return shelf * 10 + s.vibeSim * 0.55 + s.traitSim * 0.25;
+      };
+      return score(b) - score(a);
     }
-    // C: high vibe, low trait overlap
-    return (
-      b.vibeSim * 0.7 - b.traitSim * 0.35 - (a.vibeSim * 0.7 - a.traitSim * 0.35)
-    );
+    // C: adjacent family preferred, then other genres with vibe affinity
+    const score = (s: Scored) => {
+      const shelf = s.adjacentFamily ? 2 : s.sameGenre ? 0 : 1;
+      return shelf * 8 + s.vibeSim * 0.7 - s.traitSim * 0.2;
+    };
+    return score(b) - score(a);
   };
 
   type Predicate = (s: Scored) => boolean;
 
   /** Progressive filters — index = relaxation level */
   const filtersA: Predicate[] = [
-    (s) => s.sameGenre && s.sameSubgenre && s.vibeSim >= 0.62,
-    (s) => s.sameGenre && s.vibeSim >= 0.55,
-    (s) => s.sameGenre && s.vibeSim >= 0.4,
+    (s) => s.sameSubgenre && s.vibeSim >= 0.5,
+    (s) => s.sameSubgenre,
+    (s) => s.sameGenre && s.vibeSim >= 0.45,
     (s) => s.sameGenre,
+    (s) => s.adjacentFamily && s.vibeSim >= 0.4,
+    (s) => s.adjacentFamily,
     (s) => s.vibeSim >= 0.55,
     () => true,
   ];
 
   const filtersB: Predicate[] = [
-    (s) => !s.sameGenre && s.vibeSim >= 0.55 && s.traitSim >= 0.18,
-    (s) => !s.sameGenre && s.vibeSim >= 0.5 && s.traitSim >= 0.12,
-    (s) => !s.sameGenre && s.vibeSim >= 0.45 && s.traitSim >= 0.06,
-    (s) => !s.sameGenre && s.traitSim >= 0.04,
+    (s) => s.sameGenre && !s.sameSubgenre && s.vibeSim >= 0.45,
+    (s) => s.sameGenre && !s.sameSubgenre,
+    (s) => s.sameGenre && s.vibeSim >= 0.4,
+    (s) => s.adjacentFamily && s.vibeSim >= 0.4,
+    (s) => s.adjacentFamily,
     (s) => !s.sameGenre && s.vibeSim >= 0.35,
-    (s) => !s.sameGenre,
     () => true,
   ];
 
   const filtersC: Predicate[] = [
-    (s) => !s.sameGenre && s.vibeSim >= 0.5 && s.traitSim <= 0.1,
-    (s) => !s.sameGenre && s.vibeSim >= 0.45 && s.traitSim <= 0.18,
-    (s) => !s.sameGenre && s.vibeSim >= 0.4 && s.traitSim <= 0.28,
-    (s) => !s.sameGenre && s.traitSim <= 0.35,
+    (s) => s.adjacentFamily && !s.sameGenre && s.vibeSim >= 0.4,
+    (s) => s.adjacentFamily && !s.sameGenre,
+    (s) => !s.sameGenre && s.vibeSim >= 0.45,
     (s) => !s.sameGenre && s.vibeSim >= 0.3,
     (s) => !s.sameGenre,
     () => true,
@@ -255,8 +290,10 @@ export function pickBranches(
       const genreNote = hit.sameSubgenre
         ? "same subgenre"
         : hit.sameGenre
-          ? "same genre family"
-          : `${hit.c.genre.replace(/-/g, " ")}`;
+          ? "same genre, nearby shelf"
+          : hit.adjacentFamily
+            ? "adjacent genre family"
+            : `${hit.c.genre.replace(/-/g, " ")}`;
       const reason =
         level === 0
           ? `${closeness} — ${genreNote}, vibe affinity ${Math.round(hit.vibeSim * 100)}%.`
@@ -269,6 +306,7 @@ export function pickBranches(
         traitSim: hit.traitSim,
         sameGenre: hit.sameGenre,
         sameSubgenre: hit.sameSubgenre,
+        adjacentFamily: hit.adjacentFamily,
         radialRank,
         reason,
         relaxationLevel: level,
@@ -298,6 +336,7 @@ export function pickBranches(
       traitSim: any.traitSim,
       sameGenre: any.sameGenre,
       sameSubgenre: any.sameSubgenre,
+      adjacentFamily: any.adjacentFamily,
       radialRank,
       reason: `Branch ${kind} · emergency fill · vibe ${any.vibeSim.toFixed(3)}`,
       relaxationLevel: 99,

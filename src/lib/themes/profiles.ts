@@ -127,7 +127,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "tokyo-neon",
     label: "Tokyo Neon",
     atmosphere: "Urban charge, night colour, propulsive streets",
-    genres: ["speculative", "crime", "literary-fiction"],
+    genres: ["fantasy", "science-fiction", "speculative", "crime", "literary-fiction"],
     vibes: v({
       warm_cold: 55,
       light_dark: 65,
@@ -181,7 +181,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "aurora",
     label: "Aurora",
     atmosphere: "Luminous bands, lyrical wonder, soft awe",
-    genres: ["poetry", "literary-fiction", "speculative"],
+    genres: ["poetry", "literary-fiction", "fantasy", "speculative"],
     vibes: v({
       warm_cold: 42,
       light_dark: 45,
@@ -235,7 +235,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "fog-moor",
     label: "Fog Moor",
     atmosphere: "Uncanny mist, folk strange, grey distance",
-    genres: ["horror-weird", "speculative", "literary-fiction"],
+    genres: ["horror-weird", "fantasy", "science-fiction", "speculative", "literary-fiction"],
     vibes: v({
       warm_cold: 62,
       light_dark: 68,
@@ -325,7 +325,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "coral-reef",
     label: "Coral Reef",
     atmosphere: "Saturated underwater colour, strange life",
-    genres: ["speculative", "literary-fiction", "poetry"],
+    genres: ["science-fiction", "fantasy", "speculative", "literary-fiction", "poetry"],
     vibes: v({
       warm_cold: 45,
       light_dark: 48,
@@ -382,7 +382,7 @@ export const THEME_PROFILES: Record<ThemeId, ThemeProfile> = {
     id: "machinery",
     label: "Machinery",
     atmosphere: "Industrial systems, procedural grind",
-    genres: ["crime", "essay", "speculative"],
+    genres: ["crime", "essay", "science-fiction", "speculative"],
     vibes: v({
       warm_cold: 70,
       light_dark: 58,

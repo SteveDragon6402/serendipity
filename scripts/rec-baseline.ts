@@ -72,7 +72,6 @@ export const BASELINE_CASES: BaselineCase[] = [
     query: "Pride and Prejudice",
     expectGenre: "romance",
     expectSubgenre: "historical-romance",
-    notes: "Classic romance / manners; may map literary+romance adjacency",
   },
   {
     query: "Beloved",
@@ -83,7 +82,7 @@ export const BASELINE_CASES: BaselineCase[] = [
     query: "The Shining",
     expectGenre: "horror-weird",
     expectSubgenre: "psychological-horror",
-    notes: "Title search may collide with The Shining Pyramid",
+    notes: "Must resolve to King, not The Shining Pyramid",
   },
   {
     query: "Circe",
@@ -97,13 +96,13 @@ export const BASELINE_CASES: BaselineCase[] = [
   },
   {
     query: "Never Let Me Go",
-    expectGenre: "speculative",
-    expectSubgenre: "literary-dystopia",
+    expectGenre: "science-fiction",
+    expectSubgenre: "literary-sf",
   },
   {
     query: "The Road",
-    expectGenre: "speculative",
-    expectSubgenre: "literary-dystopia",
+    expectGenre: "science-fiction",
+    expectSubgenre: "dystopian",
   },
   {
     query: "Klara and the Sun",
@@ -119,7 +118,7 @@ export const BASELINE_CASES: BaselineCase[] = [
     query: "Drive Your Plow Over the Bones of the Dead",
     expectGenre: "crime",
     expectSubgenre: "eco-noir",
-    notes: "Translated fiction + crime; indie title in catalogue",
+    notes: "Translated fiction + crime",
   },
   {
     query: "Frankenstein",
@@ -387,7 +386,16 @@ function printHuman(report: ReturnType<typeof runBaseline>) {
 }
 
 const asJson = process.argv.includes("--json");
+// Silence branch-relax console noise so --json stays parseable
+const _info = console.info;
+const _warn = console.warn;
+if (asJson) {
+  console.info = () => {};
+  console.warn = () => {};
+}
 const report = runBaseline();
+console.info = _info;
+console.warn = _warn;
 if (asJson) {
   console.log(JSON.stringify(report, null, 2));
 } else {
