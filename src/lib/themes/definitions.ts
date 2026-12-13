@@ -52,9 +52,9 @@ const base = (
 
 export const THEMES: Record<ThemeId, ThemeDefinition> = {
   celestial: base("celestial", "Celestial", "Night vault, nebula hush", {
-    "--bg": "#07090f", "--bg-elevated": "#0e1420", "--fg": "#e8e6df", "--fg-muted": "#9aa3b5",
+    "--bg": "#06080e", "--bg-elevated": "#0c121c", "--fg": "#e8e6df", "--fg-muted": "#9aa3b5",
     "--accent": "#c9b896", "--accent-soft": "rgba(201,184,150,0.18)", "--line": "rgba(232,230,223,0.12)",
-    "--glow": "rgba(170,190,255,0.35)", "--panel": "rgba(10,14,24,0.55)", "--danger": "#d48b8b",
+    "--glow": "rgba(150,170,255,0.32)", "--panel": "rgba(8,12,20,0.58)", "--danger": "#d48b8b",
   }, { musicMood: "stars" }),
   ocean: base("ocean", "Ocean", "Open-sea caustics", {
     "--bg": "#031820", "--bg-elevated": "#0a2a38", "--fg": "#d5f2ec", "--fg-muted": "#6f9ea8",
@@ -94,9 +94,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(168,186,108,0.2)", "--panel": "rgba(20,32,22,0.56)", "--danger": "#c4876e",
   }, { displayFont: "serif-sharp", musicMood: "garden" }),
   aurora: base("aurora", "Aurora", "Northern curtains", {
-    "--bg": "#070b14", "--bg-elevated": "#101828", "--fg": "#e7f2ff", "--fg-muted": "#8799b5",
-    "--accent": "#6dffb5", "--accent-soft": "rgba(109,255,181,0.14)", "--line": "rgba(231,242,255,0.12)",
-    "--glow": "rgba(120,160,255,0.35)", "--panel": "rgba(8,12,24,0.55)", "--danger": "#ff9a9a",
+    "--bg": "#050a12", "--bg-elevated": "#0c1624", "--fg": "#e7f2ff", "--fg-muted": "#8799b5",
+    "--accent": "#5dffb0", "--accent-soft": "rgba(93,255,176,0.14)", "--line": "rgba(231,242,255,0.12)",
+    "--glow": "rgba(160,110,255,0.34)", "--panel": "rgba(6,10,20,0.58)", "--danger": "#ff9a9a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "north" }),
   "candlelit-library": base("candlelit-library", "Candlelit Library", "Amber hush", {
     /* Single-source amber pool; distinct from multi-orb paper-lantern */
@@ -132,9 +132,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(196,110,158,0.26)", "--panel": "rgba(22,14,30,0.58)", "--danger": "#d08080",
   }, { displayFont: "humanist", musicMood: "fruit" }),
   "midnight-jazz": base("midnight-jazz", "Midnight Jazz", "Smoky blue club", {
-    "--bg": "#0c1020", "--bg-elevated": "#171d33", "--fg": "#e6e0ff", "--fg-muted": "#8f93b8",
-    "--accent": "#7aa2ff", "--accent-soft": "rgba(122,162,255,0.16)", "--line": "rgba(230,224,255,0.12)",
-    "--glow": "rgba(255,180,80,0.2)", "--panel": "rgba(12,16,32,0.55)", "--danger": "#ff8a8a",
+    "--bg": "#0a0e1c", "--bg-elevated": "#141a2e", "--fg": "#ebe6ff", "--fg-muted": "#8f93b8",
+    "--accent": "#8aabff", "--accent-soft": "rgba(138,171,255,0.16)", "--line": "rgba(235,230,255,0.12)",
+    "--glow": "rgba(255,186,92,0.26)", "--panel": "rgba(10,14,28,0.6)", "--danger": "#ff8a8a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
   "coral-reef": base("coral-reef", "Coral Reef", "Warm shallow dual caustics", {
     "--bg": "#0a1c22", "--bg-elevated": "#143640", "--fg": "#e8fff6", "--fg-muted": "#7eb8a6",
