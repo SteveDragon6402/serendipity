@@ -174,13 +174,4 @@ export async function recommendIndieForBook(
   };
 }
 
-export function buyLinks(book: Book) {
-  const isbn = book.isbn13 || book.isbn10 || "";
-  const bookshop = isbn
-    ? `https://uk.bookshop.org/book/${isbn}`
-    : `https://uk.bookshop.org/search?keywords=${encodeURIComponent(`${book.title} ${book.author}`)}`;
-  return {
-    bookshop,
-    publisher: book.publisherUrl || null,
-  };
-}
+export { buyLinks } from "@/lib/books/buy";

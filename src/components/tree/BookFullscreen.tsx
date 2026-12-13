@@ -114,109 +114,117 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
       </header>
 
       {!book && (
-        <div className="fs-loading" aria-live="polite">
-          <div className="fs-loading__plate" aria-hidden>
-            <span className="fs-loading__rule" />
-            <span className="fs-loading__mark">S</span>
-            <span className="fs-loading__press">Serendipity press</span>
-          </div>
-          <div className="fs-loading__copy">
-            <p className="loading-line loading-line--pulse">Opening the folio…</p>
-            {fetchFailed && (
-              <p className="muted">This page could not be gathered. Try Back.</p>
-            )}
+        <div className="fs-scroll">
+          <div className="fs-loading" aria-live="polite">
+            <div className="fs-loading__plate" aria-hidden>
+              <span className="fs-loading__rule" />
+              <span className="fs-loading__mark">S</span>
+              <span className="fs-loading__press">Serendipity press</span>
+            </div>
+            <div className="fs-loading__copy">
+              <p className="loading-line loading-line--pulse">Opening the folio…</p>
+              {fetchFailed && (
+                <p className="muted">This page could not be gathered. Try Back.</p>
+              )}
+            </div>
           </div>
         </div>
       )}
 
       {book && (
-        <div className="fs-grid">
-          <motion.div
-            className="fs-cover-wrap"
-            layoutId={reduced ? undefined : `book-cover-${bookId}`}
-          >
-            <BookCover
-              title={book.title}
-              author={book.author}
-              coverUrl={book.coverUrl}
-              size="hero"
-            />
-          </motion.div>
-          <motion.div
-            className="fs-main"
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...tweenSoft, delay: reduced ? 0 : 0.08 }}
-          >
-            <h1>{book.title}</h1>
-            <p className="fs-author">{book.author}</p>
-            {book.publisherName && (
-              <p className="fs-pub">
-                {book.publisherUrl ? (
-                  <a href={book.publisherUrl} target="_blank" rel="noreferrer">
-                    {book.publisherName}
-                  </a>
-                ) : (
-                  book.publisherName
+        <>
+          <div className="fs-scroll">
+            <div className="fs-grid">
+              <motion.div
+                className="fs-cover-wrap"
+                layoutId={reduced ? undefined : `book-cover-${bookId}`}
+              >
+                <BookCover
+                  title={book.title}
+                  author={book.author}
+                  coverUrl={book.coverUrl}
+                  size="hero"
+                />
+              </motion.div>
+              <motion.div
+                className="fs-main"
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ...tweenSoft, delay: reduced ? 0 : 0.08 }}
+              >
+                <h1>{book.title}</h1>
+                <p className="fs-author">{book.author}</p>
+                {book.publisherName && (
+                  <p className="fs-pub">
+                    {links?.publisher ? (
+                      <a href={links.publisher} target="_blank" rel="noreferrer">
+                        {book.publisherName}
+                      </a>
+                    ) : (
+                      book.publisherName
+                    )}
+                  </p>
                 )}
-              </p>
-            )}
-            {book.description && <p className="fs-desc">{book.description}</p>}
-            {reason && <p className="float-why">{reason}</p>}
+                {book.description && <p className="fs-desc">{book.description}</p>}
+                {reason && <p className="float-why">{reason}</p>}
 
-            {awaitingDeep && (
-              <p className="loading-line loading-line--pulse fs-gathering" aria-live="polite">
-                Gathering feel…
-              </p>
-            )}
+                {awaitingDeep && (
+                  <p className="loading-line loading-line--pulse fs-gathering" aria-live="polite">
+                    Gathering feel…
+                  </p>
+                )}
 
-            {data && (
-              <section className="fs-vibes">
-                <h2>Feel</h2>
-                <ul className="vibe-bars">
-                  {VIBE_DIMENSIONS.map((d, i) => {
-                    const v = Math.round(data.book.vibes?.[d.id] ?? 50);
-                    return (
-                      <motion.li
-                        key={d.id}
-                        initial={reduced ? false : { opacity: 0, x: -6 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          ...tweenSoft,
-                          delay: reduced ? 0 : 0.1 + i * 0.025,
-                        }}
-                      >
-                        <div className="vibe-bars__labels">
-                          <span>{d.left}</span>
-                          <span>{d.right}</span>
-                        </div>
-                        <div className="vibe-bars__track">
-                          <motion.div
-                            className="vibe-bars__thumb"
-                            initial={reduced ? false : { left: "50%" }}
-                            animate={{ left: `${v}%` }}
-                            transition={springSoft}
-                          />
-                        </div>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
+                {data && (
+                  <section className="fs-vibes">
+                    <h2>Feel</h2>
+                    <ul className="vibe-bars">
+                      {VIBE_DIMENSIONS.map((d, i) => {
+                        const v = Math.round(data.book.vibes?.[d.id] ?? 50);
+                        return (
+                          <motion.li
+                            key={d.id}
+                            initial={reduced ? false : { opacity: 0, x: -6 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              ...tweenSoft,
+                              delay: reduced ? 0 : 0.1 + i * 0.025,
+                            }}
+                          >
+                            <div className="vibe-bars__labels">
+                              <span>{d.left}</span>
+                              <span>{d.right}</span>
+                            </div>
+                            <div className="vibe-bars__track">
+                              <motion.div
+                                className="vibe-bars__thumb"
+                                initial={reduced ? false : { left: "50%" }}
+                                animate={{ left: `${v}%` }}
+                                transition={springSoft}
+                              />
+                            </div>
+                          </motion.li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                )}
 
-            {data && data.book.traits && data.book.traits.length > 0 && (
-              <section>
-                <h2>Traits</h2>
-                <ul className="trait-list">
-                  {data.book.traits.map((t) => (
-                    <li key={t}>{t.replace(/-/g, " ")}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
+                {data && data.book.traits && data.book.traits.length > 0 && (
+                  <section>
+                    <h2>Traits</h2>
+                    <ul className="trait-list">
+                      {data.book.traits.map((t) => (
+                        <li key={t}>{t.replace(/-/g, " ")}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </motion.div>
+            </div>
+          </div>
 
-            {links && (
+          {links && (
+            <div className="fs-footer">
               <div className="buy-row">
                 <a
                   className="buy-btn"
@@ -237,9 +245,9 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
                   </a>
                 )}
               </div>
-            )}
-          </motion.div>
-        </div>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
