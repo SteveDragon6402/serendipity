@@ -94,9 +94,12 @@ export function ThemeCanvas({ theme, reducedMotion }: Props) {
       });
 
       // Film grain (monochrome, screen-locked)
-      ctx.globalAlpha = theme === "ink-paper" || theme === "brutalist" || theme === "arctic-ice"
-        ? 0.1
-        : 0.065;
+      const lightField =
+        theme === "ink-paper" ||
+        theme === "brutalist" ||
+        theme === "arctic-ice" ||
+        theme === "wheatfield";
+      ctx.globalAlpha = lightField ? 0.1 : 0.065;
       const pattern = ctx.createPattern(grain, "repeat");
       if (pattern) {
         ctx.fillStyle = pattern;
@@ -104,11 +107,8 @@ export function ThemeCanvas({ theme, reducedMotion }: Props) {
       }
       ctx.globalAlpha = 1;
 
-      // Vignette — lighter on paper themes
-      const vigStrength =
-        theme === "ink-paper" || theme === "brutalist" || theme === "arctic-ice"
-          ? 0.22
-          : 0.48;
+      // Vignette — lighter on paper / light-heat fields
+      const vigStrength = lightField ? 0.22 : 0.48;
       const vig = ctx.createRadialGradient(
         w * 0.5,
         h * 0.42,

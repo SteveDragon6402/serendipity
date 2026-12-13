@@ -67,9 +67,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(110,168,78,0.3)", "--panel": "rgba(8,20,12,0.58)", "--danger": "#d4a28a",
   }, { displayFont: "humanist", musicMood: "canopy" }),
   "desert-dusk": base("desert-dusk", "Desert Dusk", "Heat haze", {
-    "--bg": "#1a0f0c", "--bg-elevated": "#2a1712", "--fg": "#f3e2d0", "--fg-muted": "#b58d72",
-    "--accent": "#e08a4d", "--accent-soft": "rgba(224,138,77,0.16)", "--line": "rgba(243,226,208,0.12)",
-    "--glow": "rgba(230,140,80,0.28)", "--panel": "rgba(28,14,10,0.55)", "--danger": "#d46b6b",
+    "--bg": "#160e0b", "--bg-elevated": "#2a1712", "--fg": "#f6e6d4", "--fg-muted": "#b58d72",
+    "--accent": "#e08a4d", "--accent-soft": "rgba(224,138,77,0.16)", "--line": "rgba(243,226,208,0.14)",
+    "--glow": "rgba(230,140,80,0.3)", "--panel": "rgba(22,12,10,0.62)", "--danger": "#d46b6b",
   }, { displayFont: "serif-sharp", musicMood: "heat" }),
   "rain-glass": base("rain-glass", "Rain on Glass", "Fogged cool pane", {
     "--bg": "#b8c4d0", "--bg-elevated": "#cdd6e0", "--fg": "#121820", "--fg-muted": "#3e4e5e",
@@ -116,9 +116,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(188,196,186,0.18)", "--panel": "rgba(26,30,28,0.58)", "--danger": "#c09090",
   }, { displayFont: "serif-sharp", musicMood: "mist" }),
   volcanic: base("volcanic", "Volcanic", "Basalt embers", {
-    "--bg": "#100808", "--bg-elevated": "#1e0e0c", "--fg": "#f5e6de", "--fg-muted": "#a88880",
-    "--accent": "#ff5a2a", "--accent-soft": "rgba(255,90,42,0.14)", "--line": "rgba(245,230,222,0.12)",
-    "--glow": "rgba(255,80,40,0.3)", "--panel": "rgba(18,8,8,0.55)", "--danger": "#ff8080",
+    "--bg": "#0a0505", "--bg-elevated": "#1a0c0a", "--fg": "#f7ebe4", "--fg-muted": "#a88880",
+    "--accent": "#ff4a1a", "--accent-soft": "rgba(255,74,26,0.14)", "--line": "rgba(245,230,222,0.14)",
+    "--glow": "rgba(255,70,30,0.32)", "--panel": "rgba(12,6,6,0.64)", "--danger": "#ff8080",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "magma" }),
   "arctic-ice": base("arctic-ice", "Arctic Ice", "Fracture light", {
     /* Cool high-key ice — deliberately not cream paper; deep ink for meta contrast */
@@ -142,9 +142,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(50,230,210,0.32)", "--panel": "rgba(10,28,34,0.55)", "--danger": "#ff9a9a",
   }, { displayFont: "humanist", musicMood: "tide" }),
   wheatfield: base("wheatfield", "Wheatfield", "Late summer grain", {
-    "--bg": "#1c160c", "--bg-elevated": "#2c2212", "--fg": "#f3e6c4", "--fg-muted": "#b5a278",
-    "--accent": "#e0b84a", "--accent-soft": "rgba(224,184,74,0.16)", "--line": "rgba(243,230,196,0.12)",
-    "--glow": "rgba(224,184,74,0.25)", "--panel": "rgba(28,22,12,0.55)", "--danger": "#d08070",
+    "--bg": "#ebe0b8", "--bg-elevated": "#ddd0a0", "--fg": "#2a2210", "--fg-muted": "#6a5c38",
+    "--accent": "#a67c1a", "--accent-soft": "rgba(166,124,26,0.14)", "--line": "rgba(42,34,16,0.16)",
+    "--glow": "rgba(255,220,120,0.45)", "--panel": "rgba(235,224,184,0.74)", "--danger": "#8b3a3a",
   }, { displayFont: "serif-sharp", bodyFont: "slab", musicMood: "heat" }),
   mercury: base("mercury", "Mercury", "Liquid metal sheen", {
     /* PRESS SLAB — cooler metal, brighter silver for chrome dies */
@@ -171,9 +171,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(255,50,80,0.32)", "--panel": "rgba(16,6,10,0.62)", "--danger": "#ff8080",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
   "saffron-dust": base("saffron-dust", "Saffron Dust", "Spice-light air", {
-    "--bg": "#1a140c", "--bg-elevated": "#2a2010", "--fg": "#fff0d8", "--fg-muted": "#b8a078",
-    "--accent": "#ffb020", "--accent-soft": "rgba(255,176,32,0.16)", "--line": "rgba(255,240,216,0.12)",
-    "--glow": "rgba(255,176,32,0.28)", "--panel": "rgba(26,20,12,0.55)", "--danger": "#e07070",
+    "--bg": "#1c150c", "--bg-elevated": "#2e2412", "--fg": "#fff4e0", "--fg-muted": "#b8a078",
+    "--accent": "#ffb018", "--accent-soft": "rgba(255,176,24,0.16)", "--line": "rgba(255,240,216,0.14)",
+    "--glow": "rgba(255,190,60,0.3)", "--panel": "rgba(28,22,12,0.6)", "--danger": "#e07070",
   }, { displayFont: "serif-sharp", musicMood: "heat" }),
   "deep-well": base("deep-well", "Deep Well", "Abyss aperture descent", {
     "--bg": "#04060c", "--bg-elevated": "#0a1018", "--fg": "#dce8f4", "--fg-muted": "#6e849c",
