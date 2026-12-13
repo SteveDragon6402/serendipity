@@ -453,7 +453,7 @@ const botanical: Painter = (m) => {
       Math.cos(time * 0.22 + i * 0.9) * 7 +
       (fbm(i * 0.4 + time * 0.08, hash2(i, 8) * 2, 2) - 0.5) * 14;
     let x = hash2(i, 2) * w + brownian;
-    let y = reducedMotion
+    const y = reducedMotion
       ? hash2(i, 5) * h * 0.85 + h * 0.08
       : h - ((time * rise * h + hash2(i, 5) * h) % (h * 1.12));
     if (pointer.active) {
@@ -857,7 +857,7 @@ const orchardDusk: Painter = (m) => {
       hash2(i, 131) * w +
       Math.sin(time * 0.28 + i) * 18 +
       (fbm(i * 0.3 + time * 0.05, 2.2, 2) - 0.5) * 20;
-    let y = reducedMotion
+    const y = reducedMotion
       ? hash2(i, 132) * h
       : ((time * fall * h + hash2(i, 132) * h) % (h + 28)) - 14;
     x += (swirl.x - x) * 0.02 * Math.sin(time * 0.18 + i);
