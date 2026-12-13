@@ -6,6 +6,13 @@ import {
   Instrument_Serif,
   Newsreader,
 } from "next/font/google";
+import { THEMES } from "@/lib/themes/definitions";
+import {
+  FONT_FACES,
+  THEME_FACE_OVERRIDES,
+  THEME_TYPE_ORDER,
+  resolveThemeTypography,
+} from "@/lib/themes/typography";
 import "./type-specimen.css";
 
 export const metadata: Metadata = {
@@ -243,6 +250,56 @@ export default function TypeSpecimenPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section
+        className="type-specimen__theme-map"
+        aria-label="Per-theme OFL face map"
+      >
+        <div className="type-specimen__ladder-head">
+          <h2>Per-theme faces</h2>
+          <p>
+            Distinctive OFL pairs via{" "}
+            <code>THEME_FACE_OVERRIDES</code>. UI chrome locked to Instrument
+            Sans. Registry: <code>src/lib/themes/typography.ts</code>.
+          </p>
+        </div>
+        <div className="type-specimen__theme-table-wrap">
+          <table className="type-specimen__theme-table">
+            <thead>
+              <tr>
+                <th scope="col">Theme</th>
+                <th scope="col">Display</th>
+                <th scope="col">Body</th>
+                <th scope="col">Licence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {THEME_TYPE_ORDER.map((id) => {
+                const type = resolveThemeTypography(id);
+                const display = FONT_FACES[type.displayFace];
+                const body = FONT_FACES[type.bodyFace];
+                const override = THEME_FACE_OVERRIDES[id];
+                return (
+                  <tr key={id}>
+                    <th scope="row">
+                      {THEMES[id].label}
+                      <span className="type-specimen__theme-id"> {id}</span>
+                      {override ? null : (
+                        <span className="type-specimen__theme-id"> · role</span>
+                      )}
+                    </th>
+                    <td>{display.id}</td>
+                    <td>{body.id}</td>
+                    <td>
+                      {display.licence}/{body.licence}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 
