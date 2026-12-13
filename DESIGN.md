@@ -75,22 +75,54 @@ Research agent briefs (Phase 1) are archived under `/opt/cursor/artifacts/inspo-
 ## 4. Type system
 
 **Usability lock (every theme):** same roles, sizes, hierarchy; UI chrome always **Instrument Sans**.  
-**Multi-design display/body:** each theme maps `displayFont` / `bodyFont` onto distinct OFL faces (see §10 + `ThemeProvider`).
+**Multi-design display/body:** each theme resolves a distinctive OFL pair via `THEME_FACE_OVERRIDES` in `src/lib/themes/typography.ts` (roles remain fallback buckets).
 
-| Token | Face (OFL / `next/font`) | Used for |
+### Role fallbacks (when no override)
+
+| Token | Face (OFL / `next/font`) |
+|---|---|
+| `editorial` | Newsreader |
+| `serif-sharp` | Fraunces |
+| `humanist` | Instrument Serif |
+| `geometric` | Space Grotesk |
+| `mono-lit` | IBM Plex Mono |
+| `bodyFont: serif` | Literata |
+| `bodyFont: sans` | Instrument Sans |
+| `bodyFont: slab` | Bitter |
+| UI (locked) | Instrument Sans |
+
+### Per-theme faces (all OFL · `next/font/google`)
+
+| Theme | Display | Body |
 |---|---|---|
-| `editorial` | Newsreader | Celestial, candlelit-library (optical literary default) |
-| `serif-sharp` | Fraunces | Ink-paper, botanical, fog-moor, wheatfield, paper-lantern, saffron-dust, desert-dusk |
-| `humanist` | Instrument Serif (display) + Literata (body when serif) | Ocean, forest, rain-glass, arctic-ice, orchard-dusk, coral-reef, deep-well |
-| `geometric` | Space Grotesk | Tokyo neon, aurora, brutalist, volcanic, midnight-jazz, cinema-red, machinery |
-| `mono-lit` | IBM Plex Mono | Mercury |
-| `bodyFont: sans` | Instrument Sans | Body on geometric / rain / arctic / etc. |
-| `bodyFont: slab` | Fraunces | Wheatfield body |
-| UI (locked) | Instrument Sans | Sound, authors, buttons, whispers |
+| celestial | Newsreader | Literata |
+| ocean | Libre Baskerville | Source Serif 4 |
+| forest | Spectral | Literata |
+| desert-dusk | Fraunces | Source Serif 4 |
+| rain-glass | Bodoni Moda | Instrument Sans |
+| tokyo-neon | Syne | Space Grotesk |
+| ink-paper | EB Garamond | Literata |
+| botanical | Young Serif | Literata |
+| aurora | Unbounded | Space Grotesk |
+| candlelit-library | Instrument Serif | Newsreader |
+| brutalist | Archivo | IBM Plex Sans |
+| fog-moor | Lora | Source Serif 4 |
+| volcanic | Oswald | Space Grotesk |
+| arctic-ice | Alegreya Sans | Instrument Sans |
+| orchard-dusk | Playfair Display | Literata |
+| midnight-jazz | Bricolage Grotesque | IBM Plex Sans |
+| coral-reef | Petrona | Literata |
+| wheatfield | Bitter | Bitter |
+| mercury | IBM Plex Mono | IBM Plex Sans |
+| machinery | Chakra Petch | IBM Plex Sans |
+| paper-lantern | Gilda Display | Literata |
+| cinema-red | Barlow Condensed | DM Sans |
+| saffron-dust | Alegreya | Source Serif 4 |
+| deep-well | Crimson Pro | Instrument Sans |
 
-Default empty-state stacks: Newsreader display/body + Instrument Sans UI. Specimens: `/atelier/type`. Optical weight/tracking overrides via `--display-weight` / `--display-tracking` / `--title-tracking` (ink-paper, brutalist, machinery, mercury, tokyo-neon, cinema-red, …).
+Default empty-state stacks: Newsreader display + Literata body + Instrument Sans UI. Specimens: `/atelier/type`. Optical weight/tracking overrides via `--display-weight` / `--display-tracking` / `--title-tracking`.
 
-**Architecture:** `src/lib/themes/typography.ts` registries (`FONT_FACES`, role maps, `THEME_FACE_OVERRIDES`). ThemeProvider applies resolved stacks. Parallel typography agents add distinctive OFL faces via the override table + `layout.tsx` loads — not via painters.
+**Architecture:** `src/lib/themes/typography.ts` registries (`FONT_FACES`, role maps, `THEME_FACE_OVERRIDES`). ThemeProvider applies resolved stacks. Face loads live in `layout.tsx` only — not painters.
 
 No Inter, Roboto, Arial as primary. UI chrome languages: **QUIET RULE** vs **PRESS SLAB** (`07-ui-direction-chosen.md`).
 

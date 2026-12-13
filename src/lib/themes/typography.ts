@@ -21,7 +21,30 @@ export type FontFaceId =
   | "space-grotesk"
   | "plex-mono"
   | "literata"
-  | "instrument-sans";
+  | "instrument-sans"
+  | "libre-baskerville"
+  | "source-serif-4"
+  | "spectral"
+  | "bodoni-moda"
+  | "syne"
+  | "eb-garamond"
+  | "young-serif"
+  | "unbounded"
+  | "archivo"
+  | "ibm-plex-sans"
+  | "lora"
+  | "oswald"
+  | "alegreya-sans"
+  | "playfair-display"
+  | "bricolage-grotesque"
+  | "petrona"
+  | "bitter"
+  | "chakra-petch"
+  | "gilda-display"
+  | "barlow-condensed"
+  | "alegreya"
+  | "crimson-pro"
+  | "dm-sans";
 
 export type DisplayRole = ThemeDefinition["displayFont"];
 export type BodyRole = ThemeDefinition["bodyFont"];
@@ -37,39 +60,42 @@ export type FontFaceMeta = {
   notes: string;
 };
 
+const SERIF_FALLBACK = "'Iowan Old Style', Georgia, serif";
+const SANS_FALLBACK = "'Avenir Next', system-ui, sans-serif";
+
 /** Registry of production-cleared faces. Typography agents extend here. */
 export const FONT_FACES: Record<FontFaceId, FontFaceMeta> = {
   newsreader: {
     id: "newsreader",
     cssVar: "--font-newsreader",
-    fallback: "'Iowan Old Style', Georgia, serif",
+    fallback: SERIF_FALLBACK,
     licence: "OFL",
     source: "next/font/google",
-    notes: "Optical editorial default (display + literary body)",
+    notes: "Optical editorial default (celestial display; candlelit body)",
   },
   fraunces: {
     id: "fraunces",
     cssVar: "--font-fraunces",
-    fallback: "'Iowan Old Style', Georgia, serif",
+    fallback: SERIF_FALLBACK,
     licence: "OFL",
     source: "next/font/google",
-    notes: "Soft wonk serif / slab body (serif-sharp, wheatfield)",
+    notes: "Soft wonk serif (desert-dusk display; role fallback serif-sharp/slab)",
   },
   "instrument-serif": {
     id: "instrument-serif",
     cssVar: "--font-instrument-serif",
-    fallback: "'Iowan Old Style', Georgia, serif",
+    fallback: SERIF_FALLBACK,
     licence: "OFL",
     source: "next/font/google",
-    notes: "Humanist display",
+    notes: "Warm contemporary display (candlelit-library)",
   },
   "space-grotesk": {
     id: "space-grotesk",
     cssVar: "--font-space-grotesk",
-    fallback: "'Avenir Next', system-ui, sans-serif",
+    fallback: SANS_FALLBACK,
     licence: "OFL",
     source: "next/font/google",
-    notes: "Geometric display",
+    notes: "Technical grotesk body (tokyo-neon, aurora, volcanic)",
   },
   "plex-mono": {
     id: "plex-mono",
@@ -85,15 +111,199 @@ export const FONT_FACES: Record<FontFaceId, FontFaceMeta> = {
     fallback: "Georgia, serif",
     licence: "OFL",
     source: "next/font/google",
-    notes: "Long-reading serif body",
+    notes: "Long-reading serif body (shared literary bucket)",
   },
   "instrument-sans": {
     id: "instrument-sans",
     cssVar: "--font-instrument-sans",
-    fallback: "'Avenir Next', system-ui, sans-serif",
+    fallback: SANS_FALLBACK,
     licence: "OFL",
     source: "next/font/google",
-    notes: "UI chrome lock + sans body",
+    notes: "UI chrome lock + sans body (rain-glass, arctic-ice, deep-well)",
+  },
+  "libre-baskerville": {
+    id: "libre-baskerville",
+    cssVar: "--font-libre-baskerville",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Maritime book serif (ocean display)",
+  },
+  "source-serif-4": {
+    id: "source-serif-4",
+    cssVar: "--font-source-serif-4",
+    fallback: "Georgia, serif",
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Optical serif body (ocean, desert-dusk, fog-moor, saffron-dust)",
+  },
+  spectral: {
+    id: "spectral",
+    cssVar: "--font-spectral",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Canopy editorial display (forest)",
+  },
+  "bodoni-moda": {
+    id: "bodoni-moda",
+    cssVar: "--font-bodoni-moda",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Grey high-contrast editorial (rain-glass display)",
+  },
+  syne: {
+    id: "syne",
+    cssVar: "--font-syne",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Neon geometry display (tokyo-neon)",
+  },
+  "eb-garamond": {
+    id: "eb-garamond",
+    cssVar: "--font-eb-garamond",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Letterpress Garamond (ink-paper display)",
+  },
+  "young-serif": {
+    id: "young-serif",
+    cssVar: "--font-young-serif",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Herbarium specimen serif (botanical display)",
+  },
+  unbounded: {
+    id: "unbounded",
+    cssVar: "--font-unbounded",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Northern curtain energy (aurora display)",
+  },
+  archivo: {
+    id: "archivo",
+    cssVar: "--font-archivo",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Hard daylight neo-grotesk (brutalist display)",
+  },
+  "ibm-plex-sans": {
+    id: "ibm-plex-sans",
+    cssVar: "--font-ibm-plex-sans",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Quiet industrial sans body (brutalist, jazz, mercury, machinery)",
+  },
+  lora: {
+    id: "lora",
+    cssVar: "--font-lora",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Heather transitional display (fog-moor)",
+  },
+  oswald: {
+    id: "oswald",
+    cssVar: "--font-oswald",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Basalt condensed display (volcanic); tree-legible vs Bebas",
+  },
+  "alegreya-sans": {
+    id: "alegreya-sans",
+    cssVar: "--font-alegreya-sans",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Fracture-light humanist sans (arctic-ice display)",
+  },
+  "playfair-display": {
+    id: "playfair-display",
+    cssVar: "--font-playfair-display",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Late-fruit high-contrast editorial (orchard-dusk)",
+  },
+  "bricolage-grotesque": {
+    id: "bricolage-grotesque",
+    cssVar: "--font-bricolage-grotesque",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Smoky club geometry (midnight-jazz display)",
+  },
+  petrona: {
+    id: "petrona",
+    cssVar: "--font-petrona",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Warm reef soft-serif (coral-reef display)",
+  },
+  bitter: {
+    id: "bitter",
+    cssVar: "--font-bitter",
+    fallback: "'Rockwell', Georgia, serif",
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Late-summer grain slab (wheatfield display + body)",
+  },
+  "chakra-petch": {
+    id: "chakra-petch",
+    cssVar: "--font-chakra-petch",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Industrial techno pulse (machinery display)",
+  },
+  "gilda-display": {
+    id: "gilda-display",
+    cssVar: "--font-gilda-display",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Festival warm display serif (paper-lantern)",
+  },
+  "barlow-condensed": {
+    id: "barlow-condensed",
+    cssVar: "--font-barlow-condensed",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Velvet title-card condensed (cinema-red display)",
+  },
+  alegreya: {
+    id: "alegreya",
+    cssVar: "--font-alegreya",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Spice-book oldstyle (saffron-dust display)",
+  },
+  "crimson-pro": {
+    id: "crimson-pro",
+    cssVar: "--font-crimson-pro",
+    fallback: SERIF_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Vertical dark-water display (deep-well)",
+  },
+  "dm-sans": {
+    id: "dm-sans",
+    cssVar: "--font-dm-sans",
+    fallback: SANS_FALLBACK,
+    licence: "OFL",
+    source: "next/font/google",
+    notes: "Cinema body grotesk (cinema-red)",
   },
 };
 
@@ -109,18 +319,40 @@ export const DISPLAY_ROLE_FACE: Record<DisplayRole, FontFaceId> = {
 export const BODY_ROLE_FACE: Record<BodyRole, FontFaceId> = {
   serif: "literata",
   sans: "instrument-sans",
-  slab: "fraunces",
+  slab: "bitter",
 };
 
 /**
- * Per-theme face overrides — empty by default after foundation.
- * Typography brief (09) fills distinctive OFL picks without touching painters.
+ * Per-theme distinctive OFL faces (brief 09).
+ * One display + one body per theme; UI chrome stays instrument-sans.
  */
 export const THEME_FACE_OVERRIDES: Partial<
   Record<ThemeId, { display?: FontFaceId; body?: FontFaceId }>
 > = {
-  // Intentionally empty: architecture only. Example (do not ship casually):
-  // "tokyo-neon": { display: "space-grotesk", body: "instrument-sans" },
+  celestial: { display: "newsreader", body: "literata" },
+  ocean: { display: "libre-baskerville", body: "source-serif-4" },
+  forest: { display: "spectral", body: "literata" },
+  "desert-dusk": { display: "fraunces", body: "source-serif-4" },
+  "rain-glass": { display: "bodoni-moda", body: "instrument-sans" },
+  "tokyo-neon": { display: "syne", body: "space-grotesk" },
+  "ink-paper": { display: "eb-garamond", body: "literata" },
+  botanical: { display: "young-serif", body: "literata" },
+  aurora: { display: "unbounded", body: "space-grotesk" },
+  "candlelit-library": { display: "instrument-serif", body: "newsreader" },
+  brutalist: { display: "archivo", body: "ibm-plex-sans" },
+  "fog-moor": { display: "lora", body: "source-serif-4" },
+  volcanic: { display: "oswald", body: "space-grotesk" },
+  "arctic-ice": { display: "alegreya-sans", body: "instrument-sans" },
+  "orchard-dusk": { display: "playfair-display", body: "literata" },
+  "midnight-jazz": { display: "bricolage-grotesque", body: "ibm-plex-sans" },
+  "coral-reef": { display: "petrona", body: "literata" },
+  wheatfield: { display: "bitter", body: "bitter" },
+  mercury: { display: "plex-mono", body: "ibm-plex-sans" },
+  machinery: { display: "chakra-petch", body: "ibm-plex-sans" },
+  "paper-lantern": { display: "gilda-display", body: "literata" },
+  "cinema-red": { display: "barlow-condensed", body: "dm-sans" },
+  "saffron-dust": { display: "alegreya", body: "source-serif-4" },
+  "deep-well": { display: "crimson-pro", body: "instrument-sans" },
 };
 
 export type ThemeTypeOptics = {
@@ -137,7 +369,7 @@ export const TYPE_OPTICS: Partial<Record<ThemeId, ThemeTypeOptics>> = {
     titleTracking: "0.01em",
   },
   brutalist: {
-    displayWeight: "600",
+    displayWeight: "700",
     displayTracking: "0em",
     titleTracking: "0.02em",
   },
@@ -152,20 +384,21 @@ export const TYPE_OPTICS: Partial<Record<ThemeId, ThemeTypeOptics>> = {
     titleTracking: "0.06em",
   },
   "tokyo-neon": {
-    displayWeight: "600",
+    displayWeight: "700",
     displayTracking: "0.01em",
     titleTracking: "0.02em",
   },
   "cinema-red": {
     displayWeight: "600",
-    displayTracking: "-0.01em",
+    displayTracking: "0.01em",
+    titleTracking: "0.02em",
   },
   "candlelit-library": {
-    displayWeight: "500",
+    displayWeight: "400",
     displayTracking: "-0.015em",
   },
   botanical: {
-    displayWeight: "500",
+    displayWeight: "400",
     displayTracking: "-0.01em",
   },
   "arctic-ice": {
@@ -174,7 +407,24 @@ export const TYPE_OPTICS: Partial<Record<ThemeId, ThemeTypeOptics>> = {
   },
   volcanic: {
     displayWeight: "600",
-    displayTracking: "0em",
+    displayTracking: "0.02em",
+    titleTracking: "0.03em",
+  },
+  aurora: {
+    displayWeight: "600",
+    displayTracking: "-0.01em",
+  },
+  "paper-lantern": {
+    displayWeight: "400",
+    displayTracking: "-0.01em",
+  },
+  "midnight-jazz": {
+    displayWeight: "600",
+    displayTracking: "-0.01em",
+  },
+  "rain-glass": {
+    displayWeight: "500",
+    displayTracking: "-0.015em",
   },
 };
 
@@ -216,3 +466,6 @@ export function resolveThemeTypography(theme: ThemeId): ResolvedTypography {
     },
   };
 }
+
+/** Stable theme order for specimens / docs. */
+export const THEME_TYPE_ORDER: ThemeId[] = Object.keys(THEMES) as ThemeId[];

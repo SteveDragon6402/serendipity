@@ -294,6 +294,60 @@
   opacity: 0.85;
 }
 
+.type-specimen__theme-map {
+  max-width: 52rem;
+  margin: 0 auto 3.5rem;
+}
+
+.type-specimen__theme-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(232, 230, 223, 0.12);
+  border-radius: 0.5rem;
+}
+
+.type-specimen__theme-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.type-specimen__theme-table th,
+.type-specimen__theme-table td {
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(232, 230, 223, 0.08);
+  vertical-align: top;
+}
+
+.type-specimen__theme-table thead th {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa3b5;
+  font-weight: 500;
+}
+
+.type-specimen__theme-table tbody th {
+  font-weight: 500;
+  color: #e8e6df;
+}
+
+.type-specimen__theme-id {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #9aa3b5;
+}
+
+.type-specimen__theme-table td {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #c9b896;
+}
+
 .type-specimen__footer {
   max-width: 52rem;
   margin: 0 auto;
