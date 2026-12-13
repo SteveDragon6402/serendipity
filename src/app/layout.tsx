@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Alegreya,
   Alegreya_Sans,
@@ -274,6 +274,13 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Serendipity",
   description: "Name any book. Three indie companions, grown by feel.",
+};
+
+/** Safe-area insets for 375 / notched phones (float footer, chrome, Back). */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 const fontVars = [
