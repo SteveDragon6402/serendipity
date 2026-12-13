@@ -177,8 +177,8 @@ a {
   color: var(--fg);
   font-family: var(--font-display);
   font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--title-tracking, 0.01em);
   cursor: pointer;
   padding: 0;
   opacity: 0.88;
@@ -228,9 +228,9 @@ a {
 .serp-landing__mark {
   margin: 0 0 1.1rem;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: var(--display-weight, 500);
   font-size: clamp(3.2rem, 9vw, 5.6rem);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--display-tracking, -0.02em);
   line-height: 0.95;
   color: var(--fg);
 }
@@ -666,15 +666,20 @@ a {
   flex-direction: column;
   gap: 0.18rem;
   width: 100%;
-  padding: 0 0.1rem;
+  padding: 0.12rem 0.15rem;
   text-align: center;
+  position: relative;
+  z-index: 4;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  border-radius: 2px;
 }
 
 .tree-node__title {
   font-family: var(--font-display);
   font-size: 0.95rem;
   line-height: 1.18;
-  font-weight: 500;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--title-tracking, 0em);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1076,6 +1081,58 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .book-cover--tree {
     width: 96px;
     height: 144px;
+  }
+  .tree-node {
+    width: 96px;
+    gap: 0.5rem;
+  }
+  .tree-node__title {
+    font-size: 0.82rem;
+  }
+  .tree-node__author {
+    font-size: 0.52rem;
+  }
+  .float-card {
+    max-width: min(640px, calc(100vw - 1.25rem));
+    max-height: min(92dvh, 720px);
+  }
+  .float-footer {
+    position: sticky;
+    bottom: 0;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .fs-back {
+    min-height: 2.5rem;
+    padding: 0.55rem 0.85rem;
+  }
+}
+
+/* Phone / 375 optical well — triad fan clear-floor */
+@media (max-width: 480px) {
+  .serp-chrome {
+    padding: 0.95rem 0.85rem;
+  }
+  .book-cover--tree {
+    width: 88px;
+    height: 132px;
+  }
+  .tree-node {
+    width: 88px;
+    gap: 0.45rem;
+  }
+  .tree-node__plus {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+  .float-card {
+    width: calc(100vw - 1rem);
+    margin: 0.5rem;
+  }
+  .float-body h2 {
+    font-size: clamp(1.35rem, 6vw, 1.7rem);
+  }
+  .fs-shell {
+    padding: 0.75rem 0.85rem 1.25rem;
   }
 }
 

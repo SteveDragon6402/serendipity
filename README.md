@@ -1,174 +1,123 @@
 # Serendipity
 
-A design-led, local-only indie book recommendation site by **Aryan** (UK).
+A design-led, **local-only** indie book recommendation site.
 
-Type any book title — mainstream or indie — and receive **three indie-published** companions matched by genre, themes, and a scored “web of vibes”. The atmosphere of the site (typography, palette, generative background, ambient sound) shifts with the book you enter or open.
+Type any book title — mainstream or indie — and receive **three indie-published** companions matched by genre, themes, and a scored “web of vibes”. The atmosphere (palette, generative background, type roles, ambient sound) shifts with the book you enter or open.
 
 No hosting or deploy is required. Everything runs on your machine.
 
+**GitHub (private):** https://github.com/SteveDragon6402/serendipity
+
 ---
 
-## Quick start
+## Quick start (fresh clone — tested)
+
+Prerequisites:
+
+- **Node.js 20+** (Node 22 works)
+- **npm** (ships with Node; this repo uses `package-lock.json`, not pnpm)
+- Optional: **Ollama** only if you want to score *new* books with a local LLM. **Not required** to browse the shipped catalogue.
 
 ```bash
-# 1. Install dependencies
+# 1. Clone
+git clone https://github.com/SteveDragon6402/serendipity.git
+cd serendipity
+
+# 2. Install dependencies
 npm install
 
-# 2. Start Ollama and pull a local model (default provider — free, no API key)
-ollama serve
-ollama pull qwen2.5:3b
-# Preferred when you have ~8GB+ RAM spare:
-# ollama pull qwen2.5:7b
-# ollama pull llama3.1:8b
-
-# 3. Copy env and seed the SQLite database
+# 3. Env (no secrets required for local browse)
 cp .env.example .env
+
+# 4. Build SQLite from the shipped catalogue snapshot + scores
+#    (loads data/catalogues/serendipity-snapshot.jsonl — ~7MB, no API keys)
 npm run setup
 
-# 4. Run the site
+# 5. Start the app
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open **http://localhost:3000**.
 
-### Optional: Anthropic instead of Ollama
+### What `npm run setup` does
+
+1. `db:migrate` — creates `data/serendipity.db`
+2. `db:load-snapshot` — imports publishers, books, and vibe scores from `data/catalogues/serendipity-snapshot.jsonl`
+
+You do **not** need to re-run scoring or ingest for a normal local run.
+
+### Ollama — required or not?
+
+| Goal | Ollama needed? |
+| --- | --- |
+| Run the site, search titles already in the catalogue, grow the tree | **No** |
+| Score brand-new titles the snapshot doesn’t cover (optional enrichment) | Yes — see below |
+
+Without Ollama, lookup still works for known books. Unknown titles may fall back to Open Library / Google Books bibliographic data and heuristic vibes (no API key required at low volume).
+
+Optional local scoring:
 
 ```bash
-# .env
+ollama serve
+ollama pull qwen2.5:3b   # or qwen2.5:7b if you have RAM
+# .env already defaults to LLM_PROVIDER=ollama
+npm run db:score -- --limit=20
+```
+
+### Optional Anthropic instead of Ollama
+
+Edit `.env` (never commit real keys):
+
+```bash
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-...
 ```
-
-Never commit real keys. `.env` is gitignored.
-
-### Optional: enrich covers/subjects from Open Library
-
-```bash
-npm run db:ingest:openlibrary
-```
-
-Polite rate-limiting is built in. Safe to re-run.
 
 ---
 
 ## What it does
 
-1. **Landing** — hyper-minimal: brand + search.
-2. **Results** — three indie recommendations with plain-language “why”.
-3. **Deep book page** — description, vibes, themes, reception summary, Bookshop.org UK + publisher links, further exploration.
-4. **Themes** — default celestial night sky, plus 14 alternate atmospheres that animate and transition with the active book.
+1. **Landing** — brand + type a title.
+2. **Tree** — centre book → exactly three indie branches; `+` grows another triad.
+3. **Float → fullscreen → Back/Esc** — deep view without losing camera.
+4. **Themes** — multi-design atmospheres (24 kept); usability chrome stays consistent.
 5. **Sound** — generative ambient Web Audio, **off until you toggle it**.
 
 ---
 
-## Indie publishers (12)
+## Indie publishers
 
-Mostly UK presses with a strong editorial identity. Lolli Editions was considered but is on hiatus, so it was not included.
+Fitzcarraldo Editions · And Other Stories · Galley Beggar Press · Peirene Press · Tilted Axis Press · Influx Press · Salt Publishing · Daunt Books Publishing · Charco Press · Prototype Publishing · Dead Ink Books · Two Dollar Radio
 
-| Press | Why |
+Catalogues were collated as curated bibliographic data and merged into SQLite. Descriptions are **original paraphrases**, not wholesale jacket copy.
+
+---
+
+## Data in this repo
+
+| Path | Purpose |
 | --- | --- |
-| **Fitzcarraldo Editions** (London) | International Booker house; austere literary fiction & essays |
-| **And Other Stories** (Sheffield) | Cooperative; adventurous translated & English-language fiction |
-| **Galley Beggar Press** (Norwich) | Small-but-mighty formal risk-takers |
-| **Peirene Press** (London) | Contemporary European novellas |
-| **Tilted Axis Press** (London) | Radical Asian & translated writing |
-| **Influx Press** (London) | Place, weirdness, political edge |
-| **Salt Publishing** (Cromer) | Bold fiction/poetry since 1999 |
-| **Daunt Books Publishing** (London) | Elegant reissues + sharp originals |
-| **Charco Press** (Edinburgh) | Outstanding Latin American literature in English |
-| **Prototype Publishing** (London) | Experimental hybrids |
-| **Dead Ink Books** (Liverpool) | Northern grit, literary nerve |
-| **Two Dollar Radio** (Columbus, US) | Exceptional non-UK cult indie |
-
-Catalogues were collated as curated bibliographic seed data (titles, authors, ISBNs where known, paraphrased descriptions, publisher URLs) and merged into SQLite with deduplicated IDs. Descriptions are **original paraphrases**, not wholesale jacket copy.
+| `data/catalogues/serendipity-snapshot.jsonl` | Portable catalogue + vibe scores for `npm run setup` |
+| `data/seed/` | Small seed JSON used by older seed scripts |
+| `data/scores/` | Agent scoring artefacts / reports (Ollama **not** required to run the app) |
+| `data/serendipity.db` | Local SQLite (gitignored — created by `setup`) |
+| `.env` | Local secrets (gitignored) |
+| `.env.example` | Safe template — copy to `.env` |
 
 ---
 
-## Data sources & licences
+## Scripts (common)
 
-| Source | Use in Serendipity | Licence / terms notes |
-| --- | --- | --- |
-| **Curated seed catalogues** | Core indie + sample mainstream titles, vibe scores | Original metadata compilation; paraphrased blurbs |
-| **Open Library** search + works API + cover URLs | Lookup, enrichment, cover hotlinks | [Open Library data](https://openlibrary.org/developers/api) — bibliographic data largely public; covers linked, not re-hosted. User-Agent set. Respect rate limits. |
-| **Google Books API** | Fallback lookup (works without a key at low volume) | [Google Books ToS](https://developers.google.com/books/terms) — display attribution via linked records; no bulk scraping |
-| **Wikidata** | Optional future enrichment hook documented | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) |
-| **UCSD Book Graph / Goodreads-derived dumps** | **Not ingested** | Many Goodreads-derived research dumps restrict redistribution or derive from ToS-encumbered data. We document them as research references only and do **not** ship those files. |
-| **Publisher websites** | Publisher page URLs in seed | Linked out; not scraped wholesale for copyrighted text |
-
-**Robots / ToS:** ingest scripts hit documented public APIs with polite delays and a clear User-Agent. No Amazon links. Buy links use **uk.bookshop.org** (ISBN or search) and the publisher’s own page.
+```bash
+npm run dev                 # Next.js dev server → http://localhost:3000
+npm run build && npm start  # production local
+npm run setup               # migrate + load snapshot
+npm run db:export-snapshot  # rewrite snapshot from current DB
+npm run db:fix-authors     # optional: repair publisher-as-author rows via public sources
+```
 
 ---
 
-## Scoring & vibe web
+## Licence / privacy
 
-Each book is scored 0–1 on:
-
-`melancholy · wry · lyrical · propulsive · strange · cosy · political · intimate · austere · lush · eerie · playful · meditative · visceral`
-
-Combined with genre overlap into an embedding vector. Indie candidates are ranked by cosine similarity (+ genre/theme overlap), with light publisher diversity. A sparse **vibe graph** (`vibe_edges`) stores each indie book’s top neighbours for exploration copy. Reception notes are short **summaries**, never wholesale copyrighted reviews.
-
-When a title is missing locally, Serendipity queries Open Library → Google Books, then asks the LLM (or a heuristic fallback) to normalise genres/themes/vibes and **saves** the result to SQLite.
-
----
-
-## Themes (15)
-
-`celestial` (default), `ocean`, `forest`, `desert-dusk`, `rain-glass`, `tokyo-neon`, `ink-paper`, `botanical`, `aurora`, `candlelit-library`, `brutalist`, `fog-moor`, `volcanic`, `arctic-ice`, `orchard-dusk`
-
-Each has its own generative canvas background, palette, display/body typography pairing, and ambient synthesis mood. `prefers-reduced-motion` freezes animation to a single frame and short-circuits transitions.
-
-### Design references (studied, not copied)
-
-- Editorial literary sites / independent publisher web presence (Fitzcarraldo, Charco, Daunt)
-- Awwwards / Siteinspire editorial portfolios — typographic restraint, full-bleed atmosphere, minimal chrome
-- Celestial / orbital visualisations and quiet generative art (canvas fields, not kitsch starfields)
-- Print-led book design: wide margins, display serifs, numbered companions
-
-Avoided: purple SaaS gradients, generic component-library cards, stock “AI startup” glow.
-
-Fonts (open via `next/font`): Fraunces, Source Serif 4, DM Sans, Syne, Libre Baskerville, Literata.
-
-Music: **generative Web Audio** (original oscillators + filtered noise). CC0/CC-BY external tracks were considered; generative audio keeps the project licence-clean offline. Attribution for the approach is on-site (sound toggle + About). Drop-in file support can be added later without changing the UX contract (sound remains off until toggled).
-
----
-
-## Project scripts
-
-| Command | Purpose |
-| --- | --- |
-| `npm run setup` / `npm run db:seed` | Migrate + seed SQLite + rebuild vibe graph |
-| `npm run db:migrate` | Create tables only |
-| `npm run db:ingest:openlibrary` | Enrich existing rows from Open Library |
-| `npm run db:enrich:covers` | Prefer real Open Library cover images by title search |
-| `npm run dev` | Next.js local server |
-| `npm run build` && `npm start` | Production local run |
-
-Database file: `data/serendipity.db` (gitignored; created by seed).
-
----
-
-## Stack
-
-- **Next.js 15** (App Router) + TypeScript + Tailwind CSS v4
-- **SQLite** via `better-sqlite3` + Drizzle schema
-- **Framer Motion** for UI motion
-- **Canvas 2D** generative theme backgrounds
-- **LLM layer**: provider-agnostic (`LLM_PROVIDER=ollama|anthropic`)
-
----
-
-## Proposed (not built)
-
-Ideas considered but intentionally not implemented in this pass:
-
-- User accounts / reading lists
-- Collaborative filtering from real checkout data
-- Hosted deploy (Vercel/Fly) and CI ingest pipelines
-- Full Open Library dump bulk import (multi-GB) — seed + API lookup covers the product loop locally
-- Spotifying a licensed ambient catalogue
-
----
-
-## Licence of this repo
-
-Code: MIT (unless noted). Book metadata remains subject to upstream licences; covers are hotlinked.
+Private repository. Local-only app — no deploy step in this README.

@@ -33,6 +33,30 @@ type Props = {
 const NODE_W = 118;
 const NODE_H = 210;
 
+/** Cover height + title/author block under the cover — edges start below all text. */
+function coverHeightPx(): number {
+  if (typeof window === "undefined") return 168;
+  if (window.innerWidth < 480) return 132;
+  if (window.innerWidth < 700) return 144;
+  return 168;
+}
+
+function metaClearancePx(): number {
+  // gap + up to 2 title lines + author line + padding
+  if (typeof window === "undefined") return 62;
+  if (window.innerWidth < 480) return 56;
+  if (window.innerWidth < 700) return 58;
+  return 62;
+}
+
+function levelGapPx(): number {
+  if (typeof window === "undefined") return TREE_LAYOUT.levelGap;
+  // Extra vertical room on phones so fan + meta + plus stay clear
+  if (window.innerWidth < 480) return 268;
+  if (window.innerWidth < 700) return 256;
+  return TREE_LAYOUT.levelGap;
+}
+
 export function TreeView({
   nodes,
   rootId,
@@ -144,13 +168,14 @@ export function TreeView({
         <svg className="tree-edges" aria-hidden>
           <g transform="translate(4000, 4000)">
             {edges.map(({ from, to }) => {
-              // Attach under parent cover footprint and above child cover —
-              // never through the face of either card (endpoints clear of art).
-              const coverH = 168;
+              // Attach below parent title+author text; land above child cover.
+              // Never through covers or through author lines (e.g. SALLY ROONEY).
+              const coverH = coverHeightPx();
+              const metaH = metaClearancePx();
               const x1 = from.x;
-              const y1 = from.y - NODE_H / 2 + coverH + 10;
+              const y1 = from.y - NODE_H / 2 + coverH + metaH;
               const x2 = to.x;
-              const y2 = to.y - NODE_H / 2 - 10;
+              const y2 = to.y - NODE_H / 2 - 12;
               // Slight S-curve — constellation / root, not hard elbows
               const pull = Math.min(90, Math.abs(x2 - x1) * 0.22 + 36);
               const d = `M ${x1} ${y1} C ${x1} ${y1 + pull}, ${x2} ${y2 - pull}, ${x2} ${y2}`;
@@ -287,10 +312,11 @@ export function layoutChildren(
   parent: TreeNode,
   children: Array<{ radialRank: 0 | 1 | 2; id: string }>
 ): Record<string, { x: number; y: number; side: number }> {
-  const y = parent.y + TREE_LAYOUT.levelGap;
+  const y = parent.y + levelGapPx();
   const slots: Record<0 | 1 | 2, number> = { 0: 0, 1: -1, 2: 1 };
   const out: Record<string, { x: number; y: number; side: number }> = {};
-  const spread = siblingGap() * (1 + parent.depth * 0.05);
+  // Prefer depth spread k=0.08 (layout pick); clear-floor via siblingGap floors.
+  const spread = siblingGap() * (1 + parent.depth * 0.08);
   for (const ch of children) {
     const side = slots[ch.radialRank];
     const dist = Math.abs(side) === 1 && ch.radialRank === 2 ? 1.28 : 1;

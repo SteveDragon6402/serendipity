@@ -118,17 +118,32 @@ function shopifyToBooks(
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 800);
-    // Author often in title "Title - Author" or vendor
-    let author = p.vendor || publisherName;
-    const by = title.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+    // Never default author to the press/vendor — that poisons the catalogue.
+    // Prefer "Title — Author" / "Title by Author"; else leave blank for OL enrich.
+    let author = "";
     let cleanTitle = title;
-    if (by && by[2].length < 60) {
-      cleanTitle = by[1].trim();
-      author = by[2].trim();
+    const byDash = title.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+    if (byDash && byDash[2].length < 60) {
+      cleanTitle = byDash[1].trim();
+      author = byDash[2].trim();
+    } else {
+      const byWord = title.match(/^(.+?)\s+by\s+(.+)$/i);
+      if (byWord && byWord[2].length < 60) {
+        cleanTitle = byWord[1].trim();
+        author = byWord[2].trim();
+      }
+    }
+    if (
+      author &&
+      (/press|editions|publishing|books/i.test(author) ||
+        author.toLowerCase() === publisherName.toLowerCase() ||
+        (p.vendor && author.toLowerCase() === p.vendor.toLowerCase()))
+    ) {
+      author = "";
     }
     out.push({
       title: cleanTitle,
-      author,
+      author: author || "Unknown",
       isbn13: barcode,
       description: desc,
       coverUrl: p.images?.[0]?.src,
@@ -166,9 +181,13 @@ async function fetchSitemapBooks(
       let clean = title.replace(/\s*[|–-]\s*.*$/, "").trim();
       // strip site name
       clean = clean.replace(/\s*[|].*$/, "").trim();
+      // Author resolved later via enrichOl / fix-authors — never stamp publisher.
+      const titleBy = clean.match(/^(.+?)\s+by\s+(.+)$/i);
+      const pageTitle = titleBy ? titleBy[1].trim() : clean;
+      const pageAuthor = titleBy ? titleBy[2].trim() : "Unknown";
       out.push({
-        title: clean,
-        author: publisherName,
+        title: pageTitle,
+        author: pageAuthor,
         isbn13: isbn,
         description: desc.slice(0, 800),
         coverUrl: cover,

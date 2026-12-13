@@ -22,6 +22,7 @@
     "db:score:status": "tsx scripts/run-score-shards.ts --status",
     "db:export-snapshot": "tsx scripts/export-catalogue-snapshot.ts",
     "db:load-snapshot": "tsx scripts/load-catalogue-snapshot.ts",
+    "db:fix-authors": "tsx scripts/fix-authors.ts",
     "db:test-branches": "tsx scripts/test-branch-invariants.ts",
     "setup": "npm run db:migrate && npm run db:load-snapshot"
   },

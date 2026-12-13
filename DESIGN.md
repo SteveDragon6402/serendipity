@@ -74,25 +74,25 @@ Research agent briefs (Phase 1) are archived under `/opt/cursor/artifacts/inspo-
 
 ## 4. Type system
 
-**Chosen pairing (OFL):** Newsreader (display + literary body, optical sizes) + Instrument Sans (UI).  
-See `docs/design-research/11-typography.md`. Specimens: `/atelier/type`.
+**Usability lock (every theme):** same roles, sizes, hierarchy; UI chrome always **Instrument Sans**.  
+**Multi-design display/body:** each theme maps `displayFont` / `bodyFont` onto distinct OFL faces (see §10 + `ThemeProvider`).
 
-| Role | Face | Size | Weight | Tracking |
-|---|---|---|---|---|
-| Landing wordmark | Newsreader | clamp(3.2–5.6rem) | 500 | −0.02em |
-| Landing whisper | Instrument Sans | 0.72rem | 400 | 0.08em |
-| Type bar input | Newsreader | clamp(1.65–2.35rem) | 400 | −0.015em |
-| Chrome mark | Newsreader | 1.2rem | 500 | 0.01em |
-| Tree title | Newsreader | 0.95rem | 500 | 0 |
-| Tree author | Instrument Sans | 0.6rem | 400 | 0.06em · uppercase |
-| Float H2 | Newsreader | clamp(1.6–2.1rem) | 500 | 0 |
-| Fullscreen H1 | Newsreader | clamp(2.4–3.6rem) | 500 | 0 |
-| UI chrome / Sound | Instrument Sans | 0.65rem | 400 | 0.16em · uppercase |
-| + mark | Instrument Sans | 0.95rem | 400 | 0 |
+| Token | Face (OFL / `next/font`) | Used for |
+|---|---|---|
+| `editorial` | Newsreader | Celestial, candlelit-library (optical literary default) |
+| `serif-sharp` | Fraunces | Ink-paper, botanical, fog-moor, wheatfield, paper-lantern, saffron-dust, desert-dusk |
+| `humanist` | Instrument Serif (display) + Literata (body when serif) | Ocean, forest, rain-glass, arctic-ice, orchard-dusk, coral-reef, deep-well |
+| `geometric` | Space Grotesk | Tokyo neon, aurora, brutalist, volcanic, midnight-jazz, cinema-red, machinery |
+| `mono-lit` | IBM Plex Mono | Mercury |
+| `bodyFont: sans` | Instrument Sans | Body on geometric / rain / arctic / etc. |
+| `bodyFont: slab` | Fraunces | Wheatfield body |
+| UI (locked) | Instrument Sans | Sound, authors, buttons, whispers |
 
-No Inter, Roboto, Arial, system-ui as primary. Rejected alternatives: Cormorant+Outfit (hairline fragility / soft SaaS UI), Instrument Serif+Sans (weaker weight ladder).
+Default empty-state stacks: Newsreader display/body + Instrument Sans UI. Specimens: `/atelier/type`. Optical weight/tracking overrides via `--display-weight` / `--display-tracking` / `--title-tracking` (ink-paper, brutalist, machinery, mercury, tokyo-neon, cinema-red, …).
 
-**Default pairing** holds for the empty state and as a fallback. Under the multi-design mandate, individual themes **may** shift display/UI role stacks (`displayFont` / `bodyFont` tokens) when documented and still open-licensed + legible. UI chrome languages: **QUIET RULE** default vs **PRESS SLAB** on brutalist / ink-paper / machinery / mercury (`07-ui-direction-chosen.md`).
+No Inter, Roboto, Arial as primary. UI chrome languages: **QUIET RULE** vs **PRESS SLAB** (`07-ui-direction-chosen.md`).
+
+**Extras proposed (not building):** per-theme italic quote faces; Fontshare General Sans self-host; Klim/Commercial Type purchase for a future “press” tier.
 
 ---
 

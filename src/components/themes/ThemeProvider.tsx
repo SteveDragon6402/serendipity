@@ -35,26 +35,79 @@ export function useTheme() {
 }
 
 /**
- * Multi-design: each theme may shift optical type roles.
- * Default stacks come from next/font CSS variables; themes remap
- * --font-display / --font-body / --font-ui to those roles.
+ * Multi-design: each theme shifts optical type roles onto distinct OFL faces.
+ * Usability (roles, sizes, hierarchy) stays identical — only the face/weight/tracking change.
  */
 const DISPLAY_STACK: Record<ThemeDefinition["displayFont"], string> = {
   editorial:
     "var(--font-newsreader), 'Iowan Old Style', Georgia, serif",
   "serif-sharp":
-    "var(--font-newsreader), Georgia, serif",
+    "var(--font-fraunces), 'Iowan Old Style', Georgia, serif",
   humanist:
-    "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif",
+    "var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif",
   geometric:
-    "var(--font-instrument-sans), system-ui, sans-serif",
-  "mono-lit": "ui-monospace, 'IBM Plex Mono', Menlo, monospace",
+    "var(--font-space-grotesk), 'Avenir Next', system-ui, sans-serif",
+  "mono-lit": "var(--font-plex-mono), ui-monospace, Menlo, monospace",
 };
 
 const BODY_STACK: Record<ThemeDefinition["bodyFont"], string> = {
-  serif: "var(--font-newsreader), Georgia, serif",
+  serif: "var(--font-literata), Georgia, serif",
   sans: "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif",
-  slab: "var(--font-newsreader), 'Rockwell', Georgia, serif",
+  slab: "var(--font-fraunces), 'Rockwell', Georgia, serif",
+};
+
+/** Per-theme optical polish — weight + tracking only (legibility locked). */
+const TYPE_OPTICS: Partial<
+  Record<
+    ThemeId,
+    { displayWeight?: string; displayTracking?: string; titleTracking?: string }
+  >
+> = {
+  "ink-paper": {
+    displayWeight: "600",
+    displayTracking: "-0.01em",
+    titleTracking: "0.01em",
+  },
+  brutalist: {
+    displayWeight: "600",
+    displayTracking: "0em",
+    titleTracking: "0.02em",
+  },
+  machinery: {
+    displayWeight: "500",
+    displayTracking: "0.02em",
+    titleTracking: "0.04em",
+  },
+  mercury: {
+    displayWeight: "500",
+    displayTracking: "0.04em",
+    titleTracking: "0.06em",
+  },
+  "tokyo-neon": {
+    displayWeight: "600",
+    displayTracking: "0.01em",
+    titleTracking: "0.02em",
+  },
+  "cinema-red": {
+    displayWeight: "600",
+    displayTracking: "-0.01em",
+  },
+  "candlelit-library": {
+    displayWeight: "500",
+    displayTracking: "-0.015em",
+  },
+  botanical: {
+    displayWeight: "500",
+    displayTracking: "-0.01em",
+  },
+  "arctic-ice": {
+    displayWeight: "500",
+    displayTracking: "0.01em",
+  },
+  volcanic: {
+    displayWeight: "600",
+    displayTracking: "0em",
+  },
 };
 
 function applyThemeTokens(theme: ThemeId) {
@@ -66,18 +119,22 @@ function applyThemeTokens(theme: ThemeId) {
   for (const [k, v] of Object.entries(def.vars)) {
     root.style.setProperty(k, v);
   }
-  // Per-theme type roles (multi-design) — still open-licence stacks only
   root.style.setProperty("--font-display", DISPLAY_STACK[def.displayFont]);
   root.style.setProperty("--font-body", BODY_STACK[def.bodyFont]);
+  // UI chrome always Instrument Sans for cross-theme usability lock
   root.style.setProperty(
     "--font-ui",
-    def.bodyFont === "sans" ||
-      def.displayFont === "geometric" ||
-      def.displayFont === "humanist"
-      ? BODY_STACK.sans
-      : "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif"
+    "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif"
   );
-  // PRESS SLAB themes (CD pick 07) — zero radius, harder rules
+
+  const optics = TYPE_OPTICS[theme] || {};
+  root.style.setProperty("--display-weight", optics.displayWeight || "500");
+  root.style.setProperty(
+    "--display-tracking",
+    optics.displayTracking || "-0.02em"
+  );
+  root.style.setProperty("--title-tracking", optics.titleTracking || "0em");
+
   const pressSlab = new Set([
     "brutalist",
     "ink-paper",
@@ -145,7 +202,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
       setPrevTheme(theme);
       setTransitioning(true);
-      // Hold outgoing canvas while tokens + incoming canvas fade in
       timers.current.push(
         window.setTimeout(() => {
           setThemeState(id);
