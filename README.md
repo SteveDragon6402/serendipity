@@ -81,7 +81,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 2. **Tree** — centre book → exactly three indie branches; `+` grows another triad.
 3. **Float → fullscreen → Back/Esc** — deep view without losing camera.
 4. **Themes** — multi-design atmospheres (24 kept); usability chrome stays consistent.
-5. **Sound** — generative ambient Web Audio, **off until you toggle it**.
+5. **Sound** — CC0 ambient loops per theme mood, **off until you toggle it** (see `docs/MUSIC_LICENCES.md`).
 
 ---
 
