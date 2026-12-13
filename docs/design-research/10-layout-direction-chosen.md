@@ -16,9 +16,9 @@ B is now a serious competing geometry (φ-fan, unequal radii, mobile re-compose)
 | Token / rule | Value |
 |---|---|
 | Composition | Seed high; fan **down only**; void as structure |
-| `levelGap` | **248** (raise to 256 only if plus/meta collides) |
-| `siblingGap` base | 168 / 152 / **138** (<480) |
-| Clear-floor | centre gap ≥ **NODE_W + 16** (≥134) — hard |
+| `levelGap` | **footprint + corridor** (foundation 2026-12-13: ~320–340 desktop; was 248 and collided) |
+| `siblingGap` base | 176 / 160 / **148** (<480) |
+| Clear-floor | centre gap ≥ **cover width + 16**; full node footprint includes meta + `+` — hard |
 | Depth spread `k` | Prefer **0.08**; fall back to 0.05 if cousin collisions |
 | Rank-2 stretch | **1.28** |
 | Root optical Y | 20% desktop / **14%** on 375 |

@@ -13,9 +13,9 @@ import {
 import {
   THEMES,
   resolveThemeId,
-  type ThemeDefinition,
   type ThemeId,
 } from "@/lib/themes/definitions";
+import { resolveThemeTypography } from "@/lib/themes/typography";
 import { ThemeCanvas } from "./ThemeCanvas";
 
 type ThemeContextValue = {
@@ -34,106 +34,26 @@ export function useTheme() {
   return ctx;
 }
 
-/**
- * Multi-design: each theme shifts optical type roles onto distinct OFL faces.
- * Usability (roles, sizes, hierarchy) stays identical — only the face/weight/tracking change.
- */
-const DISPLAY_STACK: Record<ThemeDefinition["displayFont"], string> = {
-  editorial:
-    "var(--font-newsreader), 'Iowan Old Style', Georgia, serif",
-  "serif-sharp":
-    "var(--font-fraunces), 'Iowan Old Style', Georgia, serif",
-  humanist:
-    "var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif",
-  geometric:
-    "var(--font-space-grotesk), 'Avenir Next', system-ui, sans-serif",
-  "mono-lit": "var(--font-plex-mono), ui-monospace, Menlo, monospace",
-};
-
-const BODY_STACK: Record<ThemeDefinition["bodyFont"], string> = {
-  serif: "var(--font-literata), Georgia, serif",
-  sans: "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif",
-  slab: "var(--font-fraunces), 'Rockwell', Georgia, serif",
-};
-
-/** Per-theme optical polish — weight + tracking only (legibility locked). */
-const TYPE_OPTICS: Partial<
-  Record<
-    ThemeId,
-    { displayWeight?: string; displayTracking?: string; titleTracking?: string }
-  >
-> = {
-  "ink-paper": {
-    displayWeight: "600",
-    displayTracking: "-0.01em",
-    titleTracking: "0.01em",
-  },
-  brutalist: {
-    displayWeight: "600",
-    displayTracking: "0em",
-    titleTracking: "0.02em",
-  },
-  machinery: {
-    displayWeight: "500",
-    displayTracking: "0.02em",
-    titleTracking: "0.04em",
-  },
-  mercury: {
-    displayWeight: "500",
-    displayTracking: "0.04em",
-    titleTracking: "0.06em",
-  },
-  "tokyo-neon": {
-    displayWeight: "600",
-    displayTracking: "0.01em",
-    titleTracking: "0.02em",
-  },
-  "cinema-red": {
-    displayWeight: "600",
-    displayTracking: "-0.01em",
-  },
-  "candlelit-library": {
-    displayWeight: "500",
-    displayTracking: "-0.015em",
-  },
-  botanical: {
-    displayWeight: "500",
-    displayTracking: "-0.01em",
-  },
-  "arctic-ice": {
-    displayWeight: "500",
-    displayTracking: "0.01em",
-  },
-  volcanic: {
-    displayWeight: "600",
-    displayTracking: "0em",
-  },
-};
-
 function applyThemeTokens(theme: ThemeId) {
   const def = THEMES[theme];
+  const type = resolveThemeTypography(theme);
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.dataset.displayFont = def.displayFont;
   root.dataset.bodyFont = def.bodyFont;
+  root.dataset.displayFace = type.displayFace;
+  root.dataset.bodyFace = type.bodyFace;
   for (const [k, v] of Object.entries(def.vars)) {
     root.style.setProperty(k, v);
   }
-  root.style.setProperty("--font-display", DISPLAY_STACK[def.displayFont]);
-  root.style.setProperty("--font-body", BODY_STACK[def.bodyFont]);
+  root.style.setProperty("--font-display", type.displayStack);
+  root.style.setProperty("--font-body", type.bodyStack);
   // UI chrome always Instrument Sans for cross-theme usability lock
-  root.style.setProperty(
-    "--font-ui",
-    "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif"
-  );
+  root.style.setProperty("--font-ui", type.uiStack);
 
-  const optics = TYPE_OPTICS[theme] || {};
-  root.style.setProperty("--display-weight", optics.displayWeight || "500");
-  root.style.setProperty(
-    "--display-tracking",
-    optics.displayTracking || "-0.02em"
-  );
-  root.style.setProperty("--title-tracking", optics.titleTracking || "0em");
+  root.style.setProperty("--display-weight", type.optics.displayWeight);
+  root.style.setProperty("--display-tracking", type.optics.displayTracking);
+  root.style.setProperty("--title-tracking", type.optics.titleTracking);
 
   const pressSlab = new Set([
     "brutalist",

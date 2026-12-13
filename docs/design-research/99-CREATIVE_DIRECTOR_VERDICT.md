@@ -1,6 +1,8 @@
 # Creative Director — Verdict
 
-**Status: APPROVED (design-only)**  
+> **RETIRED (2026-12-13).** The Creative Director agent/process is retired. This file is historical archive only. Living craft ownership: parallel design briefs + design-system lead (`internal/design-briefs/00-INDEX.md` in the project store). Do not treat “awaiting CD” as an active gate.
+
+**Status (historical): APPROVED (design-only)**  
 **Date:** 2026-12-12 (raised-bar re-review after revoked lenient APPROVED)  
 **Mandate:** Multi-design. Each theme judged alone at SOTD bar; usability-only cross-theme lock.  
 **Scope:** Design only — scores/blurbs untouched; Ollama off.

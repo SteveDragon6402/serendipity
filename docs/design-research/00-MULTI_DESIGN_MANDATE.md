@@ -21,8 +21,10 @@ Serendipity’s 20–30 themes are **independent design worlds**.
 - Shared control chrome styling (themes may restyle sound / type bar / `+` / buttons)
 - Visual family resemblance
 
-## Creative Director judgment
-Each theme is signed off **alone** against a world-class bar.  
+## Judgment (Creative Director retired)
+**Creative Director process is retired** (2026-12-13). Parallel design briefs + design-system lead integration replace the CD gatekeeper. See project store `internal/design-briefs/00-INDEX.md`.
+
+Each theme is still judged **alone** against a world-class bar.  
 “Does this match celestial?” is the wrong question.  
 “Is this theme exceptional on its own terms, with zero clip-art / defaults / AI-generic?” is the right one.
 
