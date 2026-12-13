@@ -201,8 +201,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 ### 10.3 `forest`
 - **Mood:** Canopy dapples; chlorophyll hush.
 - **Refs:** Book of Shaders noise; forest light photography (not trees drawn).
-- **Palette:** `#0b140e` / `#15241a` / `#e4ecd8` / `#8ea387` / `#a3c26b`.
-- **Technique:** Soft radial dapples drifting on FBM positions (god-rays lite).
+- **Palette:** `#08110b` / `#142218` / `#e6edd9` / `#8aa182` / `#9ec45e`.
+- **Technique:** Seven volumetric god-ray shafts with turbulence occlusion + sparse soft light dapples; deep understory for title contrast. No tree/leaf iconography.
+- **Motion/cursor:** Shafts sway slowly; lean toward cursor x.
 - **Why:** Ecology, essays, pastoral literary.
 
 ### 10.4 `desert-dusk`
@@ -234,8 +235,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 
 ### 10.8 `botanical`
 - **Mood:** Herbarium light; pressed specimen calm.
-- **Palette:** `#142016` / `#1e3022` / `#e9f0df` / `#93a788` / `#d2c07a`.
-- **Technique:** Sparse floating pollen motes + soft green canopy wash (no leaf clip-art).
+- **Palette:** `#161f17` / `#223024` / `#eaf1e0` / `#96aa8a` / `#d4bc6e`.
+- **Technique:** Crafty sparse pollen (~48 motes, Brownian rise) + gold specimen-table wash + soft canopy veil — never sparkle spam or vine/leaf drawings.
+- **Motion/cursor:** Slow upward drift; gentle attract within 200px.
 - **Why:** Nature writing, quiet gardens.
 
 ### 10.9 `aurora`
@@ -259,8 +261,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 
 ### 10.12 `fog-moor`
 - **Mood:** Heather cloud; distance erased.
-- **Palette:** `#1a1d1c` / `#262b29` / `#e4e6df` / `#929990` / `#b7c4a8`.
-- **Technique:** Horizontal fog sheets (alpha bands) drifting on sin.
+- **Palette:** `#1c1f1e` / `#282e2c` / `#e6e8e1` / `#949b93` / `#aeb9ad`.
+- **Technique:** Four quiet horizontal fog sheets (cool grey-sage, not chlorophyll shafts) + soft mid veil; cursor clears a hole. Quieter than forest — not a recolour.
+- **Motion/cursor:** Layered advect; fog-clear hole under pointer.
 - **Why:** Gothic, rural, withheld.
 
 ### 10.13 `volcanic`
@@ -278,8 +281,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 
 ### 10.15 `orchard-dusk`
 - **Mood:** Late fruit; violet air.
-- **Palette:** `#1a1220` / `#281830` / `#f0e4ef` / `#a890a4` / `#d98bb0`.
-- **Technique:** Soft fruit-bloom radials (2–3) at dusk positions; slow breathe.
+- **Palette:** `#18101e` / `#26162e` / `#f2e6f0` / `#ab92a7` / `#db8ab2`.
+- **Technique:** Breathing rose/violet fruit-bloom radials + slow downward petal ellipses (~28) — dusk fall, not green spore rise.
+- **Motion/cursor:** Swirl centre tracks pointer; blooms breathe.
 - **Why:** Tender, intimate, dusk narratives.
 
 ### 10.16 `midnight-jazz`

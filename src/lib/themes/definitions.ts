@@ -62,9 +62,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(80,180,200,0.3)", "--panel": "rgba(4,22,32,0.55)", "--danger": "#e09a7a",
   }, { displayFont: "humanist", musicMood: "tide" }),
   forest: base("forest", "Forest", "Canopy light", {
-    "--bg": "#0b140e", "--bg-elevated": "#15241a", "--fg": "#e4ecd8", "--fg-muted": "#8ea387",
-    "--accent": "#a3c26b", "--accent-soft": "rgba(163,194,107,0.16)", "--line": "rgba(228,236,216,0.12)",
-    "--glow": "rgba(120,170,90,0.28)", "--panel": "rgba(10,22,14,0.55)", "--danger": "#d4a28a",
+    "--bg": "#08110b", "--bg-elevated": "#142218", "--fg": "#e6edd9", "--fg-muted": "#8aa182",
+    "--accent": "#9ec45e", "--accent-soft": "rgba(158,196,94,0.16)", "--line": "rgba(230,237,217,0.13)",
+    "--glow": "rgba(110,168,78,0.3)", "--panel": "rgba(8,20,12,0.58)", "--danger": "#d4a28a",
   }, { displayFont: "humanist", musicMood: "canopy" }),
   "desert-dusk": base("desert-dusk", "Desert Dusk", "Heat haze", {
     "--bg": "#1a0f0c", "--bg-elevated": "#2a1712", "--fg": "#f3e2d0", "--fg-muted": "#b58d72",
@@ -88,9 +88,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(24,22,18,0.07)", "--panel": "rgba(243,238,228,0.78)", "--danger": "#8b3a3a",
   }, { displayFont: "serif-sharp", musicMood: "ink" }),
   botanical: base("botanical", "Botanical", "Herbarium light", {
-    "--bg": "#142016", "--bg-elevated": "#1e3022", "--fg": "#e9f0df", "--fg-muted": "#93a788",
-    "--accent": "#d2c07a", "--accent-soft": "rgba(210,192,122,0.16)", "--line": "rgba(233,240,223,0.12)",
-    "--glow": "rgba(150,180,100,0.22)", "--panel": "rgba(18,30,20,0.55)", "--danger": "#c4876e",
+    "--bg": "#161f17", "--bg-elevated": "#223024", "--fg": "#eaf1e0", "--fg-muted": "#96aa8a",
+    "--accent": "#d4bc6e", "--accent-soft": "rgba(212,188,110,0.16)", "--line": "rgba(234,241,224,0.12)",
+    "--glow": "rgba(168,186,108,0.2)", "--panel": "rgba(20,32,22,0.56)", "--danger": "#c4876e",
   }, { displayFont: "serif-sharp", musicMood: "garden" }),
   aurora: base("aurora", "Aurora", "Northern curtains", {
     "--bg": "#070b14", "--bg-elevated": "#101828", "--fg": "#e7f2ff", "--fg-muted": "#8799b5",
@@ -109,9 +109,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(255,255,255,0.35)", "--panel": "rgba(200,198,193,0.7)", "--danger": "#7a2020",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "concrete" }),
   "fog-moor": base("fog-moor", "Fog Moor", "Heather cloud", {
-    "--bg": "#1a1d1c", "--bg-elevated": "#262b29", "--fg": "#e4e6df", "--fg-muted": "#929990",
-    "--accent": "#b7c4a8", "--accent-soft": "rgba(183,196,168,0.14)", "--line": "rgba(228,230,223,0.12)",
-    "--glow": "rgba(180,190,170,0.2)", "--panel": "rgba(24,28,26,0.55)", "--danger": "#c09090",
+    "--bg": "#1c1f1e", "--bg-elevated": "#282e2c", "--fg": "#e6e8e1", "--fg-muted": "#949b93",
+    "--accent": "#aeb9ad", "--accent-soft": "rgba(174,185,173,0.14)", "--line": "rgba(230,232,225,0.12)",
+    "--glow": "rgba(188,196,186,0.18)", "--panel": "rgba(26,30,28,0.58)", "--danger": "#c09090",
   }, { displayFont: "serif-sharp", musicMood: "mist" }),
   volcanic: base("volcanic", "Volcanic", "Basalt embers", {
     "--bg": "#100808", "--bg-elevated": "#1e0e0c", "--fg": "#f5e6de", "--fg-muted": "#a88880",
@@ -125,9 +125,9 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(255,255,255,0.62)", "--panel": "rgba(212,228,238,0.76)", "--danger": "#8b3a3a",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "glass" }),
   "orchard-dusk": base("orchard-dusk", "Orchard Dusk", "Late fruit", {
-    "--bg": "#1a1220", "--bg-elevated": "#281830", "--fg": "#f0e4ef", "--fg-muted": "#a890a4",
-    "--accent": "#d98bb0", "--accent-soft": "rgba(217,139,176,0.14)", "--line": "rgba(240,228,239,0.12)",
-    "--glow": "rgba(200,120,160,0.25)", "--panel": "rgba(24,16,32,0.55)", "--danger": "#d08080",
+    "--bg": "#18101e", "--bg-elevated": "#26162e", "--fg": "#f2e6f0", "--fg-muted": "#ab92a7",
+    "--accent": "#db8ab2", "--accent-soft": "rgba(219,138,178,0.14)", "--line": "rgba(242,230,240,0.12)",
+    "--glow": "rgba(196,110,158,0.26)", "--panel": "rgba(22,14,30,0.58)", "--danger": "#d08080",
   }, { displayFont: "humanist", musicMood: "fruit" }),
   "midnight-jazz": base("midnight-jazz", "Midnight Jazz", "Smoky blue club", {
     "--bg": "#0c1020", "--bg-elevated": "#171d33", "--fg": "#e6e0ff", "--fg-muted": "#8f93b8",

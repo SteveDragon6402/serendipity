@@ -4,6 +4,7 @@ import {
   hash2,
   mixPointer,
   ridge,
+  turbulence,
   type AtmosphereContext,
 } from "./noise";
 
@@ -124,43 +125,51 @@ const ocean: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── forest: strong vertical god-ray shafts + leaf dapples ─── */
+/* ─── forest: volumetric canopy god-rays + soft light dapples (no trees) ─── */
 const forest: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.0, w * 0.7, glow, 0.5);
-  const lean = pointer.active ? (pointer.x / w - 0.5) * 0.14 : 0;
-  // Strong volumetric god-ray shafts
-  for (let i = 0; i < 9; i++) {
-    const x0 = w * (0.08 + i * 0.105) + Math.sin(t * 0.04 + i * 1.3) * 16;
-    const width = 18 + (i % 3) * 14 + fbm(i, t * 0.02, 2) * 16;
+  const { ctx, w, h, t, accent, glow, pointer, reducedMotion } = m;
+  // Deep understory — keeps tree titles readable against busy mid grain
+  softOrb(m, w * 0.5, h * 1.05, w * 0.85, "rgba(4,14,8,0.95)", 0.55);
+  softOrb(m, w * 0.5, 0, w * 0.72, glow, 0.42);
+  const lean = pointer.active ? (pointer.x / w - 0.5) * 0.12 : 0;
+  const sway = reducedMotion ? 0 : 1;
+  // Seven volumetric shafts with intermittent canopy occlusion
+  for (let i = 0; i < 7; i++) {
+    const x0 =
+      w * (0.1 + i * 0.13) +
+      Math.sin(t * 0.04 * sway + i * 1.3) * 12 * sway;
+    const width = 16 + (i % 3) * 12 + fbm(i * 0.7, t * 0.02, 2) * 14;
+    const occlude = turbulence(i * 1.4 + t * 0.03 * sway, 0.4, 3);
+    if (occlude > 0.72) continue; // leaf-canopy breaks — field, not icons
     const g = ctx.createLinearGradient(
       x0,
       0,
-      x0 + lean * h * 0.7,
-      h * 0.92
+      x0 + lean * h * 0.65,
+      h * 0.88
     );
-    g.addColorStop(0, "rgba(220,255,160,0.95)");
-    g.addColorStop(0.3, accent);
-    g.addColorStop(0.65, glow);
+    g.addColorStop(0, "rgba(210,245,150,0.9)");
+    g.addColorStop(0.28, accent);
+    g.addColorStop(0.62, glow);
     g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.2 + (i % 2) * 0.08;
+    ctx.globalAlpha = 0.16 + (1 - occlude) * 0.12;
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.moveTo(x0 - width * 0.3, 0);
-    ctx.lineTo(x0 + width * 0.7, 0);
-    ctx.lineTo(x0 + lean * h * 0.7 + width * 0.25, h * 0.92);
-    ctx.lineTo(x0 + lean * h * 0.7 - width * 0.55, h * 0.92);
+    ctx.moveTo(x0 - width * 0.28, 0);
+    ctx.lineTo(x0 + width * 0.72, 0);
+    ctx.lineTo(x0 + lean * h * 0.65 + width * 0.22, h * 0.88);
+    ctx.lineTo(x0 + lean * h * 0.65 - width * 0.52, h * 0.88);
     ctx.closePath();
     ctx.fill();
   }
-  // Leaf-light dapples
-  for (let i = 0; i < 28; i++) {
+  // Soft light dapples (chlorophyll patches — not leaf drawings)
+  const dappleN = reducedMotion ? 10 : 18;
+  for (let i = 0; i < dappleN; i++) {
     const x =
-      ((Math.sin(i * 2.1 + t * 0.035) + 1) / 2) * w * 0.9 + w * 0.05;
+      ((Math.sin(i * 2.1 + t * 0.035 * sway) + 1) / 2) * w * 0.88 + w * 0.06;
     const y =
-      ((Math.cos(i * 1.4 + t * 0.03) + 1) / 2) * h * 0.65 + h * 0.08;
-    softOrb(m, x, y, 20 + (i % 5) * 8, accent, 0.16);
+      ((Math.cos(i * 1.4 + t * 0.03 * sway) + 1) / 2) * h * 0.48 + h * 0.06;
+    softOrb(m, x, y, 18 + (i % 4) * 7, accent, 0.07 + (i % 3) * 0.02);
   }
   ctx.globalAlpha = 1;
 };
@@ -424,44 +433,58 @@ const inkPaper: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── botanical: rising pollen/spores + gold herbarium wash ─── */
+/* ─── botanical: crafty herbarium pollen field (sparse — not sparkle spam) ─── */
 const botanical: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.9, w * 0.55, "rgba(210,180,90,0.9)", 0.48);
-  softOrb(m, w * 0.35, h * 0.75, w * 0.35, accent, 0.22);
-  softOrb(m, w * 0.5, h * 0.85, w * 0.4, glow, 0.35);
+  const { ctx, w, h, t, accent, glow, pointer, reducedMotion } = m;
+  // Specimen-table gold wash + soft canopy veil (no shafts, no vines)
+  softOrb(m, w * 0.5, h * 0.92, w * 0.58, "rgba(210,176,88,0.85)", 0.38);
+  softOrb(m, w * 0.32, h * 0.78, w * 0.32, accent, 0.16);
+  softOrb(m, w * 0.68, h * 0.22, w * 0.4, glow, 0.14);
+  softOrb(m, w * 0.5, h * 0.08, w * 0.55, "rgba(120,150,90,0.55)", 0.18);
   const ax = pointer.active ? pointer.x : w * 0.5;
   const ay = pointer.active ? pointer.y : h * 0.55;
-  for (let i = 0; i < 160; i++) {
-    const rise = 0.008 + hash2(i, 3) * 0.018;
-    let x =
-      hash2(i, 2) * w +
-      Math.sin(t * 0.5 + i * 0.7) * 24 +
-      Math.sin(t * 0.17 + i) * 12;
-    let y = h - ((t * rise * h + hash2(i, 5) * h) % (h * 1.15));
+  const count = reducedMotion ? 22 : 48;
+  const time = reducedMotion ? 0 : t;
+  for (let i = 0; i < count; i++) {
+    const rise = 0.006 + hash2(i, 3) * 0.01;
+    const brownian =
+      Math.sin(time * 0.35 + i * 1.7) * 10 +
+      Math.cos(time * 0.22 + i * 0.9) * 7 +
+      (fbm(i * 0.4 + time * 0.08, hash2(i, 8) * 2, 2) - 0.5) * 14;
+    let x = hash2(i, 2) * w + brownian;
+    let y = reducedMotion
+      ? hash2(i, 5) * h * 0.85 + h * 0.08
+      : h - ((time * rise * h + hash2(i, 5) * h) % (h * 1.12));
     if (pointer.active) {
-      x += (ax - x) * 0.03;
-      y += (ay - y) * 0.018;
+      const dx = ax - x;
+      const dy = ay - y;
+      const dist = Math.hypot(dx, dy) || 1;
+      if (dist < 200) {
+        const pull = (1 - dist / 200) * 0.04;
+        x += dx * pull;
+        y += dy * pull * 0.7;
+      }
     }
-    const flake = i % 7 === 0;
-    ctx.fillStyle = i % 4 === 0 ? glow : accent;
-    ctx.globalAlpha = 0.28 + hash2(i, 9) * 0.28;
+    const flake = i % 9 === 0;
+    ctx.fillStyle = i % 5 === 0 ? glow : accent;
+    ctx.globalAlpha = 0.18 + hash2(i, 9) * 0.2;
     if (flake) {
       ctx.beginPath();
       ctx.ellipse(
         x,
         y,
-        2.8 + hash2(i, 11) * 2.5,
-        1.3 + hash2(i, 12),
-        t * 0.2 + i,
+        2.2 + hash2(i, 11) * 1.8,
+        1.1 + hash2(i, 12) * 0.8,
+        time * 0.15 + i,
         0,
         Math.PI * 2
       );
       ctx.fill();
     } else {
+      const r = 0.7 + hash2(i, 11) * 1.7;
       ctx.beginPath();
-      ctx.arc(x, y, 1.5 + hash2(i, 11) * 3, 0, Math.PI * 2);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -636,45 +659,49 @@ const brutalist: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── fog-moor: thick horizontal fog banks swallowing midframe ─── */
+/* ─── fog-moor: quiet heather sheets — not a green recolour of forest ─── */
 const fogMoor: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, glow, accent, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.5, w * 0.5, glow, 0.2);
-  const speeds = [0.018, 0.03, 0.045, 0.06, 0.078, 0.09];
-  for (let i = 0; i < 6; i++) {
+  const { ctx, w, h, t, glow, accent, pointer, reducedMotion, bg } = m;
+  // Cool grey-sage air — desaturated vs canopy chlorophyll
+  softOrb(m, w * 0.5, h * 0.2, w * 0.7, "rgba(170,180,175,0.35)", 0.22);
+  softOrb(m, w * 0.5, h * 0.85, w * 0.6, "rgba(40,48,44,0.7)", 0.28);
+  const speeds = [0.015, 0.028, 0.04, 0.055];
+  const time = reducedMotion ? 0 : t;
+  for (let i = 0; i < 4; i++) {
     const y =
-      h * (0.08 + i * 0.14) +
-      Math.sin(t * speeds[i] * 8 + i * 1.4) * (22 + i * 5);
-    const g = ctx.createLinearGradient(0, y - 60, 0, y + 130);
-    g.addColorStop(0, "rgba(255,255,255,0)");
-    g.addColorStop(0.4, accent);
-    g.addColorStop(0.55, "rgba(220,228,215,0.95)");
-    g.addColorStop(0.7, glow);
-    g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.globalAlpha = 0.22 + i * 0.06;
+      h * (0.12 + i * 0.18) +
+      Math.sin(time * speeds[i] * 8 + i * 1.4) * (14 + i * 4);
+    const g = ctx.createLinearGradient(0, y - 48, 0, y + 110);
+    g.addColorStop(0, "rgba(200,208,200,0)");
+    g.addColorStop(0.35, "rgba(186,196,188,0.55)");
+    g.addColorStop(0.5, accent);
+    g.addColorStop(0.65, glow);
+    g.addColorStop(1, "rgba(200,208,200,0)");
+    // Far layers paler/slower; near layers denser but still quiet
+    ctx.globalAlpha = 0.14 + i * 0.05;
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(0, y);
-    for (let x = 0; x <= w; x += 14) {
-      const n = fbm(x * 0.004 + t * speeds[i], i, 2);
-      ctx.lineTo(x, y + (n - 0.5) * 36);
+    for (let x = 0; x <= w; x += 16) {
+      const n = fbm(x * 0.0035 + time * speeds[i], i * 1.1, 3);
+      ctx.lineTo(x, y + (n - 0.5) * 28);
     }
-    ctx.lineTo(w, y + 140);
-    ctx.lineTo(0, y + 140);
+    ctx.lineTo(w, y + 120);
+    ctx.lineTo(0, y + 120);
     ctx.closePath();
     ctx.fill();
   }
-  // Midframe swallow — densest bank
-  ctx.globalAlpha = 0.4;
-  const mid = ctx.createLinearGradient(0, h * 0.35, 0, h * 0.7);
-  mid.addColorStop(0, "rgba(200,210,195,0)");
-  mid.addColorStop(0.5, "rgba(210,218,205,0.85)");
-  mid.addColorStop(1, "rgba(200,210,195,0)");
+  // Soft mid veil — quieter than prior swallow; titles stay legible
+  ctx.globalAlpha = 0.22;
+  const mid = ctx.createLinearGradient(0, h * 0.38, 0, h * 0.68);
+  mid.addColorStop(0, "rgba(190,198,192,0)");
+  mid.addColorStop(0.5, "rgba(198,206,198,0.45)");
+  mid.addColorStop(1, "rgba(190,198,192,0)");
   ctx.fillStyle = mid;
-  ctx.fillRect(0, h * 0.35, w, h * 0.35);
+  ctx.fillRect(0, h * 0.38, w, h * 0.3);
   if (pointer.active) {
-    softOrb(m, pointer.x, pointer.y, 140, m.bg, 0.5);
+    softOrb(m, pointer.x, pointer.y, 140, bg, 0.55);
   }
   ctx.globalAlpha = 1;
 };
@@ -810,30 +837,39 @@ const arcticIce: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── orchard-dusk: mauve fruit-dusk orbs + soft petal drift ─── */
+/* ─── orchard-dusk: violet fruit-bloom haze + slow petal fall ─── */
 const orchardDusk: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  const swirl = mixPointer(w * 0.5, h * 0.42, pointer, 0.2);
-  softOrb(m, swirl.x, swirl.y, w * 0.42, glow, 0.4);
-  softOrb(m, w * 0.28, h * 0.55, 180, "rgba(200,100,160,0.9)", 0.28);
-  softOrb(m, w * 0.72, h * 0.48, 160, accent, 0.25);
-  softOrb(m, w * 0.5, h * 0.7, 140, "rgba(160,80,130,0.85)", 0.2);
-  // Soft petal / fruit-dusk orbs drifting
-  for (let i = 0; i < 40; i++) {
-    const fall = 0.01 + hash2(i, 130) * 0.014;
-    let x = hash2(i, 131) * w + Math.sin(t * 0.3 + i) * 22;
-    const y = ((t * fall * h + hash2(i, 132) * h) % (h + 30)) - 15;
-    x += (swirl.x - x) * 0.025 * Math.sin(t * 0.2 + i);
+  const { ctx, w, h, t, accent, glow, pointer, reducedMotion } = m;
+  const time = reducedMotion ? 0 : t;
+  const breathe = 1 + Math.sin(time * 0.35) * 0.04;
+  const swirl = mixPointer(w * 0.5, h * 0.4, pointer, 0.18);
+  // Dual-tone dusk blooms (rose / violet) — distinct from green herbarium
+  softOrb(m, swirl.x, swirl.y, w * 0.4 * breathe, glow, 0.36);
+  softOrb(m, w * 0.26, h * 0.58, 170 * breathe, "rgba(190,90,150,0.85)", 0.24);
+  softOrb(m, w * 0.74, h * 0.46, 150 * breathe, accent, 0.22);
+  softOrb(m, w * 0.5, h * 0.78, 160, "rgba(120,60,110,0.8)", 0.2);
+  softOrb(m, w * 0.5, h * 0.12, w * 0.45, "rgba(80,50,100,0.5)", 0.16);
+  const flakes = reducedMotion ? 12 : 28;
+  for (let i = 0; i < flakes; i++) {
+    const fall = 0.008 + hash2(i, 130) * 0.012;
+    let x =
+      hash2(i, 131) * w +
+      Math.sin(time * 0.28 + i) * 18 +
+      (fbm(i * 0.3 + time * 0.05, 2.2, 2) - 0.5) * 20;
+    let y = reducedMotion
+      ? hash2(i, 132) * h
+      : ((time * fall * h + hash2(i, 132) * h) % (h + 28)) - 14;
+    x += (swirl.x - x) * 0.02 * Math.sin(time * 0.18 + i);
     ctx.fillStyle = i % 3 === 0 ? glow : accent;
-    ctx.globalAlpha = 0.22 + hash2(i, 133) * 0.22;
+    ctx.globalAlpha = 0.16 + hash2(i, 133) * 0.18;
     ctx.beginPath();
     ctx.ellipse(
       x,
       y,
-      4 + hash2(i, 134) * 5,
-      2 + hash2(i, 135) * 2.5,
-      t * 0.15 + i,
+      3 + hash2(i, 134) * 4,
+      1.6 + hash2(i, 135) * 2,
+      time * 0.12 + i,
       0,
       Math.PI * 2
     );
