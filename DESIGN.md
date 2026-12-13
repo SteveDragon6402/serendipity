@@ -13,7 +13,7 @@ Serendipity is **not** one visual brand stretched across 28 skins. It is a **MUL
 - What every theme must be: exceptionally designed on its own terms — intentional, crafted, no clip-art, no defaults, nothing generic.
 - What must stay shared: **usability only** — interaction patterns, legibility/contrast, always-3 tree mechanics, float → fullscreen → back, 375px behaviour, deliberate theme transitions.
 
-The Creative Director signs off **each theme individually** against a world-class bar, not against consistency with its neighbours.
+Each theme is judged **individually** against a world-class bar, not against consistency with its neighbours. Parallel design briefs (not a Creative Director gatekeeper) own craft slices; the design-system lead integrates.
 
 ---
 
@@ -75,20 +75,54 @@ Research agent briefs (Phase 1) are archived under `/opt/cursor/artifacts/inspo-
 ## 4. Type system
 
 **Usability lock (every theme):** same roles, sizes, hierarchy; UI chrome always **Instrument Sans**.  
-**Multi-design display/body:** each theme maps `displayFont` / `bodyFont` onto distinct OFL faces (see §10 + `ThemeProvider`).
+**Multi-design display/body:** each theme resolves a distinctive OFL pair via `THEME_FACE_OVERRIDES` in `src/lib/themes/typography.ts` (roles remain fallback buckets).
 
-| Token | Face (OFL / `next/font`) | Used for |
+### Role fallbacks (when no override)
+
+| Token | Face (OFL / `next/font`) |
+|---|---|
+| `editorial` | Newsreader |
+| `serif-sharp` | Fraunces |
+| `humanist` | Instrument Serif |
+| `geometric` | Space Grotesk |
+| `mono-lit` | IBM Plex Mono |
+| `bodyFont: serif` | Literata |
+| `bodyFont: sans` | Instrument Sans |
+| `bodyFont: slab` | Bitter |
+| UI (locked) | Instrument Sans |
+
+### Per-theme faces (all OFL · `next/font/google`)
+
+| Theme | Display | Body |
 |---|---|---|
-| `editorial` | Newsreader | Celestial, candlelit-library (optical literary default) |
-| `serif-sharp` | Fraunces | Ink-paper, botanical, fog-moor, wheatfield, paper-lantern, saffron-dust, desert-dusk |
-| `humanist` | Instrument Serif (display) + Literata (body when serif) | Ocean, forest, rain-glass, arctic-ice, orchard-dusk, coral-reef, deep-well |
-| `geometric` | Space Grotesk | Tokyo neon, aurora, brutalist, volcanic, midnight-jazz, cinema-red, machinery |
-| `mono-lit` | IBM Plex Mono | Mercury |
-| `bodyFont: sans` | Instrument Sans | Body on geometric / rain / arctic / etc. |
-| `bodyFont: slab` | Fraunces | Wheatfield body |
-| UI (locked) | Instrument Sans | Sound, authors, buttons, whispers |
+| celestial | Newsreader | Literata |
+| ocean | Libre Baskerville | Source Serif 4 |
+| forest | Spectral | Literata |
+| desert-dusk | Fraunces | Source Serif 4 |
+| rain-glass | Bodoni Moda | Instrument Sans |
+| tokyo-neon | Syne | Space Grotesk |
+| ink-paper | EB Garamond | Literata |
+| botanical | Young Serif | Literata |
+| aurora | Unbounded | Space Grotesk |
+| candlelit-library | Instrument Serif | Newsreader |
+| brutalist | Archivo | IBM Plex Sans |
+| fog-moor | Lora | Source Serif 4 |
+| volcanic | Oswald | Space Grotesk |
+| arctic-ice | Alegreya Sans | Instrument Sans |
+| orchard-dusk | Playfair Display | Literata |
+| midnight-jazz | Bricolage Grotesque | IBM Plex Sans |
+| coral-reef | Petrona | Literata |
+| wheatfield | Bitter | Bitter |
+| mercury | IBM Plex Mono | IBM Plex Sans |
+| machinery | Chakra Petch | IBM Plex Sans |
+| paper-lantern | Gilda Display | Literata |
+| cinema-red | Barlow Condensed | DM Sans |
+| saffron-dust | Alegreya | Source Serif 4 |
+| deep-well | Crimson Pro | Instrument Sans |
 
-Default empty-state stacks: Newsreader display/body + Instrument Sans UI. Specimens: `/atelier/type`. Optical weight/tracking overrides via `--display-weight` / `--display-tracking` / `--title-tracking` (ink-paper, brutalist, machinery, mercury, tokyo-neon, cinema-red, …).
+Default empty-state stacks: Newsreader display + Literata body + Instrument Sans UI. Specimens: `/atelier/type`. Optical weight/tracking overrides via `--display-weight` / `--display-tracking` / `--title-tracking`.
+
+**Architecture:** `src/lib/themes/typography.ts` registries (`FONT_FACES`, role maps, `THEME_FACE_OVERRIDES`). ThemeProvider applies resolved stacks. Face loads live in `layout.tsx` only — not painters.
 
 No Inter, Roboto, Arial as primary. UI chrome languages: **QUIET RULE** vs **PRESS SLAB** (`07-ui-direction-chosen.md`).
 
@@ -115,10 +149,10 @@ Exact hex + rationale live in **§10 Theme specs**.
 
 Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 
-**Default geometry (Optical Well Cascade — `10-layout-direction-chosen.md`):**
+**Default geometry (Optical Well Cascade — `10-layout-direction-chosen.md`, clear-floor raised 2026-12-13):**
 - Landing: vertically centred with slight upward optical bias; generous void above/below type bar.
-- Tree: root in upper optical third; children fan **down only**; `levelGap` 248; sibling base 168 / 152 / 138; clear-floor ≥ cover width + 16px; rank-2 stretch 1.28; depth spread factor prefer 0.08 (fall back 0.05 if collisions).
-- Camera: `focusRoot` on plant/first triad; no hard auto-reframe on every deep expand; Esc/back restores prior camera; 375 zoom fits triad (~0.55–0.78).
+- Tree: root in upper optical third; children fan **down only**; footprint = cover + meta + `+`; `levelGap` = footprint + ~56–64px connector corridor (runtime `treeMetrics()` ≈ 320–340 desktop); sibling base 176 / 160 / 148; clear-floor ≥ cover width + 16px; rank-2 stretch 1.28; depth spread factor prefer 0.08 (fall back 0.05 if collisions). **Zero overlaps** desktop + 375.
+- Camera: `focusRoot` on plant/first triad; no hard auto-reframe on every deep expand; Esc/back restores prior camera; 375 zoom fits triad (~0.52–0.78).
 - Float: max 640px; cover | type; footer (buy + open) outside scroll.
 - Fullscreen: ~980px; cover column + reading column → stack ≤700.
 
@@ -128,17 +162,19 @@ Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 
 ## 7. Motion language
 
+Tokens live in `src/components/tree/motion.ts`. Hover micro-motion stays quiet (node lift −2px, `+` scale 1.05) — no bounce balloons, no new interaction patterns.
+
 | Event | Feel | Spec |
 |---|---|---|
-| Landing enter | Soft fade/rise | 0.45s ease-out-expo, stagger 80ms |
-| Branch line | Drawn ink | pathLength 0→1, ~0.7s, radial delay |
-| Cover settle | Spring soft | stiffness ~280, damping ~28 |
-| Theme crossfade | Weather change | 700ms canvas opacity; tokens at 180ms |
-| Float | Lift | spring, y 24→0 |
-| Fullscreen | Expand | shared layoutId cover |
+| Landing enter | Soft fade/rise | `tweenLand` 0.45s ease-out-expo, stagger 80ms via `branchDelay` |
+| Branch line | Drawn ink | pathLength 0→1, `tweenBranch` 0.7s, radial delay |
+| Cover settle | Spring soft | `springSettle` stiffness 280, damping 34 (near-critical) |
+| Theme crossfade | Weather change | 700ms canvas opacity; tokens at 180ms (`THEME_*_MS`) |
+| Float | Lift | `springFloat`, y 24→0 |
+| Fullscreen | Expand | shared layoutId cover + `springExpand` |
 | Cursor field | Breath | low-alpha particles; disabled if reduced motion |
 
-`prefers-reduced-motion`: freeze atmosphere to a single painted frame; zero path draws; instant theme swap.
+`prefers-reduced-motion`: freeze atmosphere to a single painted frame; zero path draws (paths appear fully inked); springs/tweens duration 0; instant theme swap; cover perspective tween off.
 
 ---
 
@@ -178,129 +214,138 @@ Scale: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`.
 Each theme: **mood** · **vibe region** · **references** · **palette** · **technique** · **motion/cursor** · **type/cover/branch adapt** · **why**.
 
 ### 10.1 `celestial`
-- **Mood:** Quiet night vault; wonder without kitsch.
+- **Mood:** Quiet night vault; wonder without kitsch — deliberate quiet pole, not empty default.
 - **Vibes:** lucid_strange↑, calm_charged↓, light_dark mid-high.
 - **Refs:** Active Theory night fields; Fitzcarraldo hush; Shadertoy starfields (no cartoon orbits).
-- **Palette:** bg `#07090f` (void) · elevated `#0e1420` · fg `#e8e6df` · muted `#9aa3b5` · accent `#c9b896` (starlight metal) · glow `rgba(170,190,255,0.35)`.
-- **Technique:** Slow nebula FBM fields + pinprick stars with soft twinkle; **no** orbital ellipses, **no** circular orbit strokes, **no** “orbits” copy in product or atelier blurbs.
-- **Motion/cursor:** Stars phase on time; cursor gently brightens local glow.
+- **Palette:** bg `#06080e` (void) · elevated `#0c121c` · fg `#e8e6df` · muted `#9aa3b5` · accent `#c9b896` (starlight metal) · glow `rgba(150,170,255,0.32)`.
+- **Technique:** Cool vault gradient + soft dust-lane darkeners; indigo/violet/blue FBM nebula blooms; dense far/near pinprick starfield; sparse metal guide glints. **No** orbital ellipses, moons, star stickers, constellation drawings, or “orbits” copy.
+- **Motion/cursor:** Slow nebula drift + restrained twinkle; cursor lifts local hush glow. Reduced-motion freezes a readable starfield + nebula still.
 - **Adapt:** Branch lines cool-silver; covers keep warm paper sheen.
-- **Why:** Default empty-state — discovery as looking up.
+- **Why:** Default empty-state — discovery as looking up. Distinct from aurora (points ≠ curtains) and jazz (void ≠ club haze).
 
 ### 10.2 `ocean`
-- **Mood:** Deep water pressure; slow tide.
+- **Mood:** Open-sea pressure; cool tide under surface light.
 - **Vibes:** calm↑, languid↑, warm_cold cold.
-- **Refs:** Shoaling caustics (shader.gallery); Lusion water pieces.
-- **Palette:** `#04131a` / `#0a2230` / `#d7efe8` / `#7fa8b0` / accent `#5ec4c0` / glow teal.
-- **Technique:** Horizontal caustic bands (sin-warped polylines) + deep vertical wash.
-- **Motion/cursor:** Band phase drifts; cursor adds local ripple offset.
+- **Refs:** Dave Hoskins / joltz0r caustic nets; Lusion water pieces.
+- **Palette:** `#031820` / `#0a2a38` / `#d5f2ec` / `#6f9ea8` / accent `#3ecfc4` / cyan glow.
+- **Technique:** Iterative caustic net (stacked trig feedback veins) + horizontal swell arcs; abyss floor glow. Cool cyan only — no rings, shafts, or warm coral.
+- **Motion/cursor:** Net phase drifts (`timeScale≈0.45`); cursor adds gentle UV swell. Reduced: frozen caustic frame.
 - **Why:** Translated/coastal cool literary fiction.
 
 ### 10.3 `forest`
 - **Mood:** Canopy dapples; chlorophyll hush.
 - **Refs:** Book of Shaders noise; forest light photography (not trees drawn).
-- **Palette:** `#0b140e` / `#15241a` / `#e4ecd8` / `#8ea387` / `#a3c26b`.
-- **Technique:** Soft radial dapples drifting on FBM positions (god-rays lite).
+- **Palette:** `#08110b` / `#142218` / `#e6edd9` / `#8aa182` / `#9ec45e`.
+- **Technique:** Seven volumetric god-ray shafts with turbulence occlusion + sparse soft light dapples; deep understory for title contrast. No tree/leaf iconography.
+- **Motion/cursor:** Shafts sway slowly; lean toward cursor x.
 - **Why:** Ecology, essays, pastoral literary.
 
 ### 10.4 `desert-dusk`
-- **Mood:** Heat haze at blue hour.
-- **Palette:** `#1a0f0c` / `#2a1712` / `#f3e2d0` / `#b58d72` / `#e08a4d`.
-- **Technique:** Rising heat shimmer (stacked bottom radials) + horizontal mirage wobble.
+- **Mood:** Heat haze at blue hour; layered dunes.
+- **Palette:** `#160e0b` / `#2a1712` / `#f6e6d4` / `#b58d72` / `#e08a4d` + cool blue-hour sky wash.
+- **Technique:** Blue-hour sky gradient → layered dune silhouettes + mirage shear bands + rising heat shimmer columns. **No sun disk / sun icon.**
 - **Why:** Hot, propulsive, arid narratives.
 
 ### 10.5 `rain-glass`
-- **Mood:** City window; grey light.
-- **Refs:** Codrops rain/glass; film still wet glass.
-- **Palette:** `#12151a` / `#1c222b` / `#dce3ec` / `#8b95a5` / `#8eb0d4`.
-- **Technique:** Thin vertical streaks with varying alpha + slow lateral drift (not emoji rain).
+- **Mood:** Fogged cool pane; daylight grey (light world — not a dark-water twin).
+- **Refs:** BigWings Heartfelt technique (inspiration only); film still wet glass.
+- **Palette:** `#b8c4d0` / `#cdd6e0` / `#121820` / `#3e4e5e` / accent `#2a4a6a` / white glow.
+- **Technique:** Frost veils + stick–slide droplet trails with bead tips + condensation grit. Cursor clears local fog.
+- **Motion/cursor:** Trails fall with sawtooth stick/slide; reduced: static fog + ~12 frozen beads.
 - **Why:** Melancholy contemporary realism.
 
 ### 10.6 `tokyo-neon`
-- **Mood:** Wet asphalt neon bleed.
-- **Palette:** `#0a0612` / `#160d24` / `#f0e8ff` / `#9a88b8` / `#ff4fd8` + cyan glow.
-- **Technique:** Diagonal light slabs scanning slowly; bloom via soft gradients only.
+- **Mood:** Wet asphalt neon bleed — hot magenta/cyan pillars on cool black (not purple soup).
+- **Palette:** `#06080c` / `#0e1218` / `#eef4f8` / `#7a8a9a` / `#ff2ec8` + cyan glow `#00e6ff`.
+- **Technique:** Horizontal wet scanlines + 3 vertical neon pillars with chroma-bleed twins + elongated puddle speculars. No neon-sign drawings.
 - **Why:** Charged, urban, strange.
 
 ### 10.7 `ink-paper`
 - **Mood:** Letterpress quiet; gallery daylight.
 - **Refs:** Fitzcarraldo cream nonfiction; paper grain close-ups.
-- **Palette:** `#f4efe6` / `#ebe4d7` / `#1c1a17` / `#6e675c` / `#2a2a2a`.
-- **Technique:** Nearly empty field + monochrome film grain + soft corner vignette (print, not UI card).
-- **Adapt:** Darker cover shadows; branch lines charcoal.
+- **Palette:** `#f3eee4` / `#e9e2d4` / `#181612` / `#5a544a` / `#242220`.
+- **Technique:** Warm cream paper plane + soft print corner burn + letterpress fibre grain + domain-warped ink blot with slow bleed tendrils. **≠** arctic cool wash.
+- **Adapt:** Darker cover shadows; branch lines charcoal; muted meta stays ≥WCAG-ish on cream.
 - **Why:** Severe lucid essays / plain prose.
 
 ### 10.8 `botanical`
 - **Mood:** Herbarium light; pressed specimen calm.
-- **Palette:** `#142016` / `#1e3022` / `#e9f0df` / `#93a788` / `#d2c07a`.
-- **Technique:** Sparse floating pollen motes + soft green canopy wash (no leaf clip-art).
+- **Palette:** `#161f17` / `#223024` / `#eaf1e0` / `#96aa8a` / `#d4bc6e`.
+- **Technique:** Crafty sparse pollen (~48 motes, Brownian rise) + gold specimen-table wash + soft canopy veil — never sparkle spam or vine/leaf drawings.
+- **Motion/cursor:** Slow upward drift; gentle attract within 200px.
 - **Why:** Nature writing, quiet gardens.
 
 ### 10.9 `aurora`
-- **Mood:** Northern curtains.
-- **Refs:** TUNDRÄ aurora FBM+domain-warp; Crucible Corona.
-- **Palette:** `#070b14` / `#101828` / `#e7f2ff` / `#8799b5` / `#6dffb5` + violet glow.
-- **Technique:** Domain-warped FBM ribbons with vertical ray filaments; teal→ice ramp.
+- **Mood:** Northern curtains — hush chance of light sheets, not neon architecture.
+- **Refs:** TUNDRÄ aurora FBM+domain-warp; Crucible Corona; Codrops Ambient Aurora.
+- **Palette:** `#050a12` / `#0c1624` / `#e7f2ff` / `#8799b5` / accent `#5dffb0` · glow `rgba(160,110,255,0.34)` (violet).
+- **Technique:** Cold horizon wash + filled domain-warped curtain sheets (crown green/teal → violet tips) with bright spines; fine vertical filaments. Curtain geometry must read at thumbnail and at reduced-motion still — never as nebula blobs or jazz shafts.
+- **Motion/cursor:** Soft lateral wave + pointer pull on curtains; local accent bloom under cursor.
 - **Why:** Strange, airy, luminous books.
 
 ### 10.10 `candlelit-library`
 - **Mood:** Amber hush; single pool of warm light.
-- **Palette:** `#0f0c0a` / `#1a1410` / `#f3eadc` / `#9a8b78` / `#e0a45a`.
-- **Technique:** One breathing warm radial (candle flicker via sin on radius) — **no** drawn shelves.
+- **Palette:** `#100c09` / `#1c1510` / `#f4ebdd` / `#a0907c` / `#e2a65c`.
+- **Technique:** Floor-weighted single breathing amber radial with 1/f flicker + sparse dust motes — **no** shelves, candle PNGs, or multi-orb festival field (**≠** `paper-lantern`).
 - **Why:** Intimate literary fiction.
 
 ### 10.11 `brutalist`
-- **Mood:** Hard daylight on concrete.
-- **Palette:** `#c8c6c1` / `#b7b4ae` / `#161616` / `#4a4a46` / `#111111`.
-- **Technique:** Flat wash + harsh top-left light slab + micro grit; almost anti-atmosphere.
+- **Mood:** Hard daylight on board-form concrete. PRESS SLAB chrome.
+- **Palette:** `#cfcbc4` / `#bbb6ae` / `#0e0e0e` / `#3f3f3c` / `#0a0a0a`.
+- **Technique:** Knife-edge daylight wash + vertical formwork ribs + aggregate grit + hard shadow massing + plinth rule. Almost anti-atmosphere; high ink contrast.
 - **Why:** Severe, plain, architectural prose.
 
 ### 10.12 `fog-moor`
 - **Mood:** Heather cloud; distance erased.
-- **Palette:** `#1a1d1c` / `#262b29` / `#e4e6df` / `#929990` / `#b7c4a8`.
-- **Technique:** Horizontal fog sheets (alpha bands) drifting on sin.
+- **Palette:** `#1c1f1e` / `#282e2c` / `#e6e8e1` / `#949b93` / `#aeb9ad`.
+- **Technique:** Four quiet horizontal fog sheets (cool grey-sage, not chlorophyll shafts) + soft mid veil; cursor clears a hole. Quieter than forest — not a recolour.
+- **Motion/cursor:** Layered advect; fog-clear hole under pointer.
 - **Why:** Gothic, rural, withheld.
 
 ### 10.13 `volcanic`
-- **Mood:** Basalt; underlit ember.
-- **Palette:** `#100808` / `#1e0e0c` / `#f5e6de` / `#a88880` / `#ff5a2a`.
-- **Technique:** Bottom-weighted ember radials + sparse rising spark particles.
+- **Mood:** Basalt; underlit magma.
+- **Palette:** `#0a0505` / `#1a0c0a` / `#f7ebe4` / `#a88880` / `#ff4a1a`.
+- **Technique:** Turbulent basalt mottling + pulsing magma crack network + bottom-weighted lava glow + sparse rising sparks. **≠ saffron-dust** (cracks/floor heat, not airborne spice).
 - **Why:** Charged, severe, catastrophic.
 
 ### 10.14 `arctic-ice`
 - **Mood:** Fracture light on pale ice.
-- **Palette:** `#dce8ef` / `#cfdde8` / `#132029` / `#4d6472` / `#2f6f86`.
-- **Technique:** Pale crystalline diagonals + high-key grain; cold specular orb.
+- **Palette:** `#d4e4ee` / `#c4d6e4` / `#0f1c26` / `#3a5464` / `#2a6880`.
+- **Technique:** Cool high-key ice shelf + ~62° crystalline diagonals + ridge noise + hash frost sparkles — **no** snowflake icons; deliberately **≠** warm `ink-paper` cream.
+- **Adapt:** Soft/cool drop language on light field; tree meta charcoal-teal contrast.
 - **Why:** Lucid, distant, crystalline structure.
 
 ### 10.15 `orchard-dusk`
 - **Mood:** Late fruit; violet air.
-- **Palette:** `#1a1220` / `#281830` / `#f0e4ef` / `#a890a4` / `#d98bb0`.
-- **Technique:** Soft fruit-bloom radials (2–3) at dusk positions; slow breathe.
+- **Palette:** `#18101e` / `#26162e` / `#f2e6f0` / `#ab92a7` / `#db8ab2`.
+- **Technique:** Breathing rose/violet fruit-bloom radials + slow downward petal ellipses (~28) — dusk fall, not green spore rise.
+- **Motion/cursor:** Swirl centre tracks pointer; blooms breathe.
 - **Why:** Tender, intimate, dusk narratives.
 
 ### 10.16 `midnight-jazz`
-- **Mood:** Smoky blue club; brass warmth at edge.
-- **Palette:** `#0c1020` / `#171d33` / `#e6e0ff` / `#8f93b8` / `#7aa2ff` + warm glow.
-- **Technique:** Vertical smoke plumes (warped sin columns) + rare warm accent mote.
-- **Why:** Rhythmic, nocturnal, stylish.
+- **Mood:** Smoky blue club; brass warmth at the floor edge — nocturnal chance, not neon street.
+- **Palette:** `#0a0e1c` / `#141a2e` / `#ebe6ff` / `#8f93b8` / accent `#8aabff` · glow `rgba(255,186,92,0.26)` (brass).
+- **Technique:** Soft ceiling light shafts (organic cones — **not** tokyo neon slabs or signage); curling smoke ribbons; warm brass floor ellipses + rim motes. Reduced-motion keeps shafts + smoke wash + amber orbs readable.
+- **Motion/cursor:** Shaft breath + smoke curl; mid spotlight tracks pointer lightly.
+- **Why:** Rhythmic, nocturnal, stylish. Distinct from celestial void and aurora curtains.
 
 ### 10.17 `coral-reef`
 - **Mood:** Warm shallow reef; living colour under cool water.
-- **Palette:** `#071820` / `#0f2c38` / `#dff7f2` / `#7eb0a8` / `#ff7f6a`.
-- **Technique:** Caustic bands + warm accent particles (coral flecks) — abstract, not fish.
+- **Palette:** `#0a1c22` / `#143640` / `#e8fff6` / `#7eb8a6` / accent `#ff6b55` / turquoise glow.
+- **Technique:** Dual-hue caustic nets (coral + cyan, out of phase, upper-weighted, freq↑) + warm fleck clusters + biolume motes. No vertical shafts (≠ forest), no cool-only ocean net.
+- **Motion/cursor:** Dual phase drift; motes attract to cursor. Reduced: static warm caustic + sparse motes.
 - **Why:** Lush translated fiction; warm-strange.
 
 ### 10.18 `wheatfield`
-- **Mood:** Late summer grain; wind.
-- **Palette:** `#1c160c` / `#2c2212` / `#f3e6c4` / `#b5a278` / `#e0b84a`.
-- **Technique:** Horizontal wind lines (many thin strokes) with phase noise.
+- **Mood:** Late summer grain; wind; light heat pole.
+- **Palette:** `#ebe0b8` / `#ddd0a0` / `#2a2210` / `#6a5c38` / `#a67c1a` (light straw — dark UI on luminous field).
+- **Technique:** Pale sky wash + dense short golden grain strokes with shared wind phase + horizontal wind-wave bands. **No stalk/head illustrations.**
 - **Why:** Pastoral, languid, golden hour.
 
 ### 10.19 `mercury`
-- **Mood:** Liquid metal sheen.
-- **Palette:** `#121416` / `#1c2024` / `#e8ecef` / `#8b949e` / `#c0c8d0`.
-- **Technique:** Slow metallic sweep gradient + specular blob following weak cursor.
+- **Mood:** Liquid metal sheen. PRESS SLAB chrome.
+- **Palette:** `#0e1012` / `#1a1e22` / `#f0f4f6` / `#8a949c` / `#d4dce4`.
+- **Technique:** Brushed-metal grade + ridge-noise valleys + sharp anisotropic diagonal bands + quicksilver ripples + cursor-led specular lobe. Edge burn for die contrast.
 - **Why:** Cool modernism; lucid-severe.
 
 ### ~~10.20 `ember-ash`~~ — CUT (2026-12-12)
@@ -310,15 +355,15 @@ Wash cousin of `volcanic`. Alias → `volcanic`.
 Purple-front wash cousin of `aurora` / celestial. Alias → `aurora`.
 
 ### 10.22 `machinery`
-- **Mood:** Industrial pulse; measured.
-- **Palette:** `#101214` / `#1a1e22` / `#e4e8ea` / `#8a9298` / `#ffb000`.
-- **Technique:** Faint grid ticks + scanning horizontal rule (oscilloscope calm) — not steampunk gears.
+- **Mood:** Industrial pulse; measured. PRESS SLAB chrome.
+- **Palette:** `#0c0e10` / `#161a1e` / `#e8ecee` / `#8a9298` / `#ffb400`.
+- **Technique:** 48px timing grid + faint hatch + HUD tick row + amber rectangular status pulses + oscilloscope scan rule. Never gear/cog drawings.
 - **Why:** Systems, essays on labour/tech.
 
 ### 10.23 `paper-lantern`
 - **Mood:** Warm festival glow through paper.
-- **Palette:** `#1a1210` / `#2a1c16` / `#ffe8d4` / `#b89880` / `#ffb070`.
-- **Technique:** Soft multilobed warm glows (2–3 lanterns) with paper grain; no drawn lantern shapes.
+- **Palette:** `#1b110e` / `#2c1c16` / `#ffe9d6` / `#b89a82` / `#ffb478`.
+- **Technique:** Soft multilobed warm festival orbs (bob + additive bloom) + paper grain speckles — **no** lantern outlines/disks/clip-art; **≠** candlelit single pool.
 - **Why:** Tender communal warmth.
 
 ### ~~10.24 `glacier-split`~~ — CUT (2026-12-12)
@@ -328,21 +373,22 @@ Fracture cousin of `arctic-ice` / `deep-well`. Alias → `arctic-ice`.
 Green wash cousin of `forest` / `botanical`. Alias → `forest`.
 
 ### 10.26 `cinema-red`
-- **Mood:** Velvet darkroom; projector bleed.
-- **Palette:** `#14080c` / `#240e14` / `#f8e8ec` / `#b88898` / `#ff3a5c`.
-- **Technique:** Horizontal projector ray from left + deep red vignette.
+- **Mood:** Velvet darkroom; projector bleed. Monochrome scarlet (≠ tokyo dual-hue).
+- **Palette:** `#10060a` / `#1e0a10` / `#f8e8ec` / `#a87888` / `#ff2850`.
+- **Technique:** Crafted volumetric beam cone from booth lamp → screen wash; film-gate flicker; dust motes along shaft only; heavy velvet vignette. No film-reel drawings.
 - **Why:** Dramatic, narrative, charged intimacy.
 
 ### 10.27 `saffron-dust`
-- **Mood:** Spice-light air; suspended dust.
-- **Palette:** `#1a140c` / `#2a2010` / `#fff0d8` / `#b8a078` / `#ffb020`.
-- **Technique:** Volumetric dust motes in warm cone light (many particles, low alpha).
+- **Mood:** Spice-light air; suspended ochre dust.
+- **Palette:** `#1c150c` / `#2e2412` / `#fff4e0` / `#b8a078` / `#ffb018`.
+- **Technique:** Upper-left volumetric spice cone + dense Brownian gold/ochre particulate (no crack network). **≠ volcanic.**
 - **Why:** Sensory, ornate-leaning, heat.
 
 ### 10.28 `deep-well`
-- **Mood:** Vertical dark water; looking down.
-- **Palette:** `#060a10` / `#0e1620` / `#dce6f0` / `#7a90a8` / `#4a90c8`.
-- **Technique:** Concentric well ripples from centre + depth vignette; cursor shifts centre slightly.
+- **Mood:** Looking down a well; aperture into ink abyss.
+- **Palette:** `#04060c` / `#0a1018` / `#dce8f4` / `#6e849c` / accent `#5aa0d8` / pale aperture glow.
+- **Technique:** Bright circular mouth + narrow vertical column + concentric rings descending into black + shaft vignette. Vertical descent silhouette — not open-sea caustics.
+- **Motion/cursor:** Rings descend slowly; cursor shifts aperture; bubbles shy away. Reduced: static aperture + one ring.
 - **Why:** Introspective, deep, submerged psyche.
 
 ---

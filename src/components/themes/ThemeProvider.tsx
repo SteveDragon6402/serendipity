@@ -13,10 +13,14 @@ import {
 import {
   THEMES,
   resolveThemeId,
-  type ThemeDefinition,
   type ThemeId,
 } from "@/lib/themes/definitions";
+import { resolveThemeTypography } from "@/lib/themes/typography";
 import { ThemeCanvas } from "./ThemeCanvas";
+import {
+  THEME_TOKEN_DELAY_MS,
+  THEME_CROSSFADE_MS,
+} from "@/components/tree/motion";
 
 type ThemeContextValue = {
   theme: ThemeId;
@@ -28,130 +32,82 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+/**
+ * Theme weather crossfade timing (DESIGN.md §7 / brief 20).
+ * Aliased from motion.ts so brief 13 / 20 stay coordinated.
+ */
+export const THEME_TOKEN_MS = THEME_TOKEN_DELAY_MS;
+export const THEME_CANVAS_MS = THEME_CROSSFADE_MS;
+
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error("useTheme must be used within ThemeProvider");
   return ctx;
 }
 
-/**
- * Multi-design: each theme shifts optical type roles onto distinct OFL faces.
- * Usability (roles, sizes, hierarchy) stays identical — only the face/weight/tracking change.
- */
-const DISPLAY_STACK: Record<ThemeDefinition["displayFont"], string> = {
-  editorial:
-    "var(--font-newsreader), 'Iowan Old Style', Georgia, serif",
-  "serif-sharp":
-    "var(--font-fraunces), 'Iowan Old Style', Georgia, serif",
-  humanist:
-    "var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif",
-  geometric:
-    "var(--font-space-grotesk), 'Avenir Next', system-ui, sans-serif",
-  "mono-lit": "var(--font-plex-mono), ui-monospace, Menlo, monospace",
-};
-
-const BODY_STACK: Record<ThemeDefinition["bodyFont"], string> = {
-  serif: "var(--font-literata), Georgia, serif",
-  sans: "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif",
-  slab: "var(--font-fraunces), 'Rockwell', Georgia, serif",
-};
-
-/** Per-theme optical polish — weight + tracking only (legibility locked). */
-const TYPE_OPTICS: Partial<
-  Record<
-    ThemeId,
-    { displayWeight?: string; displayTracking?: string; titleTracking?: string }
-  >
-> = {
-  "ink-paper": {
-    displayWeight: "600",
-    displayTracking: "-0.01em",
-    titleTracking: "0.01em",
-  },
-  brutalist: {
-    displayWeight: "600",
-    displayTracking: "0em",
-    titleTracking: "0.02em",
-  },
-  machinery: {
-    displayWeight: "500",
-    displayTracking: "0.02em",
-    titleTracking: "0.04em",
-  },
-  mercury: {
-    displayWeight: "500",
-    displayTracking: "0.04em",
-    titleTracking: "0.06em",
-  },
-  "tokyo-neon": {
-    displayWeight: "600",
-    displayTracking: "0.01em",
-    titleTracking: "0.02em",
-  },
-  "cinema-red": {
-    displayWeight: "600",
-    displayTracking: "-0.01em",
-  },
-  "candlelit-library": {
-    displayWeight: "500",
-    displayTracking: "-0.015em",
-  },
-  botanical: {
-    displayWeight: "500",
-    displayTracking: "-0.01em",
-  },
-  "arctic-ice": {
-    displayWeight: "500",
-    displayTracking: "0.01em",
-  },
-  volcanic: {
-    displayWeight: "600",
-    displayTracking: "0em",
-  },
-};
-
 function applyThemeTokens(theme: ThemeId) {
   const def = THEMES[theme];
+  const type = resolveThemeTypography(theme);
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.dataset.displayFont = def.displayFont;
   root.dataset.bodyFont = def.bodyFont;
+  root.dataset.displayFace = type.displayFace;
+  root.dataset.bodyFace = type.bodyFace;
   for (const [k, v] of Object.entries(def.vars)) {
     root.style.setProperty(k, v);
   }
-  root.style.setProperty("--font-display", DISPLAY_STACK[def.displayFont]);
-  root.style.setProperty("--font-body", BODY_STACK[def.bodyFont]);
+  root.style.setProperty("--font-display", type.displayStack);
+  root.style.setProperty("--font-body", type.bodyStack);
   // UI chrome always Instrument Sans for cross-theme usability lock
-  root.style.setProperty(
-    "--font-ui",
-    "var(--font-instrument-sans), 'Avenir Next', system-ui, sans-serif"
-  );
+  root.style.setProperty("--font-ui", type.uiStack);
 
-  const optics = TYPE_OPTICS[theme] || {};
-  root.style.setProperty("--display-weight", optics.displayWeight || "500");
-  root.style.setProperty(
-    "--display-tracking",
-    optics.displayTracking || "-0.02em"
-  );
-  root.style.setProperty("--title-tracking", optics.titleTracking || "0em");
+  root.style.setProperty("--display-weight", type.optics.displayWeight);
+  root.style.setProperty("--display-tracking", type.optics.displayTracking);
+  root.style.setProperty("--title-tracking", type.optics.titleTracking);
 
+  /** PRESS SLAB: zero radius + stronger rules (brief 07 / 15). */
   const pressSlab = new Set([
     "brutalist",
     "ink-paper",
     "machinery",
     "mercury",
   ]);
+  const isPress = pressSlab.has(def.id);
+  /** Light paper worlds need denser chrome so ghosts stay readable. */
+  const lightChrome = new Set(["ink-paper", "brutalist", "arctic-ice"]);
+  const isLight = lightChrome.has(def.id);
+
   root.style.setProperty(
     "--control-radius",
-    pressSlab.has(def.id) || def.displayFont === "geometric" ? "0px" : "999px"
+    isPress || def.displayFont === "geometric" ? "0px" : "999px"
+  );
+  root.style.setProperty(
+    "--control-radius-rect",
+    isPress ? "0px" : "2px"
   );
   root.style.setProperty(
     "--control-border",
-    pressSlab.has(def.id) || def.id === "arctic-ice"
-      ? "color-mix(in srgb, var(--fg) 28%, transparent)"
-      : "color-mix(in srgb, var(--fg) 16%, transparent)"
+    isPress
+      ? "color-mix(in srgb, var(--fg) 34%, transparent)"
+      : isLight
+        ? "color-mix(in srgb, var(--fg) 26%, transparent)"
+        : "color-mix(in srgb, var(--fg) 16%, transparent)"
   );
-  root.dataset.uiLang = pressSlab.has(def.id) ? "press-slab" : "quiet-rule";
+  root.style.setProperty(
+    "--control-border-strong",
+    isPress
+      ? "color-mix(in srgb, var(--fg) 55%, transparent)"
+      : isLight
+        ? "color-mix(in srgb, var(--fg) 38%, transparent)"
+        : "color-mix(in srgb, var(--fg) 28%, transparent)"
+  );
+  root.style.setProperty(
+    "--control-ghost-opacity",
+    isLight ? "0.88" : "0.72"
+  );
+  root.dataset.uiLang = isPress ? "press-slab" : "quiet-rule";
+  root.dataset.chromeLight = isLight ? "true" : "false";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -164,22 +120,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReducedMotion(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   // Gallery / QA: ?theme=<id> forces atmosphere without changing scoring.
   useEffect(() => {
     const raw = new URLSearchParams(window.location.search).get("theme");
     const id = resolveThemeId(raw);
-    if (id) setThemeState(id);
+    if (id) {
+      setThemeState(id);
+      applyThemeTokens(id);
+    } else {
+      applyThemeTokens(theme);
+    }
+    // Initial token paint only — transitions apply tokens on a timer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount bootstrap
   }, []);
-
-  useEffect(() => {
-    applyThemeTokens(theme);
-  }, [theme]);
 
   useEffect(() => {
     return () => {
@@ -193,25 +152,31 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       for (const t of timers.current) window.clearTimeout(t);
       timers.current = [];
 
+      // Reduced motion: instant token + canvas swap (no dual layer).
       if (reducedMotion) {
         setPrevTheme(null);
         setThemeState(id);
         setTransitioning(false);
+        applyThemeTokens(id);
         return;
       }
 
+      // Weather crossfade: dual canvas immediately (old out / new in),
+      // chrome tokens retarget at THEME_TOKEN_MS, outgoing layer cleared
+      // after THEME_CANVAS_MS so there is no double-canvas leak.
       setPrevTheme(theme);
+      setThemeState(id);
       setTransitioning(true);
       timers.current.push(
         window.setTimeout(() => {
-          setThemeState(id);
-        }, 180)
+          applyThemeTokens(id);
+        }, THEME_TOKEN_MS)
       );
       timers.current.push(
         window.setTimeout(() => {
           setTransitioning(false);
           setPrevTheme(null);
-        }, 720)
+        }, THEME_CANVAS_MS)
       );
     },
     [theme, reducedMotion]

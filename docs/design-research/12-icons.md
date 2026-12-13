@@ -280,4 +280,4 @@ export const Marks = {
 | Specimens needed | Desktop + 375: landing go, tree plus, float close, fs back, sound |
 | CD ask | Confirm word-first Sound/Close; reject library unless specimen fails |
 
-**Status:** READY FOR CD REVIEW — no code change required to adopt; current repo already follows this direction.
+**Status:** IMPLEMENTED (slice 19) — typographic words for Sound/Close; local custom SVG hairlines for go / plus / back arrow in `src/components/ui/marks.tsx`. No icon npm package. Hit targets for Back / `+` expanded on ≤480px.

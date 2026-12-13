@@ -1,6 +1,8 @@
 # Creative Director Log — Serendipity
 
-**Role:** Owns vision, veto, and final sign-off across a **MULTI-DESIGN** system.  
+> **RETIRED (2026-12-13).** Creative Director process fully retired — no half-dead CD gate. Historical decisions below remain useful context. New work uses parallel design briefs (`internal/design-briefs/00-INDEX.md`) integrated by the design-system lead. Do not open new CD log rows.
+
+**Role (historical):** Owned vision, veto, and final sign-off across a **MULTI-DESIGN** system.  
 **Bar (per theme):** Would *this* theme earn an Awwwards SOTD on its own? Would a serious art director respect its craft? If no → send back. Themes are **not** judged on looking like each other.  
 **Cross-theme coherence (ONLY):** interaction patterns, legibility/contrast, always-3 tree mechanics, float → fullscreen → back, 375px behaviour, deliberate theme transitions.  
 **NOT required:** shared palette, shared type treatment, shared UI chrome styling, or a single “brand look” across all 28 moods. Bold divergence between themes is welcome — even encouraged — when intentional.

@@ -52,124 +52,133 @@ const base = (
 
 export const THEMES: Record<ThemeId, ThemeDefinition> = {
   celestial: base("celestial", "Celestial", "Night vault, nebula hush", {
-    "--bg": "#07090f", "--bg-elevated": "#0e1420", "--fg": "#e8e6df", "--fg-muted": "#9aa3b5",
+    "--bg": "#06080e", "--bg-elevated": "#0c121c", "--fg": "#e8e6df", "--fg-muted": "#9aa3b5",
     "--accent": "#c9b896", "--accent-soft": "rgba(201,184,150,0.18)", "--line": "rgba(232,230,223,0.12)",
-    "--glow": "rgba(170,190,255,0.35)", "--panel": "rgba(10,14,24,0.55)", "--danger": "#d48b8b",
+    "--glow": "rgba(150,170,255,0.32)", "--panel": "rgba(8,12,20,0.58)", "--danger": "#d48b8b",
   }, { musicMood: "stars" }),
-  ocean: base("ocean", "Ocean", "Deep water", {
-    "--bg": "#04131a", "--bg-elevated": "#0a2230", "--fg": "#d7efe8", "--fg-muted": "#7fa8b0",
-    "--accent": "#5ec4c0", "--accent-soft": "rgba(94,196,192,0.16)", "--line": "rgba(215,239,232,0.12)",
-    "--glow": "rgba(80,180,200,0.3)", "--panel": "rgba(4,22,32,0.55)", "--danger": "#e09a7a",
+  ocean: base("ocean", "Ocean", "Open-sea caustics", {
+    "--bg": "#031820", "--bg-elevated": "#0a2a38", "--fg": "#d5f2ec", "--fg-muted": "#6f9ea8",
+    "--accent": "#3ecfc4", "--accent-soft": "rgba(62,207,196,0.16)", "--line": "rgba(213,242,236,0.13)",
+    "--glow": "rgba(70,210,230,0.34)", "--panel": "rgba(3,24,32,0.58)", "--danger": "#e09a7a",
   }, { displayFont: "humanist", musicMood: "tide" }),
   forest: base("forest", "Forest", "Canopy light", {
-    "--bg": "#0b140e", "--bg-elevated": "#15241a", "--fg": "#e4ecd8", "--fg-muted": "#8ea387",
-    "--accent": "#a3c26b", "--accent-soft": "rgba(163,194,107,0.16)", "--line": "rgba(228,236,216,0.12)",
-    "--glow": "rgba(120,170,90,0.28)", "--panel": "rgba(10,22,14,0.55)", "--danger": "#d4a28a",
+    "--bg": "#08110b", "--bg-elevated": "#142218", "--fg": "#e6edd9", "--fg-muted": "#8aa182",
+    "--accent": "#9ec45e", "--accent-soft": "rgba(158,196,94,0.16)", "--line": "rgba(230,237,217,0.13)",
+    "--glow": "rgba(110,168,78,0.3)", "--panel": "rgba(8,20,12,0.58)", "--danger": "#d4a28a",
   }, { displayFont: "humanist", musicMood: "canopy" }),
   "desert-dusk": base("desert-dusk", "Desert Dusk", "Heat haze", {
-    "--bg": "#1a0f0c", "--bg-elevated": "#2a1712", "--fg": "#f3e2d0", "--fg-muted": "#b58d72",
-    "--accent": "#e08a4d", "--accent-soft": "rgba(224,138,77,0.16)", "--line": "rgba(243,226,208,0.12)",
-    "--glow": "rgba(230,140,80,0.28)", "--panel": "rgba(28,14,10,0.55)", "--danger": "#d46b6b",
+    "--bg": "#160e0b", "--bg-elevated": "#2a1712", "--fg": "#f6e6d4", "--fg-muted": "#b58d72",
+    "--accent": "#e08a4d", "--accent-soft": "rgba(224,138,77,0.16)", "--line": "rgba(243,226,208,0.14)",
+    "--glow": "rgba(230,140,80,0.3)", "--panel": "rgba(22,12,10,0.62)", "--danger": "#d46b6b",
   }, { displayFont: "serif-sharp", musicMood: "heat" }),
-  "rain-glass": base("rain-glass", "Rain on Glass", "Grey light", {
-    "--bg": "#12151a", "--bg-elevated": "#1c222b", "--fg": "#dce3ec", "--fg-muted": "#8b95a5",
-    "--accent": "#8eb0d4", "--accent-soft": "rgba(142,176,212,0.16)", "--line": "rgba(220,227,236,0.12)",
-    "--glow": "rgba(150,180,220,0.25)", "--panel": "rgba(16,20,28,0.55)", "--danger": "#c98b8b",
+  "rain-glass": base("rain-glass", "Rain on Glass", "Fogged cool pane", {
+    "--bg": "#b8c4d0", "--bg-elevated": "#cdd6e0", "--fg": "#121820", "--fg-muted": "#3e4e5e",
+    "--accent": "#2a4a6a", "--accent-soft": "rgba(42,74,106,0.14)", "--line": "rgba(18,24,32,0.2)",
+    "--glow": "rgba(255,255,255,0.5)", "--panel": "rgba(200,210,222,0.78)", "--danger": "#8b3a3a",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "rain" }),
   "tokyo-neon": base("tokyo-neon", "Tokyo Neon", "Wet asphalt neon", {
-    "--bg": "#0a0612", "--bg-elevated": "#160d24", "--fg": "#f0e8ff", "--fg-muted": "#9a88b8",
-    "--accent": "#ff4fd8", "--accent-soft": "rgba(255,79,216,0.14)", "--line": "rgba(240,232,255,0.12)",
-    "--glow": "rgba(80,220,255,0.35)", "--panel": "rgba(12,6,22,0.55)", "--danger": "#ff7a7a",
+    /* Asphalt black + hot magenta/cyan — not purple→indigo soup */
+    "--bg": "#06080c", "--bg-elevated": "#0e1218", "--fg": "#eef4f8", "--fg-muted": "#7a8a9a",
+    "--accent": "#ff2ec8", "--accent-soft": "rgba(255,46,200,0.14)", "--line": "rgba(238,244,248,0.14)",
+    "--glow": "rgba(0,230,255,0.42)", "--panel": "rgba(6,8,12,0.62)", "--danger": "#ff6a6a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
   "ink-paper": base("ink-paper", "Ink & Paper", "Letterpress quiet", {
-    "--bg": "#f4efe6", "--bg-elevated": "#ebe4d7", "--fg": "#1c1a17", "--fg-muted": "#6e675c",
-    "--accent": "#2a2a2a", "--accent-soft": "rgba(28,26,23,0.08)", "--line": "rgba(28,26,23,0.14)",
-    "--glow": "rgba(28,26,23,0.08)", "--panel": "rgba(244,239,230,0.72)", "--danger": "#8b3a3a",
+    /* Warm gallery cream — not arctic cool wash; charcoal ink for meta contrast */
+    "--bg": "#f3eee4", "--bg-elevated": "#e9e2d4", "--fg": "#181612", "--fg-muted": "#5a544a",
+    "--accent": "#242220", "--accent-soft": "rgba(24,22,18,0.09)", "--line": "rgba(24,22,18,0.16)",
+    "--glow": "rgba(24,22,18,0.07)", "--panel": "rgba(243,238,228,0.78)", "--danger": "#8b3a3a",
   }, { displayFont: "serif-sharp", musicMood: "ink" }),
   botanical: base("botanical", "Botanical", "Herbarium light", {
-    "--bg": "#142016", "--bg-elevated": "#1e3022", "--fg": "#e9f0df", "--fg-muted": "#93a788",
-    "--accent": "#d2c07a", "--accent-soft": "rgba(210,192,122,0.16)", "--line": "rgba(233,240,223,0.12)",
-    "--glow": "rgba(150,180,100,0.22)", "--panel": "rgba(18,30,20,0.55)", "--danger": "#c4876e",
+    "--bg": "#161f17", "--bg-elevated": "#223024", "--fg": "#eaf1e0", "--fg-muted": "#96aa8a",
+    "--accent": "#d4bc6e", "--accent-soft": "rgba(212,188,110,0.16)", "--line": "rgba(234,241,224,0.12)",
+    "--glow": "rgba(168,186,108,0.2)", "--panel": "rgba(20,32,22,0.56)", "--danger": "#c4876e",
   }, { displayFont: "serif-sharp", musicMood: "garden" }),
   aurora: base("aurora", "Aurora", "Northern curtains", {
-    "--bg": "#070b14", "--bg-elevated": "#101828", "--fg": "#e7f2ff", "--fg-muted": "#8799b5",
-    "--accent": "#6dffb5", "--accent-soft": "rgba(109,255,181,0.14)", "--line": "rgba(231,242,255,0.12)",
-    "--glow": "rgba(120,160,255,0.35)", "--panel": "rgba(8,12,24,0.55)", "--danger": "#ff9a9a",
+    "--bg": "#050a12", "--bg-elevated": "#0c1624", "--fg": "#e7f2ff", "--fg-muted": "#8799b5",
+    "--accent": "#5dffb0", "--accent-soft": "rgba(93,255,176,0.14)", "--line": "rgba(231,242,255,0.12)",
+    "--glow": "rgba(160,110,255,0.34)", "--panel": "rgba(6,10,20,0.58)", "--danger": "#ff9a9a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "north" }),
   "candlelit-library": base("candlelit-library", "Candlelit Library", "Amber hush", {
-    "--bg": "#0f0c0a", "--bg-elevated": "#1a1410", "--fg": "#f3eadc", "--fg-muted": "#9a8b78",
-    "--accent": "#e0a45a", "--accent-soft": "rgba(224,164,90,0.16)", "--line": "rgba(240,226,200,0.12)",
-    "--glow": "rgba(230,160,70,0.28)", "--panel": "rgba(22,14,8,0.55)", "--danger": "#d07070",
+    /* Single-source amber pool; distinct from multi-orb paper-lantern */
+    "--bg": "#100c09", "--bg-elevated": "#1c1510", "--fg": "#f4ebdd", "--fg-muted": "#a0907c",
+    "--accent": "#e2a65c", "--accent-soft": "rgba(226,166,92,0.16)", "--line": "rgba(244,235,221,0.13)",
+    "--glow": "rgba(236,168,72,0.3)", "--panel": "rgba(24,16,10,0.58)", "--danger": "#d07070",
   }, { musicMood: "ember" }),
   brutalist: base("brutalist", "Brutalist Concrete", "Hard daylight", {
-    "--bg": "#c8c6c1", "--bg-elevated": "#b7b4ae", "--fg": "#161616", "--fg-muted": "#4a4a46",
-    "--accent": "#111111", "--accent-soft": "rgba(0,0,0,0.08)", "--line": "rgba(22,22,22,0.2)",
-    "--glow": "rgba(255,255,255,0.35)", "--panel": "rgba(200,198,193,0.7)", "--danger": "#7a2020",
+    /* PRESS SLAB daylight — high ink-on-concrete contrast */
+    "--bg": "#cfcbc4", "--bg-elevated": "#bbb6ae", "--fg": "#0e0e0e", "--fg-muted": "#3f3f3c",
+    "--accent": "#0a0a0a", "--accent-soft": "rgba(0,0,0,0.1)", "--line": "rgba(14,14,14,0.28)",
+    "--glow": "rgba(255,255,255,0.42)", "--panel": "rgba(207,203,196,0.78)", "--danger": "#7a2020",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "concrete" }),
   "fog-moor": base("fog-moor", "Fog Moor", "Heather cloud", {
-    "--bg": "#1a1d1c", "--bg-elevated": "#262b29", "--fg": "#e4e6df", "--fg-muted": "#929990",
-    "--accent": "#b7c4a8", "--accent-soft": "rgba(183,196,168,0.14)", "--line": "rgba(228,230,223,0.12)",
-    "--glow": "rgba(180,190,170,0.2)", "--panel": "rgba(24,28,26,0.55)", "--danger": "#c09090",
+    "--bg": "#1c1f1e", "--bg-elevated": "#282e2c", "--fg": "#e6e8e1", "--fg-muted": "#949b93",
+    "--accent": "#aeb9ad", "--accent-soft": "rgba(174,185,173,0.14)", "--line": "rgba(230,232,225,0.12)",
+    "--glow": "rgba(188,196,186,0.18)", "--panel": "rgba(26,30,28,0.58)", "--danger": "#c09090",
   }, { displayFont: "serif-sharp", musicMood: "mist" }),
   volcanic: base("volcanic", "Volcanic", "Basalt embers", {
-    "--bg": "#100808", "--bg-elevated": "#1e0e0c", "--fg": "#f5e6de", "--fg-muted": "#a88880",
-    "--accent": "#ff5a2a", "--accent-soft": "rgba(255,90,42,0.14)", "--line": "rgba(245,230,222,0.12)",
-    "--glow": "rgba(255,80,40,0.3)", "--panel": "rgba(18,8,8,0.55)", "--danger": "#ff8080",
+    "--bg": "#0a0505", "--bg-elevated": "#1a0c0a", "--fg": "#f7ebe4", "--fg-muted": "#a88880",
+    "--accent": "#ff4a1a", "--accent-soft": "rgba(255,74,26,0.14)", "--line": "rgba(245,230,222,0.14)",
+    "--glow": "rgba(255,70,30,0.32)", "--panel": "rgba(12,6,6,0.64)", "--danger": "#ff8080",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "magma" }),
   "arctic-ice": base("arctic-ice", "Arctic Ice", "Fracture light", {
-    "--bg": "#dce8ef", "--bg-elevated": "#cfdde8", "--fg": "#132029", "--fg-muted": "#4d6472",
-    "--accent": "#2f6f86", "--accent-soft": "rgba(47,111,134,0.12)", "--line": "rgba(19,32,41,0.14)",
-    "--glow": "rgba(255,255,255,0.55)", "--panel": "rgba(220,232,239,0.7)", "--danger": "#8b3a3a",
+    /* Cool high-key ice — deliberately not cream paper; deep ink for meta contrast */
+    "--bg": "#d4e4ee", "--bg-elevated": "#c4d6e4", "--fg": "#0f1c26", "--fg-muted": "#3a5464",
+    "--accent": "#2a6880", "--accent-soft": "rgba(42,104,128,0.13)", "--line": "rgba(15,28,38,0.16)",
+    "--glow": "rgba(255,255,255,0.62)", "--panel": "rgba(212,228,238,0.76)", "--danger": "#8b3a3a",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "glass" }),
   "orchard-dusk": base("orchard-dusk", "Orchard Dusk", "Late fruit", {
-    "--bg": "#1a1220", "--bg-elevated": "#281830", "--fg": "#f0e4ef", "--fg-muted": "#a890a4",
-    "--accent": "#d98bb0", "--accent-soft": "rgba(217,139,176,0.14)", "--line": "rgba(240,228,239,0.12)",
-    "--glow": "rgba(200,120,160,0.25)", "--panel": "rgba(24,16,32,0.55)", "--danger": "#d08080",
+    "--bg": "#18101e", "--bg-elevated": "#26162e", "--fg": "#f2e6f0", "--fg-muted": "#ab92a7",
+    "--accent": "#db8ab2", "--accent-soft": "rgba(219,138,178,0.14)", "--line": "rgba(242,230,240,0.12)",
+    "--glow": "rgba(196,110,158,0.26)", "--panel": "rgba(22,14,30,0.58)", "--danger": "#d08080",
   }, { displayFont: "humanist", musicMood: "fruit" }),
   "midnight-jazz": base("midnight-jazz", "Midnight Jazz", "Smoky blue club", {
-    "--bg": "#0c1020", "--bg-elevated": "#171d33", "--fg": "#e6e0ff", "--fg-muted": "#8f93b8",
-    "--accent": "#7aa2ff", "--accent-soft": "rgba(122,162,255,0.16)", "--line": "rgba(230,224,255,0.12)",
-    "--glow": "rgba(255,180,80,0.2)", "--panel": "rgba(12,16,32,0.55)", "--danger": "#ff8a8a",
+    "--bg": "#0a0e1c", "--bg-elevated": "#141a2e", "--fg": "#ebe6ff", "--fg-muted": "#8f93b8",
+    "--accent": "#8aabff", "--accent-soft": "rgba(138,171,255,0.16)", "--line": "rgba(235,230,255,0.12)",
+    "--glow": "rgba(255,186,92,0.26)", "--panel": "rgba(10,14,28,0.6)", "--danger": "#ff8a8a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
-  "coral-reef": base("coral-reef", "Coral Reef", "Warm reef shallows", {
-    "--bg": "#071820", "--bg-elevated": "#0f2c38", "--fg": "#dff7f2", "--fg-muted": "#7eb0a8",
-    "--accent": "#ff7f6a", "--accent-soft": "rgba(255,127,106,0.16)", "--line": "rgba(223,247,242,0.12)",
-    "--glow": "rgba(80,220,200,0.28)", "--panel": "rgba(8,24,32,0.55)", "--danger": "#ff9a9a",
+  "coral-reef": base("coral-reef", "Coral Reef", "Warm shallow dual caustics", {
+    "--bg": "#0a1c22", "--bg-elevated": "#143640", "--fg": "#e8fff6", "--fg-muted": "#7eb8a6",
+    "--accent": "#ff6b55", "--accent-soft": "rgba(255,107,85,0.16)", "--line": "rgba(232,255,246,0.13)",
+    "--glow": "rgba(50,230,210,0.32)", "--panel": "rgba(10,28,34,0.55)", "--danger": "#ff9a9a",
   }, { displayFont: "humanist", musicMood: "tide" }),
   wheatfield: base("wheatfield", "Wheatfield", "Late summer grain", {
-    "--bg": "#1c160c", "--bg-elevated": "#2c2212", "--fg": "#f3e6c4", "--fg-muted": "#b5a278",
-    "--accent": "#e0b84a", "--accent-soft": "rgba(224,184,74,0.16)", "--line": "rgba(243,230,196,0.12)",
-    "--glow": "rgba(224,184,74,0.25)", "--panel": "rgba(28,22,12,0.55)", "--danger": "#d08070",
+    "--bg": "#ebe0b8", "--bg-elevated": "#ddd0a0", "--fg": "#2a2210", "--fg-muted": "#6a5c38",
+    "--accent": "#a67c1a", "--accent-soft": "rgba(166,124,26,0.14)", "--line": "rgba(42,34,16,0.16)",
+    "--glow": "rgba(255,220,120,0.45)", "--panel": "rgba(235,224,184,0.74)", "--danger": "#8b3a3a",
   }, { displayFont: "serif-sharp", bodyFont: "slab", musicMood: "heat" }),
   mercury: base("mercury", "Mercury", "Liquid metal sheen", {
-    "--bg": "#121416", "--bg-elevated": "#1c2024", "--fg": "#e8ecef", "--fg-muted": "#8b949e",
-    "--accent": "#c0c8d0", "--accent-soft": "rgba(192,200,208,0.14)", "--line": "rgba(232,236,239,0.12)",
-    "--glow": "rgba(200,220,240,0.25)", "--panel": "rgba(18,20,24,0.55)", "--danger": "#d08080",
+    /* PRESS SLAB — cooler metal, brighter silver for chrome dies */
+    "--bg": "#0e1012", "--bg-elevated": "#1a1e22", "--fg": "#f0f4f6", "--fg-muted": "#8a949c",
+    "--accent": "#d4dce4", "--accent-soft": "rgba(212,220,228,0.16)", "--line": "rgba(240,244,246,0.16)",
+    "--glow": "rgba(220,235,255,0.35)", "--panel": "rgba(14,16,18,0.62)", "--danger": "#d08080",
   }, { displayFont: "mono-lit", bodyFont: "sans", musicMood: "concrete" }),
   machinery: base("machinery", "Machinery", "Industrial pulse", {
-    "--bg": "#101214", "--bg-elevated": "#1a1e22", "--fg": "#e4e8ea", "--fg-muted": "#8a9298",
-    "--accent": "#ffb000", "--accent-soft": "rgba(255,176,0,0.14)", "--line": "rgba(228,232,234,0.12)",
-    "--glow": "rgba(255,176,0,0.2)", "--panel": "rgba(16,18,20,0.55)", "--danger": "#ff6060",
+    /* PRESS SLAB — amber status on graphite; measured, not steampunk */
+    "--bg": "#0c0e10", "--bg-elevated": "#161a1e", "--fg": "#e8ecee", "--fg-muted": "#8a9298",
+    "--accent": "#ffb400", "--accent-soft": "rgba(255,180,0,0.16)", "--line": "rgba(232,236,238,0.16)",
+    "--glow": "rgba(255,180,0,0.28)", "--panel": "rgba(12,14,16,0.62)", "--danger": "#ff6060",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "concrete" }),
   "paper-lantern": base("paper-lantern", "Paper Lantern", "Warm festival glow", {
-    "--bg": "#1a1210", "--bg-elevated": "#2a1c16", "--fg": "#ffe8d4", "--fg-muted": "#b89880",
-    "--accent": "#ffb070", "--accent-soft": "rgba(255,176,112,0.16)", "--line": "rgba(255,232,212,0.12)",
-    "--glow": "rgba(255,160,80,0.3)", "--panel": "rgba(26,18,16,0.55)", "--danger": "#ff8080",
+    /* Festival multi-glow — warmer/peachier than candlelit single pool */
+    "--bg": "#1b110e", "--bg-elevated": "#2c1c16", "--fg": "#ffe9d6", "--fg-muted": "#b89a82",
+    "--accent": "#ffb478", "--accent-soft": "rgba(255,180,120,0.16)", "--line": "rgba(255,233,214,0.13)",
+    "--glow": "rgba(255,168,88,0.32)", "--panel": "rgba(28,18,14,0.56)", "--danger": "#ff8080",
   }, { displayFont: "serif-sharp", musicMood: "ember" }),
   "cinema-red": base("cinema-red", "Cinema Red", "Velvet darkroom", {
-    "--bg": "#14080c", "--bg-elevated": "#240e14", "--fg": "#f8e8ec", "--fg-muted": "#b88898",
-    "--accent": "#ff3a5c", "--accent-soft": "rgba(255,58,92,0.14)", "--line": "rgba(248,232,236,0.12)",
-    "--glow": "rgba(255,60,90,0.25)", "--panel": "rgba(20,8,12,0.55)", "--danger": "#ff8080",
+    /* Velvet booth — monochrome scarlet, no cyan bleed */
+    "--bg": "#10060a", "--bg-elevated": "#1e0a10", "--fg": "#f8e8ec", "--fg-muted": "#a87888",
+    "--accent": "#ff2850", "--accent-soft": "rgba(255,40,80,0.16)", "--line": "rgba(248,232,236,0.14)",
+    "--glow": "rgba(255,50,80,0.32)", "--panel": "rgba(16,6,10,0.62)", "--danger": "#ff8080",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
   "saffron-dust": base("saffron-dust", "Saffron Dust", "Spice-light air", {
-    "--bg": "#1a140c", "--bg-elevated": "#2a2010", "--fg": "#fff0d8", "--fg-muted": "#b8a078",
-    "--accent": "#ffb020", "--accent-soft": "rgba(255,176,32,0.16)", "--line": "rgba(255,240,216,0.12)",
-    "--glow": "rgba(255,176,32,0.28)", "--panel": "rgba(26,20,12,0.55)", "--danger": "#e07070",
+    "--bg": "#1c150c", "--bg-elevated": "#2e2412", "--fg": "#fff4e0", "--fg-muted": "#b8a078",
+    "--accent": "#ffb018", "--accent-soft": "rgba(255,176,24,0.16)", "--line": "rgba(255,240,216,0.14)",
+    "--glow": "rgba(255,190,60,0.3)", "--panel": "rgba(28,22,12,0.6)", "--danger": "#e07070",
   }, { displayFont: "serif-sharp", musicMood: "heat" }),
-  "deep-well": base("deep-well", "Deep Well", "Vertical dark water", {
-    "--bg": "#060a10", "--bg-elevated": "#0e1620", "--fg": "#dce6f0", "--fg-muted": "#7a90a8",
-    "--accent": "#4a90c8", "--accent-soft": "rgba(74,144,200,0.14)", "--line": "rgba(220,230,240,0.12)",
-    "--glow": "rgba(74,144,200,0.28)", "--panel": "rgba(6,10,16,0.55)", "--danger": "#d08080",
+  "deep-well": base("deep-well", "Deep Well", "Abyss aperture descent", {
+    "--bg": "#04060c", "--bg-elevated": "#0a1018", "--fg": "#dce8f4", "--fg-muted": "#6e849c",
+    "--accent": "#5aa0d8", "--accent-soft": "rgba(90,160,216,0.14)", "--line": "rgba(220,232,244,0.12)",
+    "--glow": "rgba(140,190,240,0.3)", "--panel": "rgba(4,6,12,0.6)", "--danger": "#d08080",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "tide" }),
 };
 

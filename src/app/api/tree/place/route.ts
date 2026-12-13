@@ -19,8 +19,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "query is required" }, { status: 400 });
     }
 
-    let matches = findByTitleAuthor(query);
-    let exact = matches.find(
+    const matches = findByTitleAuthor(query);
+    const exact = matches.find(
       (m) => m.title.toLowerCase() === query.toLowerCase()
     );
     let sourceId = exact?.id || matches[0]?.id;

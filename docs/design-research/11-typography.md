@@ -2,7 +2,8 @@
 
 **Role:** Typography Specialist · Serendipity  
 **Date:** 2026-12-12  
-**Status:** CHOSEN — awaiting Creative Director sign-off  
+**Status:** CHOSEN (CD process retired — living ownership: design brief 09 + typography.ts)  
+
 **Specimen:** `/atelier/type` (open-licence faces only via `next/font/google`)
 
 ---

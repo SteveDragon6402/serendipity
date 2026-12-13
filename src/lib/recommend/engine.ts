@@ -85,8 +85,9 @@ export async function recommendIndieForBook(
   const sourceVibes = await getVibesForBook(source.id);
   const sourceGenres = parseJsonArray(source.genres);
   const sourceThemes = parseJsonArray(source.themes);
-  const sourceEmb = source.embedding
-    ? (JSON.parse(source.embedding) as number[])
+  const sourceEmbRaw = (source as Book & { embedding?: string | null }).embedding;
+  const sourceEmb = sourceEmbRaw
+    ? (JSON.parse(sourceEmbRaw) as number[])
     : buildEmbedding(sourceVibes, sourceGenres);
 
   const indieRows = await db
@@ -100,8 +101,9 @@ export async function recommendIndieForBook(
       const v = vibeFromRow(vibes);
       const genres = parseJsonArray(book.genres);
       const themes = parseJsonArray(book.themes);
-      const emb = book.embedding
-        ? (JSON.parse(book.embedding) as number[])
+      const embRaw = (book as Book & { embedding?: string | null }).embedding;
+      const emb = embRaw
+        ? (JSON.parse(embRaw) as number[])
         : buildEmbedding(v, genres);
 
       const vibeSim = cosineSimilarity(vibeToArray(sourceVibes), vibeToArray(v));
@@ -114,9 +116,11 @@ export async function recommendIndieForBook(
       if (book.author.toLowerCase() === source.author.toLowerCase()) score *= 0.55;
       if (book.title.toLowerCase() === source.title.toLowerCase()) score = 0;
 
-      const sharedVibeKeys = topVibes(sourceVibes, 5).filter(
-        (k) => (v[k] ?? 0) > 0.35 && (sourceVibes[k] ?? 0) > 0.35
-      );
+      const sharedVibeKeys = topVibes(sourceVibes, 5).filter((k) => {
+        const vk = v as Record<string, number>;
+        const sk = sourceVibes as Record<string, number>;
+        return (vk[k] ?? 0) > 0.35 && (sk[k] ?? 0) > 0.35;
+      });
       const sharedGenres = sourceGenres.filter((g) =>
         genres.some((x) => x.toLowerCase() === g.toLowerCase())
       );

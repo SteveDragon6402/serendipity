@@ -185,7 +185,10 @@ export function SerendipityApp() {
 
       <footer className="footer">
         <Link href="/about">Sources & publishers</Link>
-        <span>Music is generative and off until you enable it.</span>
+        <span>
+          Music: CC0 ambient loops — off until you enable Sound. Credits on{" "}
+          <Link href="/about">About</Link>.
+        </span>
       </footer>
     </main>
   );

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { BookCover } from "@/components/book/BookCover";
 
 export type BookCardData = {
   id: string;
@@ -14,6 +15,10 @@ export type BookCardData = {
   themeKey?: string;
 };
 
+/**
+ * Legacy list card — cover art via BookCover (ink-smudge plate when missing).
+ * Prefer the tree + float flow in product; this remains for deep-view / older shells.
+ */
 export function BookCard({
   book,
   index = 0,
@@ -33,22 +38,12 @@ export function BookCard({
     >
       <Link href={to} className="book-card__link">
         <div className="book-card__cover-wrap">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={book.coverUrl || "/cover-fallback.svg"}
-            alt=""
+          <BookCover
+            title={book.title}
+            author={book.author}
+            coverUrl={book.coverUrl}
+            size="float"
             className="book-card__cover"
-            loading="lazy"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "/cover-fallback.svg";
-            }}
-            onLoad={(e) => {
-              const img = e.target as HTMLImageElement;
-              // Open Library often returns a 1×1 GIF for missing covers
-              if (img.naturalWidth <= 2 || img.naturalHeight <= 2) {
-                img.src = "/cover-fallback.svg";
-              }
-            }}
           />
         </div>
         <div className="book-card__body">

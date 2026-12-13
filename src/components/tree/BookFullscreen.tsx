@@ -7,6 +7,7 @@ import type { TreeBook } from "./types";
 import { buyLinks } from "@/lib/books/buy";
 import { BookCover } from "@/components/book/BookCover";
 import { springSoft, tweenSoft } from "./motion";
+import { GlyphArrowLeft, Mark, Marks } from "@/components/ui/marks";
 
 type Props = {
   bookId: string;
@@ -26,10 +27,13 @@ type Deep = {
 
 export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
   const [data, setData] = useState<Deep | null>(null);
+  const [fetchFailed, setFetchFailed] = useState(false);
   const reduced = !!useReducedMotion();
 
   useEffect(() => {
     let cancelled = false;
+    setData(null);
+    setFetchFailed(false);
     fetch(`/api/books/${bookId}`)
       .then(async (r) => {
         if (!r.ok) throw new Error("load failed");
@@ -67,7 +71,8 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
         });
       })
       .catch(() => {
-        if (!cancelled && fallback) {
+        if (cancelled) return;
+        if (fallback) {
           setData({
             book: {
               ...fallback,
@@ -76,6 +81,8 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
             },
             buy: buyLinks(fallback),
           });
+        } else {
+          setFetchFailed(true);
         }
       });
     return () => {
@@ -91,17 +98,37 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onBack]);
 
-  const book = data?.book;
-  const links = data?.buy;
+  const book = data?.book ?? fallback;
+  const links = data?.buy ?? (fallback ? buyLinks(fallback) : undefined);
+  const awaitingDeep = !data && !!fallback && !fetchFailed;
 
   return (
-    <div className="fs-root" role="dialog" aria-modal="true">
+    <div className="fs-root" role="dialog" aria-modal="true" aria-busy={awaitingDeep || undefined}>
       <header className="fs-top">
         <button type="button" className="fs-back" onClick={onBack}>
-          ← Back
+          <Mark className="serp-glyph serp-glyph--inline">
+            <GlyphArrowLeft width={14} height={14} />
+          </Mark>
+          {Marks.backWord}
         </button>
       </header>
-      {!book && <p className="muted loading-line">Opening…</p>}
+
+      {!book && (
+        <div className="fs-loading" aria-live="polite">
+          <div className="fs-loading__plate" aria-hidden>
+            <span className="fs-loading__rule" />
+            <span className="fs-loading__mark">S</span>
+            <span className="fs-loading__press">Serendipity press</span>
+          </div>
+          <div className="fs-loading__copy">
+            <p className="loading-line loading-line--pulse">Opening the folio…</p>
+            {fetchFailed && (
+              <p className="muted">This page could not be gathered. Try Back.</p>
+            )}
+          </div>
+        </div>
+      )}
+
       {book && (
         <div className="fs-grid">
           <motion.div
@@ -137,44 +164,52 @@ export function BookFullscreen({ bookId, fallback, reason, onBack }: Props) {
             {book.description && <p className="fs-desc">{book.description}</p>}
             {reason && <p className="float-why">{reason}</p>}
 
-            <section className="fs-vibes">
-              <h2>Feel</h2>
-              <ul className="vibe-bars">
-                {VIBE_DIMENSIONS.map((d, i) => {
-                  const v = Math.round(book.vibes?.[d.id] ?? 50);
-                  return (
-                    <motion.li
-                      key={d.id}
-                      initial={reduced ? false : { opacity: 0, x: -6 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        ...tweenSoft,
-                        delay: reduced ? 0 : 0.1 + i * 0.025,
-                      }}
-                    >
-                      <div className="vibe-bars__labels">
-                        <span>{d.left}</span>
-                        <span>{d.right}</span>
-                      </div>
-                      <div className="vibe-bars__track">
-                        <motion.div
-                          className="vibe-bars__thumb"
-                          initial={reduced ? false : { left: "50%" }}
-                          animate={{ left: `${v}%` }}
-                          transition={springSoft}
-                        />
-                      </div>
-                    </motion.li>
-                  );
-                })}
-              </ul>
-            </section>
+            {awaitingDeep && (
+              <p className="loading-line loading-line--pulse fs-gathering" aria-live="polite">
+                Gathering feel…
+              </p>
+            )}
 
-            {book.traits && book.traits.length > 0 && (
+            {data && (
+              <section className="fs-vibes">
+                <h2>Feel</h2>
+                <ul className="vibe-bars">
+                  {VIBE_DIMENSIONS.map((d, i) => {
+                    const v = Math.round(data.book.vibes?.[d.id] ?? 50);
+                    return (
+                      <motion.li
+                        key={d.id}
+                        initial={reduced ? false : { opacity: 0, x: -6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          ...tweenSoft,
+                          delay: reduced ? 0 : 0.1 + i * 0.025,
+                        }}
+                      >
+                        <div className="vibe-bars__labels">
+                          <span>{d.left}</span>
+                          <span>{d.right}</span>
+                        </div>
+                        <div className="vibe-bars__track">
+                          <motion.div
+                            className="vibe-bars__thumb"
+                            initial={reduced ? false : { left: "50%" }}
+                            animate={{ left: `${v}%` }}
+                            transition={springSoft}
+                          />
+                        </div>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {data && data.book.traits && data.book.traits.length > 0 && (
               <section>
                 <h2>Traits</h2>
                 <ul className="trait-list">
-                  {book.traits.map((t) => (
+                  {data.book.traits.map((t) => (
                     <li key={t}>{t.replace(/-/g, " ")}</li>
                   ))}
                 </ul>

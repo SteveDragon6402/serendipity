@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "@/components/themes/ThemeProvider";
 import { SoundToggle } from "@/components/ui/SoundToggle";
+import { GlyphArrowRight, Mark, Marks } from "@/components/ui/marks";
 import { CursorField } from "./CursorField";
 import { TreeView, layoutChildren } from "./TreeView";
 import { BookFloat } from "./BookFloat";
@@ -18,7 +19,7 @@ import { BookFullscreen } from "./BookFullscreen";
 import {
   springExpand,
   springSoft,
-  tweenFade,
+  tapSoft,
   tweenSoft,
 } from "./motion";
 import { resolveThemeId } from "@/lib/themes/definitions";
@@ -204,10 +205,12 @@ export function TreeApp() {
         setNodes((prev) => {
           const parent = prev[nodeId];
           if (!parent) return prev;
-          const laid = layoutChildren(
-            parent,
-            branches.map((b) => ({ radialRank: b.radialRank, id: b.book.id }))
-          );
+          const childMeta = branches.map((b) => ({
+            radialRank: b.radialRank,
+            id: b.book.id,
+          }));
+          // Pass forest so cousin clear-floor can step the triad down.
+          const laid = layoutChildren(parent, childMeta, Object.values(prev));
           const next = { ...prev };
           const childIds: string[] = [];
           for (const b of branches) {
@@ -252,7 +255,8 @@ export function TreeApp() {
                 parent.childrenIds.map((id) => ({
                   radialRank: (prev[id]?.radialRank ?? 0) as 0 | 1 | 2,
                   id,
-                }))
+                })),
+                Object.values(prev)
               );
               const next = { ...prev };
               for (const id of parent.childrenIds) {
@@ -408,11 +412,13 @@ export function TreeApp() {
                 className="serp-typebar__go"
                 disabled={busy || !query.trim()}
                 whileHover={reduced ? undefined : { scale: 1.03 }}
-                whileTap={reduced ? undefined : { scale: 0.98 }}
+                whileTap={reduced ? undefined : tapSoft}
                 transition={springSoft}
                 aria-label="Plant book"
               >
-                {busy ? "…" : "→"}
+                <Mark className="serp-glyph serp-glyph--go">
+                  {busy ? Marks.busy : <GlyphArrowRight width={17} height={17} />}
+                </Mark>
               </motion.button>
             </motion.form>
             {error && <p className="error serp-landing__error">{error}</p>}
