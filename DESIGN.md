@@ -220,9 +220,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Melancholy contemporary realism.
 
 ### 10.6 `tokyo-neon`
-- **Mood:** Wet asphalt neon bleed.
-- **Palette:** `#0a0612` / `#160d24` / `#f0e8ff` / `#9a88b8` / `#ff4fd8` + cyan glow.
-- **Technique:** Diagonal light slabs scanning slowly; bloom via soft gradients only.
+- **Mood:** Wet asphalt neon bleed — hot magenta/cyan pillars on cool black (not purple soup).
+- **Palette:** `#06080c` / `#0e1218` / `#eef4f8` / `#7a8a9a` / `#ff2ec8` + cyan glow `#00e6ff`.
+- **Technique:** Horizontal wet scanlines + 3 vertical neon pillars with chroma-bleed twins + elongated puddle speculars. No neon-sign drawings.
 - **Why:** Charged, urban, strange.
 
 ### 10.7 `ink-paper`
@@ -254,9 +254,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Intimate literary fiction.
 
 ### 10.11 `brutalist`
-- **Mood:** Hard daylight on concrete.
-- **Palette:** `#c8c6c1` / `#b7b4ae` / `#161616` / `#4a4a46` / `#111111`.
-- **Technique:** Flat wash + harsh top-left light slab + micro grit; almost anti-atmosphere.
+- **Mood:** Hard daylight on board-form concrete. PRESS SLAB chrome.
+- **Palette:** `#cfcbc4` / `#bbb6ae` / `#0e0e0e` / `#3f3f3c` / `#0a0a0a`.
+- **Technique:** Knife-edge daylight wash + vertical formwork ribs + aggregate grit + hard shadow massing + plinth rule. Almost anti-atmosphere; high ink contrast.
 - **Why:** Severe, plain, architectural prose.
 
 ### 10.12 `fog-moor`
@@ -305,9 +305,9 @@ Each theme: **mood** · **vibe region** · **references** · **palette** · **te
 - **Why:** Pastoral, languid, golden hour.
 
 ### 10.19 `mercury`
-- **Mood:** Liquid metal sheen.
-- **Palette:** `#121416` / `#1c2024` / `#e8ecef` / `#8b949e` / `#c0c8d0`.
-- **Technique:** Slow metallic sweep gradient + specular blob following weak cursor.
+- **Mood:** Liquid metal sheen. PRESS SLAB chrome.
+- **Palette:** `#0e1012` / `#1a1e22` / `#f0f4f6` / `#8a949c` / `#d4dce4`.
+- **Technique:** Brushed-metal grade + ridge-noise valleys + sharp anisotropic diagonal bands + quicksilver ripples + cursor-led specular lobe. Edge burn for die contrast.
 - **Why:** Cool modernism; lucid-severe.
 
 ### ~~10.20 `ember-ash`~~ — CUT (2026-12-12)
@@ -317,9 +317,9 @@ Wash cousin of `volcanic`. Alias → `volcanic`.
 Purple-front wash cousin of `aurora` / celestial. Alias → `aurora`.
 
 ### 10.22 `machinery`
-- **Mood:** Industrial pulse; measured.
-- **Palette:** `#101214` / `#1a1e22` / `#e4e8ea` / `#8a9298` / `#ffb000`.
-- **Technique:** Faint grid ticks + scanning horizontal rule (oscilloscope calm) — not steampunk gears.
+- **Mood:** Industrial pulse; measured. PRESS SLAB chrome.
+- **Palette:** `#0c0e10` / `#161a1e` / `#e8ecee` / `#8a9298` / `#ffb400`.
+- **Technique:** 48px timing grid + faint hatch + HUD tick row + amber rectangular status pulses + oscilloscope scan rule. Never gear/cog drawings.
 - **Why:** Systems, essays on labour/tech.
 
 ### 10.23 `paper-lantern`
@@ -335,9 +335,9 @@ Fracture cousin of `arctic-ice` / `deep-well`. Alias → `arctic-ice`.
 Green wash cousin of `forest` / `botanical`. Alias → `forest`.
 
 ### 10.26 `cinema-red`
-- **Mood:** Velvet darkroom; projector bleed.
-- **Palette:** `#14080c` / `#240e14` / `#f8e8ec` / `#b88898` / `#ff3a5c`.
-- **Technique:** Horizontal projector ray from left + deep red vignette.
+- **Mood:** Velvet darkroom; projector bleed. Monochrome scarlet (≠ tokyo dual-hue).
+- **Palette:** `#10060a` / `#1e0a10` / `#f8e8ec` / `#a87888` / `#ff2850`.
+- **Technique:** Crafted volumetric beam cone from booth lamp → screen wash; film-gate flicker; dust motes along shaft only; heavy velvet vignette. No film-reel drawings.
 - **Why:** Dramatic, narrative, charged intimacy.
 
 ### 10.27 `saffron-dust`
