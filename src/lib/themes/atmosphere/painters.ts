@@ -292,55 +292,87 @@ const rainGlass: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── tokyo-neon: HOT magenta/cyan vertical slabs, wet scanlines, puddles ─── */
+/* ─── tokyo-neon: wet asphalt + HOT magenta/cyan pillars (no purple soup, no sign drawings) ─── */
 const tokyoNeon: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  // Wet asphalt scanlines
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 1.2;
+  const { ctx, w, h, t, accent, glow, bg, elevated, pointer } = m;
+  // Cool asphalt plane — not violet wash
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  const asphalt = ctx.createLinearGradient(0, 0, 0, h);
+  asphalt.addColorStop(0, elevated);
+  asphalt.addColorStop(0.45, bg);
+  asphalt.addColorStop(0.72, "#040608");
+  asphalt.addColorStop(1, "#020304");
+  ctx.fillStyle = asphalt;
+  ctx.fillRect(0, 0, w, h);
+  // Wet scanlines (street reflection structure)
+  ctx.lineWidth = 1;
   for (let y = 0; y < h; y += 3) {
-    ctx.globalAlpha = 0.12 + (y % 9 === 0 ? 0.08 : 0);
+    const hot = y % 12 === 0;
+    ctx.strokeStyle = hot ? glow : accent;
+    ctx.globalAlpha = hot ? 0.1 : 0.045;
     ctx.beginPath();
-    ctx.moveTo(0, y + Math.sin(t * 0.5 + y * 0.05) * 0.5);
+    const wobble = Math.sin(t * 0.45 + y * 0.04) * 0.4;
+    ctx.moveTo(0, y + wobble);
     ctx.lineTo(w, y);
     ctx.stroke();
   }
-  // HOT vertical neon slabs — must scream neon
+  // Few HOT vertical neon pillars — chroma bleed twins, not neon-soup wash
   ctx.globalCompositeOperation = "lighter";
-  const followX = pointer.active ? pointer.x : w * 0.62;
-  for (let i = 0; i < 5; i++) {
-    const x =
-      ((i / 5 + t * 0.04 + (i === 2 ? (followX / w) * 0.2 : 0)) % 1) * w;
-    const hot = i % 2 === 0 ? "rgba(255,40,200,0.95)" : "rgba(40,240,255,0.95)";
-    const g = ctx.createLinearGradient(x - 4, 0, x + 70, 0);
-    g.addColorStop(0, "rgba(0,0,0,0)");
-    g.addColorStop(0.35, hot);
-    g.addColorStop(0.55, i % 2 === 0 ? accent : glow);
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = g;
-    ctx.fillRect(x - 10, 0, 80, h);
-    // Chroma bleed twin
-    ctx.globalAlpha = 0.28;
-    ctx.fillStyle = i % 2 === 0 ? glow : accent;
-    ctx.fillRect(x + 6, 0, 70, h);
+  const followX = pointer.active ? pointer.x : w * 0.58;
+  const pillars = [
+    { u: 0.18, magenta: true, width: 14 },
+    { u: 0.42, magenta: false, width: 10 },
+    { u: 0.68, magenta: true, width: 18 },
+  ];
+  for (let i = 0; i < pillars.length; i++) {
+    const p = pillars[i];
+    const drift = Math.sin(t * 0.12 + i * 1.7) * w * 0.015;
+    const lag =
+      i === 1 ? (followX / w - 0.5) * w * 0.18 : 0;
+    const x = w * p.u + drift + lag;
+    const hot = p.magenta
+      ? "rgba(255,30,200,1)"
+      : "rgba(0,235,255,1)";
+    const core = ctx.createLinearGradient(x - p.width, 0, x + p.width * 3.5, 0);
+    core.addColorStop(0, "rgba(0,0,0,0)");
+    core.addColorStop(0.28, hot);
+    core.addColorStop(0.45, p.magenta ? accent : glow);
+    core.addColorStop(0.7, "rgba(0,0,0,0)");
+    core.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.72;
+    ctx.fillStyle = core;
+    ctx.fillRect(x - p.width, 0, p.width * 4.2, h);
+    // Chroma offset twin (±1–2px feel via wider soft bleed)
+    ctx.globalAlpha = 0.32;
+    ctx.fillStyle = p.magenta ? glow : accent;
+    ctx.fillRect(x + 4, 0, p.width * 3.2, h);
   }
   ctx.globalCompositeOperation = "source-over";
-  // Puddle specular ellipses
-  for (let i = 0; i < 5; i++) {
-    const px = w * (0.12 + i * 0.2) + Math.sin(t * 0.25 + i) * 12;
-    const py = h * (0.7 + (i % 2) * 0.1);
-    ctx.globalAlpha = 0.35;
-    const eg = ctx.createRadialGradient(px, py, 0, px, py, 70);
-    eg.addColorStop(0, i % 2 === 0 ? "rgba(255,80,220,0.95)" : "rgba(80,240,255,0.95)");
-    eg.addColorStop(0.4, i % 2 === 0 ? accent : glow);
+  // Puddle speculars — elongated street wetness reflecting pillars
+  for (let i = 0; i < 4; i++) {
+    const px = w * (0.16 + i * 0.22) + Math.sin(t * 0.22 + i) * 10;
+    const py = h * (0.74 + (i % 2) * 0.08);
+    const eg = ctx.createRadialGradient(px, py, 0, px, py, 85);
+    eg.addColorStop(
+      0,
+      i % 2 === 0 ? "rgba(255,70,210,0.9)" : "rgba(40,240,255,0.9)"
+    );
+    eg.addColorStop(0.35, i % 2 === 0 ? accent : glow);
     eg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.38;
     ctx.fillStyle = eg;
     ctx.beginPath();
-    ctx.ellipse(px, py, 70, 16, 0, 0, Math.PI * 2);
+    ctx.ellipse(px, py, 78, 14, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+  // Bottom wet plane darken
+  const wet = ctx.createLinearGradient(0, h * 0.55, 0, h);
+  wet.addColorStop(0, "rgba(0,0,0,0)");
+  wet.addColorStop(1, "rgba(0,0,0,0.45)");
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = wet;
+  ctx.fillRect(0, h * 0.55, w, h * 0.45);
   ctx.globalAlpha = 1;
 };
 
@@ -594,67 +626,72 @@ const candlelit: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── brutalist: LIGHT concrete, hard geometric shadow slabs, grid ─── */
+/* ─── brutalist: hard daylight on board-form concrete (PRESS SLAB contrast) ─── */
 const brutalist: Painter = (m) => {
   const { ctx, w, h, bg, elevated, accent, t, pointer } = m;
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
-  // Hard daylight wash
-  const g = ctx.createLinearGradient(0, 0, w * 0.65, h * 0.55);
-  g.addColorStop(0, "rgba(255,255,255,0.7)");
-  g.addColorStop(0.3, "rgba(255,255,255,0.15)");
-  g.addColorStop(1, "rgba(0,0,0,0.12)");
-  ctx.fillStyle = g;
+  // Hard top-left daylight — architectural, not soft fog
+  const day = ctx.createLinearGradient(0, 0, w * 0.7, h * 0.6);
+  day.addColorStop(0, "rgba(255,255,255,0.78)");
+  day.addColorStop(0.22, "rgba(255,255,255,0.22)");
+  day.addColorStop(0.55, "rgba(0,0,0,0)");
+  day.addColorStop(1, "rgba(0,0,0,0.18)");
+  ctx.fillStyle = day;
   ctx.fillRect(0, 0, w, h);
-  // Concrete grit
-  for (let i = 0; i < 200; i++) {
+  // Board-form vertical ribs (concrete pour marks — abstract, not clip art)
+  ctx.lineWidth = 1.4;
+  for (let i = 0; i < 14; i++) {
+    const x = w * (0.04 + i * 0.07) + Math.sin(t * 0.008 + i) * 2;
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = 0.07 + (i % 3 === 0 ? 0.05 : 0);
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + (i % 2 === 0 ? 3 : -2), h);
+    ctx.stroke();
+  }
+  // Concrete grit / aggregate noise
+  for (let i = 0; i < 240; i++) {
     const x = hash2(i, 110) * w;
     const y = hash2(i, 111) * h;
-    const n = fbm(x * 0.04, y * 0.04, 2);
-    ctx.fillStyle = n > 0.55 ? "rgba(0,0,0,0.14)" : "rgba(255,255,255,0.12)";
-    ctx.globalAlpha = 0.65;
-    ctx.fillRect(x, y, 1.6 + n, 1.6);
+    const n = fbm(x * 0.045, y * 0.045, 3);
+    if (n < 0.42) continue;
+    ctx.fillStyle = n > 0.62 ? "rgba(0,0,0,0.16)" : "rgba(255,255,255,0.14)";
+    ctx.globalAlpha = 0.55 + (n - 0.42) * 0.4;
+    ctx.fillRect(x, y, 1.4 + n, 1.4);
   }
-  // Hard geometric shadow slabs
-  const edgeX = w * (0.52 + Math.sin(t * 0.01) * 0.05);
-  ctx.globalAlpha = 0.35;
-  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  // Hard shadow slab — knife edge, slow crawl
+  const edgeX = w * (0.5 + Math.sin(t * 0.012) * 0.04);
+  ctx.globalAlpha = 0.42;
+  ctx.fillStyle = "rgba(0,0,0,0.5)";
   ctx.beginPath();
   ctx.moveTo(edgeX, 0);
   ctx.lineTo(w, 0);
   ctx.lineTo(w, h);
-  ctx.lineTo(edgeX - w * 0.1, h);
+  ctx.lineTo(edgeX - w * 0.08, h);
   ctx.closePath();
   ctx.fill();
-  // Second slab
-  ctx.globalAlpha = 0.22;
-  ctx.fillRect(w * 0.08, h * 0.35, w * 0.28, h * 0.42);
-  // Architectural grid
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 1.2;
-  ctx.globalAlpha = 0.18;
-  const step = 56;
-  for (let x = 0; x < w; x += step) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
-  }
-  for (let y = 0; y < h; y += step) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 0.5;
+  // Second massing block
+  ctx.globalAlpha = 0.28;
+  ctx.fillStyle = "rgba(0,0,0,0.4)";
+  ctx.fillRect(w * 0.06, h * 0.32, w * 0.26, h * 0.4);
+  // Plinth / horizon band
+  ctx.globalAlpha = 0.55;
   ctx.fillStyle = elevated;
-  ctx.fillRect(0, h * 0.74, w, h * 0.26);
-  ctx.globalAlpha = 0.22;
+  ctx.fillRect(0, h * 0.78, w, h * 0.22);
+  // Single hard rule (structure, not decorative grid soup)
+  ctx.globalAlpha = 0.2;
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(w * 0.05, h * 0.06, w * 0.9, h * 0.68);
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.78);
+  ctx.lineTo(w, h * 0.78);
+  ctx.stroke();
+  ctx.globalAlpha = 0.18;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(w * 0.04, h * 0.05, w * 0.92, h * 0.7);
   if (pointer.active) {
-    softOrb(m, pointer.x, pointer.y, 90, "rgba(255,255,255,0.6)", 0.22);
+    softOrb(m, pointer.x, pointer.y, 85, "rgba(255,255,255,0.65)", 0.2);
   }
   ctx.globalAlpha = 1;
 };
@@ -1031,123 +1068,165 @@ const wheatfield: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── mercury: liquid metal diagonal sheens + chrome ripples ─── */
+/* ─── mercury: liquid metal anisotropic sheens (PRESS SLAB readable) ─── */
 const mercury: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  const c = mixPointer(w * 0.55, h * 0.42, pointer, 0.38);
-  // Diagonal liquid-metal sheens
-  for (let i = 0; i < 10; i++) {
-    const offset = ((t * 0.08 + i * 0.12) % 1.4) - 0.2;
+  const { ctx, w, h, t, accent, glow, bg, elevated, pointer } = m;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  // Brushed-metal base grade
+  const grade = ctx.createLinearGradient(0, 0, w, h);
+  grade.addColorStop(0, elevated);
+  grade.addColorStop(0.35, bg);
+  grade.addColorStop(0.65, "#080a0c");
+  grade.addColorStop(1, elevated);
+  ctx.globalAlpha = 0.95;
+  ctx.fillStyle = grade;
+  ctx.fillRect(0, 0, w, h);
+  const c = mixPointer(w * 0.55, h * 0.42, pointer, 0.42);
+  // Domain-warped metallic valleys (dark troughs between sheens)
+  for (let i = 0; i < 48; i++) {
+    const ux = hash2(i, 130);
+    const uy = hash2(i, 131);
+    const wx = fbm(ux * 3 + t * 0.08, uy * 3, 3);
+    const x = ux * w + (wx - 0.5) * 40;
+    const y = uy * h;
+    const n = ridge(ux * 4 + t * 0.05, uy * 2.2, 3);
+    if (n < 0.45) continue;
+    ctx.fillStyle = n > 0.7 ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.22)";
+    ctx.globalAlpha = 0.35 + n * 0.25;
+    ctx.fillRect(x, y, 2.2 + n * 3, 1.2);
+  }
+  // Sharp diagonal anisotropic highlight bands
+  for (let i = 0; i < 8; i++) {
+    const offset = ((t * 0.07 + i * 0.14) % 1.5) - 0.25;
     ctx.save();
     ctx.translate(w * offset, 0);
-    ctx.transform(1, 0, 0.55, 1, 0, 0);
-    const g = ctx.createLinearGradient(0, 0, 90, 0);
+    ctx.transform(1, 0, 0.58, 1, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, 70, 0);
     g.addColorStop(0, "rgba(0,0,0,0)");
-    g.addColorStop(0.4, accent);
-    g.addColorStop(0.55, "rgba(255,255,255,0.85)");
-    g.addColorStop(0.7, glow);
+    g.addColorStop(0.35, accent);
+    g.addColorStop(0.5, "rgba(255,255,255,0.95)");
+    g.addColorStop(0.62, glow);
     g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.28;
+    ctx.globalAlpha = 0.22 + (i % 3 === 0 ? 0.12 : 0);
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 100, h);
+    ctx.fillRect(0, 0, 78, h);
     ctx.restore();
   }
-  // Chrome ripple ellipses
-  for (let i = 0; i < 5; i++) {
-    const life = (t * 0.15 + i * 0.2) % 1;
-    const rx = 30 + life * 160;
-    const ry = 10 + life * 45;
-    ctx.globalAlpha = 0.28 * (1 - life);
-    ctx.strokeStyle = i % 2 === 0 ? glow : "rgba(255,255,255,0.9)";
-    ctx.lineWidth = 1.8;
+  // Quicksilver ripples around specular locus
+  for (let i = 0; i < 4; i++) {
+    const life = (t * 0.14 + i * 0.25) % 1;
+    const rx = 24 + life * 150;
+    const ry = 8 + life * 40;
+    ctx.globalAlpha = 0.32 * (1 - life);
+    ctx.strokeStyle = i % 2 === 0 ? glow : "rgba(255,255,255,0.95)";
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.ellipse(c.x, c.y, rx, ry, Math.sin(t * 0.1) * 0.25, 0, Math.PI * 2);
+    ctx.ellipse(c.x, c.y, rx, ry, Math.sin(t * 0.09) * 0.28, 0, Math.PI * 2);
     ctx.stroke();
   }
-  // Specular lobe
-  const sx = c.x + Math.sin(t * 0.22) * 45;
+  // Primary specular lobe (cursor-led)
+  const sx = c.x + Math.sin(t * 0.2) * 40;
   const sy = c.y;
-  const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 190);
-  sg.addColorStop(0, "rgba(255,255,255,0.55)");
-  sg.addColorStop(0.25, glow);
-  sg.addColorStop(0.55, accent);
+  const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 200);
+  sg.addColorStop(0, "rgba(255,255,255,0.7)");
+  sg.addColorStop(0.2, glow);
+  sg.addColorStop(0.5, accent);
   sg.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.globalAlpha = 0.4;
+  ctx.globalAlpha = 0.48;
   ctx.fillStyle = sg;
   ctx.beginPath();
-  ctx.ellipse(sx, sy, 170, 58, Math.sin(t * 0.1) * 0.35, 0, Math.PI * 2);
+  ctx.ellipse(sx, sy, 180, 52, Math.sin(t * 0.09) * 0.32, 0, Math.PI * 2);
   ctx.fill();
-  const vg = ctx.createLinearGradient(0, 0, w, h);
-  vg.addColorStop(0, "rgba(0,0,0,0.2)");
-  vg.addColorStop(0.5, "rgba(0,0,0,0)");
-  vg.addColorStop(1, "rgba(0,0,0,0.25)");
-  ctx.globalAlpha = 0.55;
-  ctx.fillStyle = vg;
+  // Edge burn for PRESS SLAB chrome readability
+  const burn = ctx.createLinearGradient(0, 0, w, h);
+  burn.addColorStop(0, "rgba(0,0,0,0.28)");
+  burn.addColorStop(0.5, "rgba(0,0,0,0)");
+  burn.addColorStop(1, "rgba(0,0,0,0.32)");
+  ctx.globalAlpha = 0.6;
+  ctx.fillStyle = burn;
   ctx.fillRect(0, 0, w, h);
   ctx.globalAlpha = 1;
 };
 
-/* ─── machinery: industrial grid + amber warning pulse blocks ─── */
+/* ─── machinery: industrial timing grid + amber pulse (no gear drawings) ─── */
 const machinery: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.4, w * 0.3, glow, 0.15);
-  // Industrial hatch
+  const { ctx, w, h, t, accent, glow, bg, elevated, pointer } = m;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  const grade = ctx.createLinearGradient(0, 0, 0, h);
+  grade.addColorStop(0, elevated);
+  grade.addColorStop(0.5, bg);
+  grade.addColorStop(1, "#08090b");
+  ctx.fillStyle = grade;
+  ctx.fillRect(0, 0, w, h);
+  // Faint isometric hatch — texture only, not gears
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 1.1;
-  ctx.globalAlpha = 0.14;
-  for (let i = -h; i < w + h; i += 26) {
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = 0.07;
+  for (let i = -h; i < w + h; i += 32) {
     ctx.beginPath();
     ctx.moveTo(i, 0);
-    ctx.lineTo(i + h * 0.5, h);
+    ctx.lineTo(i + h * 0.45, h);
     ctx.stroke();
   }
-  // Timing grid
+  // Measured timing grid (48px industrial module)
   const step = 48;
-  ctx.globalAlpha = 0.18;
+  ctx.globalAlpha = 0.12;
+  ctx.strokeStyle = "rgba(232,236,238,0.9)";
   for (let x = 0; x < w; x += step) {
     ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
+    ctx.moveTo(x + 0.5, 0);
+    ctx.lineTo(x + 0.5, h);
     ctx.stroke();
   }
   for (let y = 0; y < h; y += step) {
     ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
+    ctx.moveTo(0, y + 0.5);
+    ctx.lineTo(w, y + 0.5);
     ctx.stroke();
   }
-  // Amber warning pulse blocks
-  for (let i = 0; i < 6; i++) {
-    const bx = w * (0.1 + i * 0.15);
-    const by = h * (0.18 + (i % 2) * 0.55);
-    const on = Math.sin(t * (1.4 + i * 0.35) + i) > 0.15;
-    const pulse = 0.5 + 0.5 * Math.sin(t * 3.5 + i);
-    ctx.globalAlpha = on ? 0.35 + pulse * 0.35 : 0.06;
-    ctx.fillStyle = accent;
-    ctx.fillRect(bx - 18, by - 10, 36, 20);
-    softOrb(m, bx, by, 28, glow, on ? 0.5 : 0.08);
-  }
-  // Scanner line
-  const scanY = ((t * 50) % (h + 40)) - 20;
-  ctx.globalAlpha = 0.35;
-  ctx.strokeStyle = glow;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, scanY);
-  ctx.lineTo(w, scanY);
-  ctx.stroke();
-  const cx = w * 0.5;
-  const cy = h * 0.5;
-  const ang = pointer.active
-    ? Math.atan2(pointer.y - cy, pointer.x - cx)
-    : t * 0.45;
-  ctx.globalAlpha = 0.22;
+  // HUD tick marks along top — status language, not icons
   ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 24; i++) {
+    const x = w * (0.05 + i * 0.04);
+    const tall = i % 4 === 0;
+    ctx.globalAlpha = tall ? 0.35 : 0.14;
+    ctx.beginPath();
+    ctx.moveTo(x, h * 0.06);
+    ctx.lineTo(x, h * 0.06 + (tall ? 14 : 7));
+    ctx.stroke();
+  }
+  // Amber status blocks — rectangular pulses, never warning-glyph clip art
+  for (let i = 0; i < 5; i++) {
+    const bx = w * (0.12 + i * 0.18);
+    const by = h * (0.22 + (i % 2) * 0.48);
+    const phase = Math.sin(t * (1.2 + i * 0.3) + i * 1.1);
+    const on = phase > 0.05;
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2.8 + i);
+    ctx.globalAlpha = on ? 0.28 + pulse * 0.32 : 0.05;
+    ctx.fillStyle = accent;
+    ctx.fillRect(bx - 16, by - 7, 32, 14);
+    if (on) softOrb(m, bx, by, 26, glow, 0.35 + pulse * 0.15);
+  }
+  // Oscilloscope scan rule (horizontal — calm industrial, not radar dish)
+  const scanY = ((t * 42) % (h + 30)) - 15;
+  const scanBias = pointer.active ? (pointer.y - scanY) * 0.08 : 0;
+  ctx.globalAlpha = 0.4;
+  ctx.strokeStyle = glow;
+  ctx.lineWidth = 1.8;
   ctx.beginPath();
-  ctx.arc(cx, cy, Math.min(w, h) * 0.3, ang - 0.4, ang + 0.4);
+  ctx.moveTo(0, scanY + scanBias);
+  ctx.lineTo(w, scanY + scanBias);
   ctx.stroke();
+  // Soft afterglow trail under scan
+  const trail = ctx.createLinearGradient(0, scanY - 20, 0, scanY + 4);
+  trail.addColorStop(0, "rgba(0,0,0,0)");
+  trail.addColorStop(1, "rgba(255,180,0,0.12)");
+  ctx.globalAlpha = 0.55;
+  ctx.fillStyle = trail;
+  ctx.fillRect(0, scanY - 20, w, 24);
   ctx.globalAlpha = 1;
 };
 
@@ -1194,60 +1273,88 @@ const paperLantern: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── cinema-red: velvet vignette + projector beam cone ─── */
+/* ─── cinema-red: velvet darkroom + crafted projector shaft (no reel clip-art) ─── */
 const cinemaRed: Painter = (m) => {
-  baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.55, h * 0.5, w * 0.45, glow, 0.2);
-  // Velvet vignette
+  const { ctx, w, h, t, accent, glow, bg, elevated, pointer } = m;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  // Velvet field — deep booth, monochrome scarlet (≠ tokyo-neon dual-hue)
+  const velvet = ctx.createLinearGradient(0, 0, w * 0.3, h);
+  velvet.addColorStop(0, elevated);
+  velvet.addColorStop(0.4, bg);
+  velvet.addColorStop(1, "#080204");
+  ctx.fillStyle = velvet;
+  ctx.fillRect(0, 0, w, h);
+  softOrb(m, w * 0.62, h * 0.55, w * 0.4, glow, 0.14);
+  // Heavy velvet vignette
   const vig = ctx.createRadialGradient(
+    w * 0.55,
+    h * 0.48,
+    Math.min(w, h) * 0.12,
     w * 0.5,
     h * 0.5,
-    Math.min(w, h) * 0.15,
-    w * 0.5,
-    h * 0.5,
-    Math.max(w, h) * 0.72
+    Math.max(w, h) * 0.78
   );
   vig.addColorStop(0, "rgba(0,0,0,0)");
-  vig.addColorStop(0.55, "rgba(40,0,12,0.15)");
-  vig.addColorStop(1, "rgba(50,0,12,0.75)");
+  vig.addColorStop(0.45, "rgba(30,0,8,0.12)");
+  vig.addColorStop(1, "rgba(40,0,10,0.82)");
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, w, h);
-  const aimX = pointer.active ? pointer.x : w * 0.72;
-  const aimY = pointer.active ? pointer.y : h * 0.55;
-  const flicker = 0.55 + Math.sin(t * 14) * 0.06;
-  // Hard projector lamp hotspot (left booth)
-  softOrb(m, w * 0.02, h * 0.12, 90, "rgba(255,240,220,0.95)", 0.55);
-  // Projector beam cone — must read at thumbnail
-  const g = ctx.createLinearGradient(0, h * 0.08, aimX, aimY);
-  g.addColorStop(0, "rgba(255,245,230,0.95)");
-  g.addColorStop(0.15, "rgba(255,180,140,0.75)");
-  g.addColorStop(0.4, accent);
-  g.addColorStop(0.7, "rgba(255,40,70,0.28)");
+  const aimX = pointer.active ? pointer.x : w * 0.74;
+  const aimY = pointer.active ? pointer.y : h * 0.52;
+  // Film-gate flicker — subtle exposure pulse, not strobe
+  const flicker = 0.58 + Math.sin(t * 12.5) * 0.05 + Math.sin(t * 23) * 0.02;
+  // Projector lamp (booth, top-left) — warm white core only
+  softOrb(m, w * 0.015, h * 0.1, 100, "rgba(255,245,230,0.98)", 0.62);
+  softOrb(m, w * 0.02, h * 0.12, 55, "rgba(255,255,255,0.9)", 0.45);
+  // Volumetric beam cone — intentional craft, readable at thumbnail
+  const lampX = w * 0.02;
+  const lampY = h * 0.1;
+  const g = ctx.createLinearGradient(lampX, lampY, aimX, aimY);
+  g.addColorStop(0, "rgba(255,250,240,0.98)");
+  g.addColorStop(0.12, "rgba(255,200,160,0.8)");
+  g.addColorStop(0.35, accent);
+  g.addColorStop(0.65, "rgba(255,40,70,0.32)");
   g.addColorStop(1, "rgba(0,0,0,0)");
   ctx.globalAlpha = flicker;
   ctx.fillStyle = g;
   ctx.beginPath();
-  ctx.moveTo(-10, h * 0.02);
-  ctx.lineTo(w * 0.08, h * 0.28);
-  ctx.lineTo(aimX + 110, aimY + 70);
-  ctx.lineTo(aimX - 120, aimY + 90);
+  // Narrow gate aperture → widening cone toward screen
+  ctx.moveTo(lampX - 6, lampY - 10);
+  ctx.lineTo(lampX + 18, lampY + 22);
+  ctx.lineTo(aimX + 130, aimY + 85);
+  ctx.lineTo(aimX - 140, aimY + 95);
   ctx.closePath();
   ctx.fill();
-  // Screen wash at beam end
-  softOrb(m, aimX, aimY, 160, accent, 0.28);
-  // Dust along shaft
-  for (let i = 0; i < 90; i++) {
-    const u = hash2(i, 60);
-    const x = u * aimX * 0.98;
+  // Soft outer bloom of shaft (secondary pass, lower alpha)
+  ctx.globalAlpha = flicker * 0.35;
+  ctx.beginPath();
+  ctx.moveTo(lampX - 14, lampY - 18);
+  ctx.lineTo(lampX + 28, lampY + 32);
+  ctx.lineTo(aimX + 160, aimY + 110);
+  ctx.lineTo(aimX - 170, aimY + 120);
+  ctx.closePath();
+  ctx.fill();
+  // Screen wash at beam terminus
+  softOrb(m, aimX, aimY, 170, accent, 0.32);
+  softOrb(m, aimX, aimY, 70, "rgba(255,220,210,0.85)", 0.22);
+  // Dust motes drifting *along* the shaft only
+  for (let i = 0; i < 70; i++) {
+    const u = (hash2(i, 60) + t * 0.018) % 1;
+    const spread = u * u; // widen with distance
+    const x =
+      lampX +
+      u * (aimX - lampX) +
+      (hash2(i, 61) - 0.5) * 28 * spread;
     const y =
-      h * 0.08 +
-      u * (aimY - h * 0.08) +
-      Math.sin(t * 0.5 + i) * 6 +
-      (hash2(i, 61) - 0.5) * 40;
-    ctx.fillStyle = "rgba(255,240,220,0.9)";
-    ctx.globalAlpha = 0.25 + hash2(i, 62) * 0.25;
-    ctx.fillRect(x, y, 1.8, 1.8);
+      lampY +
+      u * (aimY - lampY) +
+      Math.sin(t * 0.55 + i) * 5 +
+      (hash2(i, 62) - 0.5) * 22 * spread;
+    ctx.fillStyle = "rgba(255,240,220,0.95)";
+    ctx.globalAlpha = 0.18 + hash2(i, 63) * 0.28;
+    const s = 1.2 + hash2(i, 64) * 1.4;
+    ctx.fillRect(x, y, s, s);
   }
   ctx.globalAlpha = 1;
 };

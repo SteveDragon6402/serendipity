@@ -77,9 +77,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(150,180,220,0.25)", "--panel": "rgba(16,20,28,0.55)", "--danger": "#c98b8b",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "rain" }),
   "tokyo-neon": base("tokyo-neon", "Tokyo Neon", "Wet asphalt neon", {
-    "--bg": "#0a0612", "--bg-elevated": "#160d24", "--fg": "#f0e8ff", "--fg-muted": "#9a88b8",
-    "--accent": "#ff4fd8", "--accent-soft": "rgba(255,79,216,0.14)", "--line": "rgba(240,232,255,0.12)",
-    "--glow": "rgba(80,220,255,0.35)", "--panel": "rgba(12,6,22,0.55)", "--danger": "#ff7a7a",
+    /* Asphalt black + hot magenta/cyan — not purple→indigo soup */
+    "--bg": "#06080c", "--bg-elevated": "#0e1218", "--fg": "#eef4f8", "--fg-muted": "#7a8a9a",
+    "--accent": "#ff2ec8", "--accent-soft": "rgba(255,46,200,0.14)", "--line": "rgba(238,244,248,0.14)",
+    "--glow": "rgba(0,230,255,0.42)", "--panel": "rgba(6,8,12,0.62)", "--danger": "#ff6a6a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
   "ink-paper": base("ink-paper", "Ink & Paper", "Letterpress quiet", {
     /* Warm gallery cream — not arctic cool wash; charcoal ink for meta contrast */
@@ -104,9 +105,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(236,168,72,0.3)", "--panel": "rgba(24,16,10,0.58)", "--danger": "#d07070",
   }, { musicMood: "ember" }),
   brutalist: base("brutalist", "Brutalist Concrete", "Hard daylight", {
-    "--bg": "#c8c6c1", "--bg-elevated": "#b7b4ae", "--fg": "#161616", "--fg-muted": "#4a4a46",
-    "--accent": "#111111", "--accent-soft": "rgba(0,0,0,0.08)", "--line": "rgba(22,22,22,0.2)",
-    "--glow": "rgba(255,255,255,0.35)", "--panel": "rgba(200,198,193,0.7)", "--danger": "#7a2020",
+    /* PRESS SLAB daylight — high ink-on-concrete contrast */
+    "--bg": "#cfcbc4", "--bg-elevated": "#bbb6ae", "--fg": "#0e0e0e", "--fg-muted": "#3f3f3c",
+    "--accent": "#0a0a0a", "--accent-soft": "rgba(0,0,0,0.1)", "--line": "rgba(14,14,14,0.28)",
+    "--glow": "rgba(255,255,255,0.42)", "--panel": "rgba(207,203,196,0.78)", "--danger": "#7a2020",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "concrete" }),
   "fog-moor": base("fog-moor", "Fog Moor", "Heather cloud", {
     "--bg": "#1c1f1e", "--bg-elevated": "#282e2c", "--fg": "#e6e8e1", "--fg-muted": "#949b93",
@@ -145,14 +147,16 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(224,184,74,0.25)", "--panel": "rgba(28,22,12,0.55)", "--danger": "#d08070",
   }, { displayFont: "serif-sharp", bodyFont: "slab", musicMood: "heat" }),
   mercury: base("mercury", "Mercury", "Liquid metal sheen", {
-    "--bg": "#121416", "--bg-elevated": "#1c2024", "--fg": "#e8ecef", "--fg-muted": "#8b949e",
-    "--accent": "#c0c8d0", "--accent-soft": "rgba(192,200,208,0.14)", "--line": "rgba(232,236,239,0.12)",
-    "--glow": "rgba(200,220,240,0.25)", "--panel": "rgba(18,20,24,0.55)", "--danger": "#d08080",
+    /* PRESS SLAB — cooler metal, brighter silver for chrome dies */
+    "--bg": "#0e1012", "--bg-elevated": "#1a1e22", "--fg": "#f0f4f6", "--fg-muted": "#8a949c",
+    "--accent": "#d4dce4", "--accent-soft": "rgba(212,220,228,0.16)", "--line": "rgba(240,244,246,0.16)",
+    "--glow": "rgba(220,235,255,0.35)", "--panel": "rgba(14,16,18,0.62)", "--danger": "#d08080",
   }, { displayFont: "mono-lit", bodyFont: "sans", musicMood: "concrete" }),
   machinery: base("machinery", "Machinery", "Industrial pulse", {
-    "--bg": "#101214", "--bg-elevated": "#1a1e22", "--fg": "#e4e8ea", "--fg-muted": "#8a9298",
-    "--accent": "#ffb000", "--accent-soft": "rgba(255,176,0,0.14)", "--line": "rgba(228,232,234,0.12)",
-    "--glow": "rgba(255,176,0,0.2)", "--panel": "rgba(16,18,20,0.55)", "--danger": "#ff6060",
+    /* PRESS SLAB — amber status on graphite; measured, not steampunk */
+    "--bg": "#0c0e10", "--bg-elevated": "#161a1e", "--fg": "#e8ecee", "--fg-muted": "#8a9298",
+    "--accent": "#ffb400", "--accent-soft": "rgba(255,180,0,0.16)", "--line": "rgba(232,236,238,0.16)",
+    "--glow": "rgba(255,180,0,0.28)", "--panel": "rgba(12,14,16,0.62)", "--danger": "#ff6060",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "concrete" }),
   "paper-lantern": base("paper-lantern", "Paper Lantern", "Warm festival glow", {
     /* Festival multi-glow — warmer/peachier than candlelit single pool */
@@ -161,9 +165,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--glow": "rgba(255,168,88,0.32)", "--panel": "rgba(28,18,14,0.56)", "--danger": "#ff8080",
   }, { displayFont: "serif-sharp", musicMood: "ember" }),
   "cinema-red": base("cinema-red", "Cinema Red", "Velvet darkroom", {
-    "--bg": "#14080c", "--bg-elevated": "#240e14", "--fg": "#f8e8ec", "--fg-muted": "#b88898",
-    "--accent": "#ff3a5c", "--accent-soft": "rgba(255,58,92,0.14)", "--line": "rgba(248,232,236,0.12)",
-    "--glow": "rgba(255,60,90,0.25)", "--panel": "rgba(20,8,12,0.55)", "--danger": "#ff8080",
+    /* Velvet booth — monochrome scarlet, no cyan bleed */
+    "--bg": "#10060a", "--bg-elevated": "#1e0a10", "--fg": "#f8e8ec", "--fg-muted": "#a87888",
+    "--accent": "#ff2850", "--accent-soft": "rgba(255,40,80,0.16)", "--line": "rgba(248,232,236,0.14)",
+    "--glow": "rgba(255,50,80,0.32)", "--panel": "rgba(16,6,10,0.62)", "--danger": "#ff8080",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
   "saffron-dust": base("saffron-dust", "Saffron Dust", "Spice-light air", {
     "--bg": "#1a140c", "--bg-elevated": "#2a2010", "--fg": "#fff0d8", "--fg-muted": "#b8a078",
