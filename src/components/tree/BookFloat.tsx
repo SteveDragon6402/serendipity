@@ -25,8 +25,13 @@ function cleanBlurb(raw: string): string {
   return `${text.slice(0, 260).replace(/\s+\S*$/, "")}…`;
 }
 
+function cleanAuthor(author: string): string {
+  return author.replace(/\s*\(ePub\)\s*/gi, "").trim();
+}
+
 export function BookFloat({ book, reason, buy, onClose, onExpand }: Props) {
   const reduced = !!useReducedMotion();
+  const title = displayTitle(book.title);
   const links =
     buy ||
     buyLinks({
@@ -67,7 +72,7 @@ export function BookFloat({ book, reason, buy, onClose, onExpand }: Props) {
         className="float-card"
         role="dialog"
         aria-modal="true"
-        aria-label={displayTitle(book.title)}
+        aria-label={title}
         layoutId={reduced ? undefined : `book-shell-${book.id}`}
         initial={reduced ? false : { opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -91,17 +96,13 @@ export function BookFloat({ book, reason, buy, onClose, onExpand }: Props) {
               />
             </motion.div>
             <div className="float-body">
-              <h2>{displayTitle(book.title)}</h2>
-              <p className="float-author">
-                {book.author.replace(/\s*\(ePub\)\s*/gi, "")}
-              </p>
+              <h2>{title}</h2>
+              <p className="float-author">{cleanAuthor(book.author)}</p>
               {book.publisherName && (
                 <p className="float-pub">{book.publisherName}</p>
               )}
               {book.description && (
-                <p className="float-desc">
-                  {cleanBlurb(book.description)}
-                </p>
+                <p className="float-desc">{cleanBlurb(book.description)}</p>
               )}
               {reason && <p className="float-why">{reason}</p>}
             </div>
