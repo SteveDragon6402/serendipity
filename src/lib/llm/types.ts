@@ -36,6 +36,6 @@ export interface LlmProvider {
   name: string;
   complete(
     messages: LlmMessage[],
-    options?: { temperature?: number }
+    options?: { temperature?: number; maxTokens?: number }
   ): Promise<string>;
 }
