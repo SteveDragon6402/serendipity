@@ -194,7 +194,16 @@ a {
   align-items: center;
 }
 
+/* Sound — QUIET RULE default: ghost word + ink underline when on.
+   PRESS SLAB themes (data-ui-lang) restyle as a hanko seal below.
+   Visual language owned by music-ui brief; chrome brief owns grammar. */
 .sound-toggle {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
   color: var(--fg-muted);
@@ -202,14 +211,49 @@ a {
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  line-height: 1;
   cursor: pointer;
-  padding: 0.35rem 0;
-  opacity: 0.72;
+  /* Invisible pad keeps ≥44px hit without crowding type bar / tree */
+  min-height: 2.75rem;
+  padding: 0.55rem 0.45rem;
+  margin: -0.2rem -0.15rem;
+  opacity: 0.78;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 transparent;
+  transition:
+    color 0.26s var(--ease),
+    opacity 0.26s var(--ease),
+    box-shadow 0.26s var(--ease),
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
 }
 
 .sound-toggle:hover {
   color: var(--fg);
   opacity: 1;
+}
+
+.sound-toggle:focus-visible {
+  outline: none;
+  color: var(--fg);
+  opacity: 1;
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
+.sound-toggle[aria-pressed="true"] {
+  color: var(--fg);
+  opacity: 1;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.sound-toggle:active {
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-toggle {
+    transition: none;
+  }
 }
 
 /* ——— Landing: big empty centre ——— */
@@ -951,10 +995,53 @@ html[data-ui-lang="press-slab"] .serp-typebar {
   padding: 0.75rem 0.85rem 0.85rem;
 }
 
+/* PRESS SLAB — rectangular hanko seal; fill invert when on */
 html[data-ui-lang="press-slab"] .sound-toggle {
-  border: 1px solid var(--control-border);
-  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--control-border, color-mix(in srgb, var(--fg) 28%, transparent));
+  border-radius: var(--control-radius, 0px);
+  background: transparent;
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
   letter-spacing: 0.18em;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  margin: -0.15rem 0;
+  opacity: 1;
+  box-shadow: none;
+}
+
+html[data-ui-lang="press-slab"] .sound-toggle:hover {
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--fg) 45%, transparent);
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+html[data-ui-lang="press-slab"] .sound-toggle:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+html[data-ui-lang="press-slab"] .sound-toggle[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  box-shadow: none;
+}
+
+html[data-ui-lang="press-slab"] .sound-toggle[aria-pressed="true"]:hover {
+  background: var(--fg);
+  color: var(--bg);
+  opacity: 0.92;
+}
+
+html[data-ui-lang="press-slab"] .sound-toggle:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-lang="press-slab"] .sound-toggle:active {
+    transform: none;
+  }
 }
 
 .float-scroll {
