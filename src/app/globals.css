@@ -1606,7 +1606,9 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .book-cover,
   .tree-node__hit:hover .book-cover {
     transform: none;
-/* Busy without motion: steadier ink, still distinct from idle + */
+  }
+
+  /* Busy without motion: steadier ink, still distinct from idle + */
   .tree-node__plus.is-expanding {
     opacity: 0.7;
     border-style: dashed;
