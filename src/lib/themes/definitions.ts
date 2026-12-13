@@ -56,10 +56,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--accent": "#c9b896", "--accent-soft": "rgba(201,184,150,0.18)", "--line": "rgba(232,230,223,0.12)",
     "--glow": "rgba(170,190,255,0.35)", "--panel": "rgba(10,14,24,0.55)", "--danger": "#d48b8b",
   }, { musicMood: "stars" }),
-  ocean: base("ocean", "Ocean", "Deep water", {
-    "--bg": "#04131a", "--bg-elevated": "#0a2230", "--fg": "#d7efe8", "--fg-muted": "#7fa8b0",
-    "--accent": "#5ec4c0", "--accent-soft": "rgba(94,196,192,0.16)", "--line": "rgba(215,239,232,0.12)",
-    "--glow": "rgba(80,180,200,0.3)", "--panel": "rgba(4,22,32,0.55)", "--danger": "#e09a7a",
+  ocean: base("ocean", "Ocean", "Open-sea caustics", {
+    "--bg": "#031820", "--bg-elevated": "#0a2a38", "--fg": "#d5f2ec", "--fg-muted": "#6f9ea8",
+    "--accent": "#3ecfc4", "--accent-soft": "rgba(62,207,196,0.16)", "--line": "rgba(213,242,236,0.13)",
+    "--glow": "rgba(70,210,230,0.34)", "--panel": "rgba(3,24,32,0.58)", "--danger": "#e09a7a",
   }, { displayFont: "humanist", musicMood: "tide" }),
   forest: base("forest", "Forest", "Canopy light", {
     "--bg": "#08110b", "--bg-elevated": "#142218", "--fg": "#e6edd9", "--fg-muted": "#8aa182",
@@ -71,10 +71,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--accent": "#e08a4d", "--accent-soft": "rgba(224,138,77,0.16)", "--line": "rgba(243,226,208,0.12)",
     "--glow": "rgba(230,140,80,0.28)", "--panel": "rgba(28,14,10,0.55)", "--danger": "#d46b6b",
   }, { displayFont: "serif-sharp", musicMood: "heat" }),
-  "rain-glass": base("rain-glass", "Rain on Glass", "Grey light", {
-    "--bg": "#12151a", "--bg-elevated": "#1c222b", "--fg": "#dce3ec", "--fg-muted": "#8b95a5",
-    "--accent": "#8eb0d4", "--accent-soft": "rgba(142,176,212,0.16)", "--line": "rgba(220,227,236,0.12)",
-    "--glow": "rgba(150,180,220,0.25)", "--panel": "rgba(16,20,28,0.55)", "--danger": "#c98b8b",
+  "rain-glass": base("rain-glass", "Rain on Glass", "Fogged cool pane", {
+    "--bg": "#b8c4d0", "--bg-elevated": "#cdd6e0", "--fg": "#121820", "--fg-muted": "#3e4e5e",
+    "--accent": "#2a4a6a", "--accent-soft": "rgba(42,74,106,0.14)", "--line": "rgba(18,24,32,0.2)",
+    "--glow": "rgba(255,255,255,0.5)", "--panel": "rgba(200,210,222,0.78)", "--danger": "#8b3a3a",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "rain" }),
   "tokyo-neon": base("tokyo-neon", "Tokyo Neon", "Wet asphalt neon", {
     /* Asphalt black + hot magenta/cyan — not purple→indigo soup */
@@ -136,10 +136,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--accent": "#7aa2ff", "--accent-soft": "rgba(122,162,255,0.16)", "--line": "rgba(230,224,255,0.12)",
     "--glow": "rgba(255,180,80,0.2)", "--panel": "rgba(12,16,32,0.55)", "--danger": "#ff8a8a",
   }, { displayFont: "geometric", bodyFont: "sans", musicMood: "neon" }),
-  "coral-reef": base("coral-reef", "Coral Reef", "Warm reef shallows", {
-    "--bg": "#071820", "--bg-elevated": "#0f2c38", "--fg": "#dff7f2", "--fg-muted": "#7eb0a8",
-    "--accent": "#ff7f6a", "--accent-soft": "rgba(255,127,106,0.16)", "--line": "rgba(223,247,242,0.12)",
-    "--glow": "rgba(80,220,200,0.28)", "--panel": "rgba(8,24,32,0.55)", "--danger": "#ff9a9a",
+  "coral-reef": base("coral-reef", "Coral Reef", "Warm shallow dual caustics", {
+    "--bg": "#0a1c22", "--bg-elevated": "#143640", "--fg": "#e8fff6", "--fg-muted": "#7eb8a6",
+    "--accent": "#ff6b55", "--accent-soft": "rgba(255,107,85,0.16)", "--line": "rgba(232,255,246,0.13)",
+    "--glow": "rgba(50,230,210,0.32)", "--panel": "rgba(10,28,34,0.55)", "--danger": "#ff9a9a",
   }, { displayFont: "humanist", musicMood: "tide" }),
   wheatfield: base("wheatfield", "Wheatfield", "Late summer grain", {
     "--bg": "#1c160c", "--bg-elevated": "#2c2212", "--fg": "#f3e6c4", "--fg-muted": "#b5a278",
@@ -175,10 +175,10 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     "--accent": "#ffb020", "--accent-soft": "rgba(255,176,32,0.16)", "--line": "rgba(255,240,216,0.12)",
     "--glow": "rgba(255,176,32,0.28)", "--panel": "rgba(26,20,12,0.55)", "--danger": "#e07070",
   }, { displayFont: "serif-sharp", musicMood: "heat" }),
-  "deep-well": base("deep-well", "Deep Well", "Vertical dark water", {
-    "--bg": "#060a10", "--bg-elevated": "#0e1620", "--fg": "#dce6f0", "--fg-muted": "#7a90a8",
-    "--accent": "#4a90c8", "--accent-soft": "rgba(74,144,200,0.14)", "--line": "rgba(220,230,240,0.12)",
-    "--glow": "rgba(74,144,200,0.28)", "--panel": "rgba(6,10,16,0.55)", "--danger": "#d08080",
+  "deep-well": base("deep-well", "Deep Well", "Abyss aperture descent", {
+    "--bg": "#04060c", "--bg-elevated": "#0a1018", "--fg": "#dce8f4", "--fg-muted": "#6e849c",
+    "--accent": "#5aa0d8", "--accent-soft": "rgba(90,160,216,0.14)", "--line": "rgba(220,232,244,0.12)",
+    "--glow": "rgba(140,190,240,0.3)", "--panel": "rgba(4,6,12,0.6)", "--danger": "#d08080",
   }, { displayFont: "humanist", bodyFont: "sans", musicMood: "tide" }),
 };
 

@@ -78,50 +78,70 @@ const celestial: Painter = (m) => {
   }
 };
 
-/* ─── ocean: bright horizontal caustic wave bands + deep cyan glow ─── */
+/* ─── ocean: open-sea caustic net (tileable sine feedback veins) ─── */
 const ocean: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.08, w * 0.65, glow, 0.45);
-  softOrb(m, w * 0.5, h * 0.95, w * 0.7, "rgba(0,80,100,0.8)", 0.35);
-  const drift = pointer.active ? (pointer.x / w - 0.5) * 28 : 0;
-  // Bright caustic wave bands (signature — horizontal)
-  for (let i = 0; i < 10; i++) {
-    ctx.beginPath();
-    ctx.strokeStyle = i % 2 === 0 ? accent : glow;
-    ctx.globalAlpha = 0.22 + i * 0.025;
-    ctx.lineWidth = 2.2 + (i % 3) * 0.8;
-    const y0 = h * (0.18 + i * 0.08) + Math.sin(t * 0.25 + i) * 14;
-    ctx.moveTo(0, y0);
-    for (let x = 0; x <= w; x += 6) {
-      const n = fbm(x * 0.01 + t * 0.2, i * 1.7 + t * 0.06, 3);
-      const y =
-        y0 +
-        Math.sin(x * 0.018 + t * 0.55 + i) * (14 + i * 2.5) +
-        Math.sin(x * 0.005 + t * 0.18) * 10 +
-        n * 14 +
-        drift;
-      ctx.lineTo(x, y);
+  const { ctx, w, h, t, accent, glow, pointer, reducedMotion } = m;
+  const time = reducedMotion ? 0.35 : t;
+  // Surface light from above + abyss floor (open water silhouette)
+  softOrb(m, w * 0.5, h * 0.02, w * 0.75, glow, 0.42);
+  softOrb(m, w * 0.5, h * 1.05, w * 0.85, "rgba(0,55,75,0.9)", 0.4);
+  const swell = pointer.active ? (pointer.x / w - 0.5) * 0.03 : 0;
+  // Iterative caustic net — bright intersecting veins (≠ rings / shafts / rain)
+  ctx.globalCompositeOperation = "lighter";
+  const step = Math.max(10, Math.floor(w / 64));
+  for (let pass = 0; pass < 2; pass++) {
+    const phase = pass * 1.7 + time * 0.45;
+    ctx.strokeStyle = pass === 0 ? accent : "rgba(160,255,255,0.95)";
+    ctx.lineWidth = pass === 0 ? 1.6 : 1.1;
+    for (let row = 0; row < 7; row++) {
+      ctx.globalAlpha = 0.1 + row * 0.018;
+      ctx.beginPath();
+      const yBase = h * (0.16 + row * 0.1);
+      for (let x = 0; x <= w; x += step) {
+        const u = x / w + swell;
+        const v = row * 0.14;
+        // Hoskins-style feedback approximation via stacked trig
+        let px = u * 6;
+        let py = v * 4 + phase;
+        let c = 0;
+        for (let iter = 0; iter < 4; iter++) {
+          const t0 = px;
+          px = Math.cos(py + phase * 0.3) + Math.sin(t0 * 1.1);
+          py = Math.sin(t0 - phase * 0.2) + Math.cos(py * 0.9);
+          c += 1 / (0.35 + Math.hypot(px, py) * 0.45);
+        }
+        const y =
+          yBase +
+          Math.sin(u * 12 + phase + row) * (10 + row * 2) +
+          Math.sin(u * 4.5 - phase * 0.6) * 8 +
+          fbm(u * 3 + time * 0.15, row + pass, 2) * 12 -
+          (c - 2.2) * 6;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
     }
-    ctx.stroke();
   }
-  // Intersecting bright caustic arcs
-  ctx.strokeStyle = "rgba(180,255,255,0.9)";
-  ctx.lineWidth = 1.5;
-  for (let i = 0; i < 5; i++) {
-    ctx.globalAlpha = 0.18;
+  // Cross-hatch caustic arcs (second axis of the net)
+  ctx.strokeStyle = glow;
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 6; i++) {
+    ctx.globalAlpha = 0.12 + (i % 2) * 0.04;
     ctx.beginPath();
-    const y0 = h * (0.3 + i * 0.12);
-    for (let x = 0; x <= w; x += 8) {
+    const y0 = h * (0.22 + i * 0.11);
+    for (let x = 0; x <= w; x += step + 2) {
       const y =
         y0 +
-        Math.sin(x * 0.025 - t * 0.4 + i * 2) * 22 +
-        Math.cos(x * 0.01 + t * 0.22) * 8;
+        Math.sin(x * 0.028 - time * 0.4 + i * 2.1) * 26 +
+        Math.cos(x * 0.011 + time * 0.22) * 10 +
+        swell * w * 8;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
   }
+  ctx.globalCompositeOperation = "source-over";
   ctx.globalAlpha = 1;
 };
 
@@ -229,65 +249,86 @@ const desertDusk: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── rain-glass: visible droplet trails + fog panes (light grey) ─── */
+/* ─── rain-glass: fogged cool pane + stick–slide trails (light world) ─── */
 const rainGlass: Painter = (m) => {
-  const { ctx, w, h, t, accent, glow, pointer, bg } = m;
-  // Light grey field — not a dark wash clone
-  ctx.fillStyle = "#c8d0da";
+  const { ctx, w, h, t, accent, glow, pointer, bg, reducedMotion } = m;
+  const time = reducedMotion ? 0 : t;
+  // Cool daylight glass — never a dark-water twin
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
   const pane = ctx.createLinearGradient(0, 0, 0, h);
-  pane.addColorStop(0, "#dce4ee");
-  pane.addColorStop(0.45, "#b8c4d0");
-  pane.addColorStop(1, "#9aabbc");
-  ctx.globalAlpha = 0.85;
+  pane.addColorStop(0, "#e4ebf2");
+  pane.addColorStop(0.4, "#c8d4e0");
+  pane.addColorStop(1, "#a8b8c8");
+  ctx.globalAlpha = 0.92;
   ctx.fillStyle = pane;
   ctx.fillRect(0, 0, w, h);
-  // Fog panes
-  for (let i = 0; i < 4; i++) {
-    const y = h * (0.15 + i * 0.2) + Math.sin(t * 0.12 + i) * 12;
-    const g = ctx.createLinearGradient(0, y - 50, 0, y + 70);
+  // Frost / fog veils (horizontal sheets, not sea bands)
+  for (let i = 0; i < 5; i++) {
+    const y =
+      h * (0.08 + i * 0.18) +
+      (reducedMotion ? 0 : Math.sin(time * 0.1 + i) * 10);
+    const g = ctx.createLinearGradient(0, y - 40, 0, y + 55);
     g.addColorStop(0, "rgba(255,255,255,0)");
-    g.addColorStop(0.5, "rgba(230,236,244,0.7)");
+    g.addColorStop(0.45, "rgba(236,242,248,0.75)");
     g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.globalAlpha = 0.35;
+    ctx.globalAlpha = 0.32;
     ctx.fillStyle = g;
-    ctx.fillRect(0, y - 50, w, 120);
+    ctx.fillRect(0, y - 40, w, 95);
   }
-  softOrb(m, w * 0.5, h * 0.4, w * 0.5, glow, 0.25);
-  const wind = pointer.active ? (pointer.x / w - 0.5) * 55 : 10;
-  // Condensation speckles
-  for (let i = 0; i < 60; i++) {
+  softOrb(m, w * 0.55, h * 0.35, w * 0.45, glow, 0.22);
+  // Static condensation grit
+  for (let i = 0; i < 48; i++) {
     const x = hash2(i, 80) * w;
     const y = hash2(i, 81) * h;
     ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.12 + hash2(i, 82) * 0.12;
+    ctx.globalAlpha = 0.08 + hash2(i, 82) * 0.1;
     ctx.beginPath();
-    ctx.arc(x, y, 1 + hash2(i, 83) * 1.8, 0, Math.PI * 2);
+    ctx.arc(x, y, 0.8 + hash2(i, 83) * 1.4, 0, Math.PI * 2);
     ctx.fill();
   }
-  // Visible droplet trails
-  for (let i = 0; i < 70; i++) {
-    const col = ((i * 37) % 1000) / 1000;
-    const speed = 0.55 + hash2(i, 84) * 0.45;
-    const phase = (t * speed * 0.22 + hash2(i, 85)) % 1;
-    const x0 = col * w + Math.sin(t * 0.15 + i) * 5 + wind * phase * 0.18;
-    const y0 = phase * (h + 40) - 20;
-    const len = 28 + (i % 8) * 9;
-    ctx.strokeStyle = "rgba(60,90,120,0.85)";
-    ctx.globalAlpha = 0.28 + (i % 4) * 0.06;
-    ctx.lineWidth = 1.4 + (i % 3 === 0 ? 0.8 : 0);
+  const wind = pointer.active ? (pointer.x / w - 0.5) * 48 : 8;
+  const dropCount = reducedMotion ? 12 : 64;
+  // Stick–slide trails: elongated path + bead at tip (not emoji rain)
+  for (let i = 0; i < dropCount; i++) {
+    const col = hash2(i, 86);
+    const speed = 0.5 + hash2(i, 84) * 0.5;
+    const phase = reducedMotion
+      ? hash2(i, 85)
+      : (time * speed * 0.2 + hash2(i, 85)) % 1;
+    // Sawtooth stick then slide
+    const stick = Math.min(1, phase * 1.35);
+    const slide = Math.max(0, phase - 0.55) / 0.45;
+    const x0 =
+      col * w +
+      Math.sin((reducedMotion ? 0 : time) * 0.12 + i) * 4 +
+      wind * slide * 0.2;
+    const y0 = phase * (h + 36) - 18;
+    const len = 18 + (i % 7) * 8 + stick * 10;
+    ctx.strokeStyle = "rgba(45,70,95,0.75)";
+    ctx.globalAlpha = 0.22 + (i % 4) * 0.05;
+    ctx.lineWidth = 1.2 + (i % 3 === 0 ? 0.7 : 0);
     ctx.beginPath();
     ctx.moveTo(x0, y0);
-    ctx.lineTo(x0 + wind * 0.05, y0 + len);
+    ctx.lineTo(x0 + wind * 0.04, y0 + len);
     ctx.stroke();
-    ctx.globalAlpha *= 1.5;
+    ctx.globalAlpha = Math.min(0.55, ctx.globalAlpha * 1.6);
     ctx.beginPath();
-    ctx.arc(x0 + wind * 0.05, y0 + len, 2.2, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(40,70,100,0.9)";
+    ctx.ellipse(
+      x0 + wind * 0.04,
+      y0 + len,
+      1.6 + hash2(i, 87) * 1.2,
+      2.4 + hash2(i, 88),
+      0,
+      0,
+      Math.PI * 2
+    );
+    ctx.fillStyle = "rgba(35,55,75,0.85)";
     ctx.fill();
   }
+  // Cursor clears local fog (pane wipe)
   if (pointer.active) {
-    softOrb(m, pointer.x, pointer.y, 120, bg, 0.45);
+    softOrb(m, pointer.x, pointer.y, 130, "rgba(220,230,240,0.95)", 0.5);
   }
   ctx.globalAlpha = 1;
 };
@@ -965,60 +1006,79 @@ const midnightJazz: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── coral-reef: warm coral speck clusters + turquoise shafts (≠ ocean) ─── */
+/* ─── coral-reef: warm dual-hue shallow caustics + biolume (≠ ocean) ─── */
 const coralReef: Painter = (m) => {
   baseWash(m);
-  const { ctx, w, h, t, accent, glow, pointer } = m;
-  softOrb(m, w * 0.5, h * 0.9, w * 0.65, glow, 0.45);
-  const lean = pointer.active ? (pointer.x / w - 0.5) * 22 : 0;
-  // Turquoise vertical shafts (≠ ocean horizontals)
-  for (let i = 0; i < 9; i++) {
-    const x0 = w * (0.08 + i * 0.1) + Math.sin(t * 0.15 + i * 0.8) * 14;
-    const g = ctx.createLinearGradient(x0, h, x0 + lean, h * 0.08);
-    g.addColorStop(0, accent);
-    g.addColorStop(0.35, glow);
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.22 + (i % 3) * 0.05;
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(x0 - 14, h);
-    ctx.quadraticCurveTo(
-      x0 + lean * 0.5 + Math.sin(t * 0.35 + i) * 12,
-      h * 0.5,
-      x0 + lean,
-      h * 0.08
-    );
-    ctx.lineTo(x0 + lean + 18, h * 0.08);
-    ctx.quadraticCurveTo(x0 + 16, h * 0.5, x0 + 16, h);
-    ctx.closePath();
-    ctx.fill();
-  }
-  // Warm coral speck clusters
-  for (let c = 0; c < 7; c++) {
-    const cx = w * (0.12 + c * 0.13) + Math.sin(t * 0.1 + c) * 10;
-    const cy = h * (0.55 + hash2(c, 300) * 0.35);
-    for (let i = 0; i < 18; i++) {
-      const a = hash2(c * 20 + i, 301) * Math.PI * 2;
-      const r = hash2(c * 20 + i, 302) * 40;
-      const x = cx + Math.cos(a) * r;
-      const y = cy + Math.sin(a) * r * 0.7;
-      ctx.fillStyle = i % 3 === 0 ? glow : accent;
-      ctx.globalAlpha = 0.35 + hash2(c * 20 + i, 303) * 0.3;
+  const { ctx, w, h, t, accent, glow, pointer, reducedMotion } = m;
+  const time = reducedMotion ? 0.4 : t;
+  // Warm sandy shallows + turquoise surface (upper-weighted light)
+  softOrb(m, w * 0.5, h * 0.08, w * 0.7, glow, 0.38);
+  softOrb(m, w * 0.45, h * 0.95, w * 0.55, "rgba(255,140,90,0.55)", 0.32);
+  softOrb(m, w * 0.7, h * 0.88, w * 0.35, accent, 0.22);
+  const nudge = pointer.active ? (pointer.x / w - 0.5) * 0.025 : 0;
+  const step = Math.max(9, Math.floor(w / 72));
+  ctx.globalCompositeOperation = "lighter";
+  // Dual caustic layers out of phase — coral then cyan (busier / warmer than ocean)
+  for (let layer = 0; layer < 2; layer++) {
+    const phase = time * (0.55 + layer * 0.08) + layer * 1.7;
+    const freq = 1.35 + layer * 0.25;
+    ctx.strokeStyle = layer === 0 ? accent : glow;
+    ctx.lineWidth = layer === 0 ? 1.8 : 1.35;
+    // Upper-third density bias
+    for (let row = 0; row < 9; row++) {
+      const yNorm = 0.06 + row * 0.075;
+      if (yNorm > 0.72 && layer === 1) continue;
+      ctx.globalAlpha = (0.14 + row * 0.012) * (1.15 - yNorm * 0.5);
       ctx.beginPath();
-      ctx.arc(x, y, 2 + hash2(c * 20 + i, 304) * 3.5, 0, Math.PI * 2);
+      const yBase = h * yNorm;
+      for (let x = 0; x <= w; x += step) {
+        const u = x / w + nudge;
+        const y =
+          yBase +
+          Math.sin(u * 16 * freq + phase + row) * (8 + row * 1.4) +
+          Math.sin(u * 7 * freq - phase * 0.7 + layer) * 14 +
+          Math.cos(u * 3.2 + phase * 0.4) * 6 +
+          fbm(u * 4 + layer, row * 0.5 + time * 0.12, 2) * 10;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+  ctx.globalCompositeOperation = "source-over";
+  // Warm coral fleck clusters (abstract — no fish / polyps)
+  for (let c = 0; c < 6; c++) {
+    const cx =
+      w * (0.1 + c * 0.15) +
+      (reducedMotion ? 0 : Math.sin(time * 0.08 + c) * 8);
+    const cy = h * (0.58 + hash2(c, 300) * 0.32);
+    for (let i = 0; i < 14; i++) {
+      const a = hash2(c * 20 + i, 301) * Math.PI * 2;
+      const r = hash2(c * 20 + i, 302) * 36;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r * 0.65;
+      ctx.fillStyle = i % 3 === 0 ? glow : accent;
+      ctx.globalAlpha = 0.28 + hash2(c * 20 + i, 303) * 0.28;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.6 + hash2(c * 20 + i, 304) * 2.8, 0, Math.PI * 2);
       ctx.fill();
     }
   }
-  // Biolume motes
-  for (let i = 0; i < 40; i++) {
-    let x = hash2(i, 20) * w + Math.sin(t * 0.55 + i) * 8;
-    const y =
-      h - ((t * (0.025 + hash2(i, 21) * 0.035) * h + hash2(i, 22) * h) % h);
-    if (pointer.active) x += (pointer.x - x) * 0.02;
+  // Biolume motes drifting up
+  const moteCount = reducedMotion ? 10 : 28;
+  for (let i = 0; i < moteCount; i++) {
+    let x =
+      hash2(i, 20) * w +
+      (reducedMotion ? 0 : Math.sin(time * 0.5 + i) * 7);
+    const y = reducedMotion
+      ? hash2(i, 22) * h * 0.85 + h * 0.08
+      : h -
+        ((time * (0.02 + hash2(i, 21) * 0.03) * h + hash2(i, 22) * h) % h);
+    if (pointer.active) x += (pointer.x - x) * 0.025;
     ctx.fillStyle = i % 2 === 0 ? accent : glow;
-    ctx.globalAlpha = 0.28 + hash2(i, 23) * 0.25;
+    ctx.globalAlpha = 0.26 + hash2(i, 23) * 0.28;
     ctx.beginPath();
-    ctx.arc(x, y, 1.5 + hash2(i, 24) * 2.5, 0, Math.PI * 2);
+    ctx.arc(x, y, 1.2 + hash2(i, 24) * 2.2, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
@@ -1389,65 +1449,92 @@ const saffronDust: Painter = (m) => {
   ctx.globalAlpha = 1;
 };
 
-/* ─── deep-well: concentric rings / vertical water column (≠ ocean) ─── */
+/* ─── deep-well: aperture + descending rings into abyss (≠ ocean) ─── */
 const deepWell: Painter = (m) => {
-  const { ctx, w, h, t, accent, glow, pointer, bg } = m;
+  const { ctx, w, h, t, accent, glow, pointer, bg, reducedMotion } = m;
+  const time = reducedMotion ? 0.2 : t;
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
-  // Vertical depth column
+  // Looking-down gradient: aperture light → ink abyss
   const depth = ctx.createLinearGradient(0, 0, 0, h);
-  depth.addColorStop(0, "rgba(120,180,220,0.2)");
-  depth.addColorStop(0.2, "rgba(0,0,0,0)");
-  depth.addColorStop(0.5, "rgba(0,0,0,0.35)");
-  depth.addColorStop(1, "rgba(0,0,0,0.85)");
+  depth.addColorStop(0, "rgba(160,200,240,0.28)");
+  depth.addColorStop(0.12, "rgba(40,70,100,0.15)");
+  depth.addColorStop(0.35, "rgba(0,0,0,0.45)");
+  depth.addColorStop(0.7, "rgba(0,0,0,0.78)");
+  depth.addColorStop(1, "rgba(0,0,0,0.94)");
   ctx.fillStyle = depth;
   ctx.fillRect(0, 0, w, h);
-  const c = mixPointer(w * 0.5, h * 0.2, pointer, 0.14);
-  softOrb(m, c.x, c.y, Math.min(w, h) * 0.25, glow, 0.4);
-  // Vertical water column core
-  const col = ctx.createLinearGradient(c.x - 40, 0, c.x + 40, 0);
+  const c = mixPointer(w * 0.5, h * 0.18, pointer, reducedMotion ? 0 : 0.12);
+  // Bright well mouth (circular aperture — signature silhouette)
+  softOrb(m, c.x, c.y, Math.min(w, h) * 0.28, glow, 0.5);
+  softOrb(m, c.x, c.y, Math.min(w, h) * 0.12, "rgba(200,230,255,0.9)", 0.45);
+  // Narrow vertical water column into the dark
+  const col = ctx.createLinearGradient(c.x - 50, 0, c.x + 50, 0);
   col.addColorStop(0, "rgba(0,0,0,0)");
-  col.addColorStop(0.5, "rgba(80,160,220,0.35)");
+  col.addColorStop(0.5, "rgba(60,120,180,0.28)");
   col.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.globalAlpha = 0.65;
+  ctx.globalAlpha = 0.7;
   ctx.fillStyle = col;
-  ctx.fillRect(c.x - 70, c.y, 140, h - c.y);
-  // Concentric rings descending
+  ctx.fillRect(c.x - 80, c.y, 160, h - c.y);
+  // Lip of the well
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 2.2;
-  ctx.globalAlpha = 0.45;
+  ctx.lineWidth = 2.4;
+  ctx.globalAlpha = 0.55;
   ctx.beginPath();
   ctx.ellipse(
     c.x,
     c.y,
-    Math.min(w, h) * 0.18,
-    Math.min(w, h) * 0.055,
+    Math.min(w, h) * 0.2,
+    Math.min(w, h) * 0.06,
     0,
     0,
     Math.PI * 2
   );
   ctx.stroke();
-  for (let i = 1; i <= 8; i++) {
-    const descend = (t * 0.025 + i * 0.125) % 1;
-    const r = 20 + descend * Math.min(w, h) * 0.5;
-    const y = c.y + descend * h * 0.7;
-    ctx.globalAlpha = 0.28 * (1 - descend);
+  // Concentric rings descending (vertical descent — not open-sea horizontals)
+  const ringCount = reducedMotion ? 1 : 7;
+  ctx.lineWidth = 1.8;
+  for (let i = 0; i < ringCount; i++) {
+    const descend = reducedMotion
+      ? 0.35
+      : (time * 0.022 + i * 0.13) % 1;
+    const r = 18 + descend * Math.min(w, h) * 0.48;
+    const y = c.y + descend * h * 0.72;
+    ctx.globalAlpha = 0.32 * (1 - descend);
+    ctx.strokeStyle = i % 2 === 0 ? accent : glow;
     ctx.beginPath();
-    ctx.ellipse(c.x, y, r, r * 0.22, 0, 0, Math.PI * 2);
+    ctx.ellipse(c.x, y, r, r * 0.2, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
-  // Bubbles rising in column
-  for (let i = 0; i < 18; i++) {
-    let x = c.x + (hash2(i, 70) - 0.5) * 70;
-    const y = h - ((t * 0.035 + hash2(i, 71)) % 1) * h * 0.6;
-    if (pointer.active) x += (x - pointer.x) * 0.03;
-    ctx.globalAlpha = 0.22;
+  // Sparse bubbles rising in column (shy from cursor)
+  const bubbleCount = reducedMotion ? 6 : 16;
+  for (let i = 0; i < bubbleCount; i++) {
+    let x = c.x + (hash2(i, 70) - 0.5) * 64;
+    const y = reducedMotion
+      ? c.y + hash2(i, 71) * h * 0.55
+      : h - ((time * 0.03 + hash2(i, 71)) % 1) * h * 0.55;
+    if (pointer.active) x += (x - pointer.x) * 0.04;
+    ctx.globalAlpha = 0.18;
     ctx.beginPath();
-    ctx.arc(x, y, 1.8 + hash2(i, 72) * 1.5, 0, Math.PI * 2);
+    ctx.arc(x, y, 1.4 + hash2(i, 72) * 1.4, 0, Math.PI * 2);
     ctx.fillStyle = accent;
     ctx.fill();
   }
+  // Heavy edge vignette to sell the shaft
+  const shaft = ctx.createRadialGradient(
+    c.x,
+    c.y,
+    Math.min(w, h) * 0.08,
+    c.x,
+    h * 0.55,
+    Math.max(w, h) * 0.7
+  );
+  shaft.addColorStop(0, "rgba(0,0,0,0)");
+  shaft.addColorStop(0.55, "rgba(0,0,0,0.15)");
+  shaft.addColorStop(1, "rgba(0,0,0,0.55)");
   ctx.globalAlpha = 1;
+  ctx.fillStyle = shaft;
+  ctx.fillRect(0, 0, w, h);
 };
 
 export const THEME_PAINTERS: Record<ThemeId, Painter> = {
