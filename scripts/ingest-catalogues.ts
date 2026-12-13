@@ -81,20 +81,20 @@ function parseFitzcarraldoPdfText(text: string, publisherId: string): RawBook[] 
   return rows;
 }
 
-async function fetchShopifyAll(base: string): Promise<
-  Array<{
-    title: string;
-    body_html?: string;
-    vendor?: string;
-    variants?: Array<{ barcode?: string; sku?: string }>;
-    images?: Array<{ src?: string }>;
-    handle?: string;
-  }>
-> {
-  const all = [];
+type ShopifyProduct = {
+  title: string;
+  body_html?: string;
+  vendor?: string;
+  variants?: Array<{ barcode?: string; sku?: string }>;
+  images?: Array<{ src?: string }>;
+  handle?: string;
+};
+
+async function fetchShopifyAll(base: string): Promise<ShopifyProduct[]> {
+  const all: ShopifyProduct[] = [];
   for (let page = 1; page <= 20; page++) {
     const url = `${base.replace(/\/$/, "")}/products.json?limit=250&page=${page}`;
-    const data = await fetchJson<{ products: typeof all }>(url);
+    const data = await fetchJson<{ products: ShopifyProduct[] }>(url);
     if (!data.products?.length) break;
     all.push(...data.products);
     await sleep(400);
