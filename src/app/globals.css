@@ -623,8 +623,8 @@ a {
 }
 
 .tree-edge {
-  stroke: color-mix(in srgb, var(--accent) 42%, transparent);
-  stroke-width: 0.85;
+  stroke: color-mix(in srgb, var(--accent) 38%, transparent);
+  stroke-width: 0.95;
   stroke-linecap: round;
   /* no drop-shadow — shadows can paint over cover faces */
 }
@@ -636,7 +636,7 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.625rem; /* ~10px — matches treeMetrics stackGap desktop */
   will-change: transform;
   z-index: 2;
   isolation: isolate;
@@ -659,7 +659,7 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.625rem;
 }
 
 .tree-node__meta {
@@ -667,11 +667,12 @@ a {
   flex-direction: column;
   gap: 0.18rem;
   width: 100%;
+  max-width: 100%;
   padding: 0.12rem 0.15rem;
   text-align: center;
   position: relative;
   z-index: 4;
-  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
   border-radius: 2px;
 }
 
@@ -699,11 +700,14 @@ a {
 }
 
 .tree-node__plus {
+  position: relative;
+  z-index: 5; /* above connector corridor */
   width: 1.7rem;
   height: 1.7rem;
+  flex-shrink: 0;
   border-radius: var(--control-radius, 999px);
   border: 1px solid var(--control-border, color-mix(in srgb, var(--fg) 14%, transparent));
-  background: color-mix(in srgb, var(--bg) 28%, transparent);
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
   backdrop-filter: blur(10px);
   color: var(--fg);
   cursor: pointer;
@@ -1084,7 +1088,7 @@ html[data-ui-lang="press-slab"] .sound-toggle {
     height: 144px;
   }
   .tree-node {
-    width: 96px;
+    width: 108px; /* aligned with treeMetrics nodeW <700 */
     gap: 0.5rem;
   }
   .tree-node__title {
@@ -1118,12 +1122,22 @@ html[data-ui-lang="press-slab"] .sound-toggle {
     height: 132px;
   }
   .tree-node {
-    width: 88px;
+    width: 96px; /* treeMetrics nodeW <480 — title wrap wider than cover */
     gap: 0.45rem;
+  }
+  .tree-node__title {
+    font-size: 0.78rem;
+    line-height: 1.15;
+  }
+  .tree-node__author {
+    font-size: 0.5rem;
   }
   .tree-node__plus {
     width: 1.55rem;
     height: 1.55rem;
+  }
+  .tree-edge {
+    stroke-width: 1;
   }
   .float-card {
     width: calc(100vw - 1rem);
