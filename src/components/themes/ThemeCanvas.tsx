@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ThemeId } from "@/lib/themes/definitions";
+import { THEMES, type ThemeId } from "@/lib/themes/definitions";
 import { paintThemeAtmosphere } from "@/lib/themes/atmosphere/painters";
 import type { Pointer } from "@/lib/themes/atmosphere/noise";
 
@@ -12,7 +12,9 @@ type Props = {
 
 /**
  * Atmosphere host — grain, vignette, dispatch to per-theme painters.
- * No clip-art objects. See DESIGN.md §10.
+ * Palette is read from the theme definition (not live CSS tokens) so
+ * dual-canvas weather crossfades keep stable A/B colours. Painters untouched.
+ * See DESIGN.md §10.
  */
 export function ThemeCanvas({ theme, reducedMotion }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -27,6 +29,7 @@ export function ThemeCanvas({ theme, reducedMotion }: Props) {
     let running = true;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pointer: Pointer = { x: 0, y: 0, active: false };
+    const vars = THEMES[theme].vars;
 
     const onMove = (e: PointerEvent) => {
       pointer.x = e.clientX;
@@ -64,13 +67,6 @@ export function ThemeCanvas({ theme, reducedMotion }: Props) {
     }
     gctx.putImageData(img, 0, 0);
 
-    const read = (name: string, fallback: string) => {
-      const v = getComputedStyle(document.documentElement)
-        .getPropertyValue(name)
-        .trim();
-      return v || fallback;
-    };
-
     const t0 = performance.now();
 
     const frame = (now: number) => {
@@ -84,11 +80,11 @@ export function ThemeCanvas({ theme, reducedMotion }: Props) {
         w,
         h,
         t,
-        accent: read("--accent", "#c9b896"),
-        glow: read("--glow", "rgba(170,190,255,0.28)"),
-        bg: read("--bg", "#07090f"),
-        elevated: read("--bg-elevated", "#0e1420"),
-        fg: read("--fg", "#ece8e0"),
+        accent: vars["--accent"] || "#c9b896",
+        glow: vars["--glow"] || "rgba(170,190,255,0.28)",
+        bg: vars["--bg"] || "#07090f",
+        elevated: vars["--bg-elevated"] || "#0e1420",
+        fg: vars["--fg"] || "#ece8e0",
         reducedMotion,
         pointer,
       });
