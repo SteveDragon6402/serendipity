@@ -557,10 +557,27 @@ html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
 }
 
 .book-cover__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 0;
+  transition: opacity 0.42s var(--ease);
+  z-index: 2;
+}
+
+.book-cover__img.is-ready {
+  opacity: 1;
+}
+
+.book-cover[data-cover-phase="loading"] {
+  background: transparent;
+}
+
+.book-cover[data-cover-phase="loading"] .book-cover__typo {
+  z-index: 1;
 }
 
 .book-cover__typo {
@@ -571,70 +588,11 @@ html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
   justify-content: flex-end;
   padding: 1.05rem 0.85rem 1.05rem;
   color: #f3ebe0;
-  position: relative;
-  isolation: isolate;
-  /* Midtone press plate — never #888 slab */
-  box-shadow: inset 0 0 0 1px rgba(255, 248, 235, 0.1);
-}
-
-.book-cover--tree .book-cover__typo {
-  padding: 0.72rem 0.58rem 0.7rem;
-}
-
-.book-cover--float .book-cover__typo {
-  padding: 0.95rem 0.78rem 0.95rem;
-}
-
-.book-cover--hero .book-cover__typo {
-  padding: 1.35rem 1.1rem 1.4rem;
-}
-
-/* Ink smudge blotches — title-hash positioned, soft bleed */
-.book-cover__smudge {
   position: absolute;
-  pointer-events: none;
-  z-index: 0;
-  border-radius: 50%;
-  mix-blend-mode: multiply;
-  filter: blur(0.5px);
-}
-.book-cover__smudge--a {
-  width: 42%;
-  height: 28%;
-  left: var(--smudge-a-x, 22%);
-  top: var(--smudge-a-y, 14%);
-  transform: translate(-50%, -50%) rotate(-12deg);
-  background: radial-gradient(
-    ellipse at center,
-    hsl(var(--plate-hue, 210) 28% 18% / 0.38) 0%,
-    hsl(var(--plate-hue, 210) 22% 22% / 0.12) 48%,
-    transparent 72%
-  );
-}
-.book-cover__smudge--b {
-  width: 56%;
-  height: 36%;
-  left: var(--smudge-b-x, 68%);
-  top: var(--smudge-b-y, 44%);
-  transform: translate(-50%, -50%) rotate(18deg);
-  background: radial-gradient(
-    ellipse at 40% 55%,
-    hsl(calc(var(--plate-hue, 210) + 40) 24% 12% / 0.32) 0%,
-    transparent 70%
-  );
-  opacity: 0.85;
-}
-.book-cover__smudge--c {
-  width: 48%;
-  height: 30%;
-  left: var(--smudge-c-x, 36%);
-  top: var(--smudge-c-y, 78%);
-  transform: translate(-50%, -50%) rotate(-6deg);
-  background: radial-gradient(
-    ellipse at center,
-    hsl(calc(var(--plate-hue, 210) + 180) 16% 10% / 0.45) 0%,
-    transparent 68%
-  );
+  inset: 0;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 235, 0.08);
+  z-index: 1;
 }
 
 /* Paper deckle — soft irregular inset border */
@@ -891,7 +849,7 @@ html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
   );
   pointer-events: none;
   mix-blend-mode: soft-light;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* Spine edge light — 3–5px physical metaphor */
@@ -900,7 +858,8 @@ html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: 5px;
+  z-index: 4;
   background: linear-gradient(
     to right,
     rgba(0, 0, 0, 0.5),
@@ -1048,11 +1007,20 @@ html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
   cursor: pointer;
   font-size: 0.95rem;
   line-height: 1;
+  display: grid;
+  place-items: center;
   transition:
     border-color 0.28s var(--ease),
     background 0.28s var(--ease),
     color 0.28s var(--ease),
-    border-radius 0.45s var(--ease);
+    border-radius 0.45s var(--ease),
+    opacity 0.28s var(--ease);
+}
+
+.tree-node__plus-glyph {
+  display: block;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .tree-node__plus:hover:not(:disabled) {
@@ -1060,11 +1028,46 @@ html[data-theme="tokyo-neon"] .serp-typebar__go:hover:not(:disabled) {
   color: var(--accent);
 }
 
-.tree-node__plus:disabled {
+/* Exhausted branch — keep footprint, hush the die */
+.tree-node__plus.is-grown:disabled,
+.tree-node__plus:disabled:not(.is-expanding):not(.is-waiting) {
   opacity: 0.2;
   cursor: default;
   border-color: transparent;
   background: transparent;
+}
+
+/* This node is growing — calm ink hush, not a spinner */
+.tree-node__plus.is-expanding {
+  opacity: 0.85;
+  cursor: wait;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+
+.tree-node__plus.is-expanding .tree-node__plus-glyph {
+  letter-spacing: 0.18em;
+  animation: plus-busy-ink 1.35s var(--ease) infinite;
+}
+
+/* Sibling pluses while another node expands */
+.tree-node__plus.is-waiting:disabled {
+  opacity: 0.28;
+  cursor: wait;
+  border-color: color-mix(in srgb, var(--fg) 8%, transparent);
+  background: color-mix(in srgb, var(--bg) 18%, transparent);
+  color: var(--fg-muted);
+}
+
+@keyframes plus-busy-ink {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* ——— Float ——— */
@@ -1415,6 +1418,95 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   font-size: 0.85rem;
 }
 
+.loading-line--pulse {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  animation: loading-ink-pulse 1.6s var(--ease) infinite;
+}
+
+.fs-gathering {
+  margin: 1.25rem 0 0;
+}
+
+.fs-loading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 2.5rem;
+  align-items: start;
+  min-height: min(62vh, 520px);
+}
+
+.fs-loading__plate {
+  width: min(300px, 72vw);
+  aspect-ratio: 2 / 3;
+  position: relative;
+  border-radius: 1px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 42% at 82% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    linear-gradient(
+      168deg,
+      color-mix(in srgb, var(--fg) 18%, var(--bg-elevated)) 0%,
+      color-mix(in srgb, var(--fg) 8%, var(--bg)) 48%,
+      var(--bg) 100%
+    );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--fg) 5%, transparent),
+    0 28px 64px rgba(0, 0, 0, 0.4);
+}
+
+.fs-loading__rule {
+  position: absolute;
+  top: 1.7rem;
+  left: 0.95rem;
+  width: 1.1rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--fg) 28%, transparent);
+}
+
+.fs-loading__mark {
+  position: absolute;
+  top: 2.15rem;
+  left: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 0.9;
+  opacity: 0.12;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.fs-loading__press {
+  position: absolute;
+  top: 0.95rem;
+  left: 0.95rem;
+  font-family: var(--font-ui);
+  font-size: 0.36rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  color: var(--fg);
+}
+
+.fs-loading__copy {
+  padding-top: 0.35rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+@keyframes loading-ink-pulse {
+  0%,
+  100% {
+    opacity: 0.38;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
 @media (max-width: 700px) {
   .float-layout {
     grid-template-columns: 1fr;
@@ -1422,7 +1514,8 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .float-cover-wrap {
     max-width: 140px;
   }
-  .fs-grid {
+  .fs-grid,
+  .fs-loading {
     grid-template-columns: 1fr;
   }
   .serp-chrome {
@@ -1802,5 +1895,20 @@ html[data-ui-lang="press-slab"] .sound-toggle {
   .book-cover,
   .tree-node__hit:hover .book-cover {
     transform: none;
+/* Busy without motion: steadier ink, still distinct from idle + */
+  .tree-node__plus.is-expanding {
+    opacity: 0.7;
+    border-style: dashed;
+  }
+
+  .tree-node__plus.is-expanding .tree-node__plus-glyph,
+  .loading-line--pulse {
+    animation: none !important;
+    opacity: 0.78;
+    letter-spacing: 0.14em;
+  }
+
+  .book-cover__img.is-ready {
+    transition: none;
   }
 }
