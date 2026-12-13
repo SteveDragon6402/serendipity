@@ -24,6 +24,7 @@ import {
   tweenLand,
   tweenNone,
 } from "./motion";
+import { GlyphPlus, Mark, Marks } from "@/components/ui/marks";
 
 type Props = {
   nodes: Record<string, TreeNode>;
@@ -505,12 +506,14 @@ export function TreeView({
                 }
                 transition={springSoft}
               >
-                <span
-                  className="tree-node__plus-glyph"
+                <Mark
+                  className="serp-glyph serp-glyph--plus"
                   aria-hidden={isExpanding || n.expanded || undefined}
                 >
-                  {isExpanding ? "…" : n.expanded ? "" : "+"}
-                </span>
+                  {isExpanding ? Marks.busy : n.expanded ? null : (
+                    <GlyphPlus width={14} height={14} />
+                  )}
+                </Mark>
               </motion.button>
             </motion.div>
           );

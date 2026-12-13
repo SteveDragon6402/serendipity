@@ -7,6 +7,7 @@ import { buyLinks } from "@/lib/books/buy";
 import { BookCover } from "@/components/book/BookCover";
 import { displayTitle } from "@/lib/recommend/similarity";
 import { hoverExpand, springFloat, springSoft, tapSoft, tweenFade } from "./motion";
+import { Marks } from "@/components/ui/marks";
 
 type Props = {
   book: TreeBook;
@@ -79,8 +80,13 @@ export function BookFloat({ book, reason, buy, onClose, onExpand }: Props) {
         exit={reduced ? undefined : { opacity: 0, y: 12, scale: 0.985 }}
         transition={springFloat}
       >
-        <button type="button" className="float-close" onClick={onClose}>
-          Close
+        <button
+          type="button"
+          className="float-close"
+          onClick={onClose}
+          aria-label="Close"
+        >
+          {Marks.closeWord}
         </button>
         <div className="float-scroll">
           <div className="float-layout">
