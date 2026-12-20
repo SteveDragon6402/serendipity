@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["better-sqlite3"],
+  serverExternalPackages: ["better-sqlite3", "sarvamai"],
   // Never show the Next.js `N` badge over product/atelier chrome (F06).
   devIndicators: false,
   images: {
