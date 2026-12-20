@@ -39,6 +39,8 @@ npm run dev
 
 Open **http://localhost:3000**.
 
+Sales-call analysis lives at **http://localhost:3000/calls**. Put one Sarvam key in `.env` as `SARVAM_API_KEY`, then restart `npm run dev`. The same key covers transcription, English translation, and the call analysis.
+
 ### What `npm run setup` does
 
 1. `db:migrate` — creates `data/serendipity.db`
@@ -101,7 +103,7 @@ Catalogues were collated as curated bibliographic data and merged into SQLite. D
 | `data/seed/` | Small seed JSON used by older seed scripts |
 | `data/scores/` | Agent scoring artefacts / reports (Ollama **not** required to run the app) |
 | `data/serendipity.db` | Local SQLite (gitignored — created by `setup`) |
-| `.env` | Local secrets (gitignored) |
+| `.env` | Local secrets (gitignored). Set `SARVAM_API_KEY` here for `/calls` |
 | `.env.example` | Safe template — copy to `.env` |
 
 ---
