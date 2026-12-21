@@ -26,7 +26,12 @@
     "db:test-branches": "tsx scripts/test-branch-invariants.ts",
     "rec:baseline": "tsx scripts/rec-baseline.ts",
     "db:phase-b-reclassify": "tsx scripts/phase-b-reclassify.ts",
-    "setup": "npm run db:migrate && npm run db:load-snapshot"
+    "setup": "npm run db:migrate && npm run db:load-snapshot",
+    "whatsapp:dry-run": "tsx scripts/whatsapp-dry-run.ts",
+    "whatsapp:scheduler": "tsx scripts/whatsapp-scheduler.ts",
+    "collector:run": "tsx scripts/collector-run.ts",
+    "test:whatsapp": "tsx --test src/lib/whatsapp/whatsapp.test.ts",
+    "test:reporting": "tsx --test src/lib/calls/reporting.test.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

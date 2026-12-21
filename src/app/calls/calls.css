@@ -68,6 +68,7 @@
 
 .calls-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 18px 0;
 }
@@ -153,6 +154,45 @@
 
 .calls-progress {
   color: #3f3a33;
+}
+
+.calls-page,
+.calls-page--follow {
+  overflow-wrap: anywhere;
+}
+
+.calls-page--follow {
+  padding-top: 0;
+}
+
+.calls-whatsapp {
+  margin-top: 12px;
+  padding-top: 28px;
+  border-top: 1px solid #d7d0c3;
+}
+
+.calls-whatsapp h2,
+.calls-whatsapp h3 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 500;
+}
+
+.calls-whatsapp h3 {
+  margin: 22px 0 8px;
+}
+
+.calls-whatsapp input {
+  padding: 10px 12px;
+  border: 1px solid #d7d0c3;
+  font: inherit;
+  min-width: 180px;
+}
+
+.calls-whatsapp a.calls-secondary {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  text-decoration: none;
 }
 
 @media (max-width: 640px) {

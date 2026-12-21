@@ -1,0 +1,11 @@
+{
+  "directors": [
+    {
+      "id": "director-1",
+      "name": "Director 1",
+      "phoneE164": "",
+      "optedIn": false,
+      "reports": ["daily", "weekly", "monthly"]
+    }
+  ]
+}
