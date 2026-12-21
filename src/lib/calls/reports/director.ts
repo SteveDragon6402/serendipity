@@ -18,6 +18,30 @@ export type ImportantCall = {
   flags: string[];
 };
 
+export type ServiceSectionId =
+  | "ivf_fertility"
+  | "pregnancy_delivery"
+  | "paediatrics_others"
+  | "report_collection";
+
+export type ServiceSectionStats = {
+  id: ServiceSectionId;
+  label: string;
+  calls: number;
+  booked: number;
+  bookingRate: string;
+};
+
+export const SERVICE_SECTION_ORDER: { id: ServiceSectionId; label: string }[] = [
+  { id: "ivf_fertility", label: "IVF/fertility" },
+  { id: "pregnancy_delivery", label: "Pregnancy/delivery" },
+  { id: "paediatrics_others", label: "Paediatrics and others" },
+  { id: "report_collection", label: "Report collection" },
+];
+
+/** A call with no category and no service in the summary. Shown apart from the four sections. */
+export type CallClassification = ServiceSectionId | "missed_no_category";
+
 export type DirectorPeriodReport = {
   kind: ReportKind;
   period: HospitalPeriod;
@@ -30,6 +54,8 @@ export type DirectorPeriodReport = {
   returningCallers: number;
   ivfFertility: number | null;
   pregnancyDelivery: number | null;
+  serviceSections: ServiceSectionStats[];
+  missedNoCategory: number;
   booked: number;
   bookingRate: string;
   handledWell: { yes: number; partial: number; no: number };
@@ -96,31 +122,76 @@ function previousPeriodFor(kind: ReportKind, now: Date, weekStartsOn: number): H
   return previousClosedHospitalMonth(instantInside(current));
 }
 
-function careLineLabel(line: CareLine): string | null {
-  if (line === "ivf_fertility") return "IVF/fertility";
-  if (line === "pregnancy_delivery") return "pregnancy/delivery";
-  if (line === "other") return "other";
+function narrativeText(call: StoredCall): string {
+  return [call.summary, call.outcome].filter(Boolean).join(" ");
+}
+
+function blobText(call: StoredCall): string {
+  return [call.category, call.summary, call.outcome].filter(Boolean).join(" ").toLowerCase();
+}
+
+/** Collecting or following up a report or result, including a results call on an IVF line. */
+function isReportCollection(call: StoredCall): boolean {
+  const text = blobText(call);
+  if (!text) return false;
+  if (/report\s*follow/.test(text)) return true;
+  if (/\breports?\b/.test(text) && /(follow|collect|pickup|pick up|result)/.test(text)) return true;
+  if (/blood test results|test results|results explained/.test(text)) return true;
+  if ((call.category ?? "").toLowerCase().includes("report")) return true;
+  return false;
+}
+
+function serviceFromWords(text: string): ServiceSectionId | null {
+  const value = text.toLowerCase();
+  if (!value.trim()) return null;
+  if (/\b(ivf|fertility)\b/.test(value)) return "ivf_fertility";
+  if (/\bpaediatrics?\b|\bpediatrics?\b/.test(value)) return "paediatrics_others";
+  if (/\bpregnan|\bdeliver|\bmaternity\b|\bantenatal\b/.test(value)) return "pregnancy_delivery";
   return null;
 }
 
-function callerTypeLabel(call: StoredCall): string {
+function serviceFromCareLine(line: CareLine): ServiceSectionId | null {
+  if (line === "ivf_fertility") return "ivf_fertility";
+  if (line === "pregnancy_delivery") return "pregnancy_delivery";
+  if (line === "other") return "paediatrics_others";
+  return null;
+}
+
+/**
+ * Exactly one section, or missed_no_category.
+ * A missed call with no category stays outside the four sections. Otherwise report
+ * collection wins. A summary that names a service overrides a
+ * stored care line that disagrees with it, which is how a default pregnancy/delivery
+ * line is corrected when the call was about IVF. Care line is used when the
+ * summary does not name a service. Anything else is paediatrics and others.
+ */
+export function classifyService(call: StoredCall): CallClassification {
+  const narrative = serviceFromWords(narrativeText(call));
+  const fromCategory = serviceFromWords(call.category ?? "");
+  const fromLine = serviceFromCareLine(call.careLine);
+  const category = (call.category ?? "").trim();
+  if (call.missed && !category) return "missed_no_category";
+  if (isReportCollection(call)) return "report_collection";
+  if (narrative && fromLine && narrative !== fromLine) return narrative;
+  return narrative ?? fromCategory ?? fromLine ?? "paediatrics_others";
+}
+
+export function describeCaller(call: StoredCall): string {
   const who =
-    call.patientType === "new"
-      ? "New"
-      : call.patientType === "returning"
-        ? "Returning"
-        : "Unknown caller";
-  const category = call.category?.trim() || "";
-  const line = careLineLabel(call.careLine);
-  const parts = [who];
-  if (category) parts.push(category);
+    call.patientType === "new" ? "New" : call.patientType === "returning" ? "Returning" : "Unknown caller";
+  const classification = classifyService(call);
+  if (classification === "missed_no_category") return who;
+  const label = SERVICE_SECTION_ORDER.find((section) => section.id === classification)?.label ?? "Paediatrics and others";
+  const category = call.category?.trim() ?? "";
   const categoryLower = category.toLowerCase();
-  const lineAddsDetail =
-    line !== null &&
-    !categoryLower.includes(line.toLowerCase()) &&
-    !(line === "pregnancy/delivery" && (categoryLower.includes("pregnancy") || categoryLower.includes("delivery"))) &&
-    !(line === "IVF/fertility" && (categoryLower.includes("ivf") || categoryLower.includes("fertility")));
-  if (line && (!category || lineAddsDetail)) parts.push(line);
+  const categoryAlreadyNamesSection =
+    (classification === "report_collection" && categoryLower.includes("report")) ||
+    (classification === "pregnancy_delivery" && /pregnan|deliver/.test(categoryLower)) ||
+    (classification === "ivf_fertility" && /ivf|fertility/.test(categoryLower)) ||
+    (classification === "paediatrics_others" && /paediatric|pediatric/.test(categoryLower));
+  const parts = [who];
+  if (category && !categoryAlreadyNamesSection) parts.push(category);
+  parts.push(label);
   return parts.join(", ");
 }
 
@@ -147,7 +218,7 @@ function importantCallRecords(calls: StoredCall[], limit: number): ImportantCall
     return {
       startedAt: call.startedAt,
       whenIst: Number.isNaN(started.getTime()) ? call.startedAt : formatIstCallTime(started),
-      callerType: callerTypeLabel(call),
+      callerType: describeCaller(call),
       summary,
       flags,
     };
@@ -156,6 +227,20 @@ function importantCallRecords(calls: StoredCall[], limit: number): ImportantCall
 
 function formatImportantLine(call: ImportantCall): string {
   return [call.whenIst, call.callerType, call.summary, call.flags.join(", ")].join(" | ");
+}
+
+function countServiceSections(calls: StoredCall[]): ServiceSectionStats[] {
+  return SERVICE_SECTION_ORDER.map((section) => {
+    const matched = calls.filter((call) => classifyService(call) === section.id);
+    const booked = matched.filter((call) => call.bookedOnCall === true).length;
+    return {
+      id: section.id,
+      label: section.label,
+      calls: matched.length,
+      booked,
+      bookingRate: rate(booked, matched.length),
+    };
+  });
 }
 
 function summarise(calls: StoredCall[], cdrPresent: boolean) {
@@ -175,8 +260,8 @@ function summarise(calls: StoredCall[], cdrPresent: boolean) {
     newPregnancyDelivery: conversations.filter(isNewPregnancyDelivery).length,
     newCallers: conversations.filter((call) => call.patientType === "new").length,
     returningCallers: conversations.filter((call) => call.patientType === "returning").length,
-    ivfFertility: conversations.filter((call) => call.careLine === "ivf_fertility").length,
-    pregnancyDelivery: conversations.filter((call) => call.careLine === "pregnancy_delivery").length,
+    sections: countServiceSections(calls),
+    missedNoCategory: calls.filter((call) => classifyService(call) === "missed_no_category").length,
     booked,
     bookingRate: rate(booked, calls.length),
     handledWell: {
@@ -242,25 +327,30 @@ function buildCommentary(
   if (callCount === 0) return "There are no stored calls for this period.";
 
   const analysed = `${noun(stats.analysed, "call was", "calls were")} analysed`;
+  const bookedLead =
+    stats.booked === 0
+      ? `No calls were booked on the call, a booking rate of ${stats.bookingRate}`
+      : `${noun(stats.booked, "call", "calls")} ${stats.booked === 1 ? "was" : "were"} booked on the call, a booking rate of ${stats.bookingRate}`;
+
+  if (kind !== "daily" && previous && previousStats && previousStats.analysed === 0) {
+    const bookedInSentence = `${bookedLead.charAt(0).toLowerCase()}${bookedLead.slice(1)}`;
+    return `${capitalise(analysed)} in ${period.label}, and ${bookedInSentence}. ${previous.label} had no calls, so there is no comparison. ${attentionSentence(stats)}`;
+  }
+
   let opening: string;
   if (kind !== "daily" && previous && previousStats) {
     const comparedWith = kind === "weekly" ? "the previous week" : "the previous month";
-    const previousCount =
-      previousStats.analysed === 0 ? "no calls" : noun(previousStats.analysed, "call", "calls");
-    opening = `${capitalise(analysed)}, compared with ${previousCount} in ${comparedWith}, ${previous.label}.`;
+    opening = `${capitalise(analysed)}, compared with ${noun(previousStats.analysed, "call", "calls")} in ${comparedWith}, ${previous.label}.`;
   } else if (kind === "daily") {
     opening = `${capitalise(analysed)} on ${period.label}.`;
   } else {
     opening = `${capitalise(analysed)}.`;
   }
 
-  const bookedLead =
-    stats.booked === 0
-      ? `No calls were booked on the call, a booking rate of ${stats.bookingRate}`
-      : `${noun(stats.booked, "call", "calls")} ${stats.booked === 1 ? "was" : "were"} booked on the call, a booking rate of ${stats.bookingRate}`;
-  const previousRate = previousStats?.bookingRate === "n/a" ? "not available" : previousStats?.bookingRate;
   const booked =
-    kind !== "daily" && previousStats ? `${bookedLead}, versus ${previousRate} previously` : bookedLead;
+    kind !== "daily" && previousStats && previousStats.bookingRate !== "n/a"
+      ? `${bookedLead}, versus ${previousStats.bookingRate} previously`
+      : bookedLead;
   return `${opening} ${booked}. ${attentionSentence(stats)}`;
 }
 
@@ -312,8 +402,10 @@ export function buildDirectorReport(
     newPregnancyDelivery: stats.newPregnancyDelivery,
     newCallers: stats.newCallers,
     returningCallers: stats.returningCallers,
-    ivfFertility: kind === "daily" ? null : stats.ivfFertility,
-    pregnancyDelivery: kind === "daily" ? null : stats.pregnancyDelivery,
+    ivfFertility: stats.sections.find((section) => section.id === "ivf_fertility")?.calls ?? 0,
+    pregnancyDelivery: stats.sections.find((section) => section.id === "pregnancy_delivery")?.calls ?? 0,
+    serviceSections: stats.sections,
+    missedNoCategory: stats.missedNoCategory,
     booked: stats.booked,
     bookingRate: stats.bookingRate,
     handledWell: stats.handledWell,

@@ -201,6 +201,9 @@ class ReportPdf {
   private pages: string[][] = [[]];
   private y = PAGE_H - 36;
   private pendingTitle: string | null = null;
+  private bodyOnPage = false;
+  /** Daily reports have no comparison block, so tiles and page-two sections use the spare height. */
+  private roomy = false;
   private readonly mock: boolean;
   private readonly title: string;
   private readonly periodLabel: string;
@@ -248,7 +251,19 @@ class ReportPdf {
 
   private newPage(): void {
     this.pages.push([]);
+    this.bodyOnPage = false;
     this.drawRunningHeader();
+  }
+
+  /** Daily has no previous-period block, so use the spare height instead of leaving a gap. */
+  setRoomy(roomy: boolean): void {
+    this.roomy = roomy;
+  }
+
+  /** Start a new page when this one already holds a section, so the next block is not stranded under a short page. */
+  breakPage(): void {
+    if (!this.bodyOnPage || this.pages.length !== 1) return;
+    this.newPage();
   }
 
   private ensure(height: number): void {
@@ -296,6 +311,7 @@ class ReportPdf {
     const baseline = this.y - size * 0.8;
     this.textAt(MARGIN_X, baseline, size, font, color, value);
     this.y -= leading;
+    this.bodyOnPage = true;
   }
 
   private notice(message: string): void {
@@ -315,6 +331,7 @@ class ReportPdf {
       cursor -= leading;
     }
     this.y = bottom;
+    this.bodyOnPage = true;
   }
 
   section(title: string): void {
@@ -326,15 +343,17 @@ class ReportPdf {
     if (!this.pendingTitle) return;
     const title = this.pendingTitle;
     this.pendingTitle = null;
-    const heading = 42;
-    const keep = Math.min(Math.max(contentHeight, 36), 240);
+    const heading = 32;
+    const keep = Math.min(Math.max(contentHeight, 28), 220);
     if (this.y - (heading + keep) < BOTTOM) this.newPage();
-    this.y -= 14;
+    const extra = this.roomy && this.pages.length > 1 ? 28 : 0;
+    this.y -= 8 + extra;
     const baseline = this.y - 11;
-    this.textAt(MARGIN_X, baseline, 13, "F2", NAVY, title);
-    this.y = baseline - 8;
+    this.textAt(MARGIN_X, baseline, 12, "F2", NAVY, title);
+    this.y = baseline - 6;
     this.hline(this.y, NAVY);
-    this.y -= 12;
+    this.y -= 8;
+    this.bodyOnPage = true;
   }
 
   paragraph(value: string, color = INK): void {
@@ -355,12 +374,12 @@ class ReportPdf {
   }
 
   tiles(items: { label: string; value: string }[]): void {
-    const gap = 10;
+    const gap = this.roomy ? 8 : 6;
     const tileW = (CONTENT_W - gap) / 2;
-    const tileH = 68;
-    this.consumeSection(Math.ceil(items.length / 2) * (tileH + 10));
+    const tileH = this.roomy ? 76 : 52;
+    this.consumeSection(Math.ceil(items.length / 2) * (tileH + gap));
     for (let index = 0; index < items.length; index += 2) {
-      this.ensure(tileH + 8);
+      this.ensure(tileH + gap);
       const top = this.y;
       const bottom = top - tileH;
       for (const [col, item] of items.slice(index, index + 2).entries()) {
@@ -368,11 +387,13 @@ class ReportPdf {
         this.filledRect(x, bottom, tileW, tileH, TILE);
         this.filledRect(x, bottom, 4, tileH, NAVY);
         const long = item.value.length > 6;
-        const valueSize = long ? 13 : 22;
-        this.textAt(x + 16, bottom + (long ? 30 : 26), valueSize, "F2", NAVY, item.value);
-        this.textAt(x + 16, bottom + 12, 11, "F1", MUTED, item.label);
+        const valueSize = long ? 12 : 18;
+        const valueAt = this.roomy ? bottom + (long ? 40 : 44) : bottom + (long ? 24 : 22);
+        const labelAt = this.roomy ? bottom + 16 : bottom + 8;
+        this.textAt(x + 14, valueAt, valueSize, "F2", NAVY, item.value);
+        this.textAt(x + 14, labelAt, 11, "F1", MUTED, item.label);
       }
-      this.y = bottom - 10;
+      this.y = bottom - gap;
     }
   }
 
@@ -405,9 +426,9 @@ class ReportPdf {
     options?: { fontSize?: number; headerDark?: boolean; align?: Align[] }
   ): void {
     const fontSize = options?.fontSize ?? 11;
-    const leading = Math.max(14, fontSize + 4);
-    const padX = 8;
-    const padY = 6;
+    const leading = Math.max(13, fontSize + 3);
+    const padX = 6;
+    const padY = 4;
     const sum = widths.reduce((total, width) => total + width, 0) || 1;
     const cols = widths.map((width) => (width / sum) * CONTENT_W);
     const align = options?.align ?? headers.map(() => "left" as Align);
@@ -489,6 +510,17 @@ class ReportPdf {
   }
 }
 
+function serviceRows(director: DirectorPeriodReport): string[][] {
+  const rows = director.serviceSections.map((section) => [
+    section.label,
+    String(section.calls),
+    String(section.booked),
+    section.calls === 0 ? "n/a" : section.bookingRate,
+  ]);
+  rows.push(["Missed, no category", String(director.missedNoCategory), "-", "-"]);
+  return rows;
+}
+
 function otherFigureRows(director: DirectorPeriodReport): string[][] {
   const rows: string[][] = [
     ["New callers", String(director.newCallers)],
@@ -499,8 +531,6 @@ function otherFigureRows(director: DirectorPeriodReport): string[][] {
       `${director.handledWell.yes} yes, ${director.handledWell.partial} partial, ${director.handledWell.no} no`,
     ],
   ];
-  if (director.ivfFertility !== null) rows.push(["IVF/fertility", String(director.ivfFertility)]);
-  if (director.pregnancyDelivery !== null) rows.push(["Pregnancy/delivery", String(director.pregnancyDelivery)]);
   if (director.kind !== "daily") rows.push(["Attended", String(director.attended)]);
   if (director.kind === "monthly") rows.push(["Show rate", director.showRate ?? "not available"]);
   rows.push(["Missed calls returned", String(director.missedReturned)]);
@@ -508,6 +538,7 @@ function otherFigureRows(director: DirectorPeriodReport): string[][] {
 }
 
 function renderDirector(pdf: ReportPdf, director: DirectorPeriodReport): void {
+  pdf.setRoomy(director.previousPeriod === null);
   pdf.section("Executive summary");
   pdf.paragraph(director.commentary || "There is no summary for this period.");
 
@@ -522,16 +553,16 @@ function renderDirector(pdf: ReportPdf, director: DirectorPeriodReport): void {
     { label: "Missed", value: String(director.missedCalls) },
   ]);
 
-  pdf.section("Other figures");
-  pdf.table(["Figure", "Value"], otherFigureRows(director), [340, 175], { align: ["left", "right"] });
+  pdf.section("Calls by service");
+  pdf.table(
+    ["Service", "Calls", "Booked", "Booking rate"],
+    serviceRows(director),
+    [235, 80, 80, 120],
+    { align: ["left", "right", "right", "right"] }
+  );
 
-  pdf.section("Performance against the previous period");
-  if (!director.previousPeriod) {
-    pdf.paragraph("This daily report covers one hospital day. It is not compared with the previous day.");
-  } else {
-    const which = director.kind === "weekly" ? "Previous week" : "Previous month";
-    pdf.paragraph(`${which}: ${director.previousPeriod.label}.`);
-    pdf.gap(8);
+  if (director.previousPeriod) {
+    pdf.section("Performance against the previous period");
     pdf.table(
       ["Figure", "This period", "Previous period"],
       [
@@ -542,7 +573,11 @@ function renderDirector(pdf: ReportPdf, director: DirectorPeriodReport): void {
       [215, 150, 150],
       { align: ["left", "right", "right"] }
     );
+    pdf.breakPage();
   }
+
+  pdf.section("Other figures");
+  pdf.table(["Figure", "Value"], otherFigureRows(director), [300, 215], { align: ["left", "right"] });
 
   pdf.section("Reasons not booked");
   if (director.notBookedReasons.length === 0) {
@@ -572,13 +607,10 @@ function renderDirector(pdf: ReportPdf, director: DirectorPeriodReport): void {
         call.summary,
         call.flags.map((flag) => (flag === "missed, not returned" ? "missed\nnot returned" : flag)).join("\n"),
       ]),
-      [118, 138, 145, 114],
-      { fontSize: 11, headerDark: true, align: ["left", "left", "left", "left"] }
+      [108, 148, 155, 104],
+      { fontSize: director.previousPeriod ? 10 : 11, headerDark: true, align: ["left", "left", "left", "left"] }
     );
   }
-
-  pdf.gap(10);
-  pdf.paragraph("The full call log and transcripts stay in stored history.", MUTED);
 }
 
 function renderWithoutDirector(pdf: ReportPdf, report: ScorecardPeriodReport): void {
@@ -623,15 +655,15 @@ function directorLines(report: ScorecardPeriodReport): string[] {
   lines.push(`Follow-ups: ${director.followUpNeeded}`);
   lines.push(`Flagged: ${director.flaggedForReview}`);
   lines.push(`Missed: ${director.missedCalls}`);
+  lines.push("Calls by service");
+  for (const row of serviceRows(director)) lines.push(`${row[0]}: ${row[1]} calls, ${row[2]} booked, ${row[3]}`);
   lines.push("Other figures");
   for (const row of otherFigureRows(director)) lines.push(`${row[0]}: ${row[1]}`);
-  lines.push("Performance against the previous period");
   if (director.previousPeriod) {
+    lines.push("Performance against the previous period");
     lines.push(
       `${director.previousPeriod.label}: ${director.previousPeriod.callsAnalysed} calls, ${director.previousPeriod.booked} booked, booking rate ${director.previousPeriod.bookingRate}`
     );
-  } else {
-    lines.push("This daily report is not compared with the previous day.");
   }
   lines.push("Reasons not booked");
   if (director.notBookedReasons.length === 0) lines.push("None recorded");

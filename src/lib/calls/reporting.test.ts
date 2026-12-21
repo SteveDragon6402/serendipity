@@ -12,7 +12,7 @@ import { normalizePhone } from "./history/phone";
 import { readCallHistory, writeCallHistory } from "./history/store";
 import type { StoredCall } from "./history/types";
 import { buildScorecardPeriodReport } from "./reports/builder";
-import { buildDirectorReport } from "./reports/director";
+import { buildDirectorReport, classifyService, describeCaller } from "./reports/director";
 import { buildScorecardReportPdf } from "./reports/artifacts";
 
 const root = mkdtempSync(path.join(tmpdir(), "call-records-"));
@@ -254,7 +254,10 @@ describe("director report wording and periods", () => {
       "20 December 2026",
       "Executive summary",
       "Key figures",
-      "Performance against the previous period",
+      "Calls by service",
+      "Paediatrics and others",
+      "Report collection",
+      "Missed, no category",
       "Reasons not booked",
       "Actions",
       "Important calls",
@@ -265,6 +268,8 @@ describe("director report wording and periods", () => {
     }
     assert.equal(pdf.includes("Window:"), false);
     assert.equal(pdf.includes("Status: complete"), false);
+    assert.equal(pdf.includes("Performance against the previous period"), false);
+    assert.equal(pdf.includes("not compared with the previous day"), false);
     assert.equal(pdf.includes("MOCK DATA"), false);
     assert.equal(pdf.includes("\u2013"), false);
     const mocked = buildScorecardReportPdf(result.report, { mockData: true }).toString("latin1");
@@ -277,6 +282,319 @@ describe("director report wording and periods", () => {
       assert.equal(forcedOff.includes("MOCK DATA"), false);
     } finally {
       delete process.env.DIRECTOR_REPORT_MOCK_DATA;
+    }
+  });
+});
+
+function mockCall(partial: Partial<StoredCall> & Pick<StoredCall, "id" | "startedAt">): StoredCall {
+  return {
+    endedAt: null,
+    direction: "inbound",
+    durationSeconds: 180,
+    extension: "204",
+    receptionist: "Priya",
+    callerNumber: "919800000000",
+    callerName: null,
+    disposition: "ANSWERED",
+    missed: false,
+    missedReturned: null,
+    recordingPath: null,
+    transcriptPath: null,
+    category: "enquiry",
+    patientType: "new",
+    careLine: "pregnancy_delivery",
+    bookedOnCall: false,
+    handledWell: "yes",
+    followUpNeeded: false,
+    flaggedForReview: false,
+    attended: null,
+    notBookedReason: null,
+    rotaFlag: "not_applicable",
+    summary: null,
+    outcome: null,
+    analysisPending: false,
+    source: "cdr",
+    ...partial,
+    cdrId: partial.cdrId === undefined ? partial.id : partial.cdrId,
+  };
+}
+
+function decemberMockCalls(): StoredCall[] {
+  return [
+    mockCall({
+      id: "M01",
+      startedAt: "2026-12-03T05:00:00.000Z",
+      callerNumber: "919800000001",
+      callerName: "Mock Caller A",
+      careLine: "ivf_fertility",
+      bookedOnCall: true,
+      outcome: "booked on call",
+      summary: "IVF cost enquiry, booked consultation",
+    }),
+    mockCall({
+      id: "M02",
+      startedAt: "2026-12-05T08:30:00.000Z",
+      callerNumber: "919800000002",
+      patientType: "returning",
+      category: "report follow-up",
+      summary: "Asked for blood test results",
+      outcome: "resolved",
+    }),
+    mockCall({
+      id: "M03",
+      startedAt: "2026-12-09T06:15:00.000Z",
+      callerNumber: "919800000003",
+      category: "new pregnancy/delivery",
+      bookedOnCall: true,
+      outcome: "booked on call",
+      attended: true,
+      summary: "Delivery package enquiry, booked",
+    }),
+    mockCall({
+      id: "M04",
+      startedAt: "2026-12-11T09:00:00.000Z",
+      callerNumber: "919800000004",
+      handledWell: "partial",
+      notBookedReason: "price",
+      followUpNeeded: true,
+      summary: "Found IVF price high, will discuss with family",
+      outcome: "callback promised",
+    }),
+    mockCall({
+      id: "M05",
+      startedAt: "2026-12-15T04:45:00.000Z",
+      callerNumber: "919800000005",
+      callerName: "Mock Caller E",
+      category: "new pregnancy/delivery",
+      bookedOnCall: true,
+      rotaFlag: "green",
+      summary: "New pregnancy enquiry, booked with duty doctor",
+    }),
+    mockCall({
+      id: "M06",
+      startedAt: "2026-12-16T07:20:00.000Z",
+      callerNumber: "919800000006",
+      patientType: "returning",
+      careLine: "ivf_fertility",
+      handledWell: "no",
+      flaggedForReview: true,
+      followUpNeeded: true,
+      notBookedReason: "no slot offered",
+      summary: "Returning IVF patient not offered a slot",
+    }),
+    mockCall({
+      id: "M07",
+      startedAt: "2026-12-18T05:10:00.000Z",
+      callerNumber: "919800000007",
+      disposition: "NO ANSWER",
+      missed: true,
+      missedReturned: false,
+      category: null,
+      patientType: "unknown",
+      careLine: "unknown",
+      handledWell: null,
+      summary: null,
+    }),
+    mockCall({
+      id: "M08",
+      startedAt: "2026-12-18T10:40:00.000Z",
+      callerNumber: "919800000008",
+      bookedOnCall: true,
+      patientType: "returning",
+      summary: "Rescheduled to booked appointment",
+    }),
+    mockCall({
+      id: "M09",
+      startedAt: "2026-12-20T04:30:00.000Z",
+      callerNumber: "919800000009",
+      callerName: "Mock Caller I",
+      category: "new pregnancy/delivery",
+      bookedOnCall: true,
+      rotaFlag: "green",
+      summary: "Delivery enquiry, booked 3 pm slot",
+    }),
+    mockCall({
+      id: "M10",
+      startedAt: "2026-12-20T06:05:00.000Z",
+      callerNumber: "919800000010",
+      careLine: "ivf_fertility",
+      handledWell: "partial",
+      followUpNeeded: true,
+      notBookedReason: "wanted to discuss with family",
+      summary: "IVF enquiry, asked for callback after talking to husband",
+    }),
+    mockCall({
+      id: "M11",
+      startedAt: "2026-12-20T09:50:00.000Z",
+      callerNumber: "919800000011",
+      patientType: "returning",
+      category: "report follow-up",
+      summary: "Report follow-up, results explained",
+    }),
+    mockCall({
+      id: "M12",
+      startedAt: "2026-12-20T12:15:00.000Z",
+      callerNumber: "919800000012",
+      category: "new pregnancy/delivery",
+      handledWell: "no",
+      flaggedForReview: true,
+      rotaFlag: "red",
+      notBookedReason: "wanted a specific doctor or date not available",
+      summary: "Pregnancy enquiry, wrong doctor recommended, caller did not book",
+    }),
+  ];
+}
+
+function pdfPageCount(pdf: Buffer): number {
+  return pdf.toString("latin1").split("/Type /Page ").length - 1;
+}
+
+describe("service sections", () => {
+  it("classifies each call into exactly one section, with report collection first and summary over a default care line", () => {
+    const calls = decemberMockCalls();
+    const byId = Object.fromEntries(calls.map((call) => [call.id, classifyService(call)]));
+    assert.equal(byId.M01, "ivf_fertility");
+    assert.equal(byId.M02, "report_collection");
+    assert.equal(byId.M03, "pregnancy_delivery");
+    assert.equal(byId.M04, "ivf_fertility");
+    assert.equal(byId.M05, "pregnancy_delivery");
+    assert.equal(byId.M06, "ivf_fertility");
+    assert.equal(byId.M07, "missed_no_category");
+    assert.equal(byId.M08, "pregnancy_delivery");
+    assert.equal(byId.M11, "report_collection");
+    assert.equal(byId.M12, "pregnancy_delivery");
+    const buckets = new Set(calls.map((call) => classifyService(call)));
+    assert.equal(calls.length, 12);
+    assert.equal(buckets.size, 4);
+
+    const ivfResults = mockCall({
+      id: "results-ivf",
+      startedAt: "2026-12-20T05:00:00.000Z",
+      careLine: "ivf_fertility",
+      patientType: "returning",
+      summary: "Asked for blood test results",
+    });
+    assert.equal(classifyService(ivfResults), "report_collection");
+
+    const priceFromSummary = mockCall({
+      id: "price-from-summary",
+      startedAt: "2026-12-11T09:00:00.000Z",
+      summary: "Found IVF price high, will discuss with family",
+    });
+    assert.equal(classifyService(priceFromSummary), "ivf_fertility");
+    assert.match(describeCaller(priceFromSummary), /IVF\/fertility/);
+    assert.equal(describeCaller(priceFromSummary).includes("pregnancy"), false);
+
+    const missedWithSummary = mockCall({
+      id: "missed-ivf-words",
+      startedAt: "2026-12-18T05:10:00.000Z",
+      missed: true,
+      missedReturned: false,
+      category: null,
+      careLine: "unknown",
+      summary: "IVF enquiry, caller hung up",
+    });
+    assert.equal(classifyService(missedWithSummary), "missed_no_category");
+
+    const paediatric = mockCall({
+      id: "paed-1",
+      startedAt: "2026-12-20T05:00:00.000Z",
+      summary: "Paediatric fever enquiry",
+    });
+    assert.equal(classifyService(paediatric), "paediatrics_others");
+    assert.equal(describeCaller(calls.find((call) => call.id === "M02")!), "Returning, Report collection");
+    assert.equal(describeCaller(calls.find((call) => call.id === "M11")!), "Returning, Report collection");
+  });
+
+  it("reconciles the four sections plus uncategorised missed calls to calls analysed", () => {
+    writeCallHistory(decemberMockCalls());
+    const daily = buildDirectorReport("daily", new Date("2026-12-21T03:30:00.000Z"));
+    const weekly = buildDirectorReport("weekly", new Date("2026-12-21T03:30:00.000Z"));
+    const monthly = buildDirectorReport("monthly", new Date("2027-01-01T03:30:00.000Z"));
+
+    const expectSections = (
+      report: ReturnType<typeof buildDirectorReport>,
+      expected: Record<string, { calls: number; booked: number; bookingRate: string }>,
+      missed: number
+    ) => {
+      const total =
+        report.serviceSections.reduce((sum, section) => sum + section.calls, 0) + report.missedNoCategory;
+      assert.equal(total, report.callsAnalysed);
+      assert.equal(report.missedNoCategory, missed);
+      for (const section of report.serviceSections) {
+        const want = expected[section.id];
+        assert.ok(want, section.id);
+        assert.equal(section.calls, want.calls, section.id);
+        assert.equal(section.booked, want.booked, section.id);
+        assert.equal(section.bookingRate, want.bookingRate, section.id);
+      }
+      assert.equal(report.serviceSections.find((section) => section.id === "paediatrics_others")?.calls, 0);
+    };
+
+    expectSections(
+      daily,
+      {
+        ivf_fertility: { calls: 1, booked: 0, bookingRate: "0%" },
+        pregnancy_delivery: { calls: 2, booked: 1, bookingRate: "50%" },
+        paediatrics_others: { calls: 0, booked: 0, bookingRate: "n/a" },
+        report_collection: { calls: 1, booked: 0, bookingRate: "0%" },
+      },
+      0
+    );
+    expectSections(
+      weekly,
+      {
+        ivf_fertility: { calls: 2, booked: 0, bookingRate: "0%" },
+        pregnancy_delivery: { calls: 4, booked: 3, bookingRate: "75%" },
+        paediatrics_others: { calls: 0, booked: 0, bookingRate: "n/a" },
+        report_collection: { calls: 1, booked: 0, bookingRate: "0%" },
+      },
+      1
+    );
+    expectSections(
+      monthly,
+      {
+        ivf_fertility: { calls: 4, booked: 1, bookingRate: "25%" },
+        pregnancy_delivery: { calls: 5, booked: 4, bookingRate: "80%" },
+        paediatrics_others: { calls: 0, booked: 0, bookingRate: "n/a" },
+        report_collection: { calls: 2, booked: 0, bookingRate: "0%" },
+      },
+      1
+    );
+    assert.equal(daily.callsAnalysed, 4);
+    assert.equal(weekly.callsAnalysed, 8);
+    assert.equal(monthly.callsAnalysed, 12);
+    assert.equal(monthly.commentary.includes("versus not available"), false);
+    assert.match(monthly.commentary, /November 2026 had no calls, so there is no comparison/);
+    const m04 = monthly.importantCallDetails.find((call) => call.summary.includes("IVF price"));
+    assert.match(m04?.callerType ?? "", /IVF\/fertility/);
+    assert.equal((m04?.callerType ?? "").includes("pregnancy"), false);
+  });
+
+  it("keeps each mock director PDF to 2 pages and shows a zero service section", async () => {
+    writeCallHistory(decemberMockCalls());
+    const now = new Date("2026-12-21T03:30:00.000Z");
+    const month = new Date("2027-01-01T03:30:00.000Z");
+    for (const [kind, at] of [
+      ["daily", now],
+      ["weekly", now],
+      ["monthly", month],
+    ] as const) {
+      const result = await buildScorecardPeriodReport(kind, at);
+      assert.equal(result.available, true);
+      if (!result.available) return;
+      const pdf = buildScorecardReportPdf(result.report, { mockData: true });
+      assert.equal(pdfPageCount(pdf), 2, kind);
+      const text = pdf.toString("latin1");
+      assert.equal(text.includes("MOCK DATA"), true, kind);
+      assert.equal(text.includes("Paediatrics and others"), true, kind);
+      assert.equal(text.includes("Report collection"), true, kind);
+      assert.equal(text.includes("Missed, no category"), true, kind);
+      if (kind === "daily") {
+        assert.equal(text.includes("Performance against the previous period"), false);
+      } else {
+        assert.equal(text.includes("Performance against the previous period"), true, kind);
+      }
     }
   });
 });
