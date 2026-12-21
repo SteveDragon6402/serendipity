@@ -49,6 +49,38 @@ export function formatIstDateLabel(date: Date): string {
   return `${pad(p.day)}/${pad(p.month)}/${p.year}`;
 }
 
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Plain director-facing date, e.g. "20 December 2026". */
+export function formatPlainIstDate(date: Date): string {
+  const p = toIstParts(date);
+  return `${p.day} ${MONTH_NAMES[p.month - 1]} ${p.year}`;
+}
+
+/** IST call time for reports, e.g. "20 Dec, 5:45 PM". */
+export function formatIstCallTime(date: Date): string {
+  const p = toIstParts(date);
+  const hour12 = p.hour % 12 === 0 ? 12 : p.hour % 12;
+  const ampm = p.hour < 12 ? "AM" : "PM";
+  const minute = String(p.minute).padStart(2, "0");
+  return `${p.day} ${MONTH_SHORT[p.month - 1]}, ${hour12}:${minute} ${ampm}`;
+}
+
 function addIstDays(year: number, month: number, day: number, delta: number): IstParts {
   const utc = Date.UTC(year, month - 1, day + delta, 12, 0, 0);
   const d = new Date(utc);
@@ -85,7 +117,7 @@ export function previousClosedHospitalDay(now: Date): HospitalPeriod {
     kind: "daily",
     startIst: formatIstIso(start),
     endIst: formatIstIso(current.start),
-    label: formatIstDateLabel(start),
+    label: formatPlainIstDate(start),
   };
 }
 
@@ -127,7 +159,7 @@ export function previousClosedHospitalWeek(
     kind: "weekly",
     startIst: formatIstIso(start),
     endIst: formatIstIso(end),
-    label: `${formatIstDateLabel(start)} – ${formatIstDateLabel(
+    label: `${formatPlainIstDate(start)} to ${formatPlainIstDate(
       istWallTimeToUtc(lastDay.year, lastDay.month, lastDay.day, HOSPITAL_DAY_START_HOUR)
     )}`,
   };
@@ -155,25 +187,11 @@ export function previousClosedHospitalMonth(now: Date): HospitalPeriod {
   }
   const start = istWallTimeToUtc(startYear, startMonth, 1, HOSPITAL_DAY_START_HOUR);
   const end = istWallTimeToUtc(endYear, endMonth, 1, HOSPITAL_DAY_START_HOUR);
-  const monthNames = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
   return {
     kind: "monthly",
     startIst: formatIstIso(start),
     endIst: formatIstIso(end),
-    label: `${monthNames[startMonth - 1]} ${startYear}`,
+    label: `${MONTH_NAMES[startMonth - 1]} ${startYear}`,
   };
 }
 

@@ -50,14 +50,14 @@ describe("hospital periods", () => {
     const period = previousClosedHospitalDay(now);
     assert.equal(period.startIst, "2026-12-20T08:00:00+05:30");
     assert.equal(period.endIst, "2026-12-21T08:00:00+05:30");
-    assert.equal(period.label, "20/12/2026");
+    assert.equal(period.label, "20 December 2026");
   });
 
   it("keeps the still-open morning before 8AM IST on the previous hospital day", () => {
     // 21 Dec 2026 07:30 IST = 02:00 UTC
     const now = new Date("2026-12-21T02:00:00.000Z");
     const period = previousClosedHospitalDay(now);
-    assert.equal(period.label, "19/12/2026");
+    assert.equal(period.label, "19 December 2026");
   });
 
   it("uses Monday 8AM IST as the default week boundary", () => {
@@ -66,6 +66,7 @@ describe("hospital periods", () => {
     const period = previousClosedHospitalWeek(now, 1);
     assert.equal(period.startIst, "2026-12-14T08:00:00+05:30");
     assert.equal(period.endIst, "2026-12-21T08:00:00+05:30");
+    assert.equal(period.label, "14 December 2026 to 20 December 2026");
   });
 
   it("closes the previous calendar month after 1st 8AM IST", () => {

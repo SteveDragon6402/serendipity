@@ -22,6 +22,7 @@ export function clearScorecardReportBuilder(): void {
 function toScorecardReport(kind: ReportKind, now: Date, weekStartsOn: number): ScorecardPeriodReport {
   const director = buildDirectorReport(kind, now, weekStartsOn);
   const calls = callsInWindow(director.period.startIst, director.period.endIst);
+  const missedCount = typeof director.missedCalls === "number" ? director.missedCalls : null;
   return {
     kind,
     period: director.period,
@@ -29,8 +30,8 @@ function toScorecardReport(kind: ReportKind, now: Date, weekStartsOn: number): S
     incompleteReason: director.incompleteReason,
     counts: {
       totalCalls: director.callsAnalysed,
-      answered: director.callsAnalysed,
-      missed: typeof director.missedCalls === "number" ? director.missedCalls : null,
+      answered: missedCount === null ? director.callsAnalysed : director.callsAnalysed - missedCount,
+      missed: missedCount,
       enquiry: director.enquiries,
       reportFollowUp: null,
       rotaAmber: null,
