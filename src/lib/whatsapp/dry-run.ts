@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "fs";
 import path from "path";
+import type { DirectorPeriodReport } from "@/lib/calls/reports/director";
 import type { ReportKind } from "@/lib/calls/reports/types";
 import { readWhatsAppConfig } from "./config";
 import type { WhatsAppTemplatePayload } from "./templates";
@@ -12,6 +13,7 @@ export type DryRunRecord = {
   liveSendAttempted: false;
   scorecardAvailable: boolean;
   attachmentPath: string | null;
+  directorReport: DirectorPeriodReport | null;
   payload: WhatsAppTemplatePayload;
   notes: string[];
 };

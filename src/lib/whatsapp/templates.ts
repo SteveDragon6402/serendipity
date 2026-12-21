@@ -34,9 +34,12 @@ export function bodyVariablesFromReport(
     return [period, "unavailable", "unavailable", "unavailable", unavailable?.reason ?? "Report unavailable"];
   }
   const director = report.director;
-  const note = report.complete
-    ? (director?.commentary || report.exceptions[0] || "No flagged calls noted.").slice(0, 1024)
-    : report.incompleteReason ?? "Report incomplete.";
+  const note = (
+    director?.commentary ||
+    report.incompleteReason ||
+    report.exceptions[0] ||
+    "No flagged calls noted."
+  ).slice(0, 1024);
   return [
     report.period.label,
     countText(director?.callsAnalysed ?? report.counts.totalCalls),

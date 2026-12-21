@@ -142,17 +142,18 @@ export function buildDirectorReport(
   const calls = callsInWindow(period.startIst, period.endIst);
   const cdrPresent = calls.some((call) => call.source === "cdr" || call.source === "collector" || call.cdrId);
   const run = successfulRunCovering(period.startIst, period.endIst);
-  const complete = Boolean(run) || calls.length > 0;
-  const incompleteReason = complete
-    ? null
-    : "No stored calls and no successful collector run for this period. A missing extract is not treated as a zero-call day.";
+  const complete = calls.length > 0 || Boolean(run);
+  const incompleteReason =
+    calls.length === 0 ? "There are no stored calls for this period." : null;
   const stats = summarise(calls, cdrPresent);
   const previous = previousPeriodFor(kind, now, weekStartsOn);
   const previousCalls = previous ? callsInWindow(previous.startIst, previous.endIst) : [];
   const previousStats = previous ? summarise(previousCalls, previousCalls.some((call) => Boolean(call.cdrId))) : null;
 
   const commentaryParts: string[] = [];
-  if (kind === "daily") {
+  if (calls.length === 0) {
+    commentaryParts.push("There are no stored calls for this period.");
+  } else if (kind === "daily") {
     commentaryParts.push(
       `${stats.analysed} calls analysed. ${stats.booked} booked on the call (${stats.bookingRate}).`
     );

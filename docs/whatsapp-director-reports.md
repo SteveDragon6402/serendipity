@@ -4,9 +4,9 @@ Daily, Weekly, and Monthly director reports are high-level. They do not list eve
 
 Sending WhatsApp is **off** until `WHATSAPP_SEND_ENABLED=true`. A dry-run writes the Cloud API payload under `data/whatsapp/dry-run/` and does not contact Meta.
 
-## Scorecard workbook
+## Director reports
 
-The workbook was not readable at `/workspace/ihr-scorecard/IHR_Guwahati_call_scorecard_template.xlsx`, and it is not in this checkout. GitHub `main` still has the earlier `/calls` sales analyser. Director reports use the headlines Aryan specified:
+Daily, Weekly, and Monthly reports are built here from stored calls, using these headlines. A dry-run writes the full report and a PDF. If a period has no stored calls, the dry-run says so.
 
 - Daily (8AM–8AM IST): calls analysed, enquiries, new pregnancy/delivery, new vs returning, booked, booking rate, handled well, follow-up, flagged, missed only when CDR exists, up to 3 important calls
 - Weekly (Mon–Sun, 8AM boundary): the daily headlines plus IVF/fertility vs pregnancy/delivery, reasons not booked, attended if known, commentary vs previous week

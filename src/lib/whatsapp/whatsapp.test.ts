@@ -19,6 +19,7 @@ import {
   registerScorecardReportBuilder,
 } from "../calls/reports/builder";
 import { setWhatsAppFetchForTests, sendWhatsAppTemplate } from "./cloud-api";
+import { writeCallHistory } from "../calls/history/store";
 import { dispatchDirectorReports } from "./dispatch";
 import { failedDeliveries } from "./delivery-store";
 import { dueReportKinds } from "./scheduler";
@@ -77,11 +78,12 @@ describe("hospital periods", () => {
 });
 
 describe("director report builder", () => {
-  it("builds from stored calls and marks an empty extract incomplete", async () => {
+  it("builds from stored calls and says when a period has no stored calls", async () => {
     const result = await buildScorecardPeriodReport("daily", new Date("2026-12-21T03:30:00.000Z"));
     assert.equal(result.available, true);
     if (result.available) {
       assert.equal(result.report.complete, false);
+      assert.equal(result.report.incompleteReason, "There are no stored calls for this period.");
       assert.ok(result.report.director);
     }
   });
@@ -106,30 +108,92 @@ describe("whatsapp dry-run", () => {
     );
   });
 
-  it("writes a local payload and records a blocked status when the period extract is incomplete", async () => {
+  it("writes a director report and says when the period has no stored calls", async () => {
     const result = await dispatchDirectorReports("daily", new Date("2026-12-21T03:30:00.000Z"));
     assert.equal(result.sendEnabled, false);
     assert.equal(result.liveSendAttempted, false);
     assert.equal(result.scorecardAvailable, true);
     assert.ok(result.records.length >= 1);
-    assert.equal(result.records[0]?.status, "blocked");
+    assert.equal(result.records[0]?.status, "skipped");
     const dryRunPath = result.records[0]?.dryRunPath;
     assert.ok(dryRunPath);
     const payload = JSON.parse(readFileSync(dryRunPath!, "utf8")) as {
       liveSendAttempted: boolean;
-      payload: { type: string; template: { name: string } };
+      directorReport: { callsAnalysed: number; commentary: string } | null;
+      attachmentPath: string | null;
+      notes: string[];
+      payload: { type: string; template: { name: string; components: Array<{ type: string }> } };
     };
     assert.equal(payload.liveSendAttempted, false);
     assert.equal(payload.payload.type, "template");
     assert.equal(payload.payload.template.name, "ihr_daily_call_report");
-    const components = (
-      JSON.parse(readFileSync(dryRunPath!, "utf8")) as {
-        payload: { template: { components: Array<{ type: string }> } };
-      }
-    ).payload.template.components;
-    assert.equal(components[0]?.type, "header");
-    assert.equal(components[1]?.type, "body");
-    assert.ok(failedDeliveries().some((row) => row.status === "blocked"));
+    assert.equal(payload.payload.template.components[0]?.type, "header");
+    assert.equal(payload.payload.template.components[1]?.type, "body");
+    assert.equal(payload.directorReport?.callsAnalysed, 0);
+    assert.match(payload.directorReport?.commentary ?? "", /no stored calls/i);
+    assert.ok(payload.attachmentPath?.endsWith(".pdf"));
+    assert.ok(payload.notes.some((note) => /no stored calls/i.test(note)));
+    assert.equal(failedDeliveries().length, 0);
+  });
+
+  it("writes the daily director headlines and PDF when stored calls exist", async () => {
+    writeCallHistory([
+      {
+        id: "stored-1",
+        startedAt: "2026-12-20T04:10:00.000Z",
+        endedAt: null,
+        direction: "inbound",
+        durationSeconds: 140,
+        extension: "100",
+        receptionist: "Asha",
+        callerNumber: "919876543210",
+        callerName: "Meera",
+        disposition: "ANSWERED",
+        missed: false,
+        missedReturned: null,
+        recordingPath: null,
+        transcriptPath: null,
+        cdrId: null,
+        category: "enquiry",
+        patientType: "new",
+        careLine: "pregnancy_delivery",
+        bookedOnCall: true,
+        handledWell: "yes",
+        followUpNeeded: false,
+        flaggedForReview: false,
+        attended: null,
+        notBookedReason: null,
+        rotaFlag: "green",
+        summary: "Asked about delivery package",
+        outcome: "booked",
+        analysisPending: false,
+        source: "fixture",
+      },
+    ]);
+    const result = await dispatchDirectorReports("daily", new Date("2026-12-21T03:30:00.000Z"));
+    assert.equal(result.liveSendAttempted, false);
+    const dryRunPath = result.records[0]?.dryRunPath;
+    assert.ok(dryRunPath);
+    const payload = JSON.parse(readFileSync(dryRunPath!, "utf8")) as {
+      directorReport: {
+        callsAnalysed: number;
+        enquiries: number;
+        booked: number;
+        bookingRate: string;
+        importantCalls: string[];
+      } | null;
+      attachmentPath: string | null;
+      payload: { template: { components: Array<{ type: string; parameters: Array<{ text?: string }> }> } };
+    };
+    assert.equal(payload.directorReport?.callsAnalysed, 1);
+    assert.equal(payload.directorReport?.enquiries, 1);
+    assert.equal(payload.directorReport?.booked, 1);
+    assert.equal(payload.directorReport?.bookingRate, "100%");
+    assert.ok((payload.directorReport?.importantCalls.length ?? 0) <= 3);
+    assert.ok(payload.attachmentPath?.endsWith(".pdf"));
+    const body = payload.payload.template.components.find((part) => part.type === "body");
+    assert.equal(body?.parameters[1]?.text, "1");
+    writeCallHistory([]);
   });
 
   it("builds PDF and XLSX attachments from a registered scorecard report", async () => {

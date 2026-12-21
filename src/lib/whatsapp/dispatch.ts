@@ -156,17 +156,24 @@ export async function dispatchDirectorReports(
     });
 
     const notes: string[] = [];
+    if (report?.director) {
+      notes.push(
+        `${report.director.kind} director report for ${report.director.period.label}: ${report.director.callsAnalysed} calls analysed, ${report.director.booked} booked, booking rate ${report.director.bookingRate}.`
+      );
+    }
+    if (report?.incompleteReason) {
+      notes.push(report.incompleteReason);
+    }
     if (!built.scorecardAvailable) {
-      notes.push(unavailable?.reason ?? "Scorecard report unavailable");
+      notes.push(unavailable?.reason ?? "Director report could not be built");
     }
     if (!isWhatsAppSendEnabled()) {
       notes.push("WHATSAPP_SEND_ENABLED is not true; dry-run only.");
     }
     if (block) notes.push(block);
 
-    const incomplete = Boolean(report && !report.complete);
-    const shouldDryRun =
-      !liveAllowed || Boolean(block) || !built.scorecardAvailable || incomplete;
+    const noStoredCalls = Boolean(report?.incompleteReason);
+    const shouldDryRun = !liveAllowed || Boolean(block) || !built.scorecardAvailable || noStoredCalls;
     if (shouldDryRun) {
       const dryRunPath = writeDryRunPayload({
         writtenAt: nowIso(),
@@ -176,19 +183,18 @@ export async function dispatchDirectorReports(
         liveSendAttempted: false,
         scorecardAvailable: built.scorecardAvailable,
         attachmentPath: built.attachmentPath,
+        directorReport: report?.director ?? null,
         payload,
         notes,
       });
-      const status: DeliveryStatus = !built.scorecardAvailable || incomplete
+      const status: DeliveryStatus = !built.scorecardAvailable
         ? "blocked"
         : block
           ? "skipped"
           : "dry_run";
       const error = !built.scorecardAvailable
-        ? unavailable?.reason ?? "Scorecard report unavailable"
-        : incomplete
-          ? report?.incompleteReason ?? "Report incomplete"
-          : block;
+        ? unavailable?.reason ?? "Director report could not be built"
+        : block;
       records.push(
         appendDelivery(
           recordBase({
@@ -249,6 +255,7 @@ export async function dispatchDirectorReports(
         liveSendAttempted: false,
         scorecardAvailable: built.scorecardAvailable,
         attachmentPath: built.attachmentPath,
+        directorReport: report?.director ?? null,
         payload,
         notes: [...notes, message],
       });

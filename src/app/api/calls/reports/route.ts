@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildDirectorReport } from "@/lib/calls/reports/director";
 import type { ReportKind } from "@/lib/calls/reports/types";
-import { SCORECARD_WORKBOOK_MISSING } from "@/lib/calls/reports/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +13,6 @@ export async function GET(req: NextRequest) {
   const report = buildDirectorReport(kind);
   return NextResponse.json({
     report,
-    workbookNote: SCORECARD_WORKBOOK_MISSING,
+    workbookNote: null,
   });
 }

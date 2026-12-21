@@ -54,5 +54,4 @@ export type ScorecardReportBuilder = {
   build(kind: ReportKind, period: HospitalPeriod): Promise<ScorecardReportResult>;
 };
 
-export const SCORECARD_WORKBOOK_MISSING =
-  "The IHR Guwahati scorecard workbook was not readable at /workspace/ihr-scorecard/IHR_Guwahati_call_scorecard_template.xlsx and is not in this checkout. Director reports use the Daily/Weekly/Monthly headlines Aryan specified. The granular call log stays in stored history.";
+export const NO_STORED_CALLS = "There are no stored calls for this period.";

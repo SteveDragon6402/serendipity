@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { isScorecardReportingAvailable } from "@/lib/calls/reports/builder";
-import { SCORECARD_WORKBOOK_MISSING } from "@/lib/calls/reports/types";
 import { publicWhatsAppStatus } from "@/lib/whatsapp/config";
 import { failedDeliveries, latestDeliveries } from "@/lib/whatsapp/delivery-store";
 import { publicDirectors } from "@/lib/whatsapp/directors";
@@ -14,7 +13,7 @@ export async function GET() {
   return NextResponse.json({
     whatsapp: publicWhatsAppStatus(),
     scorecardAvailable,
-    scorecardReason: SCORECARD_WORKBOOK_MISSING,
+    scorecardReason: null,
     directors: publicDirectors(),
     dueNow: dueReportKinds(new Date()),
     deliveries: latestDeliveries(40),
