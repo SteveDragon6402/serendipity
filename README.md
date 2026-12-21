@@ -41,6 +41,8 @@ Open **http://localhost:3000**.
 
 Sales-call analysis lives at **http://localhost:3000/calls**. Put one Sarvam key in `.env` as `SARVAM_API_KEY`, then restart `npm run dev`. The same key covers transcription, English translation, and the call analysis.
 
+`/calls` also shows Daily, Weekly, and Monthly director reports from stored calls, a phone lookup, a collector run, and WhatsApp dry-run. WhatsApp sending is **off** by default. See `docs/whatsapp-director-reports.md`.
+
 ### What `npm run setup` does
 
 1. `db:migrate` — creates `data/serendipity.db`
@@ -105,6 +107,8 @@ Catalogues were collated as curated bibliographic data and merged into SQLite. D
 | `data/serendipity.db` | Local SQLite (gitignored — created by `setup`) |
 | `.env` | Local secrets (gitignored). Set `SARVAM_API_KEY` here for `/calls` |
 | `.env.example` | Safe template — copy to `.env` |
+| `config/whatsapp-directors.json` | Director names, WhatsApp numbers, opt-in flags. No tokens. |
+| `data/whatsapp/` | Local dry-run payloads and per-director delivery status (gitignored) |
 
 ---
 
@@ -114,6 +118,10 @@ Catalogues were collated as curated bibliographic data and merged into SQLite. D
 npm run dev                 # Next.js dev server → http://localhost:3000
 npm run build && npm start  # production local
 npm run setup               # migrate + load snapshot
+npm run collector:run
+npm run whatsapp:dry-run -- daily
+npm run test:whatsapp
+npm run test:reporting
 npm run db:export-snapshot  # rewrite snapshot from current DB
 npm run db:fix-authors     # optional: repair publisher-as-author rows via public sources
 ```

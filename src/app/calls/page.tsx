@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { CallAnalyzer } from "@/components/calls/CallAnalyzer";
+import { CrmLookupPanel } from "@/components/calls/CrmLookupPanel";
+import { DirectorReportsPanel } from "@/components/calls/DirectorReportsPanel";
+import { WhatsAppReportsPanel } from "@/components/calls/WhatsAppReportsPanel";
 import "./calls.css";
 
 export const metadata: Metadata = {
@@ -8,5 +11,14 @@ export const metadata: Metadata = {
 };
 
 export default function CallsPage() {
-  return <CallAnalyzer />;
+  return (
+    <>
+      <CallAnalyzer />
+      <div className="calls-page calls-page--follow">
+        <DirectorReportsPanel />
+        <CrmLookupPanel />
+        <WhatsAppReportsPanel />
+      </div>
+    </>
+  );
 }

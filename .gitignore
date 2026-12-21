@@ -43,6 +43,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# WhatsApp dry-run payloads, delivery log, and generated report files
+/data/whatsapp/
+
+# Stored call history, recordings, transcripts, and collector inbox
+/data/call-records/
+
 # local database (rebuild via npm run setup from committed snapshot)
 /data/*.db
 /data/*.db-*
